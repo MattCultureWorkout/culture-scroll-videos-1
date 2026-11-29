@@ -9,6 +9,38 @@ CODE = os.path.dirname(os.path.abspath(__file__))
 SRC = f'{WORK}/src'
 PROC = f'{WORK}/proc2'
 os.makedirs(PROC, exist_ok=True)
+OUT_DIR = os.environ.get('CW_OUT', f'{WORK}/out')
+
+# ------------------------------------------------------------------ traçabilité des ressources (contrôle des droits)
+# Chaque fichier réellement chargé (image, police, carte) et chaque texte affiché est noté avec son empreinte.
+# render.py enregistre ce relevé à côté de chaque segment ; controle.py le compare au registre de la bibliothèque.
+_USED, _TEXTS, _HCACHE = {}, set(), {}
+
+def _sha(path):
+    import hashlib
+    st = os.stat(path)
+    k = (path, st.st_size, st.st_mtime)
+    if k not in _HCACHE:
+        h = hashlib.sha256()
+        with open(path, 'rb') as f:
+            for b in iter(lambda: f.read(1 << 20), b''):
+                h.update(b)
+        _HCACHE[k] = h.hexdigest()
+    return _HCACHE[k]
+
+def use(path, kind):
+    """Déclare une ressource externe utilisée par le rendu (appelé par treat, font, load_geo…)."""
+    rp = os.path.realpath(path)
+    h = _sha(rp)
+    _USED[(rp, h)] = kind
+    return path
+
+def shown(txt):
+    _TEXTS.add(txt)
+
+def usage_snapshot():
+    return {'ressources': [{'chemin': p, 'sha256': h, 'type': k} for (p, h), k in sorted(_USED.items())],
+            'textes': sorted(_TEXTS)}
 
 FS = '/home/claude/npmw/node_modules/@fontsource'
 FONT_FILES = {
@@ -23,7 +55,7 @@ _font_cache = {}
 def font(name, size, weight=None):
     key = (name, size, weight)
     if key not in _font_cache:
-        f = ImageFont.truetype(FONT_FILES[name], size)
+        f = ImageFont.truetype(use(FONT_FILES[name], 'police'), size)
         if name == 'mont':
             try:
                 f.set_variation_by_axes([weight or 800])
@@ -66,10 +98,12 @@ GREY = [(0.0, (8, 8, 9)), (0.45, (70, 66, 62)), (0.8, (170, 164, 156)), (1.0, (2
 
 def treat(name, mode='sepia', min_long=2400, gamma=1.0, autocontrast=True, crop=None, sharpen=True):
     """Load a source image, crop/upscale and colour-grade it. Cached."""
-    key = f'{PROC}/{os.path.splitext(name)[0]}_{mode}_{min_long}_{gamma}_{crop}.jpg'.replace(' ', '')
+    src_path = use(f'{SRC}/{name}', 'image')
+    h8 = _sha(os.path.realpath(src_path))[:8]   # le cache change si le fichier source change
+    key = f'{PROC}/{os.path.splitext(name)[0]}_{h8}_{mode}_{min_long}_{gamma}_{crop}.jpg'.replace(' ', '')
     if os.path.exists(key):
         return Image.open(key).convert('RGB')
-    im = Image.open(f'{SRC}/{name}').convert('RGB')
+    im = Image.open(src_path).convert('RGB')
     if crop:
         w, h = im.size
         im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
@@ -155,6 +189,7 @@ def text_size(txt, f, spacing=0):
 
 def draw_text_rgba(txt, f, fill=(255, 255, 255), stroke=0, stroke_fill=(0, 0, 0), tracking=0, shadow=0, shadow_alpha=160, pad=40):
     """Render text into its own RGBA image (supports letter tracking)."""
+    shown(txt)
     if tracking:
         widths = [f.getlength(c) for c in txt]
         tw = int(sum(widths) + tracking * (len(txt) - 1))
@@ -233,7 +268,7 @@ def _rings(geom):
 _geo_cache = {}
 def load_geo(path):
     if path not in _geo_cache:
-        _geo_cache[path] = json.load(open(path))
+        _geo_cache[path] = json.load(open(use(path, 'carte')))
     return _geo_cache[path]
 
 class MapView:

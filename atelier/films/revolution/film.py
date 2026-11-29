@@ -30,7 +30,7 @@ def ov(t0, t1, f):
 ABB = 'gravure de l’Histoire de la Révolution de J. S. C. Abbott, 1887'
 
 # ------------------------------------------------------------------ cartes
-EU = json.load(open(f'{WORK}/europe1792.geojson'))
+EU = load_geo(f'{WORK}/europe1792.geojson')
 EUF = {}
 for f in EU['features']:
     EUF.setdefault(f['properties']['cls'], []).append(f)

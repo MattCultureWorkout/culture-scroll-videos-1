@@ -28,11 +28,11 @@ def ov(t0, t1, f):
     ovs.append(Overlay(t0, t1, f))
 
 # ------------------------------------------------------------------ cartes
-GEO = json.load(open(f'{WORK}/italie.geojson'))
+GEO = load_geo(f'{WORK}/italie.geojson')
 FEAT = {}
 for f in GEO['features']:
     FEAT.setdefault(f['properties']['cls'], []).append(f)
-CTRY = json.load(open('/home/claude/countries10.geojson'))
+CTRY = load_geo('/home/claude/countries10.geojson')
 ITALY_NOW = [f for f in CTRY['features'] if f['properties']['name'] == 'Italy']
 STATES = [('sardaigne', (70, 104, 160)), ('autriche', (150, 150, 150)), ('parme', (132, 84, 128)), ('modene', (92, 128, 84)),
           ('toscane', (176, 128, 66)), ('papal', (206, 178, 92)), ('2sic', (170, 72, 58))]

@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Contrôle bloquant des droits — à lancer avant tout export définitif et toute publication.
+
+  controle.py avant-rendu <dossier_film>                       relevé rapide (render.py inventaire) + contrôle
+  controle.py final <dossier_film> --video <fichier.mp4> [--out <dossier_rendu>]
+  controle.py appli <index.html>                              vidéos référencées par l'appli : rapport VALIDÉ exigé
+
+Résultat : <dossier_film>/controle/rapport.json + rapport.md + credits.json (section « Sources et crédits » de l'appli).
+Code de sortie 0 = VALIDÉ, 1 = BLOQUÉ. Ce contrôle informatique ne constitue pas une certification juridique :
+il vérifie que chaque ressource utilisée figure au registre au statut VÉRIFIÉ, que ses règles sont satisfaites
+et que les obligations d'attribution, de voix et de musique sont remplies.
+"""
+import datetime, json, os, re, subprocess, sys
+CODE = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, CODE)
+import biblio as B
+
+DEPOT = 'MattCultureWorkout/culture-scroll-videos-1'
+URL_REGISTRE = f'https://github.com/{DEPOT}/blob/main/bibliotheque/registre.csv'
+AVERT_JURIDIQUE = 'Ce contrôle informatique ne constitue pas une certification juridique.'
+MODIF = {
+    'visuel': 'Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.',
+    'carte': 'Données simplifiées et redessinées sous forme de carte animée.',
+    'police': 'Police utilisée sans modification pour les textes à l’écran.',
+    'musique': 'Musique originale composée pour la vidéo, jouée avec cette banque de sons.',
+    'voix': 'Voix de synthèse générée à partir de notre texte.',
+}
+SECTIONS = [('Images et documents', B.VISUELLES), ('Cartes', {'carte'}), ('Musique', {'musique'}),
+            ('Voix', {'voix'}), ('Polices', {'police'})]
+
+
+def sha(p):
+    return B.sha256(p)
+
+
+class Controle:
+    def __init__(self, film):
+        self.film = os.path.realpath(film)
+        self.slug = os.path.basename(self.film)
+        self.rows = B.charger()
+        self.by_sha = B.index_sha(self.rows)
+        self.bloquants, self.avert, self.utilisees = [], [], {}
+
+    def bloque(self, msg, alternatives=None):
+        self.bloquants.append({'probleme': msg, 'alternatives': alternatives or []})
+
+    # ----------------------------------------------------------- ressources
+    VIDES = {'jpg', 'png', 'gravure', 'photo', 'photographie', 'capture', 'video', 'publiee', 'reproduction', 'dans',
+             'avec', 'pour', 'sous', 'tableau', 'couleur', 'estampe', 'bois', 'napoleon', 'garibaldi', 'revolution',
+             'xixe', 'xviiie', 'siecle', 'vers', 'apres', 'graveur', 'anonyme', 'portrait'}
+
+    def mots(self, *txt):
+        return {w for w in re.findall(r'[a-z]{4,}', B.norm(' '.join(txt))) if w not in self.VIDES}
+
+    def alternatives(self, r=None, chemin=''):
+        cat = (r or {}).get('categorie', '')
+        if cat and cat not in B.VISUELLES:
+            return ['aucune alternative VÉRIFIÉ de ce type dans la bibliothèque']
+        m = self.mots((r or {}).get('mots_cles', ''), (r or {}).get('titre', ''), os.path.basename(chemin),
+                      (r or {}).get('fichier_original', ''))
+        cands = []
+        for x in self.rows:
+            if x['statut'] != 'VÉRIFIÉ' or (r and x['id'] == r['id']) or x['categorie'] not in B.VISUELLES:
+                continue
+            k = len(m & self.mots(x['mots_cles'], x['titre'], x['fichier_original']))
+            if k >= 1:
+                cands.append((k, x['id'], f"{x['id']} {x['fichier_original']} — {x['titre']}"))
+        return [c[2] for c in sorted(cands, reverse=True)[:3]] or \
+            ['aucune alternative dans la bibliothèque : chercher une ressource documentée (domaine public UE, CC0, CC BY), '
+             'l’ajouter au registre, puis relancer le contrôle']
+
+    def verifier_ressource(self, chemin, h, kind):
+        r = self.by_sha.get(h)
+        if not r:
+            self.bloque(f'ressource absente du registre : {chemin} ({kind}, sha256 {h[:12]}…)', self.alternatives(None, chemin))
+            return
+        self.utilisees[r['id']] = r
+        if r['statut'] != 'VÉRIFIÉ':
+            self.bloque(f"{r['id']} {r['fichier_original']} est {r['statut']} : {r['notes'] or r['restrictions']}",
+                        self.alternatives(r))
+            return
+        pb = B.problemes(r)
+        if pb:
+            self.bloque(f"{r['id']} {r['fichier_original']} ne satisfait plus les règles : {' | '.join(pb)}", self.alternatives(r))
+
+    def verifier_usage(self, usage):
+        for x in usage['ressources']:
+            p = x['chemin']
+            if not os.path.exists(p):
+                self.bloque(f'fichier utilisé introuvable : {p}')
+                continue
+            self.verifier_ressource(p, x['sha256'], x['type'])
+        textes = [B.norm(t) for t in usage['textes']]
+        for r in self.utilisees.values():
+            m = r['attribution_video'].strip()
+            if m and not any(B.norm(m) in t for t in textes):
+                self.bloque(f"{r['id']} ({r['licence']}) exige la mention « {m} » à l’écran : absente de la vidéo")
+            if r['categorie'] in B.VISUELLES and r['base_juridique'] == 'auteur_decede':
+                nom = B.norm(r['auteur'].replace(', graveur', '').replace(', sculpteur', '')).split()
+                nom = [w for w in nom if len(w) > 3 and w not in ('attribue', 'apres', 'd’apres')]
+                if nom and not any(nom[-1] in t for t in textes):
+                    self.avert.append(f"{r['id']} {r['fichier_original']} : le nom « {r['auteur']} » n’apparaît dans aucun crédit à l’écran")
+        return textes
+
+    # ----------------------------------------------------------- voix et musique
+    def verifier_voix(self):
+        p = f'{self.film}/vo/meta.json'
+        if not os.path.exists(p):
+            self.bloque('voix off : vo/meta.json absent (voix générée sans relevé de provenance)')
+            return
+        m = json.load(open(p))
+        self.verifier_ressource(f"voix {m.get('moteur')} {m.get('voix')}", m.get('sha256_voix', ''), 'voix')
+        r = self.by_sha.get(m.get('sha256_voix', ''))
+        if r and r['statut'] == 'VÉRIFIÉ' and r['base_juridique'] != 'contrat_commercial' and r['licence'] not in ('CC0-1.0', 'Création originale'):
+            self.bloque(f"voix {r['id']} : pas de droit d’exploitation commerciale établi")
+        for f, h in m.get('fichiers', {}).items():
+            fp = f'{self.film}/vo/{f}'
+            if not os.path.exists(fp) or sha(fp) != h:
+                self.bloque(f'voix off : {f} ne correspond pas au relevé (fichier régénéré par un autre moteur ?)')
+        return m
+
+    def verifier_musique(self):
+        p = f'{self.film}/music_meta.json'
+        if not os.path.exists(p):
+            self.bloque('musique : music_meta.json absent (relancer music.py)')
+            return
+        m = json.load(open(p))
+        self.verifier_ressource(m['banque_de_sons'], m['sha256_banque'], 'musique')
+        mr = f'{self.film}/music_raw.wav'
+        if not os.path.exists(mr) or sha(mr) != m['sha256_musique']:
+            self.bloque('musique : music_raw.wav ne correspond pas au relevé')
+
+    def verifier_fraicheur(self, out, video):
+        def mt(p):
+            return os.path.getmtime(p) if os.path.exists(p) else None
+        mix = f'{self.film}/mix.wav'
+        srcs = [f'{self.film}/music_raw.wav'] + [f'{self.film}/vo/{f}' for f in os.listdir(f'{self.film}/vo') if f.endswith('.wav')]
+        if not mt(mix) or any(mt(s) and mt(s) > mt(mix) for s in srcs):
+            self.bloque('mix.wav absent ou antérieur à la voix / la musique : relancer mix.py')
+        u = f'{out}/usage.json'
+        if mt(video) and mt(u) and mt(video) < mt(u):
+            self.bloque('la vidéo est antérieure au dernier rendu contrôlé : réassembler la vidéo')
+        if mt(video) and mt(mix) and mt(video) < mt(mix):
+            self.bloque('la vidéo est antérieure au dernier mixage : réassembler la vidéo')
+
+    # ----------------------------------------------------------- sorties
+    def credits(self):
+        secs = []
+        for titre, cats in SECTIONS:
+            items = []
+            for r in sorted(self.utilisees.values(), key=lambda r: (r['categorie'], r['titre'])):
+                if r['categorie'] not in cats:
+                    continue
+                kind = 'visuel' if r['categorie'] in B.VISUELLES else r['categorie']
+                items.append({
+                    'id': r['id'], 'titre': r['titre'], 'auteur': r['auteur'], 'dates_auteur': r['auteur_dates'],
+                    'date': r['date_oeuvre'], 'institution': r['institution'], 'source': r['url_source'],
+                    'licence': r['licence'], 'licence_url': r['licence_url'], 'credit': r['credit'],
+                    'modification': MODIF.get(kind, ''),
+                })
+            if titre == 'Musique':
+                items.insert(0, {'id': '', 'titre': 'Musique originale', 'auteur': 'Culture Workout (composée par programme pour la vidéo)',
+                                 'licence': 'Création originale', 'credit': 'Musique originale Culture Workout', 'modification': ''})
+            if items:
+                secs.append({'titre': titre, 'elements': items})
+        return {'video': self.slug, 'genere_le': datetime.date.today().isoformat(), 'registre': URL_REGISTRE,
+                'note': 'Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public '
+                        'restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.',
+                'sections': secs}
+
+    def rapport(self, mode, video=None, extra=None):
+        reut = [r['id'] for r in self.utilisees.values() if r['premiere_video'] not in ('', self.slug)]
+        nouv = [i for i in self.utilisees if i not in reut]
+        statut = 'VALIDÉ' if not self.bloquants else 'BLOQUÉ'
+        rep = {
+            'video': self.slug, 'mode': mode, 'date': datetime.datetime.now().isoformat(timespec='seconds'), 'statut': statut,
+            'fichier_video': os.path.basename(video) if video else None,
+            'sha256_video': sha(video) if video and os.path.exists(video) else None,
+            'nb_ressources': len(self.utilisees), 'nb_reutilisees': len(reut), 'nb_nouvelles': len(nouv),
+            'ressources': sorted(self.utilisees), 'reutilisees': sorted(reut), 'nouvelles': sorted(nouv),
+            'incertitudes': [b['probleme'] for b in self.bloquants], 'bloquants': self.bloquants,
+            'avertissements': self.avert, 'registre': URL_REGISTRE, 'avertissement_juridique': AVERT_JURIDIQUE,
+        }
+        rep.update(extra or {})
+        d = f'{self.film}/controle'
+        os.makedirs(d, exist_ok=True)
+        json.dump(rep, open(f'{d}/rapport.json', 'w'), ensure_ascii=False, indent=1)
+        json.dump(self.credits(), open(f'{d}/credits.json', 'w'), ensure_ascii=False, indent=1)
+        open(f'{d}/rapport.md', 'w').write(rapport_md(rep, self.utilisees))
+        return rep
+
+
+def rapport_md(rep, used):
+    L = [f"# Rapport de validation des droits — {rep['video']}", '',
+         f"- Date : {rep['date']} ({'contrôle avant rendu' if rep['mode'] == 'avant-rendu' else 'contrôle avant export définitif'})",
+         f"- **Statut : {rep['statut']}**",
+         f"- Vidéo contrôlée : {rep['fichier_video'] or '—'}" + (f" (sha256 `{rep['sha256_video'][:16]}…`)" if rep['sha256_video'] else ''),
+         f"- Ressources utilisées : {rep['nb_ressources']} — réutilisées depuis la bibliothèque : {rep['nb_reutilisees']} — "
+         f"nouvelles ressources documentées : {rep['nb_nouvelles']}",
+         f"- Incertitudes ou blocages restants : {len(rep['bloquants'])}",
+         f"- Registre : {rep['registre']}", '']
+    if rep['bloquants']:
+        L += ['## Blocages', '']
+        for b in rep['bloquants']:
+            L.append(f"- {b['probleme']}")
+            for a in b['alternatives']:
+                L.append(f"  - piste : {a}")
+        L.append('')
+    if rep['avertissements']:
+        L += ['## Avertissements (non bloquants)', ''] + [f'- {a}' for a in rep['avertissements']] + ['']
+    L += ['## Ressources', '', '| ID | Statut | Fichier | Auteur | Licence |', '|---|---|---|---|---|']
+    for i in sorted(used):
+        r = used[i]
+        L.append(f"| {i} | {r['statut']} | {r['fichier_original']} | {r['auteur']} | {r['licence']} |")
+    L += ['', f"*{rep['avertissement_juridique']}*", '']
+    return '\n'.join(L)
+
+
+def run(mode, film, video=None, out=None):
+    film = os.path.realpath(film)
+    env = dict(os.environ, CW_FILM=film, CW_CODE=CODE)
+    c = Controle(film)
+    if mode == 'avant-rendu':
+        out = out or f'{film}/out_inventaire'
+        env['CW_OUT'] = out
+        r = subprocess.run([sys.executable, f'{CODE}/render.py', 'inventaire'], env=env, capture_output=True, text=True)
+        if r.returncode != 0:
+            c.bloque('relevé impossible : le film ne se rend pas (' + (r.stderr.strip().splitlines() or ['erreur'])[-1] + ')')
+            usage = {'ressources': [], 'textes': []}
+        else:
+            print(r.stdout.strip().splitlines()[-1])
+            usage = json.load(open(f'{out}/inventaire.json'))
+    else:
+        out = out or f'{film}/out'
+        up = f'{out}/usage.json'
+        if not os.path.exists(up):
+            c.bloque(f'relevé de rendu absent ({up}) : la vidéo doit être rendue par render.py video')
+            usage = {'ressources': [], 'textes': []}
+        else:
+            usage = json.load(open(up))
+        if not video or not os.path.exists(video):
+            c.bloque(f'vidéo à contrôler introuvable : {video}')
+        else:
+            c.verifier_fraicheur(out, video)
+    c.verifier_usage(usage)
+    c.verifier_voix()
+    c.verifier_musique()
+    rep = c.rapport(mode, video)
+    if rep['statut'] == 'VALIDÉ' and mode == 'final':
+        rows = B.charger()
+        for r in rows:
+            if r['id'] in c.utilisees:
+                v = set(filter(None, r['videos'].split(';'))) | {c.slug}
+                r['videos'] = ';'.join(sorted(v))
+                r['premiere_video'] = r['premiere_video'] or c.slug
+        B.enregistrer(rows)
+    print(f"{rep['video']} : {rep['statut']} — {rep['nb_ressources']} ressources "
+          f"({rep['nb_reutilisees']} réutilisées, {rep['nb_nouvelles']} nouvelles), {len(rep['bloquants'])} blocage(s), "
+          f"{len(rep['avertissements'])} avertissement(s) → {film}/controle/rapport.md")
+    for b in rep['bloquants']:
+        print('  BLOQUANT :', b['probleme'])
+    return rep
+
+
+def appli(index_html):
+    """Chaque vidéo Culture Workout de l'appli doit avoir un rapport VALIDÉ correspondant au fichier publié."""
+    s = open(index_html, encoding='utf-8').read()
+    app_root = os.path.dirname(os.path.realpath(index_html))
+    ok = True
+    for url in re.findall(r"mp4:'([^']+)'", s):
+        m = re.match(r'https://mattcultureworkout\.github\.io/([^/]+)/videos/([^/]+)\.mp4', url)
+        root, slug = (os.path.join(os.path.dirname(app_root), m.group(1)), m.group(2)) if m else \
+            (app_root, os.path.splitext(os.path.basename(url))[0])
+        vid, rap = f'{root}/videos/{slug}.mp4', f'{root}/rapports/{slug}.json'
+        if not os.path.exists(rap):
+            print(f'BLOQUÉ  {slug} : aucun rapport de validation ({rap})'); ok = False; continue
+        r = json.load(open(rap))
+        if r['statut'] != 'VALIDÉ':
+            print(f'BLOQUÉ  {slug} : rapport {r["statut"]}'); ok = False
+        elif not os.path.exists(vid) or sha(vid) != r['sha256_video']:
+            print(f'BLOQUÉ  {slug} : le fichier publié ne correspond pas à la vidéo validée'); ok = False
+        else:
+            print(f'VALIDÉ  {slug}')
+    return ok
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a or a[0] in ('-h', '--help'):
+        print(__doc__); sys.exit(0)
+    def opt(name):
+        return a[a.index(name) + 1] if name in a else None
+    if a[0] == 'appli':
+        sys.exit(0 if appli(a[1]) else 1)
+    rep = run(a[0], a[1], video=opt('--video'), out=opt('--out'))
+    sys.exit(0 if rep['statut'] == 'VALIDÉ' else 1)

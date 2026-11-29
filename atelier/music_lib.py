@@ -132,5 +132,16 @@ def write_mid(path):
 
 def render_music():
     write_mid(f'{WORK}/music.mid')
-    subprocess.run(['fluidsynth', '-ni', '-g', '0.6', '-r', '44100', '-F', f'{WORK}/music_raw.wav', '/usr/share/sounds/sf2/FluidR3_GM.sf2', f'{WORK}/music.mid'], check=True, capture_output=True)
+    SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
+    subprocess.run(['fluidsynth', '-ni', '-g', '0.6', '-r', '44100', '-F', f'{WORK}/music_raw.wav', SF2, f'{WORK}/music.mid'], check=True, capture_output=True)
+    # relevé pour le contrôle des droits : banque de sons utilisée + partition (création originale)
+    import hashlib, json as _json
+    def _h(p):
+        h = hashlib.sha256()
+        with open(p, 'rb') as f:
+            for b in iter(lambda: f.read(1 << 20), b''):
+                h.update(b)
+        return h.hexdigest()
+    _json.dump({'banque_de_sons': SF2, 'sha256_banque': _h(SF2), 'partition': f'{WORK}/score.py',
+                'sha256_musique': _h(f'{WORK}/music_raw.wav')}, open(f'{WORK}/music_meta.json', 'w'), indent=1)
     print('events', len(events), 'total', TOTAL)

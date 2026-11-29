@@ -32,46 +32,53 @@ export CW_FILM=/home/claude/films/<slug>
 | `films/<slug>/script.py` | Texte de la voix off scène par scène (`SCENES`), prononciation (`SPOKEN` texte, `FIX` phonèmes), mots en couleur dans les sous-titres (`PHRASES`, `CYAN_WORDS`, `RED_WORDS`), pauses (`SCENE_GAP`), impacts sonores sur les dates (`BOOMS`). |
 | `films/<slug>/film.py` | **Le découpage** : plans, cartes, graphiques et surimpressions calés sur les mots. Seul gros fichier à écrire pour un nouveau sujet. |
 | `films/<slug>/score.py` | La partition : liste des sections musicales (accords, couches, impacts). |
-| `voice.py` | Synthèse Piper (voix fr_FR-tom-medium) + minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`. Argument : vitesse (0.80 = rythme de la collection). |
+| `voice_azure.py` | **Voix de la collection** : Microsoft Azure fr-FR-HenriNeural (offre payante S0) + minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Clé hors dépôt (voir l'en-tête du fichier). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
+| `voice.py` | Ancienne voix Piper « tom » (**EXCLUE** au registre : toute vidéo qui l'utilise est bloquée au contrôle). Conservée pour les essais de minutage. |
+| `biblio.py` | **Bibliothèque centrale des ressources** (`../bibliotheque/registre.csv`) : chercher, ajouter, changer un statut, extraire vers `src/`, vérifier, sauvegarder, préparer un audit. |
+| `controle.py` | **Contrôle bloquant des droits** : `avant-rendu` (relevé rapide), `final` (avant export), `appli` (avant publication de l'appli). Produit `controle/rapport.md`, `rapport.json`, `credits.json`. |
+| `publier.py` | Dépose une vidéo **seulement si** le contrôle final est VALIDÉ : vidéo, affiche tirée de la vidéo validée, crédits (`credits/<slug>.json`) et rapport (`rapports/<slug>.*`). |
 | `lib.py` | Polices, traitements d'image (sépia, froid, couleur), caméra, textes, rendu des cartes. |
 | `engine.py` | Minutage global (`wt(scène, mot, occurrence)`), plans, surimpressions (dates, étiquettes, titres, crédits), sous-titres, compositeur. |
 | `kit.py` | Briques réutilisables : `card`, `legend`, `text_lines`, `flag_shot` (drapeau tricolore), `quad_portraits`, `timeline_shot` (frise), `end_card` (écran final **sans signature**), `blur_bg`, `cam_path`… |
 | `maps.py` | Cartes animées (Mercator, littoraux Natural Earth, marqueurs, itinéraires). |
-| `render.py` | `python3 render.py frames 12.5 40` (images de contrôle) / `python3 render.py video 300` (rendu complet en segments, 2 processus). `CW_OUT` change le dossier de sortie. |
+| `render.py` | `frames 12.5 40` (images de contrôle) / `inventaire` (relevé des ressources sans vidéo) / `video 300` (rendu complet en segments, 2 processus ; chaque segment garde le relevé `seg_XXX.usage.json` des fichiers chargés et textes affichés). `CW_OUT` change le dossier de sortie. |
 | `music.py` + `music_lib.py` | `python3 music.py` exécute `films/<slug>/score.py` (MIDI → FluidSynth). |
 | `mix.py` | Voix + musique (baisse automatique sous la voix) + souffles aux transitions et impacts sur les dates, normalisation −14 LUFS. |
 | `europe1812.geojson` | Frontières de 1812 (film Napoléon). Les autres films ont leurs propres fichiers de frontières. |
 | `caps.py` | Liste les illustrations d'un livre Gutenberg avec leur légende : `python3 caps.py livre/xxx-h/xxx-h.htm`. |
-| `outils/` | `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
+| `outils/` | `test_droits.py` (tests du contrôle des droits sur un mini-film, ≈ 1 min), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
 
 ## Chaîne de production d'une capsule
 
-1. **Texte** dans `script.py`. Vérifier la prononciation des noms propres (`voice.phonemize()`), corriger via `SPOKEN` ou `FIX`.
-   Pièges connus : « XIXe/XVIIIe » (écrire « dizneuvième » ; `FIX` pour « dix-huitième »), noms italiens (« Djouzèppé »),
-   « Hitler » → « Hitleur », numéros de jours (« 2 juin » → « deux juin »).
-2. `python3 voice.py 0.80` → durée affichée. ~500 mots ≈ 2 min 50 ; ~880 mots ≈ 5 min 10.
-3. **Images** dans `$CW_FILM/src` (voir « Trouver des images »).
+1. **Texte** dans `script.py`. Prononciation Azure : `SPOKEN_AZURE` (remplacements) et `LEXIQUE_AZURE` (API IPA) ;
+   les anciens `SPOKEN` / `FIX` (graphies pour Piper, ex. « Djouzèppé ») ne servent plus.
+2. `python3 voice_azure.py 1.0` → durée affichée. Faire écouter la voix à l'utilisateur (on ne peut pas l'écouter soi-même).
+3. **Images** : d'abord `python3 biblio.py chercher <mots>` (la bibliothèque passe **avant** toute recherche externe) ;
+   `python3 biblio.py extraire $CW_FILM <ID…>` copie les fichiers VÉRIFIÉ dans `src/`. Une ressource nouvelle est
+   ajoutée au registre **au moment du téléchargement** (voir « Droits »), avec ses preuves, puis passée VÉRIFIÉ si les règles le permettent.
 4. **Découpage** : écrire `film.py` en partant d'un film existant. Chaque plan est calé sur un mot avec `wt('scène', 'mot', occurrence)`.
    Attention : la recherche ignore majuscules et accents (« En » = « en », « Le » = « le ») : compter les occurrences ou viser un mot rare.
-   `python3 film.py` signale trous, chevauchements et images manquantes.
-5. **Contrôle** : `python3 render.py frames ...` sur les moments chargés, assembler une planche et regarder.
+   `python3 film.py` signale trous, chevauchements et images manquantes. Charger les fichiers de données avec `load_geo()`
+   (jamais `json.load(open(…))`), sinon ils échappent au relevé des ressources.
+5. **Contrôle visuel** : `python3 render.py frames ...` sur les moments chargés, assembler une planche et regarder.
    Zones : sous-titres à y≈1340 ; étiquettes vers y≈1150 ; légendes de carte sous 1450 ; crédit en haut à gauche (y≈236).
-6. `python3 music.py && python3 mix.py`
-7. `CW_OUT=$CW_FILM/out_v1 python3 render.py video 300`, puis assembler :
+6. **Contrôle des droits avant rendu** : `python3 controle.py avant-rendu $CW_FILM` (≈ 1 min). Tant qu'il est BLOQUÉ,
+   remplacer les ressources signalées (pistes proposées dans `controle/rapport.md`, sinon recherche externe documentée).
+7. `python3 music.py && python3 mix.py`
+8. `CW_OUT=$CW_FILM/out_v1 python3 render.py video 300`, puis assembler :
    ```bash
    ffmpeg -i out_v1/video_silent.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -b:v 9M -maxrate 12M -bufsize 18M \
      -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart <Titre>.mp4
-   ```
-8. **Version appli** (720p, ~40 Mo pour 3 min) + affiche :
-   ```bash
    ffmpeg -i <Titre>.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -preset slow -crf 25 -maxrate 1800k -bufsize 3600k \
      -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart <slug>.mp4
-   ffmpeg -ss <t> -i <Titre>.mp4 -frames:v 1 -vf scale=720:1280 -q:v 3 <slug>.jpg
    ```
-9. **Publication** : déposer `<slug>.mp4` et `<slug>.jpg` dans `videos/` de **ce dépôt** (`culture-scroll-videos-1`),
-   puis ajouter l'entrée dans la liste `B` de `index.html` du dépôt `MattCultureWorkout/culture-scroll` avec
-   `mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/<slug>.mp4'` et `poster:` idem en .jpg,
-   plus `r` (à retenir), `key` (date clé) et `q` (question de quiz). Le lecteur vertical gère les entrées `mp4`.
+9. **Contrôle final + dépôt** : `python3 publier.py $CW_FILM --video <slug>.mp4 --affiche-t <t> --out $CW_FILM/out_v1`.
+   Refus automatique si une ressource n'est pas VÉRIFIÉ, si une attribution obligatoire manque à l'écran, si la voix
+   n'est pas Azure S0, ou si la vidéo est antérieure au dernier rendu ou mixage. Ne jamais copier une vidéo à la main dans `videos/`.
+10. **Appli** : ajouter l'entrée dans la liste `B` de `index.html` (dépôt `MattCultureWorkout/culture-scroll`) avec
+   `mp4:`, `poster:` et `cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/<slug>.json'` (bouton « Sources et crédits »),
+   plus `r` (à retenir), `key` (date clé) et `q` (question de quiz). Avant tout envoi de l'appli : `python3 controle.py appli <chemin>/index.html`.
+   Envoyer sur GitHub seulement après validation de l'utilisateur.
    Fichiers < 100 Mo ; dépôt < 1 Go (≈ 20 vidéos) → ensuite créer `culture-scroll-videos-2` (l'utilisateur doit le créer et donner l'accès à l'appli Claude).
 
 ## Règles de la collection (depuis le film Révolution)
@@ -79,6 +86,47 @@ export CW_FILM=/home/claude/films/<slug>
 - **Aucune signature ni logo** : l'écran final montre titre, dates et phrase d'accroche, rien d'autre (`kit.end_card`).
 - Chaque événement est daté ; dates structurantes en grand (`date_stamp`), les autres en étiquette.
 - Le récapitulatif final (frise) n'est fait que si le brief le demande (Révolution : non).
+
+## Droits : bibliothèque, contrôle bloquant, crédits (obligatoire depuis le 29 novembre 2026)
+
+**Politique.** Seules entrent dans une vidéo définitive les ressources au statut **VÉRIFIÉ** du registre
+`bibliotheque/registre.csv`. Admis : domaine public en France et dans l'UE (auteur mort depuis plus de 70 ans, ou œuvre
+anonyme publiée depuis plus de 70 ans), CC0, CC BY (attribution). Exclus : NC, ND, BY-SA (sauf validation explicite de
+l'utilisateur), provenance inconnue, ressource soumise à autorisation ou redevance (ex. œuvres de collections publiques
+italiennes, Codice dei beni culturali art. 107-108). « Public domain in the USA » ne suffit **jamais**.
+En cas d'incertitude sérieuse : remplacer, ne pas demander d'autorisation. Ne jamais remplacer une belle image par un
+visuel rudimentaire : chercher une œuvre de qualité équivalente.
+
+**Bibliothèque** (`bibliotheque/`) : `registre.csv` (une ligne par ressource : identifiant, statut, auteur et dates,
+dates de l'œuvre et de publication, institution, URL exactes, empreinte SHA-256, base juridique, licence, conditions
+commerciales et de modification, restrictions, crédit, mention obligatoire à l'écran, preuves, date de vérification,
+mots-clés, vidéos qui l'utilisent), `fichiers/<ID>.<ext>` (fichier exact), `preuves/` (notices, pages de titre,
+légendes, pages de licence). Les fichiers de cartes, de polices, la banque de sons et la voix peuvent ne pas être
+stockés (régénérés à l'identique par `setup.sh`) : leur empreinte suffit.
+
+- Ajouter : `python3 biblio.py ajouter <fichier> categorie=oeuvre titre=… auteur=… auteur_deces=1835 date_oeuvre=…
+  url_source=… url_fichier=… base_juridique=auteur_decede licence="Domaine public" statut_oeuvre="Domaine public en France
+  et dans l’UE : auteur mort en 1835" usage_commercial=oui modification=oui credit="…" preuves=<fichier dans preuves/>
+  date_verification=AAAA-MM-JJ mots_cles="…" premiere_video=<slug>` puis `python3 biblio.py statut <ID> VÉRIFIÉ`
+  (refusé tant qu'une règle échoue : l'outil dit laquelle).
+- Bases juridiques : `auteur_decede` (année de décès obligatoire), `anonyme` (date de publication obligatoire),
+  `acte_officiel`, `donnees_publiques`, `licence_libre`, `creation_originale`, `contrat_commercial`.
+- Photo d'une sculpture ou d'un objet : la photographie elle-même doit aussi être libre (le noter dans `statut_oeuvre`).
+- Le registre est la seule source des crédits : corriger le registre, jamais seulement l'écran.
+
+**Relevé automatique.** `lib.use()` note chaque image, police et fichier de données réellement chargés (avec empreinte),
+`lib.shown()` chaque texte affiché. Le contrôle compare ce relevé au registre par empreinte : un fichier remplacé sous le
+même nom est détecté. Une licence qui exige une mention à l'écran (colonne `attribution_video`, ex. « Cliopatria ») bloque
+la vidéo si ce texte n'apparaît dans aucun crédit.
+
+**Rapport de validation** (`controle/rapport.md`, copié dans `rapports/<slug>.md` à la publication) : nombre de ressources,
+réutilisées depuis la bibliothèque, nouvelles, incertitudes restantes, statut VALIDÉ / BLOQUÉ, lien vers le registre.
+Ce contrôle informatique ne constitue pas une certification juridique.
+
+**Sauvegarde et audit.** Le registre est versionné sur GitHub. `python3 biblio.py sauvegarde` produit une archive ZIP
+complète (à envoyer à l'utilisateur après chaque lot) ; `python3 biblio.py audit` prépare le dossier pour un audit
+indépendant (ChatGPT, juriste) avec ses consignes. `python3 biblio.py verifier` revérifie tout le registre.
+Tests du dispositif : `python3 outils/test_droits.py`.
 
 ## Trouver des images (contrainte réseau)
 
@@ -109,7 +157,7 @@ Règles éditoriales :
 
 ## Leçons
 
-- Voix : Piper fr_FR-tom-medium, vitesse 0.80, pauses 0,28 s entre phrases ; on ne peut pas écouter le rendu, faire valider le son par l'utilisateur.
+- Voix : Azure fr-FR-HenriNeural (S0) depuis le 29/11/2026 ; pauses 0,28 s entre phrases ; on ne peut pas écouter le rendu, faire valider le son par l'utilisateur.
 - Cartes : toujours découper les polygones à la zone visible (shapely) ; la caméra est bornée par le cadre de la carte (`view_bbox`) :
   pour décaler le cadrage, changer le cadre **et** la clé de cache (`AnimMap('monde2', …)`).
 - Texte sur gravures claires : les dates et étiquettes ont un halo sombre (`halo()` dans engine.py).

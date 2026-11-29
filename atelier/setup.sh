@@ -13,10 +13,10 @@ done
 # Paquets système : synthé orchestral (soundfont General MIDI)
 apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1)
 
-# Python : voix (Piper + alignement mot à mot), MIDI, géométrie des cartes
-pip install --break-system-packages -q piper-tts onnx mido shapely 2>&1 | grep -v -i warn || true
+# Python : voix Azure (SDK Speech), ancienne voix Piper (essais), MIDI, géométrie des cartes
+pip install --break-system-packages -q azure-cognitiveservices-speech piper-tts onnx mido shapely 2>&1 | grep -v -i warn || true
 
-# Voix française masculine « Tom » (hébergée sur les releases GitHub de sherpa-onnx)
+# Ancienne voix « Tom » (EXCLUE au registre : sert seulement aux essais de minutage)
 if [ ! -f /home/claude/dl/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx ]; then
   curl -sL -o /home/claude/dl/tom.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2
   tar xjf /home/claude/dl/tom.tar.bz2 -C /home/claude/dl
@@ -25,7 +25,9 @@ fi
 # Polices et fonds de carte (npm)
 cd /home/claude/npmw
 [ -f package.json ] || npm init -y >/dev/null
-npm install --silent world-atlas@2 topojson-client @fontsource/cinzel @fontsource/playfair-display @fontsource/cormorant-garamond
+# versions figées : les empreintes des polices et des fonds de carte sont enregistrées dans la bibliothèque
+npm install --silent world-atlas@2.0.2 topojson-client@3.1.0 @fontsource/cinzel@5.3.0 @fontsource/cormorant-garamond@5.3.0
 cp "$ATELIER/conv.js" . && node conv.js
 
+python3 "$ATELIER/biblio.py" verifier || echo "ATTENTION : registre à revoir (voir ci-dessus)"
 echo "Atelier prêt : code dans /home/claude/atelier, films dans /home/claude/films/<slug>"

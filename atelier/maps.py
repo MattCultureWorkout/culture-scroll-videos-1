@@ -18,6 +18,10 @@ def view_bbox(lon_c, lat_c, lon_span):
 class AnimMap:
     def __init__(self, key, bbox, px_w=3000, borders=False, fills=()):
         self.mv = MapView(bbox, px_w)
+        # données du fond de carte déclarées même quand l'image est déjà en cache (contrôle des droits)
+        use('/home/claude/land10.geojson', 'carte')
+        if borders:
+            use('/home/claude/borders10.geojson', 'carte')
         p = f'{CACHE}/{key}_base.png'
         if not os.path.exists(p):
             self.mv.base(borders=borders).save(p)

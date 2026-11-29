@@ -19,7 +19,7 @@ def fn(t0, t1, f, credit=None, xf=XF):
 def ov(t0, t1, f):
     ovs.append(Overlay(t0, t1, f))
 
-GEO = json.load(open(f'{CODE}/europe1812.geojson'))
+GEO = load_geo(f'{CODE}/europe1812.geojson')
 EMP = [f for f in GEO['features'] if f['properties']['cls'] == 'empire']
 SAT = [f for f in GEO['features'] if f['properties']['cls'] == 'sat']
 RUS = [f for f in GEO['features'] if f['properties']['cls'] == 'russia']

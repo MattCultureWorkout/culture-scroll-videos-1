@@ -64,7 +64,7 @@ class ImgShot(Shot):
     def _prep(self):
         if self._img is not None:
             return
-        src = Image.open(f'{SRC}/{self.name}')
+        src = Image.open(use(f'{SRC}/{self.name}', 'image'))
         iw, ih = src.size
         if self.crop:
             iw, ih = iw * (self.crop[2] - self.crop[0]), ih * (self.crop[3] - self.crop[1])

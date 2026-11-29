@@ -105,4 +105,15 @@ for name, sents in SCENES:
     out[name] = {'dur': round(len(full) / SR, 3), 'words': words}
     print(f'{name:12s} {len(full)/SR:6.2f}s')
 json.dump(out, open(f'{WORK}/vo/timing.json', 'w'), ensure_ascii=False, indent=1)
+# relevé pour le contrôle des droits : moteur et modèle de voix (Piper tom = EXCLU au registre → vidéo bloquée)
+import hashlib
+def _h(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+json.dump({'moteur': 'piper', 'voix': 'fr_FR-tom-medium', 'sha256_voix': _h(MODEL),
+           'fichiers': {f'{n}.wav': _h(f'{WORK}/vo/{n}.wav') for n, _ in SCENES}},
+          open(f'{WORK}/vo/meta.json', 'w'), indent=1)
 print('TOTAL', round(sum(v['dur'] for v in out.values()), 2))
