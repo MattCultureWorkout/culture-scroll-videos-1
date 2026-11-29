@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bibliothèque centrale des ressources (images, cartes, musiques, polices, voix…).
 
-Le registre est un fichier CSV unique : bibliotheque/registre.csv (lisible dans un tableur,
+Le registre est un fichier CSV unique : registre.csv du dépôt privé culture-scroll-bibliotheque (lisible dans un tableur,
 par un auditeur ou par ChatGPT). Chaque ressource y a un identifiant, l'empreinte SHA-256
 du fichier exact utilisé, ses informations juridiques, ses preuves et la liste des vidéos
 qui l'utilisent.
@@ -22,30 +22,14 @@ Commandes :
   biblio.py chemin <ID>                 chemin local du fichier exact (récupéré dans son magasin si besoin)
 
 Emplacement : $CW_BIBLIO, sinon le dépôt privé culture-scroll-bibliotheque cloné à côté de ce dépôt
-(…/culture-scroll-bibliotheque), sinon l'ancien dossier bibliotheque/ de ce dépôt (avant migration).
+(…/culture-scroll-bibliotheque). Les fichiers exacts sont dans les dépôts « magasins » (voir magasins.json).
 """
 import csv, datetime, hashlib, os, re, shutil, sys, unicodedata, zipfile
 
 CODE = os.path.dirname(os.path.realpath(__file__))
 DEPOT = os.path.dirname(CODE)                                   # dépôt culture-scroll-videos-1
 BIB_DEDIE = os.path.join(os.path.dirname(DEPOT), 'culture-scroll-bibliotheque')
-BIB_ANCIENNE = os.path.join(DEPOT, 'bibliotheque')
-
-
-def _emplacement():
-    if os.environ.get('CW_BIBLIO'):
-        return os.environ['CW_BIBLIO']
-    if os.path.exists(os.path.join(BIB_DEDIE, 'registre.csv')):
-        return BIB_DEDIE
-    if os.path.exists(os.path.join(BIB_ANCIENNE, 'registre.csv')):
-        if os.path.exists(os.path.join(BIB_ANCIENNE, 'MIGREE')):
-            raise SystemExit(f'bibliothèque migrée vers le dépôt privé culture-scroll-bibliotheque, introuvable ici '
-                             f'({BIB_DEDIE}) : l’ajouter aux dépôts de l’environnement Claude (voir ATELIER.md)')
-        return BIB_ANCIENNE
-    return BIB_DEDIE
-
-
-BIB = _emplacement()
+BIB = os.environ.get('CW_BIBLIO') or BIB_DEDIE
 REG = os.path.join(BIB, 'registre.csv')
 FICHIERS = os.path.join(BIB, 'fichiers')
 PREUVES = os.path.join(BIB, 'preuves')
@@ -161,7 +145,10 @@ def today():
 # ------------------------------------------------------------------ lecture / écriture
 def charger():
     if not os.path.exists(REG):
-        return []
+        if os.environ.get('CW_BIBLIO'):          # nouvelle bibliothèque désignée explicitement (essais, migration)
+            return []
+        raise SystemExit(f'registre introuvable : {REG}\nCloner le dépôt privé MattCultureWorkout/culture-scroll-bibliotheque '
+                         f'à côté de culture-scroll-videos-1 (environnement Claude : l’ajouter à ses dépôts) ou définir CW_BIBLIO.')
     with open(REG, encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
     casses = [r.get('id') or '?' for r in rows if None in r or None in r.values()]

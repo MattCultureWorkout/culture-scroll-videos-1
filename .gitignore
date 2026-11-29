@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# bibliothèque : dépôts privés culture-scroll-bibliotheque(-fichiers-N), jamais dans ce dépôt public
+/bibliotheque/
