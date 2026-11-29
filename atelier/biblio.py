@@ -49,7 +49,8 @@ REGENERABLES = {'carte', 'musique', 'police', 'voix'}
 BASES = {
     'auteur_decede': "auteur mort depuis plus de 70 ans (UE)",
     'anonyme': "œuvre publiée anonymement depuis plus de 70 ans (UE), anonymat établi par une source",
-    'auteur_inconnu_ancien': "auteur non identifié, mais œuvre datée d'une époque telle que tout auteur possible est mort depuis plus de 70 ans",
+    'auteur_inconnu_ancien': "PRÉSOMPTION (pas une preuve) : auteur non identifié malgré recherche, œuvre datée par une source d'une époque "
+                             "telle que tout auteur possible est très probablement mort depuis plus de 70 ans",
     'acte_officiel': "acte officiel ancien",
     'donnees_publiques': "données placées dans le domaine public par leur producteur",
     'licence_libre': "licence libre autorisant l'usage commercial et la modification",
@@ -89,13 +90,13 @@ def chemin_fichier(r, telecharger=True):
         return os.path.join(BIB, '_magasin_inconnu_', f)
     loc = os.path.join(mg['local'], rel)
     if not os.path.exists(loc) and telecharger:
-        import urllib.request
-        os.makedirs(os.path.dirname(loc), exist_ok=True)
-        url = f"https://raw.githubusercontent.com/{mg['depot']}/main/{rel}"
-        try:
-            urllib.request.urlretrieve(url, loc + '.part'); os.replace(loc + '.part', loc)
-        except Exception:
-            pass
+        # dépôts privés : clone partiel (sans contenu), puis récupération du seul fichier demandé, via le proxy GitHub
+        import subprocess
+        if not os.path.isdir(os.path.join(mg['local'], '.git')):
+            subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout',
+                            f"https://github.com/{mg['depot']}", mg['local']], check=False)
+        subprocess.run(['git', '-C', mg['local'], 'checkout', '-q', 'HEAD', '--', rel], check=False,
+                       stderr=subprocess.DEVNULL)
     return loc
 
 
@@ -170,6 +171,10 @@ def nouvel_id(rows, categorie):
 
 
 # ------------------------------------------------------------------ règles
+def niveau_preuve(r):
+    return 'présomption' if r['base_juridique'] == 'auteur_inconnu_ancien' else 'preuve documentaire'
+
+
 def problemes(r, an=None):
     """Liste des raisons pour lesquelles la ressource ne peut PAS être VÉRIFIÉ. Vide = conforme."""
     an = an or datetime.date.today().year
@@ -216,11 +221,12 @@ def problemes(r, an=None):
             elif d > lim:
                 p.append(f'auteur mort en {d} : protégé dans l’UE jusqu’au 31/12/{d + 70}')
         elif base == 'auteur_inconnu_ancien':
-            # un auteur actif à la date de l'œuvre (au moins 15 ans) serait mort au plus tard 95 ans après (110 ans d'âge)
+            # Présomption, jamais une preuve absolue. Marge prudente : un auteur d'au moins 15 ans à la date de l'œuvre
+            # et vivant jusqu'à 120 ans serait mort au plus tard 105 ans après → œuvre au plus tard en (année − 176).
             d = annee(r['date_oeuvre']) or annee(r['date_publication'])
             if not d:
                 p.append('auteur inconnu : date de l’œuvre ou de première publication non établie')
-            elif d > an - 166:
+            elif d > an - 176:
                 p.append(f'auteur inconnu et œuvre de {d} : un auteur encore protégé est possible '
                          f'(identifier l’auteur ou prouver une publication anonyme)')
             if not r['justification'].strip():

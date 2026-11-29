@@ -16,7 +16,8 @@ sys.path.insert(0, CODE)
 import biblio as B
 
 DEPOT = 'MattCultureWorkout/culture-scroll-videos-1'
-URL_REGISTRE = os.environ.get('CW_URL_REGISTRE', f'https://github.com/{DEPOT}/blob/main/bibliotheque/registre.csv')
+URL_REGISTRE = os.environ.get('CW_URL_REGISTRE', 'dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv')
+URL_RAPPORT = 'https://github.com/' + DEPOT + '/blob/main/rapports/{slug}.md'     # rapport public de chaque vidéo
 AVERT_JURIDIQUE = 'Ce contrôle informatique ne constitue pas une certification juridique.'
 MODIF = {
     'visuel': 'Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.',
@@ -207,7 +208,7 @@ class Controle:
                                  'licence': 'Création originale', 'credit': 'Musique originale Culture Workout', 'modification': ''})
             if items:
                 secs.append({'titre': titre, 'elements': items})
-        return {'video': self.slug, 'genere_le': datetime.date.today().isoformat(), 'registre': URL_REGISTRE,
+        return {'video': self.slug, 'genere_le': datetime.date.today().isoformat(), 'registre': URL_RAPPORT.format(slug=self.slug),
                 'note': 'Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public '
                         'restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.',
                 'sections': secs}
@@ -225,6 +226,7 @@ class Controle:
             'incertitudes': [b['probleme'] for b in self.bloquants], 'bloquants': self.bloquants,
             'avertissements': self.avert, 'registre': URL_REGISTRE, 'avertissement_juridique': AVERT_JURIDIQUE,
             'apparitions': getattr(self, 'app', {}),
+            'presomptions': sorted(i for i, r in self.utilisees.items() if B.niveau_preuve(r) == 'présomption'),
         }
         rep.update(extra or {})
         d = f'{self.film}/controle'
@@ -253,6 +255,9 @@ def rapport_md(rep, used):
         L.append('')
     if rep['avertissements']:
         L += ['## Avertissements (non bloquants)', ''] + [f'- {a}' for a in rep['avertissements']] + ['']
+    if rep.get('presomptions'):
+        L += ['## Présomptions (auteur non identifié, datation ancienne) — pas des preuves absolues', '']
+        L += [f"- {i} {used[i]['fichier_original']} : {used[i]['justification']}" for i in rep['presomptions']] + ['']
     L += ['## Ressources (registre de la vidéo)', '', '| ID | Statut | Fichier | Auteur | Licence | Scènes | Crédit |', '|---|---|---|---|---|---|---|']
     for i in sorted(used):
         r = used[i]

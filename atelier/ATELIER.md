@@ -43,7 +43,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `films/<slug>/script.py` | Texte de la voix off scène par scène (`SCENES`), prononciation (`SPOKEN` texte, `FIX` phonèmes), mots en couleur dans les sous-titres (`PHRASES`, `CYAN_WORDS`, `RED_WORDS`), pauses (`SCENE_GAP`), impacts sonores sur les dates (`BOOMS`). |
 | `films/<slug>/film.py` | **Le découpage** : plans, cartes, graphiques et surimpressions calés sur les mots. Seul gros fichier à écrire pour un nouveau sujet. |
 | `films/<slug>/score.py` | La partition : liste des sections musicales (accords, couches, impacts). |
-| `voice_azure.py` | **Voix de la collection** : Microsoft Azure fr-FR-HenriNeural (offre payante S0), synthèse par lots (API REST) avec minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Script vocal dérivé du texte affiché, nombres en toutes lettres (`--texte` pour le relire). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
+| `voice_azure.py` | **Voix de la collection** : Microsoft Azure **fr-FR-VivienneMultilingualNeural** (choix de l'éditeur, débit, ton et volume par défaut ; offre payante S0, ressource culture-scroll-speech, francecentral), synthèse par lots (API REST) avec minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Script vocal dérivé du texte affiché, nombres en toutes lettres (`--texte` pour le relire). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
 | `voice.py` | Ancienne voix Piper « tom » (**EXCLUE** au registre : toute vidéo qui l'utilise est bloquée au contrôle). Conservée pour les essais de minutage. |
 | `biblio.py` | **Bibliothèque centrale des ressources** (`../bibliotheque/registre.csv`) : chercher, ajouter, changer un statut, extraire vers `src/`, vérifier, sauvegarder, préparer un audit. |
 | `controle.py` | **Contrôle bloquant des droits** : `avant-rendu` (relevé rapide), `final` (avant export), `appli` (avant publication de l'appli). Produit `controle/rapport.md`, `rapport.json`, `credits.json`. |
@@ -120,9 +120,9 @@ stockés (régénérés à l'identique par `setup.sh`) : leur empreinte suffit.
   et dans l’UE : auteur mort en 1835" usage_commercial=oui modification=oui credit="…" preuves=<fichier dans preuves/>
   date_verification=AAAA-MM-JJ mots_cles="…" premiere_video=<slug>` puis `python3 biblio.py statut <ID> VÉRIFIÉ`
   (refusé tant qu'une règle échoue : l'outil dit laquelle).
-- Bases juridiques : `auteur_decede` (année de décès obligatoire), `auteur_inconnu_ancien` (auteur non identifié mais
-  œuvre datée d’au plus tard *année courante − 166*, soit 1860 en 2026 : tout auteur possible est mort depuis plus de
-  70 ans ; justification de la datation obligatoire), `anonyme` (publication anonyme **prouvée** : colonne
+- Bases juridiques : `auteur_decede` (année de décès obligatoire), `auteur_inconnu_ancien` (**présomption, jamais une
+  preuve absolue** : auteur non identifié malgré recherche, œuvre datée par une source d’au plus tard *année courante − 176*,
+  soit 1850 en 2026 ; justification obligatoire ; listée à part dans chaque rapport ; à remplacer en cas de doute), `anonyme` (publication anonyme **prouvée** : colonne
   `justification` + preuve), `acte_officiel`, `donnees_publiques`, `licence_libre`, `creation_originale`, `contrat_commercial`.
 - **L’absence de nom d’auteur dans un livre ne prouve pas qu’une œuvre est anonyme** : une photographie ou une gravure
   non créditée publiée après 1860 reste À VÉRIFIER tant que son auteur n’est pas identifié (année de décès) ou que sa
@@ -161,12 +161,12 @@ Tests du dispositif : `python3 outils/test_droits.py`.
 La clé n'est **jamais** écrite dans le dépôt ni donnée dans la conversation : elle est enregistrée comme **secret
 réseau** de l'environnement cloud Claude ; le proxy l'ajoute aux requêtes vers Azure, la session ne la voit pas.
 Dans claude.ai/code → nom de l'environnement au-dessus de la zone de saisie → réglages de l'environnement :
-1. **Network secrets → Add secret** : hôte `<ressource>.cognitiveservices.azure.com`, en-tête personnalisé
-   `Ocp-Apim-Subscription-Key`, sans préfixe, valeur = clé de la ressource Speech S0.
-2. **Environment variables** (non secrètes) : `AZURE_SPEECH_ENDPOINT=https://<ressource>.cognitiveservices.azure.com`
+1. **Network secrets → Add secret** : hôte exact `francecentral.api.cognitive.microsoft.com` (sans `*.`), en-tête
+   personnalisé `Ocp-Apim-Subscription-Key`, sans préfixe, valeur = clé 1 de la ressource culture-scroll-speech.
+2. **Environment variables** (non secrètes) : `AZURE_SPEECH_ENDPOINT=https://francecentral.api.cognitive.microsoft.com`
    et `AZURE_SPEECH_TIER=S0`.
 3. **Network access** : ajouter `*.blob.core.windows.net` (résultats de synthèse, liens signés sans clé).
-Vérification : `python3 voice_azure.py --test`. Puis `python3 biblio.py statut VOX-0002 VÉRIFIÉ`.
+Vérification : `python3 voice_azure.py --test`. Puis `python3 biblio.py statut VOX-0003 VÉRIFIÉ`.
 
 ## Vidéos de tiers dans l'appli (YouTube)
 

@@ -1,13 +1,15 @@
-"""Voix off : Microsoft Azure AI Speech, voix fr-FR-HenriNeural, offre payante Standard S0 — avec minutage mot à mot.
+"""Voix off : Microsoft Azure AI Speech, voix fr-FR-VivienneMultilingualNeural (voix de référence de la collection),
+offre payante Standard S0, débit, ton et volume par défaut — avec minutage mot à mot.
 
 Usage : python3 voice_azure.py            synthèse de toutes les scènes du film ($CW_FILM)
         python3 voice_azure.py --test     vérifie la configuration avec une phrase courte
         python3 voice_azure.py --texte    affiche seulement le script vocal (aucun appel à Azure)
 
 Configuration conservée entre les sessions, sans clé dans le dépôt ni dans la conversation (voir ATELIER.md) :
-  - secret réseau de l'environnement Claude : hôte <ressource>.cognitiveservices.azure.com, en-tête
-    « Ocp-Apim-Subscription-Key » sans préfixe → le proxy ajoute la clé ; la session ne la voit jamais ;
-  - variables d'environnement (non secrètes) : AZURE_SPEECH_ENDPOINT=https://<ressource>.cognitiveservices.azure.com
+  - secret réseau de l'environnement Claude : hôte exact francecentral.api.cognitive.microsoft.com (point de terminaison
+    régional de la ressource culture-scroll-speech), en-tête « Ocp-Apim-Subscription-Key » sans préfixe → le proxy
+    ajoute la clé à ce seul hôte ; la session ne la voit jamais ;
+  - variables d'environnement (non secrètes) : AZURE_SPEECH_ENDPOINT=https://francecentral.api.cognitive.microsoft.com
     et AZURE_SPEECH_TIER=S0 ;
   - accès réseau : autoriser *.blob.core.windows.net (téléchargement des résultats, lien signé sans clé).
 (Repli pour un essai local : AZURE_SPEECH_KEY dans l'environnement ; jamais dans un fichier du dépôt.)
@@ -21,7 +23,7 @@ import numpy as np
 
 WORK = os.environ.get('CW_FILM', '/home/claude/work')
 sys.path.insert(0, WORK)
-VOICE = 'fr-FR-HenriNeural'
+VOICE = 'fr-FR-VivienneMultilingualNeural'    # choisie par l'éditeur le 29/11/2026 ; débit, ton, volume par défaut
 DESCRIPTEUR = f'azure-tts:{VOICE}:S0'          # son empreinte identifie la ressource VOX au registre
 SR = 24000
 GAP_SENT = 0.28
@@ -101,6 +103,12 @@ def config():
     ep = os.environ.get('AZURE_SPEECH_ENDPOINT', '').rstrip('/')
     if not ep:
         raise SystemExit('AZURE_SPEECH_ENDPOINT manquant (variable de l’environnement Claude, voir ATELIER.md)')
+    from urllib.parse import urlparse
+    host = urlparse(ep).hostname or ''
+    if urlparse(ep).scheme != 'https' or not (host.endswith('.api.cognitive.microsoft.com') or host.endswith('.cognitiveservices.azure.com')):
+        raise SystemExit(f'AZURE_SPEECH_ENDPOINT inattendu : {ep} (attendu : https://francecentral.api.cognitive.microsoft.com)')
+    if os.environ.get('AZURE_SPEECH_KEY'):
+        print('ATTENTION : AZURE_SPEECH_KEY est défini dans l’environnement ; la clé doit rester dans le secret réseau.')
     if os.environ.get('AZURE_SPEECH_TIER') != 'S0':
         raise SystemExit('AZURE_SPEECH_TIER doit valoir S0 : seule l’offre payante autorise l’usage commercial de la voix')
     return ep
@@ -132,7 +140,7 @@ def ssml(text, lexique):
     for w, ipa in lexique.items():
         t = re.sub(rf'\b{re.escape(w)}\b', f'<phoneme alphabet="ipa" ph="{html.escape(ipa)}">{w}</phoneme>', t)
     return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="fr-FR">'
-            f'<voice name="{VOICE}">{t}</voice></speak>')
+            f'<voice name="{VOICE}"><lang xml:lang="fr-FR">{t}</lang></voice></speak>')   # voix multilingue : français imposé
 
 
 def synthese_lot(ep, phrases, lexique):
@@ -213,7 +221,26 @@ def preparer(script):
     return lots, erreurs
 
 
+def echantillon(chemin, texte):
+    """Court échantillon de vérification : un wav + son relevé (aucun film concerné)."""
+    v, spans = texte_vocal(texte, {})
+    if chiffres_restants(v):
+        raise SystemExit(f'chiffres restants : {chiffres_restants(v)}')
+    (a, b), = synthese_lot(config(), [v], {})
+    with wave.open(chemin, 'wb') as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
+        wf.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
+    json.dump({'moteur': 'azure', 'voix': VOICE, 'offre': 'S0', 'texte_vocal': v, 'mots': b,
+               'date': datetime.datetime.now().isoformat(timespec='seconds'),
+               'sha256_voix': hashlib.sha256(DESCRIPTEUR.encode()).hexdigest(), 'sha256_fichier': sha(chemin)},
+              open(chemin + '.json', 'w'), ensure_ascii=False, indent=1)
+    print(f'{chemin} : {len(a) / SR:.2f} s, {len(b)} mots minutés')
+
+
 def main():
+    if '--echantillon' in sys.argv:
+        i = sys.argv.index('--echantillon')
+        return echantillon(sys.argv[i + 1], sys.argv[i + 2])
     import script
     lots, erreurs = preparer(script)
     if '--texte' in sys.argv:
@@ -225,7 +252,7 @@ def main():
         return
     ep = config()
     if '--test' in sys.argv:
-        (a, b), = synthese_lot(ep, ['Bonjour, ceci est un essai de la voix Henri.'], {})
+        (a, b), = synthese_lot(ep, ['Bonjour, ceci est un essai de la voix Vivienne.'], {})
         print(f'OK : {len(a) / SR:.2f} s, {len(b)} mots minutés ({ep})')
         return
     LEX = getattr(script, 'LEXIQUE_AZURE', {})

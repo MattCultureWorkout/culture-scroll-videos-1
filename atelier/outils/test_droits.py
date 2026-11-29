@@ -47,7 +47,7 @@ sys.path.insert(0, os.environ['CW_CODE'])
 from lib import *
 from engine import *
 from kit import to_f
-SHOTS = os.environ.get('TEST_SHOTS', 'abbott_42.jpg,david_aigles.jpg').split(',')
+SHOTS = os.environ.get('TEST_SHOTS', 'reveil_arcole.jpg,david_aigles.jpg').split(',')
 EU = load_geo(f'{WORK}/europe1792.geojson')
 MENTION = os.environ.get('TEST_MENTION', 'Carte animée · frontières d’après Cliopatria (CC BY 4.0)')
 RETENIR = os.environ.get('TEST_RETENIR', 'Ce qu’il faut retenir.')
@@ -56,7 +56,7 @@ shots = [ImgShot(i * d, (i + 1) * d, s, credit=f'Crédit · {s}') for i, s in en
 shots.append(FuncShot(n * d, TOTAL, lambda t, s: np.zeros((H, W, 3), np.float32), credit=MENTION))
 ovs = [Overlay(0.2, TOTAL, credit_fn(RETENIR))]
 def VIGNETTE(fr):
-    fr[:] = to_f(treat('abbott_42.jpg', 'sepia', 1400).resize((W, H)))
+    fr[:] = to_f(treat('reveil_arcole.jpg', 'sepia', 1400).resize((W, H)))
     draw_text_rgba('ESSAI', font('cinzel9', 120))
 film = Film(shots, ovs, build_chunks())
 '''
@@ -85,7 +85,7 @@ def preparer():
     json.dump({'banque_de_sons': sf2, 'sha256_banque': h(sf2), 'partition': 'score.py',
                'sha256_musique': h(f'{FILM}/music_raw.wav')}, open(f'{FILM}/music_meta.json', 'w'))
     wav(f'{FILM}/mix.wav', 9, 44100, 2, 330)
-    sh([PY, f'{ATELIER}/biblio.py', 'extraire', FILM, 'ILL-0029', 'ART-0012', 'ART-0018'])
+    sh([PY, f'{ATELIER}/biblio.py', 'extraire', FILM, 'ILL-0003', 'ART-0012', 'ART-0018'])
     shutil.copy2(f'{BIB}/fichiers/MAP-0006.geojson', f'{FILM}/europe1792.geojson')
 
 
@@ -131,7 +131,7 @@ def main():
     os.utime(mp4, (os.path.getmtime(mp4) - 100, os.path.getmtime(mp4) - 100))
     rep, _ = controle('final', ['--video', mp4])
     check('export antérieur au dernier mixage → BLOQUÉ', rep['statut'] == 'BLOQUÉ' and any('mixage' in b for b in rep['incertitudes']), rep['incertitudes'])
-    check('rapport : scènes et instants de chaque image (registre par scène)', bool(rep.get('apparitions', {}).get('ILL-0029')), rep.get('apparitions'))
+    check('rapport : scènes et instants de chaque image (registre par scène)', bool(rep.get('apparitions', {}).get('ILL-0003')), rep.get('apparitions'))
     check('vignette indépendante contrôlée (pas d’avertissement)', not any('vignette' in a for a in rep['avertissements']), rep['avertissements'])
     # 3b. règles des Guidelines
     rep, _ = controle('avant-rendu', env={'TEST_RETENIR': 'Résumé'})
@@ -143,19 +143,19 @@ def main():
     check('Guidelines § 6 : chiffre dans le script vocal → BLOQUÉ', any('§ 6' in b for b in rep['incertitudes']), rep['incertitudes'])
     m2['texte_vocal']['intro'][0] = 'Essai du contrôle des droits.'; json.dump(m2, open(f'{FILM}/vo/meta.json', 'w'))
     # 4. image EXCLU (Dexter) → bloqué
-    rep, _ = controle('avant-rendu', env={'TEST_SHOTS': 'abbott_42.jpg,arc_dexter.jpg'})
+    rep, _ = controle('avant-rendu', env={'TEST_SHOTS': 'reveil_arcole.jpg,arc_dexter.jpg'})
     check('image EXCLU dans le montage → BLOQUÉ', any('ART-0018' in b for b in rep['incertitudes']), rep['incertitudes'])
     # 5. image absente du registre → bloqué
     from PIL import Image
     Image.new('RGB', (800, 600), (90, 80, 70)).save(f'{FILM}/src/inconnue.jpg')
-    rep, _ = controle('avant-rendu', env={'TEST_SHOTS': 'abbott_42.jpg,inconnue.jpg'})
+    rep, _ = controle('avant-rendu', env={'TEST_SHOTS': 'reveil_arcole.jpg,inconnue.jpg'})
     check('image absente du registre → BLOQUÉ', any('absente du registre' in b for b in rep['incertitudes']), rep['incertitudes'])
     # 6. fichier modifié après enregistrement (même nom) → bloqué
-    shutil.copy2(f'{FILM}/src/abbott_42.jpg', f'{T}/abbott_42.bak')
-    im = Image.open(f'{FILM}/src/abbott_42.jpg'); im.crop((0, 0, im.width // 2, im.height)).save(f'{FILM}/src/abbott_42.jpg')
-    rep, _ = controle('avant-rendu', env={'TEST_SHOTS': 'abbott_42.jpg,david_aigles.jpg'})
-    check('fichier remplacé sous le même nom → BLOQUÉ', any('absente du registre' in b and 'abbott_42' in b for b in rep['incertitudes']), rep['incertitudes'])
-    shutil.copy2(f'{T}/abbott_42.bak', f'{FILM}/src/abbott_42.jpg')
+    shutil.copy2(f'{FILM}/src/reveil_arcole.jpg', f'{T}/reveil_arcole.bak')
+    im = Image.open(f'{FILM}/src/reveil_arcole.jpg'); im.crop((0, 0, im.width // 2, im.height)).save(f'{FILM}/src/reveil_arcole.jpg')
+    rep, _ = controle('avant-rendu', env={'TEST_SHOTS': 'reveil_arcole.jpg,david_aigles.jpg'})
+    check('fichier remplacé sous le même nom → BLOQUÉ', any('absente du registre' in b and 'reveil_arcole' in b for b in rep['incertitudes']), rep['incertitudes'])
+    shutil.copy2(f'{T}/reveil_arcole.bak', f'{FILM}/src/reveil_arcole.jpg')
     # 7. carte CC BY sans mention à l'écran → bloqué
     rep, _ = controle('avant-rendu', env={'TEST_MENTION': 'Carte animée'})
     check('carte CC BY sans attribution à l’écran → BLOQUÉ', any('Cliopatria' in b for b in rep['incertitudes']), rep['incertitudes'])
@@ -199,8 +199,8 @@ def main():
     base = {c: '' for c in biblio.CHAMPS}
     base.update(categorie='oeuvre', titre='x', auteur='y', licence='Domaine public', base_juridique='auteur_decede',
                 auteur_deces='1890', usage_commercial='oui', modification='oui', credit='y · x', url_source='u',
-                date_verification='2026-11-29', sha256='0', preuves='Cinzel__OFL.txt', fichier='fichiers/ILL-0029.jpg')
-    base['sha256'] = h(f'{BIB}/fichiers/ILL-0029.jpg')
+                date_verification='2026-11-29', sha256='0', preuves='Cinzel__OFL.txt', fichier='fichiers/ILL-0003.jpg')
+    base['sha256'] = h(f'{BIB}/fichiers/ILL-0003.jpg')
     def pb(**k):
         return biblio.problemes(dict(base, **k), 2026)
     check('règle : fiche complète → conforme', pb() == [], pb())
