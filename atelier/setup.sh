@@ -1,0 +1,26 @@
+#!/bin/bash
+# Installe l'atelier vidéo Culture Workout dans /home/claude/work (environ 3 à 5 minutes).
+set -e
+ATELIER="$(cd "$(dirname "$0")" && pwd)"
+mkdir -p /home/claude/work/vo /home/claude/work/src /home/claude/dl /home/claude/npmw
+cp "$ATELIER"/*.py "$ATELIER"/europe1812.geojson /home/claude/work/
+
+# Paquets système : synthé orchestral (soundfont General MIDI)
+apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1)
+
+# Python : voix (Piper + alignement mot à mot), MIDI, géométrie des cartes
+pip install --break-system-packages -q piper-tts onnx mido shapely 2>&1 | grep -v -i warn || true
+
+# Voix française masculine « Tom » (hébergée sur les releases GitHub de sherpa-onnx)
+if [ ! -f /home/claude/dl/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx ]; then
+  curl -sL -o /home/claude/dl/tom.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2
+  tar xjf /home/claude/dl/tom.tar.bz2 -C /home/claude/dl
+fi
+
+# Polices et fonds de carte (npm)
+cd /home/claude/npmw
+[ -f package.json ] || npm init -y >/dev/null
+npm install --silent world-atlas@2 topojson-client @fontsource/cinzel @fontsource/playfair-display @fontsource/cormorant-garamond
+cp "$ATELIER/conv.js" . && node conv.js
+
+echo "Atelier prêt dans /home/claude/work"
