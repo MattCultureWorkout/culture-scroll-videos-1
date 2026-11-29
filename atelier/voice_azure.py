@@ -2,7 +2,8 @@
 offre payante Standard S0, débit, ton et volume par défaut — avec minutage mot à mot.
 
 Usage : python3 voice_azure.py            synthèse de toutes les scènes du film ($CW_FILM)
-        python3 voice_azure.py --test     vérifie la configuration avec une phrase courte
+        python3 voice_azure.py --test     vérifie la configuration avec une phrase courte (sans film)
+        python3 voice_azure.py --echantillon <fichier.wav> "<texte>"   court échantillon à faire écouter (sans film)
         python3 voice_azure.py --texte    affiche seulement le script vocal (aucun appel à Azure)
 
 Configuration conservée entre les sessions, sans clé dans le dépôt ni dans la conversation (voir ATELIER.md) :
@@ -241,6 +242,13 @@ def main():
     if '--echantillon' in sys.argv:
         i = sys.argv.index('--echantillon')
         return echantillon(sys.argv[i + 1], sys.argv[i + 2])
+    if '--test' in sys.argv:                 # indépendant de tout film : aucun script.py n'est lu
+        ep = config()
+        (a, b), = synthese_lot(ep, ['Bonjour, ceci est un essai de la voix Vivienne.'], {})
+        if not len(a) or not b:
+            raise SystemExit(f'Azure : réponse incomplète ({len(a) / SR:.2f} s, {len(b)} mots minutés)')
+        print(f'OK : {VOICE}, offre S0, {len(a) / SR:.2f} s, {len(b)} mots minutés ({ep})')
+        return
     import script
     lots, erreurs = preparer(script)
     if '--texte' in sys.argv:
@@ -251,10 +259,6 @@ def main():
     if '--texte' in sys.argv:
         return
     ep = config()
-    if '--test' in sys.argv:
-        (a, b), = synthese_lot(ep, ['Bonjour, ceci est un essai de la voix Vivienne.'], {})
-        print(f'OK : {len(a) / SR:.2f} s, {len(b)} mots minutés ({ep})')
-        return
     LEX = getattr(script, 'LEXIQUE_AZURE', {})
     res = synthese_lot(ep, [l[3] for l in lots], LEX)
     os.makedirs(f'{WORK}/vo', exist_ok=True)

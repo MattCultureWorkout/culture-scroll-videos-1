@@ -76,9 +76,9 @@ def preparer():
                                                 for i, w in enumerate('Essai du contrôle des droits.'.split())]}},
               open(f'{FILM}/vo/timing.json', 'w'))
     import hashlib
-    json.dump({'moteur': 'azure', 'voix': 'fr-FR-HenriNeural', 'offre': 'S0', 'debit': 'naturel',
+    json.dump({'moteur': 'azure', 'voix': 'fr-FR-VivienneMultilingualNeural', 'offre': 'S0', 'debit': 'naturel',
                'texte_vocal': {'intro': ['Essai du contrôle des droits.', 'Ce qu’il faut retenir.']},
-               'sha256_voix': hashlib.sha256(b'azure-tts:fr-FR-HenriNeural:S0').hexdigest(),
+               'sha256_voix': hashlib.sha256(b'azure-tts:fr-FR-VivienneMultilingualNeural:S0').hexdigest(),
                'fichiers': {'intro.wav': h(f'{FILM}/vo/intro.wav')}}, open(f'{FILM}/vo/meta.json', 'w'))
     wav(f'{FILM}/music_raw.wav', 9, 44100, 2, 110)
     sf2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
@@ -114,9 +114,9 @@ def main():
     # 1. rendu complet avec la voix Azure encore « À VÉRIFIER » → bloqué
     mp4 = rendre(f'{FILM}/out')
     rep, _ = controle('final', ['--video', mp4])
-    check('voix non validée (Azure À VÉRIFIER) → BLOQUÉ', rep['statut'] == 'BLOQUÉ' and any('VOX-0002' in b for b in rep['incertitudes']), rep['incertitudes'])
+    check('voix non validée (Azure À VÉRIFIER) → BLOQUÉ', rep['statut'] == 'BLOQUÉ' and any('VOX-0003' in b for b in rep['incertitudes']), rep['incertitudes'])
     # 2. voix validée dans la copie de la bibliothèque → VALIDÉ
-    sh([PY, f'{ATELIER}/biblio.py', 'statut', 'VOX-0002', 'VÉRIFIÉ', 'test'])
+    sh([PY, f'{ATELIER}/biblio.py', 'statut', 'VOX-0003', 'VÉRIFIÉ', 'test'])
     rep, _ = controle('final', ['--video', mp4])
     check('toutes les ressources VÉRIFIÉ → VALIDÉ', rep['statut'] == 'VALIDÉ', rep['incertitudes'])
     check('rapport : décompte des ressources', rep['nb_ressources'] >= 6 and rep['nb_reutilisees'] >= 5 and rep['nb_nouvelles'] + rep['nb_reutilisees'] == rep['nb_ressources'])
@@ -170,7 +170,7 @@ def main():
     depot = f'{T}/culture-scroll-videos-test'
     r = sh([PY, f'{ATELIER}/publier.py', FILM, '--video', mp4, '--affiche-t', '1', '--depot', depot], ok=(0, 1))
     check('publier.py refuse une vidéo bloquée', r.returncode == 1 and not os.path.exists(f'{depot}/videos/essai.mp4'))
-    meta['sha256_voix'] = __import__('hashlib').sha256(b'azure-tts:fr-FR-HenriNeural:S0').hexdigest()
+    meta['sha256_voix'] = __import__('hashlib').sha256(b'azure-tts:fr-FR-VivienneMultilingualNeural:S0').hexdigest()
     json.dump(meta, open(f'{FILM}/vo/meta.json', 'w'))
     mp4 = rendre(f'{FILM}/out')          # réassemblage (segments réutilisés)
     r = sh([PY, f'{ATELIER}/publier.py', FILM, '--video', mp4, '--affiche-t', '1', '--depot', depot], ok=(0, 1))

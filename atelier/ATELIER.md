@@ -206,7 +206,7 @@ Règles éditoriales :
 
 ## Leçons
 
-- Voix : Azure fr-FR-HenriNeural (S0) depuis le 29/11/2026 ; pauses 0,28 s entre phrases ; on ne peut pas écouter le rendu, faire valider le son par l'utilisateur.
+- Voix : Azure fr-FR-VivienneMultilingualNeural (S0, débit, ton et volume par défaut) depuis le 29/11/2026 ; pauses 0,28 s entre phrases ; on ne peut pas écouter le rendu, faire valider le son par l'utilisateur.
 - Cartes : toujours découper les polygones à la zone visible (shapely) ; la caméra est bornée par le cadre de la carte (`view_bbox`) :
   pour décaler le cadrage, changer le cadre **et** la clé de cache (`AnimMap('monde2', …)`).
 - Texte sur gravures claires : les dates et étiquettes ont un halo sombre (`halo()` dans engine.py).
