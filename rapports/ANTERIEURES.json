@@ -1,0 +1,36 @@
+{
+ "note": "Vidéos publiées avant la mise en place du contrôle des droits (29/11/2026). Elles ne sont PAS validées : elles restent en ligne, sans modification, jusqu’à leur version corrigée, sur décision de l’éditeur. Seuls ces fichiers exacts (empreinte SHA-256) sont tolérés ; toute autre vidéo doit avoir un rapport VALIDÉ. Retirer chaque ligne dès que la version corrigée est publiée.",
+ "date": "2026-11-29",
+ "videos": [
+  {
+   "depot": "culture-scroll-videos-1",
+   "fichier": "videos/garibaldi.mp4",
+   "sha256": "ae8a9922299fa3917cc155b6c8117340244e76cca9a1e6e26699e8454bba6d88"
+  },
+  {
+   "depot": "culture-scroll-videos-1",
+   "fichier": "videos/garibaldi.jpg",
+   "sha256": "6e6d86c54dc0edcd7ea4e52dfa5f5388744eb80e334d83c82c8026c6e12d945d"
+  },
+  {
+   "depot": "culture-scroll-videos-1",
+   "fichier": "videos/revolution.mp4",
+   "sha256": "9474173486d9f0be394c154601dbf09fbc828cd30b83914f09dd2e61ee8c7206"
+  },
+  {
+   "depot": "culture-scroll-videos-1",
+   "fichier": "videos/revolution.jpg",
+   "sha256": "a0957e64d125447648bce1d1772c8939bf89a06a2c57871e462e4ad0ebad04cf"
+  },
+  {
+   "depot": "culture-scroll",
+   "fichier": "videos/napoleon.mp4",
+   "sha256": "6035502802a748137619dbc9c0bbd03765272cc488cedb79cbc98885b97b69dc"
+  },
+  {
+   "depot": "culture-scroll",
+   "fichier": "videos/napoleon.jpg",
+   "sha256": "8539f3e8a2815b4fe1548631acb6a857952a4eba78c27eb3113144a47789e382"
+  }
+ ]
+}

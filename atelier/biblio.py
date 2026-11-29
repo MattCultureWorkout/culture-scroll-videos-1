@@ -32,7 +32,7 @@ CHAMPS = [
     'id', 'statut', 'categorie', 'titre', 'auteur', 'auteur_dates', 'auteur_deces',
     'date_oeuvre', 'date_publication', 'institution',
     'url_source', 'url_fichier', 'fichier_original', 'fichier', 'sha256', 'derive_de',
-    'base_juridique', 'statut_oeuvre', 'licence', 'licence_url',
+    'base_juridique', 'justification', 'statut_oeuvre', 'licence', 'licence_url',
     'usage_commercial', 'modification', 'restrictions',
     'credit', 'attribution_video', 'preuves',
     'date_ajout', 'date_verification', 'mots_cles', 'premiere_video', 'videos', 'notes',
@@ -48,7 +48,8 @@ REGENERABLES = {'carte', 'musique', 'police', 'voix'}
 
 BASES = {
     'auteur_decede': "auteur mort depuis plus de 70 ans (UE)",
-    'anonyme': "œuvre anonyme ou collective publiée depuis plus de 70 ans (UE)",
+    'anonyme': "œuvre publiée anonymement depuis plus de 70 ans (UE), anonymat établi par une source",
+    'auteur_inconnu_ancien': "auteur non identifié, mais œuvre datée d'une époque telle que tout auteur possible est mort depuis plus de 70 ans",
     'acte_officiel': "acte officiel ancien",
     'donnees_publiques': "données placées dans le domaine public par leur producteur",
     'licence_libre': "licence libre autorisant l'usage commercial et la modification",
@@ -61,6 +62,41 @@ LICENCES_OK = {
 }
 SA_VALIDE = 'BY-SA validé par l’utilisateur'
 STATUTS = ('VÉRIFIÉ', 'À VÉRIFIER', 'EXCLU')
+
+# Magasins de fichiers : le registre et les preuves restent dans un dépôt léger ; les fichiers lourds peuvent être
+# répartis dans des dépôts « magasins » (≈ 900 Mo chacun, limite recommandée par GitHub : 1 Go). Un fichier
+# « f2:fichiers/ART-0123.jpg » est cherché dans le magasin f2 (clone local, sinon téléchargé depuis GitHub).
+MAGASINS_JSON = os.path.join(BIB, 'magasins.json')
+TAILLE_MAX_MAGASIN = 900e6
+
+
+def magasins():
+    if os.path.exists(MAGASINS_JSON):
+        import json
+        return json.load(open(MAGASINS_JSON, encoding='utf-8'))
+    return {}
+
+
+def chemin_fichier(r, telecharger=True):
+    f = r['fichier']
+    if not f:
+        return None
+    if ':' not in f:
+        return os.path.join(BIB, f)
+    m, rel = f.split(':', 1)
+    mg = magasins().get(m)
+    if not mg:
+        return os.path.join(BIB, '_magasin_inconnu_', f)
+    loc = os.path.join(mg['local'], rel)
+    if not os.path.exists(loc) and telecharger:
+        import urllib.request
+        os.makedirs(os.path.dirname(loc), exist_ok=True)
+        url = f"https://raw.githubusercontent.com/{mg['depot']}/main/{rel}"
+        try:
+            urllib.request.urlretrieve(url, loc + '.part'); os.replace(loc + '.part', loc)
+        except Exception:
+            pass
+    return loc
 
 
 def norm(s):
@@ -151,7 +187,7 @@ def problemes(r, an=None):
     if not r['sha256']:
         p.append('empreinte SHA-256 manquante')
     if r['fichier']:
-        fp = os.path.join(BIB, r['fichier'])
+        fp = chemin_fichier(r)
         if not os.path.exists(fp):
             p.append(f'fichier absent de la bibliothèque : {r["fichier"]}')
         elif sha256(fp) != r['sha256']:
@@ -179,7 +215,19 @@ def problemes(r, an=None):
                 p.append('année de décès de l’auteur inconnue')
             elif d > lim:
                 p.append(f'auteur mort en {d} : protégé dans l’UE jusqu’au 31/12/{d + 70}')
+        elif base == 'auteur_inconnu_ancien':
+            # un auteur actif à la date de l'œuvre (au moins 15 ans) serait mort au plus tard 95 ans après (110 ans d'âge)
+            d = annee(r['date_oeuvre']) or annee(r['date_publication'])
+            if not d:
+                p.append('auteur inconnu : date de l’œuvre ou de première publication non établie')
+            elif d > an - 166:
+                p.append(f'auteur inconnu et œuvre de {d} : un auteur encore protégé est possible '
+                         f'(identifier l’auteur ou prouver une publication anonyme)')
+            if not r['justification'].strip():
+                p.append('justification de la datation manquante')
         elif base == 'anonyme':
+            if not r['justification'].strip():
+                p.append('anonymat non justifié : l’absence de nom dans un livre ne prouve pas qu’une œuvre est anonyme')
             d = annee(r['date_publication'])
             if not d:
                 p.append('date de publication inconnue (œuvre anonyme)')
@@ -271,9 +319,17 @@ def cmd_ajouter(args, quiet=False):
     r['fichier_original'] = r['fichier_original'] or os.path.basename(src)
     if d.get('fichier', None) != '':
         ext = os.path.splitext(src)[1].lower()
-        os.makedirs(FICHIERS, exist_ok=True)
-        shutil.copy2(src, os.path.join(FICHIERS, rid + ext))
-        r['fichier'] = f'fichiers/{rid}{ext}'
+        mg = magasins()
+        cur = mg.get('courant')
+        if cur:                                   # magasin courant (dépôt de fichiers séparé)
+            dst = os.path.join(mg[cur]['local'], 'fichiers', rid + ext)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            r['fichier'] = f'{cur}:fichiers/{rid}{ext}'
+        else:
+            os.makedirs(FICHIERS, exist_ok=True)
+            shutil.copy2(src, os.path.join(FICHIERS, rid + ext))
+            r['fichier'] = f'fichiers/{rid}{ext}'
     rows.append(r)
     enregistrer(rows)
     if not quiet:
@@ -321,7 +377,7 @@ def cmd_extraire(args):
         if not r['fichier']:
             raise SystemExit(f'{rid} : pas de fichier stocké')
         dst = os.path.join(film, 'src', r['fichier_original'])
-        shutil.copy2(os.path.join(BIB, r['fichier']), dst)
+        shutil.copy2(chemin_fichier(r), dst)
         print(f'{rid} → {dst}')
 
 
@@ -338,6 +394,11 @@ def cmd_verifier(args):
     for s in dup:
         bad += 1
         print('empreinte en double :', ', '.join(r['id'] for r in rows if r['sha256'] == s))
+    mg = magasins()
+    for k, v in mg.items():
+        if k != 'courant' and os.path.isdir(v['local']):
+            taille = sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(v['local']) if '.git' not in b for f in fs)
+            print(f"magasin {k} ({v['depot']}) : {taille / 1e6:.0f} Mo" + ('  → PLEIN : créer le magasin suivant' if taille > TAILLE_MAX_MAGASIN else ''))
     c = {st: sum(r['statut'] == st for r in rows) for st in STATUTS}
     print(f"{len(rows)} ressources — " + ', '.join(f'{k} {v}' for k, v in c.items()) + f" — {bad} anomalie(s)")
     return bad
@@ -359,6 +420,30 @@ def _zip(dossier, nom, avec_fichiers=True, extra=None):
     return out
 
 
+def cmd_migrer(args):
+    """biblio.py migrer <dossier_nouveau_registre> <dossier_magasin> <depot_magasin> [nom=f1]
+    Déplace le registre et les preuves vers le dépôt dédié, et les fichiers vers un dépôt magasin."""
+    import json
+    dest, mag, depot = args[0], args[1], args[2]
+    nom = args[3] if len(args) > 3 else 'f1'
+    rows = charger()
+    os.makedirs(os.path.join(mag, 'fichiers'), exist_ok=True)
+    for r in rows:
+        if r['fichier'] and ':' not in r['fichier']:
+            shutil.copy2(os.path.join(BIB, r['fichier']), os.path.join(mag, r['fichier']))
+            r['fichier'] = f"{nom}:{r['fichier']}"
+    os.makedirs(dest, exist_ok=True)
+    shutil.copytree(PREUVES, os.path.join(dest, 'preuves'), dirs_exist_ok=True)
+    json.dump({'courant': nom, nom: {'depot': depot, 'local': os.path.abspath(mag)}},
+              open(os.path.join(dest, 'magasins.json'), 'w'), ensure_ascii=False, indent=1)
+    with open(os.path.join(dest, 'registre.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=CHAMPS, extrasaction='ignore'); w.writeheader()
+        for r in sorted(rows, key=lambda r: r['id']):
+            w.writerow(r)
+    print(f'registre et preuves → {dest} ; fichiers → {mag} (magasin {nom} = {depot}). '
+          f'Ensuite : CW_BIBLIO={dest} python3 biblio.py verifier')
+
+
 def cmd_sauvegarde(args):
     out = _zip(args[0] if args else '/tmp', f'bibliotheque_sauvegarde_{today()}.zip')
     print(out, f'{os.path.getsize(out) / 1e6:.1f} Mo')
@@ -373,7 +458,8 @@ nommés par identifiant ; l'empreinte SHA-256 de chacun figure dans le registre)
 Questions à examiner pour chaque ligne au statut VÉRIFIÉ :
 1. L'œuvre est-elle dans le domaine public en France et dans l'UE (auteur mort depuis plus de 70 ans,
    ou œuvre anonyme publiée depuis plus de 70 ans), ou sous CC0 / CC BY ?
-2. La reproduction utilisée crée-t-elle des droits propres (photographie d'objet en 3D, restauration, etc.) ?
+2. La reproduction utilisée crée-t-elle des droits propres (photographie d'objet en 3D, gravure d'interprétation, restauration…) ?
+   Pour une œuvre sans nom d'auteur : l'anonymat est-il prouvé, ou la datation exclut-elle tout auteur encore protégé ?
 3. Une restriction institutionnelle ou nationale s'applique-t-elle (ex. code italien des biens culturels) ?
 4. L'attribution, le droit moral (nom de l'auteur, respect de l'œuvre) et le droit à l'image sont-ils respectés ?
 5. Les preuves fournies soutiennent-elles réellement l'affirmation du registre ?

@@ -44,6 +44,7 @@ def render_segment(args):
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
     for fi in range(f0, f1):
+        lib.T_NOW[0] = fi / FPS
         fr = F.film.frame(fi / FPS, fi)
         p.stdin.write(fr.tobytes())
     p.stdin.close(); rc = p.wait()
@@ -69,9 +70,24 @@ def merge_usage(paths):
     for p in paths:
         d = json.load(open(p))
         for r in d['ressources']:
-            res[(r['chemin'], r['sha256'])] = r
+            k = (r['chemin'], r['sha256'])
+            if k in res and res[k].get('t') is not None and (r.get('t') is None or r['t'] > res[k]['t']):
+                continue
+            res[k] = r
         txt.update(d['textes'])
     return {'ressources': sorted(res.values(), key=lambda r: r['chemin']), 'textes': sorted(txt)}
+
+
+def plans():
+    """Plans d'images avec leurs instants (registre par scène, Guidelines § 11.2)."""
+    from engine import SCENE_START
+    def scene(t):
+        return max((k for k, v in SCENE_START.items() if v <= t + 1e-6), key=lambda k: SCENE_START[k], default='intro')
+    out = []
+    for s in F.film.shots:
+        if hasattr(s, 'name'):
+            out.append({'image': s.name, 't0': round(s.t0, 2), 't1': round(s.t1, 2), 'scene': scene(s.t0), 'credit': s.credit})
+    return out
 
 
 if __name__ == '__main__':
@@ -87,11 +103,23 @@ if __name__ == '__main__':
         ts = sample_times()
         t0 = time.time()
         for t in ts:
+            lib.T_NOW[0] = t
             F.film.frame(t, int(t * FPS))
         d = lib.usage_snapshot()
         d['instants'] = len(ts)
+        d['plans'] = plans()
         json.dump(d, open(f'{OUT}/inventaire.json', 'w'), ensure_ascii=False)
         print(f'inventaire : {len(ts)} instants, {len(d["ressources"])} ressources, {time.time()-t0:.0f}s')
+    elif mode == 'vignette':
+        # vignette indépendante (Guidelines § 7) : film.py définit VIGNETTE(fr) qui dessine sur une image 1080×1920
+        if not hasattr(F, 'VIGNETTE'):
+            raise SystemExit('film.py ne définit pas VIGNETTE')
+        lib.T_NOW[0] = None
+        fr = np.zeros((H, W, 3), np.float32)
+        F.VIGNETTE(fr)
+        Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).save(f'{OUT}/vignette.jpg', quality=92)
+        write_usage(f'{OUT}/vignette.usage.json')
+        print('vignette', f'{OUT}/vignette.jpg')
     elif mode == 'video':
         nf = int(F.TOTAL * FPS)
         seg = int(sys.argv[2]) if len(sys.argv) > 2 else 300
@@ -109,5 +137,6 @@ if __name__ == '__main__':
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/list.txt', '-c', 'copy', f'{OUT}/video_silent.mp4'], check=True)
         u = merge_usage(uses)
         u['segments'] = len(files)
+        u['plans'] = plans()
         json.dump(u, open(f'{OUT}/usage.json', 'w'), ensure_ascii=False)
         print('frames', nf, '— ressources relevées :', len(u['ressources']))

@@ -4,7 +4,13 @@ Hébergement des capsules vidéo de l'appli **Culture Scroll** (dépôt `MattCul
 `https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/<slug>.mp4`.
 
 - `videos/` : vidéos en 720p (< 100 Mo chacune) et leur affiche `.jpg`.
-- `atelier/` : l'atelier qui fabrique les capsules. **Lire `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
+- `atelier/` : l'atelier qui fabrique les capsules. **Lire `atelier/guidelines/Guidelines_V1.2.md` (règles éditoriales et de droits, communes à ChatGPT et Claude) puis `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
+- `bibliotheque/` : bibliothèque centrale des ressources (registre, fichiers, preuves). Seules les ressources VÉRIFIÉ entrent dans une vidéo.
+- `rapports/`, `credits/` : rapport de validation et crédits de chaque vidéo publiée.
+
+**Publication** : jamais de copie manuelle dans `videos/` ; uniquement `atelier/publier.py` (contrôle des droits VALIDÉ).
+Le déploiement GitHub Pages (`.github/workflows/pages.yml`) refuse toute vidéo sans rapport VALIDÉ correspondant
+(sauf les fichiers exacts de `rapports/ANTERIEURES.json`). Ne rien publier ni pousser sur `main` sans validation de l'utilisateur.
 
 Limite du dépôt : ~1 Go (≈ 20 vidéos). Au-delà, demander à l'utilisateur de créer `culture-scroll-videos-2` et de donner l'accès à l'appli Claude.
 Tout en français avec l'utilisateur.

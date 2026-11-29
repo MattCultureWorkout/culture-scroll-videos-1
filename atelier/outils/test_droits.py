@@ -46,13 +46,19 @@ FILM_PY = '''import os, sys
 sys.path.insert(0, os.environ['CW_CODE'])
 from lib import *
 from engine import *
+from kit import to_f
 SHOTS = os.environ.get('TEST_SHOTS', 'abbott_42.jpg,david_aigles.jpg').split(',')
 EU = load_geo(f'{WORK}/europe1792.geojson')
 MENTION = os.environ.get('TEST_MENTION', 'Carte animée · frontières d’après Cliopatria (CC BY 4.0)')
+RETENIR = os.environ.get('TEST_RETENIR', 'Ce qu’il faut retenir.')
 n = len(SHOTS); d = TOTAL / (n + 1)
 shots = [ImgShot(i * d, (i + 1) * d, s, credit=f'Crédit · {s}') for i, s in enumerate(SHOTS)]
 shots.append(FuncShot(n * d, TOTAL, lambda t, s: np.zeros((H, W, 3), np.float32), credit=MENTION))
-film = Film(shots, [], build_chunks())
+ovs = [Overlay(0.2, TOTAL, credit_fn(RETENIR))]
+def VIGNETTE(fr):
+    fr[:] = to_f(treat('abbott_42.jpg', 'sepia', 1400).resize((W, H)))
+    draw_text_rgba('ESSAI', font('cinzel9', 120))
+film = Film(shots, ovs, build_chunks())
 '''
 
 
@@ -70,7 +76,8 @@ def preparer():
                                                 for i, w in enumerate('Essai du contrôle des droits.'.split())]}},
               open(f'{FILM}/vo/timing.json', 'w'))
     import hashlib
-    json.dump({'moteur': 'azure', 'voix': 'fr-FR-HenriNeural', 'offre': 'S0',
+    json.dump({'moteur': 'azure', 'voix': 'fr-FR-HenriNeural', 'offre': 'S0', 'debit': 'naturel',
+               'texte_vocal': {'intro': ['Essai du contrôle des droits.', 'Ce qu’il faut retenir.']},
                'sha256_voix': hashlib.sha256(b'azure-tts:fr-FR-HenriNeural:S0').hexdigest(),
                'fichiers': {'intro.wav': h(f'{FILM}/vo/intro.wav')}}, open(f'{FILM}/vo/meta.json', 'w'))
     wav(f'{FILM}/music_raw.wav', 9, 44100, 2, 110)
@@ -88,6 +95,7 @@ def statut(rep_json):
 
 def rendre(out, env=None):
     sh([PY, f'{ATELIER}/render.py', 'video', '120'], dict(env or {}, CW_OUT=out))
+    sh([PY, f'{ATELIER}/render.py', 'vignette'], dict(env or {}, CW_OUT=out))
     mp4 = f'{out}/essai.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{out}/video_silent.mp4', '-i', f'{FILM}/mix.wav',
                     '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-shortest', mp4], check=True)
@@ -123,6 +131,17 @@ def main():
     os.utime(mp4, (os.path.getmtime(mp4) - 100, os.path.getmtime(mp4) - 100))
     rep, _ = controle('final', ['--video', mp4])
     check('export antérieur au dernier mixage → BLOQUÉ', rep['statut'] == 'BLOQUÉ' and any('mixage' in b for b in rep['incertitudes']), rep['incertitudes'])
+    check('rapport : scènes et instants de chaque image (registre par scène)', bool(rep.get('apparitions', {}).get('ILL-0029')), rep.get('apparitions'))
+    check('vignette indépendante contrôlée (pas d’avertissement)', not any('vignette' in a for a in rep['avertissements']), rep['avertissements'])
+    # 3b. règles des Guidelines
+    rep, _ = controle('avant-rendu', env={'TEST_RETENIR': 'Résumé'})
+    check('Guidelines § 5 : « Ce qu’il faut retenir » absent → BLOQUÉ', any('retenir' in b for b in rep['incertitudes']), rep['incertitudes'])
+    rep, _ = controle('avant-rendu', env={'TEST_RETENIR': 'CULTURE WORKOUT · Ce qu’il faut retenir.'})
+    check('Guidelines § 5 : signature « CULTURE WORKOUT » → BLOQUÉ', any('signature' in b for b in rep['incertitudes']), rep['incertitudes'])
+    m2 = json.load(open(f'{FILM}/vo/meta.json')); m2['texte_vocal']['intro'][0] = 'Essai de 1789.'; json.dump(m2, open(f'{FILM}/vo/meta.json', 'w'))
+    rep, _ = controle('avant-rendu')
+    check('Guidelines § 6 : chiffre dans le script vocal → BLOQUÉ', any('§ 6' in b for b in rep['incertitudes']), rep['incertitudes'])
+    m2['texte_vocal']['intro'][0] = 'Essai du contrôle des droits.'; json.dump(m2, open(f'{FILM}/vo/meta.json', 'w'))
     # 4. image EXCLU (Dexter) → bloqué
     rep, _ = controle('avant-rendu', env={'TEST_SHOTS': 'abbott_42.jpg,arc_dexter.jpg'})
     check('image EXCLU dans le montage → BLOQUÉ', any('ART-0018' in b for b in rep['incertitudes']), rep['incertitudes'])
@@ -157,6 +176,14 @@ def main():
     r = sh([PY, f'{ATELIER}/publier.py', FILM, '--video', mp4, '--affiche-t', '1', '--depot', depot], ok=(0, 1))
     check('publier.py dépose vidéo, affiche, crédits et rapport', r.returncode == 0 and all(os.path.exists(f'{depot}/{x}') for x in
           ('videos/essai.mp4', 'videos/essai.jpg', 'credits/essai.json', 'rapports/essai.json', 'rapports/essai.md')), r.stdout + r.stderr)
+    r = subprocess.run([PY, f'{ATELIER}/outils/site_valide.py', f'{T}/site'], cwd=depot, capture_output=True, text=True,
+                       env=dict(os.environ, GITHUB_REPOSITORY='x/culture-scroll-videos-test'))
+    check('déploiement contrôlé : vidéo validée publiée', r.returncode == 0 and os.path.exists(f'{T}/site/videos/essai.mp4'), r.stdout + r.stderr)
+    shutil.copy2(f'{FILM}/mix.wav', f'{depot}/videos/brouillon.mp4')
+    r = subprocess.run([PY, f'{ATELIER}/outils/site_valide.py', f'{T}/site2'], cwd=depot, capture_output=True, text=True,
+                       env=dict(os.environ, GITHUB_REPOSITORY='x/culture-scroll-videos-test'))
+    check('déploiement contrôlé : vidéo non validée → déploiement annulé', r.returncode != 0 and not os.path.exists(f'{T}/site2'), r.stdout)
+    os.remove(f'{depot}/videos/brouillon.mp4')
     app = f'{T}/appli'; os.makedirs(app, exist_ok=True)
     open(f'{app}/index.html', 'w').write("const B=[{t:'Essai',mp4:'https://mattcultureworkout.github.io/culture-scroll-videos-test/videos/essai.mp4'}];")
     r = sh([PY, f'{ATELIER}/controle.py', 'appli', f'{app}/index.html'], ok=(0, 1))

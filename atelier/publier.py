@@ -30,10 +30,18 @@ if C.sha(video) != rep['sha256_video']:
 for d in ('videos', 'credits', 'rapports'):
     os.makedirs(f'{depot}/{d}', exist_ok=True)
 shutil.copy2(video, f'{depot}/videos/{slug}.mp4')
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', video, '-frames:v', '1', '-q:v', '3',
-                f'{depot}/videos/{slug}.jpg'], check=True)
+out = opt('--out') or f'{film}/out'
+if os.path.exists(f'{out}/vignette.jpg') and os.path.exists(f'{out}/vignette.usage.json'):
+    # vignette indépendante (Guidelines § 7), contrôlée avec la vidéo ; réduite au format de l'appli
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{out}/vignette.jpg', '-vf', 'scale=720:1280', '-q:v', '3',
+                    f'{depot}/videos/{slug}.jpg'], check=True)
+else:
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', video, '-frames:v', '1', '-q:v', '3',
+                    f'{depot}/videos/{slug}.jpg'], check=True)
 shutil.copy2(f'{film}/controle/credits.json', f'{depot}/credits/{slug}.json')
-shutil.copy2(f'{film}/controle/rapport.json', f'{depot}/rapports/{slug}.json')
+r = json.load(open(f'{film}/controle/rapport.json'))
+r['sha256_affiche'] = C.sha(f'{depot}/videos/{slug}.jpg')       # vérifié par le déploiement contrôlé (site_valide.py)
+json.dump(r, open(f'{depot}/rapports/{slug}.json', 'w'), ensure_ascii=False, indent=1)
 shutil.copy2(f'{film}/controle/rapport.md', f'{depot}/rapports/{slug}.md')
 base = f'https://mattcultureworkout.github.io/{os.path.basename(depot)}'
 print(f'Déposé dans {depot} (pas encore envoyé sur GitHub).')

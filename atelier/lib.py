@@ -14,7 +14,8 @@ OUT_DIR = os.environ.get('CW_OUT', f'{WORK}/out')
 # ------------------------------------------------------------------ traçabilité des ressources (contrôle des droits)
 # Chaque fichier réellement chargé (image, police, carte) et chaque texte affiché est noté avec son empreinte.
 # render.py enregistre ce relevé à côté de chaque segment ; controle.py le compare au registre de la bibliothèque.
-_USED, _TEXTS, _HCACHE = {}, set(), {}
+_USED, _TEXTS, _HCACHE, _FIRST = {}, set(), {}, {}
+T_NOW = [None]          # instant (s) de l'image en cours de rendu, fixé par render.py
 
 def _sha(path):
     import hashlib
@@ -33,13 +34,15 @@ def use(path, kind):
     rp = os.path.realpath(path)
     h = _sha(rp)
     _USED[(rp, h)] = kind
+    if T_NOW[0] is not None and (rp, h) not in _FIRST:
+        _FIRST[(rp, h)] = round(T_NOW[0], 2)
     return path
 
 def shown(txt):
     _TEXTS.add(txt)
 
 def usage_snapshot():
-    return {'ressources': [{'chemin': p, 'sha256': h, 'type': k} for (p, h), k in sorted(_USED.items())],
+    return {'ressources': [{'chemin': p, 'sha256': h, 'type': k, 't': _FIRST.get((p, h))} for (p, h), k in sorted(_USED.items())],
             'textes': sorted(_TEXTS)}
 
 FS = '/home/claude/npmw/node_modules/@fontsource'

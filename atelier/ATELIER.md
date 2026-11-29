@@ -10,6 +10,17 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
 
+## Référence : Guidelines V1.2
+
+Les **Guidelines V1.2** (`guidelines/Guidelines_V1.2.docx`, transcription `guidelines/Guidelines_V1.2.md`) sont la
+bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, structure, voix, vignette, direction artistique,
+qualité visuelle, droits, contrôle qualité (§ 14). Les lire avant toute production. Règles vérifiées automatiquement
+par `controle.py` : « Ce qu’il faut retenir. » affiché et prononcé (§ 5) ; ni nom de collection, ni signature, ni
+appel à s’abonner à l’écran (§ 5) ; aucun chiffre arabe ou romain dans le script vocal (§ 6) ; débit naturel (§ 4) ;
+vignette indépendante (§ 7, avertissement tant que le format n’est pas validé) ; droits de chaque ressource, y compris
+cartes, musique, voix et vignette (§ 11.2). Les autres points du § 14 restent à contrôler à l’œil avant export.
+Aucune dépense nouvelle sans validation (§ 13).
+
 ## Installation (nouvelle session)
 
 ```bash
@@ -32,7 +43,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `films/<slug>/script.py` | Texte de la voix off scène par scène (`SCENES`), prononciation (`SPOKEN` texte, `FIX` phonèmes), mots en couleur dans les sous-titres (`PHRASES`, `CYAN_WORDS`, `RED_WORDS`), pauses (`SCENE_GAP`), impacts sonores sur les dates (`BOOMS`). |
 | `films/<slug>/film.py` | **Le découpage** : plans, cartes, graphiques et surimpressions calés sur les mots. Seul gros fichier à écrire pour un nouveau sujet. |
 | `films/<slug>/score.py` | La partition : liste des sections musicales (accords, couches, impacts). |
-| `voice_azure.py` | **Voix de la collection** : Microsoft Azure fr-FR-HenriNeural (offre payante S0) + minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Clé hors dépôt (voir l'en-tête du fichier). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
+| `voice_azure.py` | **Voix de la collection** : Microsoft Azure fr-FR-HenriNeural (offre payante S0), synthèse par lots (API REST) avec minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Script vocal dérivé du texte affiché, nombres en toutes lettres (`--texte` pour le relire). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
 | `voice.py` | Ancienne voix Piper « tom » (**EXCLUE** au registre : toute vidéo qui l'utilise est bloquée au contrôle). Conservée pour les essais de minutage. |
 | `biblio.py` | **Bibliothèque centrale des ressources** (`../bibliotheque/registre.csv`) : chercher, ajouter, changer un statut, extraire vers `src/`, vérifier, sauvegarder, préparer un audit. |
 | `controle.py` | **Contrôle bloquant des droits** : `avant-rendu` (relevé rapide), `final` (avant export), `appli` (avant publication de l'appli). Produit `controle/rapport.md`, `rapport.json`, `credits.json`. |
@@ -109,8 +120,15 @@ stockés (régénérés à l'identique par `setup.sh`) : leur empreinte suffit.
   et dans l’UE : auteur mort en 1835" usage_commercial=oui modification=oui credit="…" preuves=<fichier dans preuves/>
   date_verification=AAAA-MM-JJ mots_cles="…" premiere_video=<slug>` puis `python3 biblio.py statut <ID> VÉRIFIÉ`
   (refusé tant qu'une règle échoue : l'outil dit laquelle).
-- Bases juridiques : `auteur_decede` (année de décès obligatoire), `anonyme` (date de publication obligatoire),
-  `acte_officiel`, `donnees_publiques`, `licence_libre`, `creation_originale`, `contrat_commercial`.
+- Bases juridiques : `auteur_decede` (année de décès obligatoire), `auteur_inconnu_ancien` (auteur non identifié mais
+  œuvre datée d’au plus tard *année courante − 166*, soit 1860 en 2026 : tout auteur possible est mort depuis plus de
+  70 ans ; justification de la datation obligatoire), `anonyme` (publication anonyme **prouvée** : colonne
+  `justification` + preuve), `acte_officiel`, `donnees_publiques`, `licence_libre`, `creation_originale`, `contrat_commercial`.
+- **L’absence de nom d’auteur dans un livre ne prouve pas qu’une œuvre est anonyme** : une photographie ou une gravure
+  non créditée publiée après 1860 reste À VÉRIFIER tant que son auteur n’est pas identifié (année de décès) ou que sa
+  publication anonyme n’est pas établie par une source (catalogue d’institution, première édition sans nom…).
+- Une reproduction « d’après » un tableau n’est libre que si c’est une reproduction photographique fidèle (pas de droit
+  propre) ; une gravure d’interprétation a son propre auteur, à dater.
 - Photo d'une sculpture ou d'un objet : la photographie elle-même doit aussi être libre (le noter dans `statut_oeuvre`).
 - Le registre est la seule source des crédits : corriger le registre, jamais seulement l'écran.
 
@@ -123,10 +141,41 @@ la vidéo si ce texte n'apparaît dans aucun crédit.
 réutilisées depuis la bibliothèque, nouvelles, incertitudes restantes, statut VALIDÉ / BLOQUÉ, lien vers le registre.
 Ce contrôle informatique ne constitue pas une certification juridique.
 
+**Publication sécurisée.** Les deux dépôts se déploient par GitHub Actions (`.github/workflows/pages.yml`) :
+le dépôt des vidéos ne publie une vidéo que si `rapports/<slug>.json` est VALIDÉ avec la même empreinte (vidéo et
+affiche) ; l'appli ne se déploie que si chaque vidéo Culture Workout est validée (avec `cred:`) et chaque vidéo YouTube
+inscrite au registre des sources tierces. Sinon le déploiement est annulé et le site en ligne reste inchangé.
+Exception transitoire : les fichiers exacts de `rapports/ANTERIEURES.json` (vidéos publiées avant le contrôle).
+
+**Dépôt dédié et magasins.** Voir `bibliotheque/LISEZMOI.md` : registre et preuves dans un dépôt léger,
+fichiers dans des dépôts « magasins » de ≈ 900 Mo ; `biblio.py migrer` fait le transfert, `biblio.py verifier`
+signale un magasin plein.
+
 **Sauvegarde et audit.** Le registre est versionné sur GitHub. `python3 biblio.py sauvegarde` produit une archive ZIP
 complète (à envoyer à l'utilisateur après chaque lot) ; `python3 biblio.py audit` prépare le dossier pour un audit
 indépendant (ChatGPT, juriste) avec ses consignes. `python3 biblio.py verifier` revérifie tout le registre.
 Tests du dispositif : `python3 outils/test_droits.py`.
+
+## Configuration Azure (une seule fois, conservée entre les sessions)
+
+La clé n'est **jamais** écrite dans le dépôt ni donnée dans la conversation : elle est enregistrée comme **secret
+réseau** de l'environnement cloud Claude ; le proxy l'ajoute aux requêtes vers Azure, la session ne la voit pas.
+Dans claude.ai/code → nom de l'environnement au-dessus de la zone de saisie → réglages de l'environnement :
+1. **Network secrets → Add secret** : hôte `<ressource>.cognitiveservices.azure.com`, en-tête personnalisé
+   `Ocp-Apim-Subscription-Key`, sans préfixe, valeur = clé de la ressource Speech S0.
+2. **Environment variables** (non secrètes) : `AZURE_SPEECH_ENDPOINT=https://<ressource>.cognitiveservices.azure.com`
+   et `AZURE_SPEECH_TIER=S0`.
+3. **Network access** : ajouter `*.blob.core.windows.net` (résultats de synthèse, liens signés sans clé).
+Vérification : `python3 voice_azure.py --test`. Puis `python3 biblio.py statut VOX-0002 VÉRIFIÉ`.
+
+## Vidéos de tiers dans l'appli (YouTube)
+
+Registre `sources_tierces.json` du dépôt de l'appli : une vidéo YouTube n'est intégrée que si elle est publiée par le
+titulaire des droits ou sa chaîne officielle, avec l'intégration autorisée, via le lecteur officiel non modifié.
+En usage commercial, intégrer une vidéo mise en ligne sans autorisation expose à une présomption de connaissance
+(CJUE, GS Media, 2016) : vérifier la chaîne avant tout ajout. Les conditions de YouTube interdisent de vendre de la
+publicité autour de pages dont le contenu YouTube est l'essentiel. Le déploiement de l'appli refuse toute vidéo
+absente du registre ou non VÉRIFIÉ (les vidéos présentes au 29/11/2026 sont tolérées jusqu'à leur vérification).
 
 ## Trouver des images (contrainte réseau)
 

@@ -16,7 +16,7 @@ sys.path.insert(0, CODE)
 import biblio as B
 
 DEPOT = 'MattCultureWorkout/culture-scroll-videos-1'
-URL_REGISTRE = f'https://github.com/{DEPOT}/blob/main/bibliotheque/registre.csv'
+URL_REGISTRE = os.environ.get('CW_URL_REGISTRE', f'https://github.com/{DEPOT}/blob/main/bibliotheque/registre.csv')
 AVERT_JURIDIQUE = 'Ce contrôle informatique ne constitue pas une certification juridique.'
 MODIF = {
     'visuel': 'Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.',
@@ -113,6 +113,17 @@ class Controle:
         r = self.by_sha.get(m.get('sha256_voix', ''))
         if r and r['statut'] == 'VÉRIFIÉ' and r['base_juridique'] != 'contrat_commercial' and r['licence'] not in ('CC0-1.0', 'Création originale'):
             self.bloque(f"voix {r['id']} : pas de droit d’exploitation commerciale établi")
+        if m.get('moteur') == 'azure':
+            import voice_azure as VA
+            vt = m.get('texte_vocal')
+            if not vt:
+                self.bloque('voix off : script vocal absent du relevé (vo/meta.json)')
+            else:
+                reste = [x for ph in sum(vt.values(), []) for x in VA.chiffres_restants(ph)]
+                if reste:
+                    self.bloque(f'script vocal : chiffres restants {reste[:6]} (Guidelines § 6)')
+            if m.get('debit', 'naturel') != 'naturel':
+                self.bloque('voix off accélérée artificiellement (Guidelines § 4)')
         for f, h in m.get('fichiers', {}).items():
             fp = f'{self.film}/vo/{f}'
             if not os.path.exists(fp) or sha(fp) != h:
@@ -143,6 +154,38 @@ class Controle:
         if mt(video) and mt(mix) and mt(video) < mt(mix):
             self.bloque('la vidéo est antérieure au dernier mixage : réassembler la vidéo')
 
+    # ----------------------------------------------------------- règles vérifiables des Guidelines V1.2
+    def verifier_guidelines(self, textes, voix):
+        def n(t):
+            return B.norm(t.replace('’', "'"))
+        aff = [n(t) for t in textes]
+        if not any("ce qu'il faut retenir" in t for t in aff):
+            self.bloque('« Ce qu’il faut retenir. » n’est pas affiché avant le résumé (Guidelines § 5)')
+        if voix and voix.get('moteur') == 'azure':
+            dit = [n(x) for x in sum(voix.get('texte_vocal', {}).values(), [])]
+            if not any("ce qu'il faut retenir" in t for t in dit):
+                self.bloque('« Ce qu’il faut retenir. » n’est pas prononcé avant le résumé (Guidelines § 5)')
+        for interdit, regle in (('culture workout', 'nom de collection ou signature'), ('abonne', 'appel à s’abonner')):
+            if any(interdit in t for t in aff):
+                self.bloque(f'{regle} affiché à l’écran (Guidelines § 5 : aucun logo, nom de collection, signature ni appel à s’abonner)')
+
+    def apparitions(self, usage):
+        plans = usage.get('plans', [])
+        app = {}
+        for x in usage['ressources']:
+            r = self.by_sha.get(x['sha256'])
+            if not r:
+                continue
+            base = os.path.basename(x['chemin'])
+            pl = [f"{p['scene']} {p['t0']:.1f}–{p['t1']:.1f} s" for p in plans if p['image'] == base]
+            if pl:
+                app.setdefault(r['id'], []).extend(pl)
+            elif x.get('t') is not None:
+                app.setdefault(r['id'], []).append(f"dès {x['t']:.1f} s")
+            elif x['type'] in ('police', 'carte'):
+                app.setdefault(r['id'], []).append('toute la vidéo' if x['type'] == 'police' else 'cartes animées')
+        self.app = app
+
     # ----------------------------------------------------------- sorties
     def credits(self):
         secs = []
@@ -157,6 +200,7 @@ class Controle:
                     'date': r['date_oeuvre'], 'institution': r['institution'], 'source': r['url_source'],
                     'licence': r['licence'], 'licence_url': r['licence_url'], 'credit': r['credit'],
                     'modification': MODIF.get(kind, ''),
+                    'apparitions': getattr(self, 'app', {}).get(r['id'], []),
                 })
             if titre == 'Musique':
                 items.insert(0, {'id': '', 'titre': 'Musique originale', 'auteur': 'Culture Workout (composée par programme pour la vidéo)',
@@ -180,6 +224,7 @@ class Controle:
             'ressources': sorted(self.utilisees), 'reutilisees': sorted(reut), 'nouvelles': sorted(nouv),
             'incertitudes': [b['probleme'] for b in self.bloquants], 'bloquants': self.bloquants,
             'avertissements': self.avert, 'registre': URL_REGISTRE, 'avertissement_juridique': AVERT_JURIDIQUE,
+            'apparitions': getattr(self, 'app', {}),
         }
         rep.update(extra or {})
         d = f'{self.film}/controle'
@@ -208,10 +253,11 @@ def rapport_md(rep, used):
         L.append('')
     if rep['avertissements']:
         L += ['## Avertissements (non bloquants)', ''] + [f'- {a}' for a in rep['avertissements']] + ['']
-    L += ['## Ressources', '', '| ID | Statut | Fichier | Auteur | Licence |', '|---|---|---|---|---|']
+    L += ['## Ressources (registre de la vidéo)', '', '| ID | Statut | Fichier | Auteur | Licence | Scènes | Crédit |', '|---|---|---|---|---|---|---|']
     for i in sorted(used):
         r = used[i]
-        L.append(f"| {i} | {r['statut']} | {r['fichier_original']} | {r['auteur']} | {r['licence']} |")
+        sc = ' ; '.join(rep.get('apparitions', {}).get(i, [])[:4])
+        L.append(f"| {i} | {r['statut']} | {r['fichier_original']} | {r['auteur']} | {r['licence']} | {sc} | {r['credit']} |")
     L += ['', f"*{rep['avertissement_juridique']}*", '']
     return '\n'.join(L)
 
@@ -242,9 +288,18 @@ def run(mode, film, video=None, out=None):
             c.bloque(f'vidéo à contrôler introuvable : {video}')
         else:
             c.verifier_fraicheur(out, video)
-    c.verifier_usage(usage)
-    c.verifier_voix()
+    vig = f'{out}/vignette.usage.json'
+    if mode == 'final':
+        if os.path.exists(vig):
+            v = json.load(open(vig))
+            usage = {**usage, 'ressources': usage['ressources'] + v['ressources'], 'textes': usage['textes'] + v['textes']}
+        else:
+            c.avert.append('vignette indépendante absente (Guidelines § 7) : affiche tirée de la vidéo en attendant la validation du format')
+    textes = c.verifier_usage(usage)
+    voix = c.verifier_voix()
     c.verifier_musique()
+    c.verifier_guidelines(usage['textes'], voix)
+    c.apparitions(usage)
     rep = c.rapport(mode, video)
     if rep['statut'] == 'VALIDÉ' and mode == 'final':
         rows = B.charger()
