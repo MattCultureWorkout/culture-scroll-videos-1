@@ -25,8 +25,16 @@ Aucune dépense nouvelle sans validation (§ 13).
 
 ```bash
 git clone --depth 1 https://github.com/MattCultureWorkout/culture-scroll-videos-1 /home/claude/culture-scroll-videos-1
+git clone --depth 1 https://github.com/MattCultureWorkout/culture-scroll-bibliotheque /home/claude/culture-scroll-bibliotheque
 bash /home/claude/culture-scroll-videos-1/atelier/setup.sh
 ```
+
+**Bibliothèque (dépôts privés, depuis le 29/11/2026).** Le registre et les preuves sont dans
+`culture-scroll-bibliotheque`, les fichiers exacts dans `culture-scroll-bibliotheque-fichiers-1` (magasin `f1`).
+Les dépôts sont clonés **côte à côte** : `biblio.py` trouve seul le registre dans `../culture-scroll-bibliotheque`
+(ou `$CW_BIBLIO`), et récupère chaque fichier dans son magasin à la demande (clone partiel). Dans l'environnement cloud
+Claude « Culture Scroll », les quatre dépôts sont clonés d'office et `setup.sh` est lancé au démarrage.
+Toute modification du registre, des preuves ou des fichiers se **commite dans ces dépôts** (jamais ici).
 
 Le code reste dans le dépôt (lien `/home/claude/atelier`). Chaque film a son dossier `/home/claude/films/<slug>`
 (texte, découpage, partition, images dans `src/`, voix dans `vo/`, rendu dans `out/`).
@@ -45,7 +53,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `films/<slug>/score.py` | La partition : liste des sections musicales (accords, couches, impacts). |
 | `voice_azure.py` | **Voix de la collection** : Microsoft Azure **fr-FR-VivienneMultilingualNeural** (choix de l'éditeur, débit, ton et volume par défaut ; offre payante S0, ressource culture-scroll-speech, francecentral), synthèse par lots (API REST) avec minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Script vocal dérivé du texte affiché, nombres en toutes lettres (`--texte` pour le relire). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
 | `voice.py` | Ancienne voix Piper « tom » (**EXCLUE** au registre : toute vidéo qui l'utilise est bloquée au contrôle). Conservée pour les essais de minutage. |
-| `biblio.py` | **Bibliothèque centrale des ressources** (`../bibliotheque/registre.csv`) : chercher, ajouter, changer un statut, extraire vers `src/`, vérifier, sauvegarder, préparer un audit. |
+| `biblio.py` | **Bibliothèque centrale des ressources** (dépôt privé `culture-scroll-bibliotheque`, `registre.csv`) : chercher, ajouter, changer un statut, extraire vers `src/`, vérifier, sauvegarder, préparer un audit. |
 | `controle.py` | **Contrôle bloquant des droits** : `avant-rendu` (relevé rapide), `final` (avant export), `appli` (avant publication de l'appli). Produit `controle/rapport.md`, `rapport.json`, `credits.json`. |
 | `publier.py` | Dépose une vidéo **seulement si** le contrôle final est VALIDÉ : vidéo, affiche tirée de la vidéo validée, crédits (`credits/<slug>.json`) et rapport (`rapports/<slug>.*`). |
 | `lib.py` | Polices, traitements d'image (sépia, froid, couleur), caméra, textes, rendu des cartes. |
@@ -101,17 +109,17 @@ export CW_FILM=/home/claude/films/<slug>
 ## Droits : bibliothèque, contrôle bloquant, crédits (obligatoire depuis le 29 novembre 2026)
 
 **Politique.** Seules entrent dans une vidéo définitive les ressources au statut **VÉRIFIÉ** du registre
-`bibliotheque/registre.csv`. Admis : domaine public en France et dans l'UE (auteur mort depuis plus de 70 ans, ou œuvre
+`registre.csv` (dépôt `culture-scroll-bibliotheque`). Admis : domaine public en France et dans l'UE (auteur mort depuis plus de 70 ans, ou œuvre
 anonyme publiée depuis plus de 70 ans), CC0, CC BY (attribution). Exclus : NC, ND, BY-SA (sauf validation explicite de
 l'utilisateur), provenance inconnue, ressource soumise à autorisation ou redevance (ex. œuvres de collections publiques
 italiennes, Codice dei beni culturali art. 107-108). « Public domain in the USA » ne suffit **jamais**.
 En cas d'incertitude sérieuse : remplacer, ne pas demander d'autorisation. Ne jamais remplacer une belle image par un
 visuel rudimentaire : chercher une œuvre de qualité équivalente.
 
-**Bibliothèque** (`bibliotheque/`) : `registre.csv` (une ligne par ressource : identifiant, statut, auteur et dates,
+**Bibliothèque** (dépôt `culture-scroll-bibliotheque`) : `registre.csv` (une ligne par ressource : identifiant, statut, auteur et dates,
 dates de l'œuvre et de publication, institution, URL exactes, empreinte SHA-256, base juridique, licence, conditions
 commerciales et de modification, restrictions, crédit, mention obligatoire à l'écran, preuves, date de vérification,
-mots-clés, vidéos qui l'utilisent), `fichiers/<ID>.<ext>` (fichier exact), `preuves/` (notices, pages de titre,
+mots-clés, vidéos qui l'utilisent), `f1:fichiers/<ID>.<ext>` (fichier exact, dans le magasin `f1`), `preuves/` (notices, pages de titre,
 légendes, pages de licence). Les fichiers de cartes, de polices, la banque de sons et la voix peuvent ne pas être
 stockés (régénérés à l'identique par `setup.sh`) : leur empreinte suffit.
 
@@ -147,9 +155,11 @@ affiche) ; l'appli ne se déploie que si chaque vidéo Culture Workout est valid
 inscrite au registre des sources tierces. Sinon le déploiement est annulé et le site en ligne reste inchangé.
 Exception transitoire : les fichiers exacts de `rapports/ANTERIEURES.json` (vidéos publiées avant le contrôle).
 
-**Dépôt dédié et magasins.** Voir `bibliotheque/LISEZMOI.md` : registre et preuves dans un dépôt léger,
-fichiers dans des dépôts « magasins » de ≈ 900 Mo ; `biblio.py migrer` fait le transfert, `biblio.py verifier`
-signale un magasin plein.
+**Dépôt dédié et magasins (migration faite le 29/11/2026).** Voir le `LISEZMOI.md` de `culture-scroll-bibliotheque` :
+registre et preuves dans ce dépôt léger, fichiers dans des dépôts « magasins » de ≈ 900 Mo, jamais réécrits.
+`biblio.py verifier` signale un magasin plein : demander alors à l'utilisateur de créer
+`culture-scroll-bibliotheque-fichiers-2` (privé, accès à l'appli Claude), l'ajouter à `magasins.json` et en faire le
+magasin `courant`. `biblio.py chemin <ID>` donne le fichier exact d'une ressource.
 
 **Sauvegarde et audit.** Le registre est versionné sur GitHub. `python3 biblio.py sauvegarde` produit une archive ZIP
 complète (à envoyer à l'utilisateur après chaque lot) ; `python3 biblio.py audit` prépare le dossier pour un audit

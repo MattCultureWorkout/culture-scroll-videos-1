@@ -37,7 +37,7 @@ cp "$ATELIER/conv.js" . && node conv.js
 # Police des sous-titres Montserrat (FNT-0006) : présente d'office dans certains bacs à sable, pas dans l'environnement
 # cloud → copie depuis la bibliothèque (même fichier, même empreinte que celle du registre).
 MONT=/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf
-[ -f "$MONT" ] || { mkdir -p "$(dirname "$MONT")" && cp "$ATELIER/../bibliotheque/fichiers/FNT-0006.ttf" "$MONT"; }
+[ -f "$MONT" ] || { mkdir -p "$(dirname "$MONT")" && cp "$(python3 "$ATELIER/biblio.py" chemin FNT-0006)" "$MONT"; }
 
 python3 "$ATELIER/biblio.py" verifier || echo "ATTENTION : registre à revoir (voir ci-dessus)"
 echo "Atelier prêt : code dans /home/claude/atelier, films dans /home/claude/films/<slug>"

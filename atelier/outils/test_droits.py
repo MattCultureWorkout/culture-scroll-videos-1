@@ -6,7 +6,9 @@ import json, os, shutil, subprocess, sys, wave
 import numpy as np
 
 ATELIER = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-REAL_BIB = os.path.join(os.path.dirname(ATELIER), 'bibliotheque')
+sys.path.insert(0, ATELIER)
+import biblio as _B                      # emplacement réel : dépôt culture-scroll-bibliotheque (ou CW_BIBLIO)
+REAL_BIB = _B.BIB
 T = '/tmp/cw_test_droits'
 BIB, FILM = f'{T}/bibliotheque', f'{T}/essai'
 PY = sys.executable
@@ -67,7 +69,14 @@ def preparer():
     os.makedirs(f'{BIB}', exist_ok=True)
     shutil.copy2(f'{REAL_BIB}/registre.csv', f'{BIB}/registre.csv')
     shutil.copytree(f'{REAL_BIB}/preuves', f'{BIB}/preuves')
-    os.symlink(f'{REAL_BIB}/fichiers', f'{BIB}/fichiers')
+    if os.path.isdir(f'{REAL_BIB}/fichiers'):
+        os.symlink(f'{REAL_BIB}/fichiers', f'{BIB}/fichiers')
+    mg = _B.magasins()                   # les magasins réels, désignés par leur chemin absolu (lecture seule)
+    for k, v in mg.items():
+        if k != 'courant':
+            v['local'] = _B.local_magasin(v)
+    if mg:
+        json.dump(mg, open(f'{BIB}/magasins.json', 'w'), ensure_ascii=False, indent=1)
     os.makedirs(f'{FILM}/vo')
     open(f'{FILM}/script.py', 'w').write("SCENES = [('intro', ['Essai du contrôle des droits.'])]\nSPOKEN = {}\n")
     open(f'{FILM}/film.py', 'w').write(FILM_PY)
@@ -86,7 +95,11 @@ def preparer():
                'sha256_musique': h(f'{FILM}/music_raw.wav')}, open(f'{FILM}/music_meta.json', 'w'))
     wav(f'{FILM}/mix.wav', 9, 44100, 2, 330)
     sh([PY, f'{ATELIER}/biblio.py', 'extraire', FILM, 'ILL-0003', 'ART-0012', 'ART-0018'])
-    shutil.copy2(f'{BIB}/fichiers/MAP-0006.geojson', f'{FILM}/europe1792.geojson')
+    shutil.copy2(fichier('MAP-0006'), f'{FILM}/europe1792.geojson')
+
+
+def fichier(rid):
+    return sh([PY, f'{ATELIER}/biblio.py', 'chemin', rid]).stdout.strip()
 
 
 def statut(rep_json):
@@ -199,8 +212,9 @@ def main():
     base = {c: '' for c in biblio.CHAMPS}
     base.update(categorie='oeuvre', titre='x', auteur='y', licence='Domaine public', base_juridique='auteur_decede',
                 auteur_deces='1890', usage_commercial='oui', modification='oui', credit='y · x', url_source='u',
-                date_verification='2026-11-29', sha256='0', preuves='Cinzel__OFL.txt', fichier='fichiers/ILL-0003.jpg')
-    base['sha256'] = h(f'{BIB}/fichiers/ILL-0003.jpg')
+                date_verification='2026-11-29', sha256='0', preuves='Cinzel__OFL.txt',
+                fichier=biblio.trouver(biblio.charger(), 'ILL-0003')['fichier'])
+    base['sha256'] = h(fichier('ILL-0003'))
     def pb(**k):
         return biblio.problemes(dict(base, **k), 2026)
     check('règle : fiche complète → conforme', pb() == [], pb())

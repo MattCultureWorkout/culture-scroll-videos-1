@@ -5,7 +5,9 @@ Hébergement des capsules vidéo de l'appli **Culture Scroll** (dépôt `MattCul
 
 - `videos/` : vidéos en 720p (< 100 Mo chacune) et leur affiche `.jpg`.
 - `atelier/` : l'atelier qui fabrique les capsules. **Lire `atelier/guidelines/Guidelines_V1.2.md` (règles éditoriales et de droits, communes à ChatGPT et Claude) puis `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
-- `bibliotheque/` : bibliothèque centrale des ressources (registre, fichiers, preuves). Seules les ressources VÉRIFIÉ entrent dans une vidéo.
+- Bibliothèque centrale des ressources : dépôts privés `MattCultureWorkout/culture-scroll-bibliotheque` (registre, preuves) et
+  `culture-scroll-bibliotheque-fichiers-1` (fichiers exacts), clonés à côté de ce dépôt. Seules les ressources VÉRIFIÉ entrent
+  dans une vidéo. L'ancien dossier `bibliotheque/` d'ici est une copie figée d'avant la migration : ne plus le modifier.
 - `rapports/`, `credits/` : rapport de validation et crédits de chaque vidéo publiée.
 
 **Publication** : jamais de copie manuelle dans `videos/` ; uniquement `atelier/publier.py` (contrôle des droits VALIDÉ).

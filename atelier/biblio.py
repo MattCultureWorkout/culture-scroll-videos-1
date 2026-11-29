@@ -19,11 +19,33 @@ Commandes :
   biblio.py verifier                    revérifie tout le registre (empreintes, preuves, règles)
   biblio.py sauvegarde [dossier]        archive ZIP complète (sauvegarde indépendante)
   biblio.py audit [dossier]             dossier ZIP pour un audit indépendant (ChatGPT, juriste…)
+  biblio.py chemin <ID>                 chemin local du fichier exact (récupéré dans son magasin si besoin)
+
+Emplacement : $CW_BIBLIO, sinon le dépôt privé culture-scroll-bibliotheque cloné à côté de ce dépôt
+(…/culture-scroll-bibliotheque), sinon l'ancien dossier bibliotheque/ de ce dépôt (avant migration).
 """
 import csv, datetime, hashlib, os, re, shutil, sys, unicodedata, zipfile
 
 CODE = os.path.dirname(os.path.realpath(__file__))
-BIB = os.environ.get('CW_BIBLIO', os.path.join(os.path.dirname(CODE), 'bibliotheque'))
+DEPOT = os.path.dirname(CODE)                                   # dépôt culture-scroll-videos-1
+BIB_DEDIE = os.path.join(os.path.dirname(DEPOT), 'culture-scroll-bibliotheque')
+BIB_ANCIENNE = os.path.join(DEPOT, 'bibliotheque')
+
+
+def _emplacement():
+    if os.environ.get('CW_BIBLIO'):
+        return os.environ['CW_BIBLIO']
+    if os.path.exists(os.path.join(BIB_DEDIE, 'registre.csv')):
+        return BIB_DEDIE
+    if os.path.exists(os.path.join(BIB_ANCIENNE, 'registre.csv')):
+        if os.path.exists(os.path.join(BIB_ANCIENNE, 'MIGREE')):
+            raise SystemExit(f'bibliothèque migrée vers le dépôt privé culture-scroll-bibliotheque, introuvable ici '
+                             f'({BIB_DEDIE}) : l’ajouter aux dépôts de l’environnement Claude (voir ATELIER.md)')
+        return BIB_ANCIENNE
+    return BIB_DEDIE
+
+
+BIB = _emplacement()
 REG = os.path.join(BIB, 'registre.csv')
 FICHIERS = os.path.join(BIB, 'fichiers')
 PREUVES = os.path.join(BIB, 'preuves')
@@ -78,6 +100,11 @@ def magasins():
     return {}
 
 
+def local_magasin(mg):
+    """Clone local d'un magasin : chemin relatif au dossier du registre (dépôts clonés côte à côte), ou absolu."""
+    return os.path.normpath(os.path.join(BIB, mg['local']))
+
+
 def chemin_fichier(r, telecharger=True):
     f = r['fichier']
     if not f:
@@ -88,14 +115,15 @@ def chemin_fichier(r, telecharger=True):
     mg = magasins().get(m)
     if not mg:
         return os.path.join(BIB, '_magasin_inconnu_', f)
-    loc = os.path.join(mg['local'], rel)
+    racine = local_magasin(mg)
+    loc = os.path.join(racine, rel)
     if not os.path.exists(loc) and telecharger:
         # dépôts privés : clone partiel (sans contenu), puis récupération du seul fichier demandé, via le proxy GitHub
         import subprocess
-        if not os.path.isdir(os.path.join(mg['local'], '.git')):
+        if not os.path.isdir(os.path.join(racine, '.git')):
             subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout',
-                            f"https://github.com/{mg['depot']}", mg['local']], check=False)
-        subprocess.run(['git', '-C', mg['local'], 'checkout', '-q', 'HEAD', '--', rel], check=False,
+                            f"https://github.com/{mg['depot']}", racine], check=False)
+        subprocess.run(['git', '-C', racine, 'checkout', '-q', 'HEAD', '--', rel], check=False,
                        stderr=subprocess.DEVNULL)
     return loc
 
@@ -136,6 +164,10 @@ def charger():
         return []
     with open(REG, encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
+    casses = [r.get('id') or '?' for r in rows if None in r or None in r.values()]
+    if casses:      # virgule non protégée : une valeur déborde sur une colonne voisine ou en crée une
+        raise SystemExit(f"registre illisible : nombre de colonnes incorrect pour {', '.join(casses)} "
+                         f"(virgule non protégée par des guillemets ?)")
     for r in rows:
         for c in CHAMPS:
             r.setdefault(c, '')
@@ -328,7 +360,7 @@ def cmd_ajouter(args, quiet=False):
         mg = magasins()
         cur = mg.get('courant')
         if cur:                                   # magasin courant (dépôt de fichiers séparé)
-            dst = os.path.join(mg[cur]['local'], 'fichiers', rid + ext)
+            dst = os.path.join(local_magasin(mg[cur]), 'fichiers', rid + ext)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
             r['fichier'] = f'{cur}:fichiers/{rid}{ext}'
@@ -402,8 +434,9 @@ def cmd_verifier(args):
         print('empreinte en double :', ', '.join(r['id'] for r in rows if r['sha256'] == s))
     mg = magasins()
     for k, v in mg.items():
-        if k != 'courant' and os.path.isdir(v['local']):
-            taille = sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(v['local']) if '.git' not in b for f in fs)
+        if k != 'courant' and os.path.isdir(local_magasin(v)):
+            taille = sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(local_magasin(v))
+                         if '.git' not in b.split(os.sep) for f in fs)
             print(f"magasin {k} ({v['depot']}) : {taille / 1e6:.0f} Mo" + ('  → PLEIN : créer le magasin suivant' if taille > TAILLE_MAX_MAGASIN else ''))
     c = {st: sum(r['statut'] == st for r in rows) for st in STATUTS}
     print(f"{len(rows)} ressources — " + ', '.join(f'{k} {v}' for k, v in c.items()) + f" — {bad} anomalie(s)")
@@ -414,13 +447,21 @@ def _zip(dossier, nom, avec_fichiers=True, extra=None):
     os.makedirs(dossier, exist_ok=True)
     out = os.path.join(dossier, nom)
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-        for base, _, files in os.walk(BIB):
+        for base, dirs, files in os.walk(BIB):
+            dirs[:] = [d for d in dirs if d != '.git']
             for f in files:
                 p = os.path.join(base, f)
-                rel = os.path.relpath(p, os.path.dirname(BIB))
-                if not avec_fichiers and '/fichiers/' in '/' + rel:
+                rel = 'bibliotheque/' + os.path.relpath(p, BIB)
+                if not avec_fichiers and rel.startswith('bibliotheque/fichiers/'):
                     continue
                 z.write(p, rel)
+        if avec_fichiers:                         # fichiers rangés dans les magasins : même place dans l'archive
+            for r in charger():
+                if r['fichier'] and ':' in r['fichier']:
+                    p = chemin_fichier(r)
+                    if not os.path.exists(p):
+                        raise SystemExit(f"{r['id']} : fichier introuvable ({r['fichier']}) — archive incomplète")
+                    z.write(p, 'bibliotheque/' + r['fichier'].split(':', 1)[1])
         for arc, txt in (extra or {}).items():
             z.writestr(arc, txt)
     return out
@@ -440,7 +481,8 @@ def cmd_migrer(args):
             r['fichier'] = f"{nom}:{r['fichier']}"
     os.makedirs(dest, exist_ok=True)
     shutil.copytree(PREUVES, os.path.join(dest, 'preuves'), dirs_exist_ok=True)
-    json.dump({'courant': nom, nom: {'depot': depot, 'local': os.path.abspath(mag)}},
+    json.dump({'courant': nom, nom: {'depot': depot,
+                                     'local': os.path.relpath(os.path.abspath(mag), os.path.abspath(dest))}},
               open(os.path.join(dest, 'magasins.json'), 'w'), ensure_ascii=False, indent=1)
     with open(os.path.join(dest, 'registre.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=CHAMPS, extrasaction='ignore'); w.writeheader()
@@ -448,6 +490,14 @@ def cmd_migrer(args):
             w.writerow(r)
     print(f'registre et preuves → {dest} ; fichiers → {mag} (magasin {nom} = {depot}). '
           f'Ensuite : CW_BIBLIO={dest} python3 biblio.py verifier')
+
+
+def cmd_chemin(args):
+    r = trouver(charger(), args[0])
+    p = chemin_fichier(r)
+    if not p or not os.path.exists(p):
+        raise SystemExit(f"{r['id']} : fichier introuvable ({r['fichier'] or 'non stocké'})")
+    print(p)
 
 
 def cmd_sauvegarde(args):
@@ -477,7 +527,7 @@ Signaler toute ligne douteuse avec son identifiant. Ce dossier ne constitue pas 
 def cmd_audit(args):
     dossier = args[0] if args else '/tmp'
     extra = {'LISEZMOI_AUDIT.md': AUDIT_LISEZMOI}
-    rap = os.path.join(os.path.dirname(BIB), 'rapports')
+    rap = os.path.join(DEPOT, 'rapports')
     if os.path.isdir(rap):
         for f in os.listdir(rap):
             extra[f'rapports/{f}'] = open(os.path.join(rap, f), encoding='utf-8').read()
