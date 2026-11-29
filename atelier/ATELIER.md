@@ -177,6 +177,10 @@ En usage commercial, intégrer une vidéo mise en ligne sans autorisation expose
 publicité autour de pages dont le contenu YouTube est l'essentiel. Le déploiement de l'appli refuse toute vidéo
 absente du registre ou non VÉRIFIÉ (les vidéos présentes au 29/11/2026 sont tolérées jusqu'à leur vérification).
 
+**Décision de l'éditeur (29/11/2026) :** les 13 vidéos YouTube présentes dans l'appli sont **provisoires** et seront
+remplacées par des capsules Culture Workout. Leur audit juridique est **abandonné** : ne pas les vérifier, ne pas les
+enrichir. Elles restent tolérées en l'état jusqu'à leur remplacement ; toute **nouvelle** vidéo YouTube suit la règle ci-dessus.
+
 ## Trouver des images (contrainte réseau)
 
 - **GitHub** est toujours joignable. **GITenberg** (miroirs des livres Gutenberg, illustrations incluses) :
