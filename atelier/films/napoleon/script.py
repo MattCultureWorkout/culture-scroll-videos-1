@@ -81,3 +81,20 @@ SPOKEN = {
   "1769-1821": "1769, 1821",
   "51 ans": "cinquante et un ans",
 }
+
+# Sous-titres : groupes de mots insécables, mots en cyan / en rouge.
+PHRASES = ['napoleon bonaparte', 'revolution francaise', 'premier consul', "coup d'etat", 'napoleon ier', 'notre-dame de paris',
+           'code civil', 'banque de france', 'arc de triomphe', "l'ile d'elbe", 'cent-jours', 'sainte-helene', 'grande partie',
+           "l'ocean atlantique", 'deux siecles']
+CYAN_WORDS = ['napoleon bonaparte', 'ajaccio', 'corse', 'revolution francaise', 'republique', 'monarchie', 'premier consul', "coup d'etat",
+              'empereur', 'napoleon ier', 'notre-dame de paris', "l'empire", 'austerlitz', 'code civil', 'lycees', 'prefets', 'banque de france',
+              'arc de triomphe', 'russie', "l'ile d'elbe", 'cent-jours', 'waterloo', 'belgique', 'sainte-helene', 'invalides', 'general', 'roi',
+              "l'europe", 'stratege', 'genie']
+RED_WORDS = ['controverse', 'autoritaire', 'censuree', 'victimes', "l'esclavage", 'decimee', 'froid', 'defaite', 'abdique', 'maladies', 'nourriture']
+
+# Pauses après certaines scènes (secondes) ; défaut 0,45.
+SCENE_GAP = {'sombre': 0.6, 'heritage': 0.6}
+
+# Impacts sonores sur les dates (scène, mot).
+BOOMS = [('origines', '1769'), ('revolution', '1789'), ('revolution', '1792'), ('pouvoir', '1799'), ('empereur', '1804'), ('conquerant', '1805'),
+               ('sombre', '1802'), ('chute', '1812'), ('chute', '1814'), ('centjours', '1815'), ('exil', '1821')]

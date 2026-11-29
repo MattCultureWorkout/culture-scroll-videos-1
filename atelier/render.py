@@ -1,15 +1,17 @@
 import os, sys, subprocess, time
 import numpy as np
 from PIL import Image
-sys.path.insert(0, '/home/claude/work')
+WORK = os.environ.get('CW_FILM', '/home/claude/work')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, WORK)
 import film as F
 from lib import W, H, FPS
 
-OUT = '/home/claude/work/out2'
+OUT = os.environ.get('CW_OUT', f'{WORK}/out')
 os.makedirs(OUT, exist_ok=True)
 
 def prebuild():
-    for k in ['corse', 'europe', 'russie', 'elbe', 'waterloo', 'atlantique']:
+    for k in getattr(F, 'MAPS', []):
         F.getmap(k)
 
 def render_segment(args):

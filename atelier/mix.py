@@ -1,7 +1,11 @@
 import sys, wave, subprocess
 import numpy as np
-sys.path.insert(0, '/home/claude/work')
+import os
+WORK = os.environ.get('CW_FILM', '/home/claude/work')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, WORK)
 from engine import SCENE_START, ORDER, TOTAL, wt
+import script
 
 SR = 44100
 N = int((TOTAL + 0.5) * SR)
@@ -16,14 +20,14 @@ def readwav(p):
 
 vo = np.zeros(N, np.float32)
 for k in ORDER:
-    x = readwav(f'/home/claude/work/vo/{k}.wav')
+    x = readwav(f'{WORK}/vo/{k}.wav')
     s = int(SCENE_START[k] * SR)
     vo[s:s + len(x)] += x[:N - s]
 # light voice EQ: gentle presence via pre-emphasis blend
 vo = vo + 0.18 * np.concatenate([[0], np.diff(vo)])
 vo /= np.abs(vo).max() / 0.85
 
-w = wave.open('/home/claude/work/music_raw.wav')
+w = wave.open(f'{WORK}/music_raw.wav')
 m = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, 2) / 32768
 mus = np.zeros((N, 2), np.float32); mus[:min(N, len(m))] = m[:N]
 mus /= np.sqrt((mus ** 2).mean()) / 0.09
@@ -66,16 +70,15 @@ def boom(t, amp=0.5):
     sfx[s:s + n] += (y * amp)[:N - s]
 for k in ORDER[1:]:
     whoosh(SCENE_START[k])
-for sc, w_ in [('origines', '1769'), ('revolution', '1789'), ('revolution', '1792'), ('pouvoir', '1799'), ('empereur', '1804'), ('conquerant', '1805'),
-               ('sombre', '1802'), ('chute', '1812'), ('chute', '1814'), ('centjours', '1815'), ('exil', '1821')]:
-    boom(wt(sc, w_) - 0.05, 0.32)
+for b in getattr(script, 'BOOMS', []):
+    boom(wt(*b) - 0.05, 0.32)
 
 mix = np.stack([vo, vo], 1) * 1.0 + mus * 0.55 + np.stack([sfx, sfx], 1) * 0.6
 # end fade
 fo = int(0.9 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix /= max(1.0, np.abs(mix).max() / 0.95)
-with wave.open('/home/claude/work/mix_pre.wav', 'wb') as wf:
+with wave.open(f'{WORK}/mix_pre.wav', 'wb') as wf:
     wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
     wf.writeframes((mix * 32767).astype(np.int16).tobytes())
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', '/home/claude/work/mix_pre.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', '/home/claude/work/mix.wav'], check=True)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{WORK}/mix_pre.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', f'{WORK}/mix.wav'], check=True)
 print('mixed', N / SR)

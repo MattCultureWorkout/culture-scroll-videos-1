@@ -1,9 +1,14 @@
 #!/bin/bash
-# Installe l'atelier vidéo Culture Workout dans /home/claude/work (environ 3 à 5 minutes).
+# Installe l'atelier vidéo Culture Workout (environ 3 à 5 minutes).
+# Le code reste dans le dépôt (lien /home/claude/atelier) ; chaque film a son dossier /home/claude/films/<slug>.
 set -e
 ATELIER="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p /home/claude/work/vo /home/claude/work/src /home/claude/dl /home/claude/npmw
-cp "$ATELIER"/*.py "$ATELIER"/europe1812.geojson /home/claude/work/
+ln -sfn "$ATELIER" /home/claude/atelier
+mkdir -p /home/claude/films /home/claude/dl /home/claude/npmw
+for d in "$ATELIER"/films/*/; do
+  slug=$(basename "$d"); mkdir -p /home/claude/films/$slug/src /home/claude/films/$slug/vo
+  cp -n "$d"* /home/claude/films/$slug/ 2>/dev/null || true
+done
 
 # Paquets système : synthé orchestral (soundfont General MIDI)
 apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1)
@@ -23,4 +28,4 @@ cd /home/claude/npmw
 npm install --silent world-atlas@2 topojson-client @fontsource/cinzel @fontsource/playfair-display @fontsource/cormorant-garamond
 cp "$ATELIER/conv.js" . && node conv.js
 
-echo "Atelier prêt dans /home/claude/work"
+echo "Atelier prêt : code dans /home/claude/atelier, films dans /home/claude/films/<slug>"

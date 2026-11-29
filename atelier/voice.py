@@ -3,8 +3,12 @@ import json, sys, wave
 import numpy as np
 from piper import PiperVoice
 from piper.config import SynthesisConfig
-sys.path.insert(0, '/home/claude/work')
-from script import SCENES, SPOKEN
+import os
+WORK = os.environ.get('CW_FILM', '/home/claude/work')
+sys.path.insert(0, WORK)
+os.makedirs(f'{WORK}/vo', exist_ok=True)
+import script
+SCENES, SPOKEN = script.SCENES, script.SPOKEN
 
 MODEL = '/home/claude/dl/vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx'
 LS = float(sys.argv[1]) if len(sys.argv) > 1 else 0.95
@@ -13,6 +17,7 @@ SR = voice.config.sample_rate
 cfg = SynthesisConfig(length_scale=LS, noise_scale=0.6, noise_w_scale=0.75, normalize_audio=False)
 
 FIX = {'wˈɔːtəlˌuː': 'watɛʁlˈo'}
+FIX.update(getattr(script, 'FIX', {}))
 _orig = voice.phonemize
 def phonemize_fixed(text):
     out = []
@@ -94,10 +99,10 @@ for name, sents in SCENES:
             pieces.append(np.zeros(int(gap * SR), np.float32)); t += gap
     full = np.concatenate(pieces)
     full = full / max(1e-6, np.abs(full).max()) * 0.89
-    with wave.open(f'/home/claude/work/vo/{name}.wav', 'wb') as wf:
+    with wave.open(f'{WORK}/vo/{name}.wav', 'wb') as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
         wf.writeframes((full * 32767).astype(np.int16).tobytes())
     out[name] = {'dur': round(len(full) / SR, 3), 'words': words}
     print(f'{name:12s} {len(full)/SR:6.2f}s')
-json.dump(out, open('/home/claude/work/vo/timing.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(out, open(f'{WORK}/vo/timing.json', 'w'), ensure_ascii=False, indent=1)
 print('TOTAL', round(sum(v['dur'] for v in out.values()), 2))

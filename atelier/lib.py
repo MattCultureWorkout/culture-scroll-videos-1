@@ -4,7 +4,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops
 
 W, H, FPS = 1080, 1920, 30
-WORK = '/home/claude/work'
+WORK = os.environ.get('CW_FILM', '/home/claude/work')  # dossier du film en cours
+CODE = os.path.dirname(os.path.abspath(__file__))
 SRC = f'{WORK}/src'
 PROC = f'{WORK}/proc2'
 os.makedirs(PROC, exist_ok=True)

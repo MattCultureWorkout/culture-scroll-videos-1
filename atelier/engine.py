@@ -3,6 +3,7 @@ import json, math, re, unicodedata
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from lib import *
+import script as _CFG
 
 XF = 0.32  # default crossfade
 
@@ -12,8 +13,7 @@ ORDER = list(TIM.keys())
 START = 0.7
 SCENE_GAP = {k: 0.45 for k in ORDER}
 SCENE_GAP['intro'] = 0.75      # let the title breathe
-SCENE_GAP['sombre'] = 0.6
-SCENE_GAP['heritage'] = 0.6
+SCENE_GAP.update(getattr(_CFG, 'SCENE_GAP', {}))
 SCENE_START = {}
 _t = START
 for k in ORDER:
@@ -215,14 +215,9 @@ def credit_fn(text):
 
 # ------------------------------------------------------------------ subtitles
 KEY_GOLD = re.compile(r'^\d{2,4}')
-PHRASES = ['napoleon bonaparte', 'revolution francaise', 'premier consul', "coup d'etat", 'napoleon ier', 'notre-dame de paris',
-           'code civil', 'banque de france', 'arc de triomphe', "l'ile d'elbe", 'cent-jours', 'sainte-helene', 'grande partie',
-           "l'ocean atlantique", 'deux siecles']
-CYAN_WORDS = ['napoleon bonaparte', 'ajaccio', 'corse', 'revolution francaise', 'republique', 'monarchie', 'premier consul', "coup d'etat",
-              'empereur', 'napoleon ier', 'notre-dame de paris', "l'empire", 'austerlitz', 'code civil', 'lycees', 'prefets', 'banque de france',
-              'arc de triomphe', 'russie', "l'ile d'elbe", 'cent-jours', 'waterloo', 'belgique', 'sainte-helene', 'invalides', 'general', 'roi',
-              "l'europe", 'stratege', 'genie']
-RED_WORDS = ['controverse', 'autoritaire', 'censuree', 'victimes', "l'esclavage", 'decimee', 'froid', 'defaite', 'abdique', 'maladies', 'nourriture']
+PHRASES = getattr(_CFG, 'PHRASES', [])
+CYAN_WORDS = getattr(_CFG, 'CYAN_WORDS', [])
+RED_WORDS = getattr(_CFG, 'RED_WORDS', [])
 SUB_Y = 1340
 SUB_MAXW = 860
 
