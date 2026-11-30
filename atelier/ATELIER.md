@@ -91,6 +91,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `films/<slug>/film.py` | **Le découpage** : plans, cartes, graphiques et surimpressions calés sur les mots. Seul gros fichier à écrire pour un nouveau sujet. |
 | `films/<slug>/score.py` | La partition : liste des sections musicales (accords, couches, impacts). |
 | `voice_azure.py` | **Voix de la collection** : Microsoft Azure **fr-FR-VivienneMultilingualNeural** (choix de l'éditeur, débit, ton et volume par défaut ; offre payante S0, ressource culture-scroll-speech, francecentral), synthèse par lots (API REST) avec minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Script vocal dérivé du texte affiché, nombres en toutes lettres (`--texte` pour le relire). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
+| `garde_budget.py` | **Garde-budget Azure** : estimation prudente, plafonds (période, cumul, capsule, requêtes, caractères), réservation avant appel sur la branche `compteur-azure` du dépôt privé, blocage au moindre doute ; `bilan <capsule>` après chaque vidéo. |
 | `voice.py` | Ancienne voix Piper « tom » (**EXCLUE** au registre : toute vidéo qui l'utilise est bloquée au contrôle). Conservée pour les essais de minutage. |
 | `biblio.py` | **Bibliothèque centrale des ressources** (dépôt privé `culture-scroll-bibliotheque`, `registre.csv`) : chercher, ajouter, changer un statut, extraire vers `src/`, vérifier, sauvegarder, préparer un audit. |
 | `controle.py` | **Contrôle bloquant des droits** : `avant-rendu` (relevé rapide), `final` (avant export), `appli` (avant publication de l'appli). Produit `controle/rapport.md`, `rapport.json`, `credits.json`. |
@@ -104,13 +105,15 @@ export CW_FILM=/home/claude/films/<slug>
 | `mix.py` | Voix + musique (baisse automatique sous la voix) + souffles aux transitions et impacts sur les dates, normalisation −14 LUFS. |
 | `europe1812.geojson` | Frontières de 1812 (film Napoléon). Les autres films ont leurs propres fichiers de frontières. |
 | `caps.py` | Liste les illustrations d'un livre Gutenberg avec leur légende : `python3 caps.py livre/xxx-h/xxx-h.htm`. |
-| `outils/` | `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
+| `outils/` | `test_budget.py` (24 tests du garde-budget Azure, réseau simulé, aucune requête payante), `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
 
 ## Chaîne de production d'une capsule
 
-0. **Plafond budgétaire Azure (30/11/2026)** : **aucun appel à Azure, y compris le test ci-dessous, tant que la protection
-   budgétaire n'est pas validée et en place** (`SUIVI.md`, dépôt privé) ; jamais d'appel direct à Azure hors `voice_azure.py`.
-   Ensuite, **avant chaque production** : `python3 voice_azure.py --test` (≈ 8 s, n'écrit aucun fichier, compté au budget) doit répondre
+0. **Budget Azure (30/11/2026)** : toute requête facturable passe par le **garde-budget** (`garde_budget.py`, intégré à
+   `voice_azure.py`), qui réserve le coût sur la branche `compteur-azure` du dépôt privé avant l'appel et refuse au moindre
+   doute ; **jamais d'appel direct à Azure** hors de `voice_azure.py`. Tant que la branche `compteur-azure` n'existe pas,
+   toute synthèse est refusée. Plafonds et procédure : `SUIVI.md` § 8 (dépôt privé).
+   Puis, **avant chaque production** : `python3 voice_azure.py --test` (≈ 8 s, n'écrit aucun fichier, compté au budget) doit répondre
    `OK : fr-FR-VivienneMultilingualNeural, offre S0, … mots minutés`. Sinon, ne pas commencer : voir « Configuration Azure ».
    La voix est **VÉRIFIÉ au registre** (VOX-0003, depuis le 30/11/2026) ; crédit obligatoire dans les sources et crédits :
    « Voix de synthèse : Microsoft Azure AI Speech — Vivienne ».
@@ -136,10 +139,13 @@ export CW_FILM=/home/claude/films/<slug>
    ffmpeg -i <Titre>.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -preset slow -crf 25 -maxrate 1800k -bufsize 3600k \
      -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart <slug>.mp4
    ```
-9. **Contrôle final + dépôt** : `python3 publier.py $CW_FILM --video <slug>.mp4 --affiche-t <t> --out $CW_FILM/out_v1`.
+9. **Bilan budgétaire (obligatoire après chaque vidéo)** : `python3 garde_budget.py bilan <slug>` ; le transmettre à
+   l'éditeur avec le rappel de vérifier la facturation réelle (https://portal.azure.com/ → Gestion des coûts + facturation
+   → AzureSignup → Analyse des coûts → filtrer sur la ressource culture-scroll-speech ; décalage de remontée possible).
+10. **Contrôle final + dépôt** : `python3 publier.py $CW_FILM --video <slug>.mp4 --affiche-t <t> --out $CW_FILM/out_v1`.
    Refus automatique si une ressource n'est pas VÉRIFIÉ, si une attribution obligatoire manque à l'écran, si la voix
    n'est pas Azure S0, ou si la vidéo est antérieure au dernier rendu ou mixage. Ne jamais copier une vidéo à la main dans `videos/`.
-10. **Appli** : ajouter l'entrée dans la liste `B` de `index.html` (dépôt `MattCultureWorkout/culture-scroll`) avec
+11. **Appli** : ajouter l'entrée dans la liste `B` de `index.html` (dépôt `MattCultureWorkout/culture-scroll`) avec
    `mp4:`, `poster:` et `cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/<slug>.json'` (bouton « Sources et crédits »),
    plus `r` (à retenir), `key` (date clé) et `q` (question de quiz). Avant tout envoi de l'appli : `python3 controle.py appli <chemin>/index.html`.
    Envoyer sur GitHub seulement après validation de l'utilisateur.

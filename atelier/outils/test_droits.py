@@ -124,7 +124,9 @@ def controle(mode, extra=(), env=None):
 def main():
     preparer()
     rapport = f'{FILM}/controle/rapport.json'
-    # 1. rendu complet avec la voix Azure encore « À VÉRIFIER » → bloqué
+    # 1. rendu complet avec la voix Azure « À VÉRIFIER » → bloqué (statut forcé dans la COPIE de la bibliothèque :
+    #    la vraie fiche VOX-0003 est VÉRIFIÉ depuis le 30/11/2026)
+    sh([PY, f'{ATELIER}/biblio.py', 'statut', 'VOX-0003', 'À VÉRIFIER', 'test'])
     mp4 = rendre(f'{FILM}/out')
     rep, _ = controle('final', ['--video', mp4])
     check('voix non validée (Azure À VÉRIFIER) → BLOQUÉ', rep['statut'] == 'BLOQUÉ' and any('VOX-0003' in b for b in rep['incertitudes']), rep['incertitudes'])

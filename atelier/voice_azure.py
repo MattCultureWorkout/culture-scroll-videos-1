@@ -115,7 +115,14 @@ def config():
     return ep
 
 
+_JETON = None   # réservation du garde-budget en cours : seule une requête PUT réservée peut partir
+
+
 def appel(method, url, body=None, with_key=True):
+    if method == 'PUT':                      # seule requête facturable : réservée, jamais répétée
+        if _JETON is None:
+            raise SystemExit('Requête facturable refusée : aucune réservation du garde-budget')
+        return _appel_unique(method, url, body, with_key)
     h = {'Content-Type': 'application/json'}
     k = os.environ.get('AZURE_SPEECH_KEY')
     if with_key and k:                       # repli local ; normalement la clé est ajoutée par le proxy (secret réseau)
@@ -136,6 +143,17 @@ def appel(method, url, body=None, with_key=True):
             raise SystemExit(f'Azure : erreur {e.code} — {msg}')
 
 
+def _appel_unique(method, url, body, with_key):
+    """Requête facturable : un seul essai ; toute erreur est une réponse incertaine (aucune nouvelle tentative)."""
+    h = {'Content-Type': 'application/json'}
+    k = os.environ.get('AZURE_SPEECH_KEY')
+    if with_key and k:
+        h['Ocp-Apim-Subscription-Key'] = k
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=h, method=method)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
 def ssml(text, lexique):
     t = html.escape(text, quote=False)
     for w, ipa in lexique.items():
@@ -146,21 +164,37 @@ def ssml(text, lexique):
 
 def synthese_lot(ep, phrases, lexique):
     """Une requête pour toutes les phrases ; renvoie [(audio float32, [(texte, début_s, fin_s)])]."""
+    global _JETON
+    import garde_budget as GB
+    capsule = os.path.basename(os.environ['CW_FILM'].rstrip('/')) if os.environ.get('CW_FILM') else 'essais-hors-capsule'
     sid = f'cw-{os.path.basename(WORK)}-{uuid.uuid4().hex[:10]}'
     url = f'{ep}/texttospeech/batchsyntheses/{sid}?api-version={API}'
-    appel('PUT', url, {'description': f'Culture Scroll — {os.path.basename(WORK)}', 'inputKind': 'SSML',
-                       'inputs': [{'content': ssml(p, lexique)} for p in phrases],
-                       'properties': {'outputFormat': 'riff-24khz-16bit-mono-pcm', 'wordBoundaryEnabled': True,
-                                      'sentenceBoundaryEnabled': False, 'concatenateResult': False,
-                                      'decompressOutputFiles': False, 'timeToLiveInHours': 24}})
-    st = {}
-    for _ in range(240):
-        st = json.loads(appel('GET', url))
-        if st['status'] in ('Succeeded', 'Failed'):
-            break
-        time.sleep(5)
+    textes = [ssml(p, lexique) for p in phrases]
+    _JETON = GB.reserver(capsule, textes, sid)          # refus = aucun appel ; sinon coût réservé et poussé sur GitHub
+    try:
+        appel('PUT', url, {'description': f'Culture Scroll — {os.path.basename(WORK)}', 'inputKind': 'SSML',
+                           'inputs': [{'content': t} for t in textes],
+                           'properties': {'outputFormat': 'riff-24khz-16bit-mono-pcm', 'wordBoundaryEnabled': True,
+                                          'sentenceBoundaryEnabled': False, 'concatenateResult': False,
+                                          'decompressOutputFiles': False, 'timeToLiveInHours': 24}})
+        st = {}
+        for _ in range(240):
+            st = json.loads(appel('GET', url))
+            if st['status'] in ('Succeeded', 'Failed'):
+                break
+            time.sleep(5)
+    except BaseException as e:                          # erreur, délai, coupure : réponse incertaine → arrêt
+        GB.incertain(_JETON, f'{type(e).__name__} : {e}')
+        _JETON = None
+        raise SystemExit(f'Azure : réponse incertaine ({type(e).__name__}) — arrêt ; la réservation reste comptée')
     if st.get('status') != 'Succeeded':
-        raise SystemExit(f'Azure : synthèse {st.get("status")} — {json.dumps(st)[:500]}')
+        GB.incertain(_JETON, f'statut {st.get("status")}')
+        _JETON = None
+        raise SystemExit(f'Azure : synthèse {st.get("status")} — arrêt ; la réservation reste comptée — {json.dumps(st)[:300]}')
+    fact = (st.get('properties') or {}).get('billingDetails') or {}
+    GB.confirmer(_JETON, int(fact.get('neuralCharacters', _JETON['car'])) if fact else _JETON['car'])
+    _JETON = None
+    print(GB.bilan(capsule))
     z = zipfile.ZipFile(io.BytesIO(appel('GET', st['outputs']['result'], with_key=False)))
     out = []
     for i in range(1, len(phrases) + 1):
