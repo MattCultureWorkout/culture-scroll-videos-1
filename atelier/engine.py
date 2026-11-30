@@ -10,7 +10,7 @@ XF = 0.32  # default crossfade
 # ------------------------------------------------------------------ timeline
 TIM = json.load(open(f'{WORK}/vo/timing.json'))
 ORDER = list(TIM.keys())
-START = getattr(_CFG, 'START', 0.7)   # départ de la voix (V1.3 : laisser vivre le mini-générique)
+START = getattr(_CFG, 'START', 0.7)   # départ de la voix (Guidelines § 5 : laisser vivre le mini-générique)
 SCENE_GAP = {k: 0.45 for k in ORDER}
 SCENE_GAP['intro'] = 0.75      # let the title breathe
 SCENE_GAP.update(getattr(_CFG, 'SCENE_GAP', {}))
@@ -324,7 +324,7 @@ class Film:
         self.shots = sorted(shots, key=lambda s: s.t0)
         self.overlays = overlays
         self.chunks = chunks
-        self.vig = make_vignette(**(vignette or {}))   # V1.3 § 9 : vignette={'bottom': 0.08, 'top': 0.06} par exemple
+        self.vig = make_vignette(**(vignette or {}))   # Guidelines § 9 : vignette={'bottom': 0.08, 'top': 0.06} par exemple
         self.grain = make_grain()
         self.post = post or []
         # auto credits

@@ -73,7 +73,7 @@ SCENES = [
  ]),
 ]
 
-START = 2.4   # mini-générique d’ouverture avant la voix (Guidelines V1.3 § 5)
+START = 2.4   # mini-générique d’ouverture avant la voix (Guidelines § 5)
 SPOKEN_AZURE = {}
 LEXIQUE_AZURE = {}
 

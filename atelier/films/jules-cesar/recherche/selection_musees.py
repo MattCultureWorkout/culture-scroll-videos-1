@@ -65,3 +65,8 @@ SEL2 = {
  'aic_4302': ('oeuvre', 'Les sénateurs, du Triomphe de César', 'atelier d’Andrea Mantegna', '1506', 'vers 1495', 'Atelier de Mantegna · Le Triomphe de César : les sénateurs · vers 1495', 'senat senateurs triomphe mantegna'),
  'cleveland_1943-270': ('oeuvre', 'Dix-huit vues de Rome : le Campo Vaccino (le Forum romain)', 'Lievin Cruyl', '1720', '1665', 'Lievin Cruyl · Le Campo Vaccino (Forum romain) · 1665', 'forum rome cruyl dessin'),
 }
+SEL3 = {
+ 'met_470298': ('oeuvre', 'Épée et fourreau celtes', 'art celte', '', 'vers 60 av. J.-C.', 'Épée celte et son fourreau · vers 60 av. J.-C.', 'gaulois celte epee guerre des gaules armement'),
+ 'met_684492': ('oeuvre', 'Casque de type Montefortino', 'art étrusque', '', 'fin IVe – début IIIe s. av. J.-C. (couvre-joues modernes)', 'Casque de type Montefortino · IVe-IIIe s. av. J.-C.', 'casque montefortino legion armee romaine republique'),
+ 'met_249595': ('oeuvre', 'Fragment de plaque en verre : trophée et captifs', 'romain', '', 'Ier siècle apr. J.-C.', 'Plaque de verre romaine : trophée et captifs · Ier s.', 'captifs esclavage trophee romain verre'),
+}

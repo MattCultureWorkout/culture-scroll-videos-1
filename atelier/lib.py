@@ -161,7 +161,7 @@ def render_cam(img, rect, zoom, cx, cy, out_size=(W, H)):
 
 # ---------------------------------------------------------------- static layers
 def make_vignette(strength=0.55, bottom=0.28, top=0.22):
-    """Vignettage. Guidelines V1.3 § 9 : réduire les zones assombries en haut et en bas (bottom/top réglables ;
+    """Vignettage. Guidelines V1.3-V1.4 § 9 : réduire les zones assombries en haut et en bas (bottom/top réglables ;
     valeurs par défaut = films antérieurs)."""
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     nx, ny = (x - W / 2) / (W / 2), (y - H / 2) / (H / 2)

@@ -9,9 +9,12 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
-- **jules-cesar** : pilote Guidelines V1.3 (30/11/2026), **modèle de référence** : mini-générique « affiche », couleurs
-  fidèles, objets de musée entiers sur leur fond (`obj_shot`), triptyque de portraits, plan gravé animé (siège d'Alésia),
-  cartes antiques (`build_rome.py` : Cliopatria + limites classiques redessinées), vignette indépendante (`VIGNETTE`).
+- **jules-cesar** : pilote (30/11/2026), V2 conforme aux Guidelines V1.4 : **modèle de production de référence** (voir
+  « Modèle de production » ci-dessous) : mini-générique « affiche », couleurs fidèles, plans `K` (zoom avant, panoramique
+  latéral ou plan fixe, sans dérive verticale, vérifiés par `verifier_camera()`), portraits cadrés au-dessus des
+  sous-titres (`bust`), objets de musée entiers sur leur fond (`coin`/`obj_shot`), triptyque de portraits, précisions
+  courtes et lisibles (`CAP`, `caption`), cartes antiques (`build_rome.py`), fiche finale « Ce qu’il faut retenir. »
+  (`m_fiche`), vignette indépendante (`VIGNETTE`). La V1 est conservée dans `film_v1.py` (historique).
 
 ## Documents de référence (mémoire du projet)
 
@@ -20,21 +23,43 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.3 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.3.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.4 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.4.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
 Principes de fonctionnement : production **intégralement dans le cloud** (sessions Claude Code, environnement
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.3
+## Référence : Guidelines V1.4
 
-Les **Guidelines V1.3** (30/11/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.3.docx` qui
-fait foi, et `Guidelines_V1.3.md`, même contenu) sont la bible commune à ChatGPT et Claude : ambition (199 capsules),
-écriture, mini-générique d'ouverture, voix officielle Vivienne, vignette, direction artistique, richesse
-iconographique, cadrage et flous, droits, production cloud, contrôle qualité (§ 14). Les lire avant toute production.
+Les **Guidelines V1.4** (30/11/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.4.md`, export
+`.docx` ; V1.3 archivée) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
+(§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
+caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), production cloud, contrôle
+qualité (§ 14). Les lire avant toute production.
 
-Règles vérifiées automatiquement par `controle.py` (son code cite encore « V1.2 » : ces règles n'ont pas changé en V1.3) :
+**Nouveautés V1.4 appliquées par l'atelier** (retours de l'éditeur sur le pilote Jules César) :
+- Prononciation : `voice_azure.PRONONCIATION_COMMUNE` (« Jésus-Christ » → « Jésus-Cri » dans le seul texte vocal ; même
+  nombre de mots, donc minutage des sous-titres conservé ; aucun caractère facturé en plus). Toute nouvelle règle de
+  prononciation adoptée par l'éditeur s'y ajoute.
+- Caméra : seulement zoom avant, panoramique latéral, plan fixe ; jamais de mouvement vertical ni d'inversion. Écrire les
+  plans avec `K(t0, t1, image, a=(fx, fy), at=(sx, sy), z=(z0, z1), dx=…)` (point visé a placé en at ; la position
+  réellement atteignable au début est conservée, d'où aucune dérive) et lancer `python3 film.py`, qui signale toute
+  dérive (`verifier_camera`). Les cartes : cadre fixe et léger zoom avant.
+- Composition : visages au-dessus des sous-titres (y ≈ 1340) ; pour un buste photographié sur fond uni, `bust()` place le
+  regard et le menton aux hauteurs voulues ; contrôler le début, le milieu et la fin de chaque plan (`render.py frames`).
+- Surimpressions : nom + précision utile, homogènes, sans redite de la voix.
+- Crédits : plus de ligne de crédit systématique en haut de l'écran ; seulement de courtes précisions lisibles (`CAP` :
+  date d'une œuvre postérieure, « scène imaginée », identification incertaine) et les attributions obligatoires (ex.
+  « Cliopatria » sur les cartes) ; le reste dans « Sources et crédits » (`credits/<slug>.json`, généré par `controle.py`).
+- Rigueur historique : pas d'œuvre postérieure trompeuse (armures médiévales, costumes Renaissance pour une réalité
+  romaine) ; préférer objets et vestiges d'époque (monnaies, armes, casques) ; un schéma programmé n'est gardé que s'il
+  explique vraiment (le plan animé d'Alésia de la V1 a été retiré).
+- Fiche finale : `m_fiche` (Jules César) : annonce, identité, frise qui se construit avec la voix, message clé, maintenue
+  jusqu'à la fin, sans sous-titres (`NOSUB`). À adapter à chaque sujet (fond, couleurs, étapes).
+
+Règles vérifiées automatiquement par `controle.py` (son code cite encore « V1.2 » : ces règles n'ont pas changé depuis) :
 « Ce qu’il faut retenir. » affiché et prononcé (§ 5) ; ni nom de collection, ni signature, ni appel à s’abonner à
 l’écran (§ 5) ; aucun chiffre arabe ou romain dans le script vocal (§ 6) ; voix VÉRIFIÉ au registre avec droit
 d'exploitation commerciale (§ 11.2 ; l'offre S0 est imposée par `voice_azure.py` sur la foi de la variable
@@ -42,13 +67,13 @@ d'exploitation commerciale (§ 11.2 ; l'offre S0 est imposée par `voice_azure.p
 naturel (§ 4) ; vignette indépendante (§ 7, avertissement tant que le format n’est pas validé) ; droits de chaque
 ressource, y compris cartes, musique, voix et vignette (§ 11.2). Aucune dépense nouvelle sans validation (§ 13).
 
-**Non vérifié automatiquement, à contrôler à l'œil avant export** (nouveautés V1.3 en gras) : **mini-générique
+**Non vérifié automatiquement, à contrôler à l'œil avant export** (points introduits en V1.3 en gras ; voir aussi les nouveautés V1.4 ci-dessus) : **mini-générique
 d'ouverture dès la première image, conçu comme une affiche de documentaire** (§ 5) ; **montrer ce dont on parle au
 moment où le récit l'évoque et diversifier l'iconographie** (§ 8.1) ; **fonds neutres réservés aux exceptions** (§ 8.1) ;
 **zones de flou et d'assombrissement réduites en haut et en bas, texte adapté à l'image** (§ 9) ; **couverture
 iconographique vérifiée avant fabrication** (§ 11.1) ; et tous les autres points du § 14.
 
-**Écarts entre l'atelier et la V1.3 : adaptations ponctuelles faites pendant le pilote Jules César (30/11/2026)**,
+**Adaptations ponctuelles de l'atelier faites pendant le pilote Jules César (30/11/2026, V1.3 puis V1.4)**,
 toutes optionnelles (valeurs par défaut inchangées : les films antérieurs se rendent à l'identique) :
 - `lib.make_vignette(strength, bottom, top)` et `Film(..., vignette={...})` : assombrissement haut/bas réglable
   (Jules César : `{'strength': 0.4, 'bottom': 0.07, 'top': 0.05}` au lieu de 0,28 / 0,22).
@@ -58,7 +83,7 @@ toutes optionnelles (valeurs par défaut inchangées : les films antérieurs se 
 - Ne plus utiliser `kit.flag_shot` ni `kit.blur_bg` dans les nouvelles capsules (§ 8.1) ; mode `color` par défaut pour
   les œuvres (le sépia autocontrasté assombrit les gravures).
 - Textes sur image : halo localisé + contour sombre (`label` dans `films/jules-cesar/film.py`), jamais de bandeau ;
-  aucun texte au-dessus de y ≈ 300 (ligne des crédits à y ≈ 236).
+  précisions courtes à y ≈ 205 (`caption`) : ne pas y placer d'autre texte.
 
 ## Installation (nouvelle session)
 
@@ -331,7 +356,7 @@ Règles éditoriales :
 - Cartes et graphiques sont marqués « Carte animée » / « Animation ».
 - Recadrer les planches qui portent une légende imprimée (paramètre `crop`).
 - Toute ressource (y compris une photo de personne réelle) doit être conforme à `DROITS.md` et VÉRIFIÉ au registre :
-  domaine public, CC0 ou CC BY ; CC BY-SA et NASA seulement après validation spécifique (Guidelines V1.3 § 11.2).
+  domaine public, CC0 ou CC BY ; CC BY-SA et NASA seulement après validation spécifique (Guidelines V1.4 § 11.2).
   Respecter le droit à l'image des personnes photographiées récemment.
 - Vérifier tout chiffre ajouté à l'écran (recherche web) avant de l'afficher.
 

@@ -78,10 +78,17 @@ def mot_vocal(w, prev=''):
     return pre + core + post
 
 
+# Prononciations permanentes de la collection (Guidelines V1.4 § 6), appliquées au seul texte vocal, jamais à l'affichage.
+# Le nombre de mots doit rester identique pour conserver le minutage mot à mot des sous-titres.
+PRONONCIATION_COMMUNE = {
+    'Jésus-Christ': 'Jésus-Cri',      # « st » muet (décision de l'éditeur, 30/11/2026)
+}
+
+
 def texte_vocal(disp, spoken_map):
     """Renvoie (texte vocal, [(début, fin) de chaque mot affiché dans le texte vocal] ou None)."""
     s = disp
-    for a, b in spoken_map.items():
+    for a, b in {**PRONONCIATION_COMMUNE, **spoken_map}.items():
         s = s.replace(a, b)
     words = s.split()
     parts, spans, pos, prev = [], [], 0, ''
