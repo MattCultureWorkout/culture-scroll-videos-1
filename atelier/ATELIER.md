@@ -10,6 +10,20 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
 
+## Documents de référence (mémoire du projet)
+
+| Document | Dépôt (visibilité) | Contenu |
+|---|---|---|
+| `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
+| `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
+| `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
+| Guidelines créatives | ce dépôt (public), `atelier/guidelines/` | référence créative et éditoriale |
+| `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
+
+Principes de fonctionnement : production **intégralement dans le cloud** (sessions Claude Code, environnement
+« Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
+l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
+
 ## Référence : Guidelines V1.2
 
 Les **Guidelines V1.2** (`guidelines/Guidelines_V1.2.docx`, transcription `guidelines/Guidelines_V1.2.md`) sont la
@@ -80,6 +94,8 @@ export CW_FILM=/home/claude/films/<slug>
 
 0. **Avant chaque production** : `python3 voice_azure.py --test` (≈ 8 s, n'écrit aucun fichier) doit répondre
    `OK : fr-FR-VivienneMultilingualNeural, offre S0, … mots minutés`. Sinon, ne pas commencer : voir « Configuration Azure ».
+   La voix doit aussi être **VÉRIFIÉ au registre** (VOX-0003, encore À VÉRIFIER au 30/11/2026) : sinon le contrôle
+   final bloque la capsule.
 1. **Texte** dans `script.py`. Prononciation Azure : `SPOKEN_AZURE` (remplacements) et `LEXIQUE_AZURE` (API IPA) ;
    les anciens `SPOKEN` / `FIX` (graphies pour Piper, ex. « Djouzèppé ») ne servent plus.
 2. `python3 voice_azure.py 1.0` → durée affichée. Faire écouter la voix à l'utilisateur (on ne peut pas l'écouter soi-même).
@@ -213,18 +229,49 @@ enrichir. Elles restent tolérées en l'état jusqu'à leur remplacement ; toute
   `The-French-Revolution-of-1789-As-Viewed-in-the-Light-of-Republican-Institutions_59162` (Abbott : ~90 gravures),
   `Jacques-Louis-David-and-the-French-Revolution_75887` (œuvres de David en HD), `The-French-Revolution-1789-1795_71688` (cartes),
   `The-life-of-Voltaire_56476`, `The-Makers-of-Modern-RomeIn-Four-Books_40135`.
-- **Hôtes autorisés dans l'environnement « Culture Scroll »** (état au 30/11/2026) : `commons.wikimedia.org`,
-  `upload.wikimedia.org`, `thumb.wikimedia.org` (Wikimedia y sert désormais les vignettes), `www.wikidata.org`,
-  `gallica.bnf.fr`, `apicollections.parismusees.paris.fr`, `www.parismuseescollections.paris.fr`, `api.europeana.eu`,
-  `www.europeana.eu`, `api.openverse.org`, `www.gutenberg.org`, `archive.org`, `www.loc.gov`, `tile.loc.gov`.
+- **Ordre de recherche** : bibliothèque d'abord (`biblio.py chercher`, puis les essais conservés dans
+  `essais/2026-11-30_approvisionnement/` des dépôts privés : manifeste, images, justificatifs) ; puis les musées en
+  accès ouvert (Met, Cleveland, Art Institute of Chicago), Paris Musées, la NASA pour l'espace ; Commons pour les grandes
+  œuvres absentes des musées ; enfin les fonds de repli (Library of Congress, Internet Archive, GITenberg).
+  Stocker les images en **3000 px sur le côté le plus long** (sauf recadrage exigeant), garder la notice de la source
+  comme justificatif. Résultats des essais du 30/11/2026 par sujet : `SUIVI.md` (dépôt privé).
+- **Hôtes autorisés dans l'environnement « Culture Scroll »** (32, état au 30/11/2026) — Azure :
+  `francecentral.api.cognitive.microsoft.com`, `*.blob.core.windows.net` ; Wikimedia : `commons.wikimedia.org`,
+  `upload.wikimedia.org`, `thumb.wikimedia.org` (vignettes), `www.wikidata.org` ; musées : `collectionapi.metmuseum.org`,
+  `images.metmuseum.org`, `openaccess-api.clevelandart.org`, `openaccess-cdn.clevelandart.org`, `api.artic.edu`,
+  `www.artic.edu`, `apicollections.parismusees.paris.fr`, `www.parismuseescollections.paris.fr` ; NASA :
+  `images-api.nasa.gov`, `images-assets.nasa.gov` ; bibliothèques et archives : `www.loc.gov`, `tile.loc.gov`,
+  `archive.org`, `www.siv.archives-nationales.culture.gouv.fr`, `www.archives-nationales.culture.gouv.fr`,
+  `francearchives.gouv.fr`, `archives.paris.fr`, `www.archives-lyon.fr`, `recherches.archives-lyon.fr`,
+  `catalog.archives.gov`, `www.dvidshub.net`, `gallica.bnf.fr` ; agrégateurs : `api.europeana.eu`, `www.europeana.eu`,
+  `api.openverse.org`, `www.gutenberg.org`.
   Un refus « 403 … agent proxy: no rule or network setting allows this host » vient de l'environnement (hôte à
   autoriser dans ses réglages) ; tout autre 403/429/503 vient du fournisseur : le respecter, ne jamais le contourner.
+- **Metropolitan Museum** : recherche `collectionapi.metmuseum.org/public/collection/v1.1/search?q=…&hasImages=true&limit=…`
+  (l'ancienne `v1/search` est retirée depuis le 01/10/2026), notice `…/v1/objects/<id>` (`isPublicDomain`,
+  `primaryImage`). CC0 pour les objets du domaine public ; beaucoup de Monet du Met ne sont pas libres.
+- **Cleveland Museum of Art** : `openaccess-api.clevelandart.org/api/artworks/?q=…&has_image=1` ; champ
+  `share_license_status` (CC0) ; image `images.print` (≈ 3400 px), TIFF `images.full` très lourd.
+- **Art Institute of Chicago** : `api.artic.edu/api/v1/artworks/search?q=…&fields=…` (`is_public_domain`, `image_id`) ;
+  image IIIF `www.artic.edu/iiif/2/<image_id>/full/3000,/0/default.jpg` (certaines plafonnées à 843 ou 2250 px).
+  Le site web impose une vérification aux navigateurs ; l'API non.
+- **NASA** : `images-api.nasa.gov/search?nasa_id=…` ou `?q=…&media_type=image`, puis la liste des fichiers (`href`) et
+  le fichier `~orig`. Droits : voir `DROITS.md` (vérification individuelle, inscription au registre à décider).
+- **Paris Musées** : sans jeton, rechercher par le navigateur intégré (Playwright) sur
+  `www.parismuseescollections.paris.fr/fr/recherche?keywords=…` (page en JavaScript), puis télécharger
+  `…/fr/zip/oeuvre/<id>` : ZIP contenant l'image HD, le cartel (mention « CC0 Paris Musées ») et le guide des bons
+  usages, à garder comme justificatifs. Respecter 10 s entre deux requêtes (`Crawl-delay`).
+- **Archives** : Archives nationales (réutilisation libre avec crédit, salle de lecture virtuelle sans API, iconographie
+  en ligne limitée aux cartes et plans) ; Archives municipales de Lyon (Licence ouverte, recherche
+  `recherches.archives-lyon.fr/search/results?q=…&facet_media=image` ; conditions au-delà de 100 fichiers : voir
+  `DROITS.md`) ; FranceArchives et DVIDS : mur anti-robot ; NARA : clé d'API requise.
 - **Wikimedia Commons** : joignable, mais l'adresse de sortie partagée reçoit des **HTTP 429** fréquents
   (`retry-after` de 20 s à 600 s ; Wikidata est sur la même infrastructure). Respecter intégralement `retry-after`,
   une requête à la fois : compter ≈ 1 à 2 min par fichier. `outils/cq.py search "requête"` pour les noms exacts.
 - **Gallica** (SRU, IIIF, site) : bloqué par Cloudflare (403 « Attention Required ») depuis l'espace de travail.
   Nombre de fichiers Gallica sont copiés sur Commons, mais leur notice BnF porte la mention
-  `NoC-OKLR` (réutilisation commerciale soumise aux conditions de la BnF) : à faire trancher par l'éditeur avant tout usage.
+  `NoC-OKLR` (réutilisation commerciale payante) : **exclus** par décision de l'éditeur (30/11/2026), y compris leurs
+  copies sur Commons (vérifier la source réelle de chaque photo des années 1900–1940).
 - **Europeana** : l'API exige une clé gratuite (`wskey`, inscription sur europeana.eu ; la clé de démonstration publique
   `api2demo` ne sert qu'aux essais). Recherche et métadonnées complètes (droits normalisés) ; seules des vignettes de
   400 px sont servies par Europeana, l'original reste chez le fournisseur (souvent Gallica). Le site europeana.eu

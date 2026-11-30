@@ -1,5 +1,12 @@
 # culture-scroll-videos-1
 
+## Reprise de session (mémoire du projet)
+
+Avant toute action, lire `SUIVI.md`, `PROJET.md` et `DROITS.md` (dépôt privé `culture-scroll-bibliotheque`, cloné à
+côté de ce dépôt), puis les Guidelines créatives et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
+Mettre à jour `SUIVI.md` à l’issue de chaque étape importante. Ce dépôt est **public** : n’y écrire aucune information
+confidentielle ni aucun secret.
+
 Hébergement des capsules vidéo de l'appli **Culture Scroll** (dépôt `MattCultureWorkout/culture-scroll`), servies par GitHub Pages :
 `https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/<slug>.mp4`.
 
