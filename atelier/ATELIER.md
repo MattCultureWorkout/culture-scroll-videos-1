@@ -23,6 +23,15 @@ Aucune dépense nouvelle sans validation (§ 13).
 
 ## Installation (nouvelle session)
 
+**Environnement cloud Claude « Culture Scroll » (cas normal).** Ouvrir la session avec les **quatre dépôts**
+sélectionnés : ils sont clonés côte à côte dans `/home/user`, puis le script de l'environnement vérifie leur présence,
+lance `setup.sh` et contrôle le registre. Tout est consigné dans **`/home/claude/atelier_demarrage.log`** (consultable
+pendant toute la session) : la dernière ligne utile doit être `ATELIER OPÉRATIONNEL`, sinon `ÉCHEC ATELIER : …` dit
+pourquoi. La voix Azure n'y est pas testée (le secret réseau n'est pas disponible pendant ce script) : voir l'étape 0
+de la chaîne de production.
+
+**Ailleurs (installation manuelle)** : cloner les dépôts côte à côte puis lancer `setup.sh` :
+
 ```bash
 git clone --depth 1 https://github.com/MattCultureWorkout/culture-scroll-videos-1 /home/claude/culture-scroll-videos-1
 git clone --depth 1 https://github.com/MattCultureWorkout/culture-scroll-bibliotheque /home/claude/culture-scroll-bibliotheque
@@ -65,10 +74,12 @@ export CW_FILM=/home/claude/films/<slug>
 | `mix.py` | Voix + musique (baisse automatique sous la voix) + souffles aux transitions et impacts sur les dates, normalisation −14 LUFS. |
 | `europe1812.geojson` | Frontières de 1812 (film Napoléon). Les autres films ont leurs propres fichiers de frontières. |
 | `caps.py` | Liste les illustrations d'un livre Gutenberg avec leur légende : `python3 caps.py livre/xxx-h/xxx-h.htm`. |
-| `outils/` | `test_droits.py` (tests du contrôle des droits sur un mini-film, ≈ 1 min), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
+| `outils/` | `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
 
 ## Chaîne de production d'une capsule
 
+0. **Avant chaque production** : `python3 voice_azure.py --test` (≈ 8 s, n'écrit aucun fichier) doit répondre
+   `OK : fr-FR-VivienneMultilingualNeural, offre S0, … mots minutés`. Sinon, ne pas commencer : voir « Configuration Azure ».
 1. **Texte** dans `script.py`. Prononciation Azure : `SPOKEN_AZURE` (remplacements) et `LEXIQUE_AZURE` (API IPA) ;
    les anciens `SPOKEN` / `FIX` (graphies pour Piper, ex. « Djouzèppé ») ne servent plus.
 2. `python3 voice_azure.py 1.0` → durée affichée. Faire écouter la voix à l'utilisateur (on ne peut pas l'écouter soi-même).
@@ -164,7 +175,7 @@ magasin `courant`. `biblio.py chemin <ID>` donne le fichier exact d'une ressourc
 **Sauvegarde et audit.** Le registre est versionné sur GitHub. `python3 biblio.py sauvegarde` produit une archive ZIP
 complète (à envoyer à l'utilisateur après chaque lot) ; `python3 biblio.py audit` prépare le dossier pour un audit
 indépendant (ChatGPT, juriste) avec ses consignes. `python3 biblio.py verifier` revérifie tout le registre.
-Tests du dispositif : `python3 outils/test_droits.py`.
+Tests du dispositif : `python3 outils/test_droits.py` (33 tests, ≈ 1 min 30, tous doivent réussir).
 
 ## Configuration Azure (une seule fois, conservée entre les sessions)
 
@@ -202,11 +213,29 @@ enrichir. Elles restent tolérées en l'état jusqu'à leur remplacement ; toute
   `The-French-Revolution-of-1789-As-Viewed-in-the-Light-of-Republican-Institutions_59162` (Abbott : ~90 gravures),
   `Jacques-Louis-David-and-the-French-Revolution_75887` (œuvres de David en HD), `The-French-Revolution-1789-1795_71688` (cartes),
   `The-life-of-Voltaire_56476`, `The-Makers-of-Modern-RomeIn-Four-Books_40135`.
-- **Wikimedia Commons** (`upload.wikimedia.org`, `commons.wikimedia.org`) est autorisé dans les réglages, mais l'adresse
-  de sortie partagée est souvent **bloquée par Wikimedia (HTTP 429)** pendant de longues périodes. Ne pas insister :
-  `outils/wmq.py` fait une requête toutes les ~12 s et remet en file les échecs ; l'arrêter si tout répond 429,
-  réessayer plus tard. `outils/cq.py search "requête"` pour trouver les noms exacts des fichiers.
-- **Gallica** est derrière Cloudflare (403) : inutilisable depuis l'espace de travail.
+- **Hôtes autorisés dans l'environnement « Culture Scroll »** (état au 30/11/2026) : `commons.wikimedia.org`,
+  `upload.wikimedia.org`, `thumb.wikimedia.org` (Wikimedia y sert désormais les vignettes), `www.wikidata.org`,
+  `gallica.bnf.fr`, `apicollections.parismusees.paris.fr`, `www.parismuseescollections.paris.fr`, `api.europeana.eu`,
+  `www.europeana.eu`, `api.openverse.org`, `www.gutenberg.org`, `archive.org`, `www.loc.gov`, `tile.loc.gov`.
+  Un refus « 403 … agent proxy: no rule or network setting allows this host » vient de l'environnement (hôte à
+  autoriser dans ses réglages) ; tout autre 403/429/503 vient du fournisseur : le respecter, ne jamais le contourner.
+- **Wikimedia Commons** : joignable, mais l'adresse de sortie partagée reçoit des **HTTP 429** fréquents
+  (`retry-after` de 20 s à 600 s ; Wikidata est sur la même infrastructure). Respecter intégralement `retry-after`,
+  une requête à la fois : compter ≈ 1 à 2 min par fichier. `outils/cq.py search "requête"` pour les noms exacts.
+- **Gallica** (SRU, IIIF, site) : bloqué par Cloudflare (403 « Attention Required ») depuis l'espace de travail.
+  Nombre de fichiers Gallica sont copiés sur Commons, mais leur notice BnF porte la mention
+  `NoC-OKLR` (réutilisation commerciale soumise aux conditions de la BnF) : à faire trancher par l'éditeur avant tout usage.
+- **Europeana** : l'API exige une clé gratuite (`wskey`, inscription sur europeana.eu ; la clé de démonstration publique
+  `api2demo` ne sert qu'aux essais). Recherche et métadonnées complètes (droits normalisés) ; seules des vignettes de
+  400 px sont servies par Europeana, l'original reste chez le fournisseur (souvent Gallica). Le site europeana.eu
+  impose une vérification Cloudflare.
+- **Paris Musées** : l'API exige un jeton gratuit (inscription sur apicollections.parismusees.paris.fr) ; la recherche
+  du site ne fonctionne qu'en JavaScript. Œuvres du domaine public en CC0.
+- **Openverse** : moteur de recherche (pas un fonds) ; sans compte, quota anonyme épuisé en deux requêtes (blocage de
+  plusieurs heures). Les fichiers restent chez Wikimedia ou Flickr (`live.staticflickr.com`, non autorisé).
+- **Project Gutenberg** (`www.gutenberg.org`) : interdit l'accès automatisé au site ; préférer GITenberg (GitHub, ci-dessus).
+- **Library of Congress** (`www.loc.gov/pictures/…?fo=json`) et **Internet Archive** (`archive.org/advancedsearch.php`) :
+  API ouvertes et rapides, utiles en repli ; vérifier les droits de chaque notice (souvent « rights not evaluated »).
 - Données : Cliopatria (`Seshat-Global-History-Databank/cliopatria`, fichier zippé de 47 Mo) pour les frontières d'une année ;
   recaler sur les côtes Natural Earth (voir `films/garibaldi/build_italie.py`).
 

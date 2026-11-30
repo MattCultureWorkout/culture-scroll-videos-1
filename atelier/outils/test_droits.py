@@ -1,6 +1,6 @@
 """Tests de bout en bout du contrôle des droits, sur un mini-film de quelques secondes et une copie de la bibliothèque.
 
-  python3 outils/test_droits.py          (≈ 3 min ; ne modifie ni la vraie bibliothèque ni les films)
+  python3 outils/test_droits.py          (≈ 1 min 30 ; ne modifie ni la vraie bibliothèque ni les films)
 """
 import json, os, shutil, subprocess, sys, wave
 import numpy as np
