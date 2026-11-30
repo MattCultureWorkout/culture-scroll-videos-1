@@ -111,10 +111,14 @@ export CW_FILM=/home/claude/films/<slug>
 
 0. **Budget Azure (30/11/2026)** : toute requête facturable passe par le **garde-budget** (`garde_budget.py`, intégré à
    `voice_azure.py`), qui réserve le coût sur la branche `compteur-azure` du dépôt privé avant l'appel et refuse au moindre
-   doute ; **jamais d'appel direct à Azure** hors de `voice_azure.py`. Tant que la branche `compteur-azure` n'existe pas,
-   toute synthèse est refusée. Plafonds et procédure : `SUIVI.md` § 8 (dépôt privé).
-   Puis, **avant chaque production** : `python3 voice_azure.py --test` (≈ 8 s, n'écrit aucun fichier, compté au budget) doit répondre
-   `OK : fr-FR-VivienneMultilingualNeural, offre S0, … mots minutés`. Sinon, ne pas commencer : voir « Configuration Azure ».
+   doute ; **jamais d'appel direct à Azure** hors de `voice_azure.py`. Plafonds (10 € TTC du 30/11 au 29/12/2026 inclus,
+   blocage à 7 €, 0,30 € par capsule) et procédure : `SUIVI.md` § 8 (dépôt privé). **À l'échéance, toute synthèse est
+   refusée jusqu'à une nouvelle autorisation explicite de l'éditeur.**
+   **Avant chaque production, vérifications non facturables uniquement** (aucun test vocal payant systématique) :
+   `python3 garde_budget.py verifier` (compteur cohérent et synchronisé), `python3 garde_budget.py bilan <slug>` (budget
+   disponible), variables `AZURE_SPEECH_ENDPOINT` et `AZURE_SPEECH_TIER=S0` présentes, `python3 voice_azure.py --texte`
+   (script vocal relu, sans appel à Azure). La première synthèse réelle, protégée par le garde-budget, valide la voix.
+   `python3 voice_azure.py --test` reste disponible mais est **payant** : seulement en cas de doute, compté au budget.
    La voix est **VÉRIFIÉ au registre** (VOX-0003, depuis le 30/11/2026) ; crédit obligatoire dans les sources et crédits :
    « Voix de synthèse : Microsoft Azure AI Speech — Vivienne ».
 1. **Texte** dans `script.py`. Prononciation Azure : `SPOKEN_AZURE` (remplacements) et `LEXIQUE_AZURE` (API IPA) ;
@@ -227,7 +231,8 @@ Dans claude.ai/code → nom de l'environnement au-dessus de la zone de saisie �
 2. **Environment variables** (non secrètes) : `AZURE_SPEECH_ENDPOINT=https://francecentral.api.cognitive.microsoft.com`
    et `AZURE_SPEECH_TIER=S0`.
 3. **Network access** : ajouter `*.blob.core.windows.net` (résultats de synthèse, liens signés sans clé).
-Vérification : `python3 voice_azure.py --test`. Puis `python3 biblio.py statut VOX-0003 VÉRIFIÉ`.
+Vérification (payante, comptée par le garde-budget, seulement en cas de doute) : `python3 voice_azure.py --test`.
+VOX-0003 est VÉRIFIÉ depuis le 30/11/2026 (`DROITS.md` § 9).
 
 ## Vidéos de tiers dans l'appli (YouTube)
 
