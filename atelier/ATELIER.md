@@ -251,8 +251,9 @@ enrichir. Elles restent tolérées en l'état jusqu'à leur remplacement ; toute
   œuvres absentes des musées ; enfin les fonds de repli (Library of Congress, Internet Archive, GITenberg).
   Stocker les images en **3000 px sur le côté le plus long** (sauf recadrage exigeant), garder la notice de la source
   comme justificatif. Résultats des essais du 30/11/2026 par sujet : `SUIVI.md` (dépôt privé).
-- **Hôtes autorisés dans l'environnement « Culture Scroll »** (32, état au 30/11/2026) — Azure :
-  `francecentral.api.cognitive.microsoft.com`, `*.blob.core.windows.net` ; Wikimedia : `commons.wikimedia.org`,
+- **Hôtes autorisés dans l'environnement « Culture Scroll »** (34, état au 30/11/2026) — Azure :
+  `francecentral.api.cognitive.microsoft.com`, `*.blob.core.windows.net` ; conditions Microsoft (justificatifs de la
+  voix) : `www.microsoft.com`, `learn.microsoft.com` ; Wikimedia : `commons.wikimedia.org`,
   `upload.wikimedia.org`, `thumb.wikimedia.org` (vignettes), `www.wikidata.org` ; musées : `collectionapi.metmuseum.org`,
   `images.metmuseum.org`, `openaccess-api.clevelandart.org`, `openaccess-cdn.clevelandart.org`, `api.artic.edu`,
   `www.artic.edu`, `apicollections.parismusees.paris.fr`, `www.parismuseescollections.paris.fr` ; NASA :
