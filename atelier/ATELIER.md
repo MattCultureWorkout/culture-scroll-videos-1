@@ -9,12 +9,13 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
-- **jules-cesar** : pilote (30/11/2026), V2 conforme aux Guidelines V1.4 : **modèle de production de référence** (voir
+- **jules-cesar** : pilote (30/11/2026), V3 conforme aux Guidelines V1.5 (V1 et V2 conservées : `film_v1.py`, `film_v2.py`) : **modèle de production de référence** (voir
   « Modèle de production » ci-dessous) : mini-générique « affiche », couleurs fidèles, plans `K` (zoom avant, panoramique
   latéral ou plan fixe, sans dérive verticale, vérifiés par `verifier_camera()`), portraits cadrés au-dessus des
   sous-titres (`bust`), objets de musée entiers sur leur fond (`coin`/`obj_shot`), triptyque de portraits, précisions
   courtes et lisibles (`CAP`, `caption`), cartes antiques (`build_rome.py`), fiche finale « Ce qu’il faut retenir. »
-  (`m_fiche`), vignette indépendante (`VIGNETTE`). La V1 est conservée dans `film_v1.py` (historique).
+  (`m_fiche`, validée par l'éditeur ; modèle commun : `fiche_retenir.py`), diptyque Crassus–Pompée, contrôle des temps
+  de lecture (`LECTURES`), vignette indépendante (`VIGNETTE`).
 
 ## Documents de référence (mémoire du projet)
 
@@ -23,26 +24,47 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.4 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.4.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.5 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.5.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
 Principes de fonctionnement : production **intégralement dans le cloud** (sessions Claude Code, environnement
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.4
+## Référence : Guidelines V1.5
 
-Les **Guidelines V1.4** (30/11/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.4.md`, export
-`.docx` ; V1.3 archivée) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.5** (30/11/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.5.md`, export
+`.docx` ; V1.2 à V1.4 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), production cloud, contrôle
 qualité (§ 14). Les lire avant toute production.
 
+**Nouveautés V1.5 appliquées par l'atelier** (retours de l'éditeur sur Jules César V2) :
+- **Dictionnaire permanent de prononciation** : `atelier/prononciation.json` (`remplacements` : graphie vocale de même
+  nombre de mots, gratuite ; `phonemes` : transcription API envoyée en SSML `<phoneme>`, ≈ 45 caractères facturés de plus
+  par occurrence ; `journal` : date, capsule, constat, règle, solution). Appliqué automatiquement par `voice_azure.py` au
+  seul texte vocal. Y ajouter chaque difficulté signalée par l'éditeur ; si rien ne suffit, proposer une reformulation.
+- **Synthèse partielle** : `CW_VOIX_PRECEDENTE=<film>/vo_v2 python3 voice_azure.py --partiel-estimer` (aucun appel à
+  Azure : phrases à régénérer, caractères, coût, plafonds de la capsule), puis `--partiel` (une requête, garde-budget) :
+  seules les phrases dont le SSML a changé sont synthétisées ; les autres sont reprises au bit près (chaque phrase est
+  synthétisée isolément depuis l'origine, les silences entre phrases sont des zéros exacts : la continuité est celle d'une
+  synthèse complète) ; niveau des phrases nouvelles aligné sur celui des phrases conservées. Testé hors ligne (synthèse
+  simulée : scènes inchangées identiques au bit près, audio et minutage).
+- **Comptage Azure** : Azure facture en pratique des octets UTF-8 (une lettre accentuée compte double) : 5 392 octets
+  pour 5 394 caractères annoncés sur Jules César ; le garde-budget compte des caractères, d'où l'écart de 2,5 % et la
+  ligne INCERTAIN (correction de la règle d'estimation soumise à l'accord de l'éditeur).
+- **Images** : force narrative avant la quantité ; pas de série de monnaies ou d'objets isolés ; une monnaie seulement si
+  elle apporte une information précise ; identité vérifiée (notice, face) ; identification incertaine : « NOM (?) ».
+- **Rythme** : rester sur une image forte tant que le propos ne change pas ; `python3 film.py` signale les plans courts.
+- **Temps de lecture** : `lab`, `caption` et `stamp` sont relevés (`LECTURES`) et `python3 film.py` signale tout texte
+  affiché moins de max(2 s ; 0,5 s + 0,3 s par mot) ; faire démarrer une légende après le fondu (+ 0,3 s).
+- **Fiche finale** : `atelier/fiche_retenir.py` (`fiche(nom, dates, role, etapes, message, fond, …)`), copie conforme de
+  la fiche validée de Jules César V2 (test : `CW_FILM=<jules-cesar> python3 fiche_retenir.py --test`) ; à utiliser pour
+  toutes les capsules, en adaptant fond, textes et éventuellement couleurs.
+
 **Nouveautés V1.4 appliquées par l'atelier** (retours de l'éditeur sur le pilote Jules César) :
-- Prononciation : `voice_azure.PRONONCIATION_COMMUNE` (« Jésus-Christ » → « Jésus-Cri » dans le seul texte vocal ; même
-  nombre de mots, donc minutage des sous-titres conservé ; aucun caractère facturé en plus). Toute nouvelle règle de
-  prononciation adoptée par l'éditeur s'y ajoute.
+- Prononciation : voir le dictionnaire ci-dessus (première règle : « Jésus-Christ » → « Jésus-Cri »).
 - Caméra : seulement zoom avant, panoramique latéral, plan fixe ; jamais de mouvement vertical ni d'inversion. Écrire les
   plans avec `K(t0, t1, image, a=(fx, fy), at=(sx, sy), z=(z0, z1), dx=…)` (point visé a placé en at ; la position
   réellement atteignable au début est conservée, d'où aucune dérive) et lancer `python3 film.py`, qui signale toute
@@ -124,7 +146,9 @@ export CW_FILM=/home/claude/films/<slug>
 | `films/<slug>/script.py` | Texte de la voix off scène par scène (`SCENES`), prononciation (`SPOKEN` texte, `FIX` phonèmes), mots en couleur dans les sous-titres (`PHRASES`, `CYAN_WORDS`, `RED_WORDS`), pauses (`SCENE_GAP`), impacts sonores sur les dates (`BOOMS`). |
 | `films/<slug>/film.py` | **Le découpage** : plans, cartes, graphiques et surimpressions calés sur les mots. Seul gros fichier à écrire pour un nouveau sujet. |
 | `films/<slug>/score.py` | La partition : liste des sections musicales (accords, couches, impacts). |
-| `voice_azure.py` | **Voix de la collection** : Microsoft Azure **fr-FR-VivienneMultilingualNeural** (choix de l'éditeur, débit, ton et volume par défaut ; offre payante S0, ressource culture-scroll-speech, francecentral), synthèse par lots (API REST) avec minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Script vocal dérivé du texte affiché, nombres en toutes lettres (`--texte` pour le relire). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
+| `prononciation.json` | **Dictionnaire permanent de prononciation** (voir « Nouveautés V1.5 »). |
+| `fiche_retenir.py` | **Modèle de la fiche finale « Ce qu’il faut retenir. »** (référence : Jules César V2). |
+| `voice_azure.py` | **Voix de la collection** (modes `--partiel-estimer` et `--partiel` : synthèse des seules phrases modifiées) : Microsoft Azure **fr-FR-VivienneMultilingualNeural** (choix de l'éditeur, débit, ton et volume par défaut ; offre payante S0, ressource culture-scroll-speech, francecentral), synthèse par lots (API REST) avec minutage de chaque mot → `vo/<scène>.wav`, `vo/timing.json`, `vo/meta.json`. Script vocal dérivé du texte affiché, nombres en toutes lettres (`--texte` pour le relire). Prononciation : `SPOKEN_AZURE`, `LEXIQUE_AZURE` dans `script.py`. |
 | `garde_budget.py` | **Garde-budget Azure** : estimation prudente, plafonds (période, cumul, capsule, requêtes, caractères), réservation avant appel sur la branche `compteur-azure` du dépôt privé, blocage au moindre doute ; `bilan <capsule>` après chaque vidéo. |
 | `voice.py` | Ancienne voix Piper « tom » (**EXCLUE** au registre : toute vidéo qui l'utilise est bloquée au contrôle). Conservée pour les essais de minutage. |
 | `biblio.py` | **Bibliothèque centrale des ressources** (dépôt privé `culture-scroll-bibliotheque`, `registre.csv`) : chercher, ajouter, changer un statut, extraire vers `src/`, vérifier, sauvegarder, préparer un audit. |

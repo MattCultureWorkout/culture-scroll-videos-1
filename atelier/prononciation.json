@@ -1,0 +1,15 @@
+{
+ "_lisezmoi": "Dictionnaire permanent de prononciation de la collection (Guidelines § 6). Appliqué par voice_azure.py au seul texte vocal, jamais aux sous-titres ni aux textes affichés. 'remplacements' : graphie vocale (même nombre de mots, pour conserver le minutage des sous-titres ; aucun caractère facturé en plus). 'phonemes' : transcription API (alphabet IPA) envoyée en SSML <phoneme> (fr-FR : élément pris en charge pour Vivienne d'après le tableau Microsoft consulté le 30/11/2026 ; environ 45 caractères facturés en plus par occurrence). 'journal' : difficultés constatées et solution retenue. Ajouter chaque nouvelle difficulté signalée par l'éditeur.",
+ "remplacements": {
+  "Jésus-Christ": "Jésus-Cri"
+ },
+ "phonemes": {
+  "triumvirat": "tʁijɔmviʁa",
+  "triumvirats": "tʁijɔmviʁa"
+ },
+ "journal": [
+  {"date": "2026-11-30", "capsule": "jules-cesar", "mot": "Jésus-Christ", "constat": "le « st » final est prononcé", "regle": "prononcer « Jésus-cri » (« st » muet)", "solution": "remplacement vocal « Jésus-Cri »"},
+  {"date": "2026-11-30", "capsule": "jules-cesar", "mot": "triumvirat", "constat": "prononciation non conforme", "regle": "« tri-om-vi-ra » : « um » se prononce « ome » (Académie française), t final muet", "solution": "phonème IPA tʁijɔmviʁa"},
+  {"date": "2026-11-30", "capsule": "jules-cesar", "mot": "bat (il bat Pompée)", "constat": "« bat » entendu comme « bête »", "regle": "éviter « il bat » en position accentuée", "solution": "reformulation du texte validée par l'éditeur : « Il remporte une victoire décisive sur Pompée… »"}
+ ]
+}

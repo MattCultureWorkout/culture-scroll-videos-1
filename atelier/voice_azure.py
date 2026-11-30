@@ -78,11 +78,11 @@ def mot_vocal(w, prev=''):
     return pre + core + post
 
 
-# Prononciations permanentes de la collection (Guidelines V1.4 § 6), appliquées au seul texte vocal, jamais à l'affichage.
-# Le nombre de mots doit rester identique pour conserver le minutage mot à mot des sous-titres.
-PRONONCIATION_COMMUNE = {
-    'Jésus-Christ': 'Jésus-Cri',      # « st » muet (décision de l'éditeur, 30/11/2026)
-}
+# Dictionnaire permanent de prononciation de la collection (Guidelines § 6) : atelier/prononciation.json.
+# Appliqué au seul texte vocal, jamais à l'affichage ; les remplacements gardent le même nombre de mots (minutage).
+_DICO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prononciation.json'), encoding='utf-8'))
+PRONONCIATION_COMMUNE = _DICO['remplacements']
+LEXIQUE_COMMUN = _DICO['phonemes']
 
 
 def texte_vocal(disp, spoken_map):
@@ -299,8 +299,10 @@ def main():
         raise SystemExit('Script vocal refusé (Guidelines § 6 : aucun chiffre dans le texte de synthèse) :\n  ' + '\n  '.join(erreurs))
     if '--texte' in sys.argv:
         return
+    if '--partiel' in sys.argv or '--partiel-estimer' in sys.argv:
+        return partiel(script, lots, estimer='--partiel-estimer' in sys.argv)
     ep = config()
-    LEX = getattr(script, 'LEXIQUE_AZURE', {})
+    LEX = {**LEXIQUE_COMMUN, **getattr(script, 'LEXIQUE_AZURE', {})}
     res = synthese_lot(ep, [l[3] for l in lots], LEX)
     os.makedirs(f'{WORK}/vo', exist_ok=True)
     out, vocal_txt = {}, {}
@@ -327,11 +329,129 @@ def main():
         out[name] = {'dur': round(len(full) / SR, 3), 'words': words}
         print(f'{name:12s} {len(full) / SR:6.2f}s')
     json.dump(out, open(f'{WORK}/vo/timing.json', 'w'), ensure_ascii=False, indent=1)
-    meta = {'moteur': 'azure', 'voix': VOICE, 'offre': 'S0', 'point_d_acces': ep, 'debit': 'naturel',
+    meta = {'moteur': 'azure', 'voix': VOICE, 'offre': 'S0', 'point_d_acces': ep, 'debit': 'naturel', 'lexique': LEX,
             'date': datetime.datetime.now().isoformat(timespec='seconds'),
             'sha256_voix': hashlib.sha256(DESCRIPTEUR.encode()).hexdigest(),
             'texte_vocal': vocal_txt,
             'fichiers': {f'{n}.wav': sha(f'{WORK}/vo/{n}.wav') for n, _ in script.SCENES}}
+    json.dump(meta, open(f'{WORK}/vo/meta.json', 'w'), ensure_ascii=False, indent=1)
+    print('TOTAL', round(sum(v['dur'] for v in out.values()), 2))
+
+
+GAP_EXTRA = lambda disp: GAP_SENT + (0.45 if disp.endswith('?') else 0.15 if disp.endswith(':') else 0)
+
+
+def _lire_wav(p):
+    with wave.open(p) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16)
+
+
+def _decouper(audio16, n, gaps=None):
+    """Découpe une scène en n phrases : les silences insérés entre les phrases sont des suites de zéros exacts (≥ 0,25 s).
+    gaps : longueur exacte (échantillons) de chaque silence inséré ; les zéros en excès appartiennent à la phrase."""
+    z = audio16 == 0
+    runs, i = [], 0
+    while i < len(z):
+        if z[i]:
+            j = i
+            while j < len(z) and z[j]:
+                j += 1
+            if j - i >= int(0.25 * SR):
+                runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    if len(runs) != n - 1:
+        raise SystemExit(f'découpage impossible : {len(runs) + 1} morceaux pour {n} phrases')
+    if gaps:
+        runs = [(j - g, j) for (i, j), g in zip(runs, gaps)]
+    bornes = [0] + [x for r in runs for x in r] + [len(audio16)]
+    pieces = [(bornes[k], bornes[k + 1]) for k in range(0, len(bornes), 2)]
+    if len(pieces) != n:
+        raise SystemExit(f'découpage impossible : {len(pieces)} morceaux pour {n} phrases')
+    return pieces
+
+
+def partiel(script, lots, estimer=False):
+    """Synthèse partielle : seules les phrases dont le SSML a changé sont envoyées à Azure (une requête, garde-budget) ;
+    les autres sont reprises à l'identique dans la voix précédente (vo_precedente/, défaut : vo/). Chaque phrase étant
+    synthétisée isolément depuis l'origine, la continuité est celle d'une synthèse complète (mêmes silences entre phrases).
+    Les phrases nouvelles sont alignées en niveau (RMS) sur les phrases conservées de la même scène."""
+    import garde_budget as GB
+    src = os.environ.get('CW_VOIX_PRECEDENTE', f'{WORK}/vo')
+    old_meta = json.load(open(f'{src}/meta.json')); old_tim = json.load(open(f'{src}/timing.json'))
+    LEX = {**LEXIQUE_COMMUN, **getattr(script, 'LEXIQUE_AZURE', {})}
+    LEX_OLD = old_meta.get('lexique', {})
+    banque = {}                                   # (scène, ssml) -> (audio float32, mots relatifs)
+    for name, vtexts in old_meta['texte_vocal'].items():
+        a16 = _lire_wav(f'{src}/{name}.wav')
+        pieces = _decouper(a16, len(vtexts), [int(GAP_EXTRA(v) * SR) for v in vtexts[:-1]])
+        for si, ((p0, p1), v) in enumerate(zip(pieces, vtexts)):
+            ws = [dict(w) for w in old_tim[name]['words'] if w['sent'] == si]
+            for w in ws:
+                w['s'] = round(w['s'] - p0 / SR, 3); w['e'] = round(w['e'] - p0 / SR, 3)
+            banque[(name, ssml(v, LEX_OLD))] = (a16[p0:p1].astype(np.float32) / 32768, ws)
+    a_faire = [l for l in lots if (l[0], ssml(l[3], LEX)) not in banque]
+    textes = [ssml(l[3], LEX) for l in a_faire]
+    car = GB.caracteres_factures(textes)
+    d = GB.synchroniser(); cfg, rows = GB.charger(d)
+    capsule = os.path.basename(WORK.rstrip('/'))
+    e = GB.etat(cfg, rows, capsule)
+    print(f'{len(lots) - len(a_faire)} phrases reprises à l’identique, {len(a_faire)} à synthétiser :')
+    for l, t in zip(a_faire, textes):
+        print(f'  [{l[0]} §{l[1]}] {t[t.index("<lang"):][:150]}')
+    est = GB.cout(cfg, car)
+    print(f'Requête : {car} caractères facturables estimés, coût estimé {est:.4f} € TTC')
+    print(f'Capsule « {capsule} » après la requête : {e["requetes"] + 1} requête(s) / {cfg["max_requetes_capsule"]}, '
+          f'{e["caracteres"] + car} caractères / {cfg["max_caracteres_capsule"]}, {e["capsule_eur"] + est:.4f} € / '
+          f'{cfg.get("autorisations_capsule", {}).get(capsule, cfg["plafond_capsule_eur_ttc"]):.2f} € ; '
+          f'cumul {e["cumul"] + est:.4f} € (blocage à {cfg["blocage_eur_ttc"]:.2f} €)')
+    if e['incertains']:
+        print(f'GARDE-BUDGET BLOQUÉ : requête(s) incertaine(s) à examiner par l’éditeur : {", ".join(e["incertains"])}')
+    if estimer:
+        return
+    res = synthese_lot(config(), [l[3] for l in a_faire], LEX) if a_faire else []
+    nouveaux = {(l[0], l[1]): r for l, r in zip(a_faire, res)}
+    out, vocal_txt, regen = {}, {}, []
+    for name, sents in script.SCENES:
+        lots_sc = [l for l in lots if l[0] == name]
+        ref = [banque[(name, ssml(l[3], LEX))][0] for l in lots_sc if (name, ssml(l[3], LEX)) in banque]
+        ref_rms = float(np.median([np.sqrt((x[np.abs(x) > 0.02] ** 2).mean()) for x in ref])) if ref else None
+        pieces, words, t = [], [], 0.0
+        for (n, si, disp, v, spans) in lots_sc:
+            vocal_txt.setdefault(name, []).append(v)
+            cle = (name, ssml(v, LEX))
+            if cle in banque:
+                audio, ws = banque[cle]
+                for w, dw in zip(ws, disp.split()):
+                    words.append({'w': dw, 's': round(t + w['s'], 3), 'e': round(t + w['e'], 3), 'sent': si})
+            else:
+                audio, bounds = nouveaux[(name, si)]
+                a_abs = np.abs(audio); nz = np.where(a_abs > 0.02 * a_abs.max())[0]
+                lead = max(0, nz[0] - int(0.03 * SR)); tail = min(len(audio), nz[-1] + int(0.08 * SR))
+                audio = audio[lead:tail]
+                if ref_rms:
+                    audio = audio * (ref_rms / np.sqrt((audio[np.abs(audio) > 0.02 * a_abs.max()] ** 2).mean()))
+                else:
+                    audio = audio / max(1e-6, np.abs(audio).max()) * 0.89
+                for w, (s0, s1) in zip(disp.split(), word_times(disp, v, spans, bounds, len(audio) / SR)):
+                    words.append({'w': w, 's': round(t + s0 - lead / SR, 3), 'e': round(t + s1 - lead / SR, 3), 'sent': si})
+                regen.append(f'{name} §{si}')
+            pieces.append(audio); t += len(audio) / SR
+            if si < len(sents) - 1:
+                gap = GAP_EXTRA(disp)                       # mêmes conventions que main() : silences identiques
+                pieces.append(np.zeros(int(gap * SR), np.float32)); t += gap
+        full = np.clip(np.concatenate(pieces), -1.0, 32767 / 32768)
+        os.makedirs(f'{WORK}/vo', exist_ok=True)
+        with wave.open(f'{WORK}/vo/{name}.wav', 'wb') as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
+            wf.writeframes(np.round(full * 32768).astype(np.int16).tobytes())   # phrases conservées : échantillons identiques
+        out[name] = {'dur': round(len(full) / SR, 3), 'words': words}
+        print(f'{name:12s} {len(full) / SR:6.2f}s')
+    json.dump(out, open(f'{WORK}/vo/timing.json', 'w'), ensure_ascii=False, indent=1)
+    meta = dict(old_meta, date=datetime.datetime.now().isoformat(timespec='seconds'), texte_vocal=vocal_txt, lexique=LEX,
+                synthese_partielle={'phrases_regenerees': regen, 'source': src},
+                fichiers={f'{n}.wav': sha(f'{WORK}/vo/{n}.wav') for n, _ in script.SCENES})
     json.dump(meta, open(f'{WORK}/vo/meta.json', 'w'), ensure_ascii=False, indent=1)
     print('TOTAL', round(sum(v['dur'] for v in out.values()), 2))
 

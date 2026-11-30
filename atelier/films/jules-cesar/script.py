@@ -1,4 +1,5 @@
-# Texte de la voix off, scène par scène : script validé par l'éditeur (Production 04, 30/11/2026), mot pour mot.
+# Texte de la voix off, scène par scène : script validé par l'éditeur (Production 04, 30/11/2026), mot pour mot ;
+# V3 (retours du 30/11/2026) : phrase de Pharsale reformulée, passage sur Brutus ajouté.
 # Affichage (sous-titres) : chiffres ; voix : nombres en toutes lettres (conversion automatique de voice_azure.py).
 SCENES = [
  ("accroche", [
@@ -41,7 +42,7 @@ SCENES = [
    "En défiant ainsi les autorités romaines, César déclenche une guerre civile.",
  ]),
  ("guerre", [
-   "Il bat Pompée à Pharsale, en Grèce, en 48 avant Jésus-Christ, puis le poursuit jusqu'en Égypte.",
+   "Il remporte une victoire décisive sur Pompée à Pharsale, en Grèce, en 48 avant Jésus-Christ, puis le poursuit jusqu'en Égypte.",
    "C'est là qu'il rencontre Cléopâtre, qu'il aide à s'imposer sur le trône.",
  ]),
  ("pouvoir", [
@@ -55,7 +56,8 @@ SCENES = [
  ]),
  ("ides", [
    "Le 15 mars 44 avant Jésus-Christ, un groupe de conspirateurs, parmi lesquels Brutus et Cassius, assassine César en pleine réunion du Sénat.",
-   "Ils pensent sauver la République.",
+   "Brutus avait pourtant bénéficié du pardon et de la protection de César après avoir combattu dans le camp de Pompée.",
+   "Les conspirateurs pensent sauver la République.",
    "C'est l'inverse qui se produit.",
  ]),
  ("auguste", [
