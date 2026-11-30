@@ -46,20 +46,14 @@ def caption(t0, t1, text):
     ov(t0, t1, caption_fn(text)); LECTURES.append((t0, t1, text))
 
 # précision utile par ressource : date d'une représentation postérieure, nature d'un objet, identification incertaine
-CAP = {   # V1.5 : seulement les précisions historiquement utiles (œuvre postérieure, scène imaginée, identité incertaine)
+CAP = {   # V1.6 : seulement l'indispensable (document authentique d'époque, œuvre postérieure qui pourrait passer pour antique, vestige)
  'met_192717.jpg': 'Buste sculpté vers 1512', 'cleveland_2009-271.jpg': 'Relief sculpté vers 1460',
- 'met_248800.jpg': 'Un Romain anonyme, Ier s. av. J.-C.', 'met_363420.jpg': 'Le Forum en ruine, gravé vers 1775',
+ 'met_247009.jpg': 'Aristocrates romaines · fresque, vers 50-40 av. J.-C.', 'met_363420.jpg': 'Le Forum en ruine, gravé vers 1775',
  'met_366647.jpg': 'Le Forum en ruine, gravé au XVIIIe s.', 'aic_53262.jpg': 'Le Forum en ruine, gravé vers 1755',
- 'cleveland_1943-270.jpg': 'Le Forum en ruine, dessiné en 1665', 'met_707456.jpg': 'Gravure vers 1800',
- 'met_438541.jpg': 'Peinture de Théodore Chassériau, vers 1840', 'c_royer_g41040.jpg': 'Lionel Royer, 1899 · scène imaginée',
- 'c_boulanger_rubicon.jpg': 'Gustave Boulanger, 1854', 'c_yvon_rubicon.jpg': 'Adolphe Yvon, 1875 · allégorie',
- 'aic_151038.jpg': 'Tapisserie, 1680 · scène imaginée', 'aic_147056.jpg': 'Tapisserie, 1680 · scène imaginée',
- 'c_gerome_cleopatre.jpg': 'Jean-Léon Gérôme, 1866 · scène imaginée', 'aic_194522.jpg': 'Monnaie d’époque, à son effigie',
- 'aic_39277.jpg': 'Gravure vers 1633, d’après un buste antique', 'met_338349.jpg': 'Dessin de Vincenzo Camuccini, vers 1795',
- 'met_401177.jpg': 'Gravure d’Antonio Tempesta, 1606', 'c_gerome_mort.jpg': 'Jean-Léon Gérôme, vers 1867',
- 'met_251114.jpg': 'Portrait d’Auguste · Ier s. apr. J.-C.', 'met_247011.jpg': 'Fresque romaine du temps de César',
+ 'cleveland_1943-270.jpg': 'Le Forum en ruine, dessiné en 1665',
+ 'met_254473.jpg': 'Camée romain, Ier s. apr. J.-C.',
+ 'met_247011.jpg': 'Fresque romaine du temps de César',
 }
-CLEO = 'gerome' if os.path.exists(f'{SRC}/c_gerome_cleopatre.jpg') else 'monnaie'
 MAPCAP = 'Frontières : Cliopatria (CC BY 4.0)'
 
 # ------------------------------------------------------------------ caméra (V1.4 § 9.1) : zoom avant, panoramique latéral, plan fixe
@@ -156,13 +150,13 @@ def bust(t0, t1, name, eye, chin, cap='auto', **k):
         caption(t0, t1 + XF * 0.5, CAP[name])
 
 # ------------------------------------------------------------------ objets (monnaies, torques) : image entière sur son fond de musée
-def obj_shot(name, box, size=980, cy=760, z=(1.0, 1.07), mode='color', light=True):
+def obj_shot(name, box, size=980, cy=760, z=(1.0, 1.07), mode='color', light=True, bgcol=None):
     """Objet entier (monnaie, bijou) agrandi sur le fond neutre de sa propre photographie de musée (prolongé), éclairage doux."""
     def mk():
         im = treat(name, mode, 2400, crop=box)
         a = np.asarray(im, np.float32)
         edge = np.concatenate([a[:8].reshape(-1, 3), a[-8:].reshape(-1, 3), a[:, :8].reshape(-1, 3), a[:, -8:].reshape(-1, 3)])
-        bgc = np.median(edge, axis=0)
+        bgc = np.median(edge, axis=0) if bgcol is None else np.array(bgcol, np.float32)
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
         r = np.sqrt(((x - W / 2) / W) ** 2 + ((y - cy) / H) ** 2)
         bg = bgc[None, None, :] * (1.08 - 0.55 * np.clip(r, 0, 0.8))[..., None] if light else bgc[None, None, :] * np.ones((H, W, 1))
@@ -173,7 +167,7 @@ def obj_shot(name, box, size=980, cy=760, z=(1.0, 1.07), mode='color', light=Tru
         m = np.asarray(m.filter(ImageFilter.GaussianBlur(k * 0.8)), np.float32)[..., None] / 255
         return bg, im2, m
     def f(t, sh):
-        bg, im2, m0 = cached(('obj', name, box, size, cy), mk)
+        bg, im2, m0 = cached(('obj', name, box, size, cy, bgcol), mk)
         fr = bg.copy()
         d = sh.t1 - sh.t0 + sh.xf
         zz = lerp(z[0], z[1], ease_io(t / d))
@@ -186,8 +180,8 @@ def obj_shot(name, box, size=980, cy=760, z=(1.0, 1.07), mode='color', light=Tru
         fr[ya:yb, xa:xb] = fr[ya:yb, xa:xb] * (1 - mk_) + a[ya - y0:yb - y0, xa - x0:xb - x0] * mk_
         return fr
     return f
-def coin(t0, t1, name, box, size=960, cy=760, z=(1.0, 1.08), xf=XF):
-    shots.append(FuncShot(t0, t1, obj_shot(name, box, size, cy, z), credit=None, xf=xf))
+def coin(t0, t1, name, box, size=960, cy=760, z=(1.0, 1.08), xf=XF, bgcol=None):
+    shots.append(FuncShot(t0, t1, obj_shot(name, box, size, cy, z, bgcol=bgcol), credit=None, xf=xf))
     if CAP.get(name):
         caption(t0, t1 + xf * 0.5, CAP[name])
 
@@ -424,7 +418,7 @@ def quote(fr, t, dur):
 # ------------------------------------------------------------------ triumvirat : trois portraits, trois noms (V2 : légendes homogènes)
 TRI = [('aic_39277.jpg', 'CÉSAR', None, (0.36, 0.3, 1.7)),
        ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0)),
-       ('c_crassus.jpg', 'CRASSUS (?)', None, (0.52, 0.55, 1.0))]
+       ('c_crassus.jpg', 'CRASSUS', 'portrait présumé', (0.52, 0.55, 1.0))]
 def m_triumvirat(t, sh):
     times = [wt('triumvirat', 'César') - sh.t0, wt('triumvirat', 'Pompée') - sh.t0 - 0.1, wt('triumvirat', 'Crassus') - sh.t0 - 0.1]
     t_title = wt('triumvirat', 'premier') - sh.t0 - 0.3
@@ -462,7 +456,7 @@ def m_diptyque(t, sh):
     fr = np.zeros((H, W, 3), np.float32) + np.array([14, 11, 9], np.float32)
     PW, PH, X0, Y0, G = 520, 760, 14, 330, 12
     d = sh.t1 - sh.t0 + sh.xf
-    for i, (name, nm, note, (cx, cy, z)) in enumerate([('c_crassus.jpg', 'CRASSUS (?)', 'vers 115 – 53 av. J.-C.', (0.52, 0.55, 1.0)),
+    for i, (name, nm, note, (cx, cy, z)) in enumerate([('c_crassus.jpg', 'CRASSUS', 'vers 115 – 53 av. J.-C.', (0.52, 0.55, 1.0)),
                                                         ('c_pompee.jpg', 'POMPÉE', '106 – 48 av. J.-C.', (0.5, 0.47, 1.0))]):
         a = ease_out((t - times[i]) / 0.5)
         if a <= 0:
@@ -479,6 +473,9 @@ def m_diptyque(t, sh):
         paste_rgba(fr, n_im, x0 + PW / 2, Y0 + PH + 56, a)
         r_im = cached(('dpr', note), lambda: draw_text_rgba(note, font('corm_i', 46), fill=(226, 214, 190), shadow=8))
         paste_rgba(fr, r_im, x0 + PW / 2, Y0 + PH + 112, a)
+        if i == 0:                                   # attribution traditionnelle du portrait (V1.6 : mention sobre)
+            p_im = cached(('dpp',), lambda: draw_text_rgba('portrait présumé', font('corm_i', 38), fill=(200, 188, 166), shadow=8))
+            paste_rgba(fr, p_im, x0 + PW / 2, Y0 + PH + 166, a * ease_out((t - times[i] - 0.3) / 0.4))
     return fr
 
 # ------------------------------------------------------------------ « Ce qu'il faut retenir. » : fiche de révision (V1.4 § 5.1)
@@ -570,7 +567,7 @@ lab(t2 + 0.2, wt('accroche', 'Comment') + 0.6, 'JAMAIS EMPEREUR', 'malgré sa pl
 
 # ================================================================== 1. LA RÉPUBLIQUE
 t6 = wt('republique', 'À') - 0.2
-bust(t4, t6, 'met_248800.jpg', eye=(0.5, 0.45), chin=0.75, eyes_y=560, chin_y=1060, z=(1.0, 1.06))
+K(t4, t6, 'met_247009.jpg', a=(0.5, 0.36), at=(0.5, 0.4), z=(1.0, 1.06))       # société aristocratique romaine, fresque d'époque
 stamp('republique', '100', 'VERS 100', 'av. J.-C. · naissance de César', y=1520, size=150, dur=3.3)
 t7 = wt('republique', 'Mais') - 0.2
 fn(t6, t7, m_med, cap=MAPCAP)
@@ -612,7 +609,7 @@ lab(wt('alesia', 'victoire') - 0.2, t21 + 0.2, 'ALÉSIA', 'Vercingétorix se ren
 
 # ================================================================== 4. APRÈS ALÉSIA : butin, prestige, armée, puis le prix humain
 t24 = wt('alesia', 'Pour') - 0.2
-K(t21, t24, 'cleveland_1930-583-4.jpg', a=(0.3, 0.55), at=(0.5, 0.5), z=(1.2, 1.25), dx=0.4)
+K(t21, t24, 'met_352198.jpg', a=(0.3, 0.45), at=(0.5, 0.45), z=(1.0, 1.04), dx=0.4)   # légionnaires (d'après la colonne Trajane)
 t26 = S('rubicon') - 0.25
 K(t24, t26, 'cleveland_1930-583-8.jpg', a=(0.3, 0.55), at=(0.5, 0.5), z=(1.2, 1.28), dx=0.35)
 
@@ -643,11 +640,8 @@ t37 = wt('guerre', 'Égypte') + 0.5
 fn(t36, t37, m_pharsale, cap=MAPCAP)
 stamp('guerre', '48', '48', 'av. J.-C. · Pharsale', y=380, size=150)
 t40 = S('pouvoir') - 0.15
-if CLEO == 'gerome':
-    K(t37, t40, 'c_gerome_cleopatre.jpg', a=(0.5, 0.45), at=(0.5, 0.45), z=(1.05, 1.12))
-else:
-    coin(t37, t40, 'aic_194522.jpg', (0.02, 0.04, 0.5, 0.96), size=1000, cy=780)
-lab(wt('guerre', 'Cléopâtre') - 0.05, t40 + 0.1, 'CLÉOPÂTRE VII', 'reine d’Égypte', y=1580)
+K(t37, t40, 'met_12649.jpg', a=(0.4, 0.3), at=(0.5, 0.33), z=(1.18, 1.22), cap=None)     # sculpture du XIXe s. (précisée à l'écran)
+lab(t37 + 0.4, t40 + 0.1, 'CLÉOPÂTRE VII', 'reine d’Égypte · statue de W. W. Story, 1858', y=1580)
 
 # ================================================================== 7. CÉSAR AU POUVOIR
 t41 = wt('pouvoir', 'César') - 0.2
@@ -670,7 +664,7 @@ lab(t47 + 0.35, t48 + 0.2, 'LA DICTATURE', 'normalement six mois au plus', y=TAG
 t49 = wt('pouvoir', 'Pour') - 0.2
 K(t48, t49, 'met_192717.jpg', a=(0.49, 0.215), at=(0.5, 0.36), z=(2.3, 2.45))
 t50 = S('ides') - 0.25
-K(t49, t50, 'aic_84247.jpg', a=(0.5, 0.55), at=(0.5, 0.5), z=(1.25, 1.32))
+coin(t49, t50, 'aic_84247.jpg', (0.0, 0.0, 1.0, 1.0), size=1040, cy=760, z=(1.0, 1.05), bgcol=(22, 17, 13))   # médaillon entier
 
 # ================================================================== 8. LES IDES DE MARS
 t52 = wt('ides', 'Brutus', 2) - 0.25
@@ -686,7 +680,7 @@ t57 = wt('auguste', 'Octave') - 0.2
 K(t56, t57, 'aic_147056.jpg', a=(0.5, 0.45), at=(0.5, 0.45), z=(1.15, 1.25))
 lab(t56 + 0.3, t57 + 0.4, 'ACTIUM, 31 av. J.-C.', 'contre Antoine', y=TAG_Y)
 t60 = wt('auguste', 'premier') - 0.3
-bust(t57, t60, 'met_251114.jpg', eye=(0.52, 0.49), chin=0.72, eyes_y=600, chin_y=1040, z=(1.0, 1.06))
+coin(t57, t60, 'met_254473.jpg', (0.285, 0.288, 0.715, 0.705), size=1020, cy=760, z=(1.0, 1.07), bgcol=(22, 17, 13))   # camée, portrait d'Auguste
 lab(wt('auguste', 'Octave') - 0.05, wt('auguste', 'En') - 0.1, 'OCTAVE', 'futur Auguste', y=1580)
 stamp('auguste', '27', '27', 'av. J.-C. · Auguste', y=1520, size=150)
 t62 = S('retenir') - 0.3

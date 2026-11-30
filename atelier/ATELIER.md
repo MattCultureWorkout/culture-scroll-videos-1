@@ -9,7 +9,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
-- **jules-cesar** : pilote (30/11/2026), V3 conforme aux Guidelines V1.5 (V1 et V2 conservées : `film_v1.py`, `film_v2.py`) : **modèle de production de référence** (voir
+- **jules-cesar** : pilote (30/11/2026), V4 conforme aux Guidelines V1.6 (V1 à V3 conservées : `film_v1.py`, `film_v2.py`, `film_v3.py`) : **modèle de production de référence** (voir
   « Modèle de production » ci-dessous) : mini-générique « affiche », couleurs fidèles, plans `K` (zoom avant, panoramique
   latéral ou plan fixe, sans dérive verticale, vérifiés par `verifier_camera()`), portraits cadrés au-dessus des
   sous-titres (`bust`), objets de musée entiers sur leur fond (`coin`/`obj_shot`), triptyque de portraits, précisions
@@ -24,21 +24,30 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.5 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.5.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.6 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.6.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
 Principes de fonctionnement : production **intégralement dans le cloud** (sessions Claude Code, environnement
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.5
+## Référence : Guidelines V1.6
 
-Les **Guidelines V1.5** (30/11/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.5.md`, export
-`.docx` ; V1.2 à V1.4 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.6** (30/11/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.6.md`, export
+`.docx` ; V1.2 à V1.5 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), production cloud, contrôle
 qualité (§ 14). Les lire avant toute production.
+
+**Nouveautés V1.6 appliquées par l'atelier** (retours de l'éditeur sur Jules César V3) :
+- **Direction artistique** (§ 8.2) : comparer plusieurs candidats (planche de contact, bibliothèque d'abord) et retenir
+  le plus convaincant ; pas de portrait anonyme pour une personne identifiée, pas de buste abîmé ni de fragment illisible.
+- **Objet ou médaillon entier** : `coin(..., bgcol=(22, 17, 13))` (paramètre `bgcol` de `obj_shot`) place un camée ou
+  un médaillon entier sur un fond sombre uni ; préférable à un gros plan incompréhensible (§ 9).
+- **Mentions sobres** (§ 11.3) : le dictionnaire `CAP` de `film.py` ne garde que l'indispensable ; une précision sur
+  l'œuvre peut passer dans le sous-titre d'une étiquette (`lab(..., 'CLÉOPÂTRE VII', 'reine d’Égypte · statue de …')`).
+  Identification incertaine : petite mention « portrait présumé » sous le nom, jamais « (?) ».
 
 **Nouveautés V1.5 appliquées par l'atelier** (retours de l'éditeur sur Jules César V2) :
 - **Dictionnaire permanent de prononciation** : `atelier/prononciation.json` (`remplacements` : graphie vocale de même

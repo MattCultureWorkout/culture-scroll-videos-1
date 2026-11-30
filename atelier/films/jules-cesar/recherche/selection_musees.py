@@ -70,3 +70,10 @@ SEL3 = {
  'met_684492': ('oeuvre', 'Casque de type Montefortino', 'art étrusque', '', 'fin IVe – début IIIe s. av. J.-C. (couvre-joues modernes)', 'Casque de type Montefortino · IVe-IIIe s. av. J.-C.', 'casque montefortino legion armee romaine republique'),
  'met_249595': ('oeuvre', 'Fragment de plaque en verre : trophée et captifs', 'romain', '', 'Ier siècle apr. J.-C.', 'Plaque de verre romaine : trophée et captifs · Ier s.', 'captifs esclavage trophee romain verre'),
 }
+SEL4 = {
+ 'met_12649': ('oeuvre', 'Cléopâtre (marbre)', 'William Wetmore Story', '1895', '1858, sculptée en 1860', 'William Wetmore Story · Cléopâtre · 1858-1860', 'cleopatre sculpture story'),
+ 'aic_17161': ('oeuvre', 'Virgile lisant l’Énéide à Auguste, Octavie et Livie', 'Jean-Baptiste Wicar', '1834', '1790-1793', 'Jean-Baptiste Wicar · Virgile lisant l’Énéide à Auguste · 1790-1793', 'auguste octave virgile peinture'),
+}
+SEL5 = {
+ 'met_254473': ('oeuvre', 'Camée en sardonyx : portrait de l’empereur Auguste', '', '', 'vers 41-54 apr. J.-C.', 'Camée romain · portrait d’Auguste · vers 41-54 apr. J.-C.', 'auguste octave camee portrait'),
+}
