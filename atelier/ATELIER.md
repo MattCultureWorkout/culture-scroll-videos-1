@@ -17,23 +17,39 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines créatives | ce dépôt (public), `atelier/guidelines/` | référence créative et éditoriale |
+| Guidelines V1.3 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.3.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
 Principes de fonctionnement : production **intégralement dans le cloud** (sessions Claude Code, environnement
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.2
+## Référence : Guidelines V1.3
 
-Les **Guidelines V1.2** (`guidelines/Guidelines_V1.2.docx`, transcription `guidelines/Guidelines_V1.2.md`) sont la
-bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, structure, voix, vignette, direction artistique,
-qualité visuelle, droits, contrôle qualité (§ 14). Les lire avant toute production. Règles vérifiées automatiquement
-par `controle.py` : « Ce qu’il faut retenir. » affiché et prononcé (§ 5) ; ni nom de collection, ni signature, ni
-appel à s’abonner à l’écran (§ 5) ; aucun chiffre arabe ou romain dans le script vocal (§ 6) ; débit naturel (§ 4) ;
-vignette indépendante (§ 7, avertissement tant que le format n’est pas validé) ; droits de chaque ressource, y compris
-cartes, musique, voix et vignette (§ 11.2). Les autres points du § 14 restent à contrôler à l’œil avant export.
-Aucune dépense nouvelle sans validation (§ 13).
+Les **Guidelines V1.3** (30/11/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.3.docx` qui
+fait foi, et `Guidelines_V1.3.md`, même contenu) sont la bible commune à ChatGPT et Claude : ambition (199 capsules),
+écriture, mini-générique d'ouverture, voix officielle Vivienne, vignette, direction artistique, richesse
+iconographique, cadrage et flous, droits, production cloud, contrôle qualité (§ 14). Les lire avant toute production.
+
+Règles vérifiées automatiquement par `controle.py` (son code cite encore « V1.2 » : ces règles n'ont pas changé en V1.3) :
+« Ce qu’il faut retenir. » affiché et prononcé (§ 5) ; ni nom de collection, ni signature, ni appel à s’abonner à
+l’écran (§ 5) ; aucun chiffre arabe ou romain dans le script vocal (§ 6) ; voix VÉRIFIÉ au registre avec droit
+d'exploitation commerciale (§ 11.2 ; l'offre S0 est imposée par `voice_azure.py` sur la foi de la variable
+`AZURE_SPEECH_TIER`, déclarative) ; débit
+naturel (§ 4) ; vignette indépendante (§ 7, avertissement tant que le format n’est pas validé) ; droits de chaque
+ressource, y compris cartes, musique, voix et vignette (§ 11.2). Aucune dépense nouvelle sans validation (§ 13).
+
+**Non vérifié automatiquement, à contrôler à l'œil avant export** (nouveautés V1.3 en gras) : **mini-générique
+d'ouverture dès la première image, conçu comme une affiche de documentaire** (§ 5) ; **montrer ce dont on parle au
+moment où le récit l'évoque et diversifier l'iconographie** (§ 8.1) ; **fonds neutres réservés aux exceptions** (§ 8.1) ;
+**zones de flou et d'assombrissement réduites en haut et en bas, texte adapté à l'image** (§ 9) ; **couverture
+iconographique vérifiée avant fabrication** (§ 11.1) ; et tous les autres points du § 14.
+
+**Écarts connus entre l'atelier actuel et la V1.3** (outils non modifiés à ce jour ; à traiter lors du pilote, avec
+accord de l'éditeur pour toute modification d'outil) : `lib.make_vignette` assombrit systématiquement le haut (≈ 22 %) et
+le bas (≈ 28 %) de l'image ; les images non plein cadre sont posées sur un fond flou et assombri (`engine.py`,
+`bgdim=0.42`) ; `kit.flag_shot` (drapeau vectoriel animé) et `kit.blur_bg` (fond flou pour cartons) relèvent de ce que
+le § 8.1 proscrit ou réserve aux exceptions : ne pas les utiliser dans les nouvelles capsules.
 
 ## Installation (nouvelle session)
 
@@ -81,7 +97,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `publier.py` | Dépose une vidéo **seulement si** le contrôle final est VALIDÉ : vidéo, affiche tirée de la vidéo validée, crédits (`credits/<slug>.json`) et rapport (`rapports/<slug>.*`). |
 | `lib.py` | Polices, traitements d'image (sépia, froid, couleur), caméra, textes, rendu des cartes. |
 | `engine.py` | Minutage global (`wt(scène, mot, occurrence)`), plans, surimpressions (dates, étiquettes, titres, crédits), sous-titres, compositeur. |
-| `kit.py` | Briques réutilisables : `card`, `legend`, `text_lines`, `flag_shot` (drapeau tricolore), `quad_portraits`, `timeline_shot` (frise), `end_card` (écran final **sans signature**), `blur_bg`, `cam_path`… |
+| `kit.py` | Briques réutilisables : `card`, `legend`, `text_lines`, `flag_shot` (drapeau tricolore vectoriel : à ne plus utiliser, Guidelines V1.3 § 8.1), `quad_portraits`, `timeline_shot` (frise), `end_card` (écran final **sans signature**), `blur_bg`, `cam_path`… |
 | `maps.py` | Cartes animées (Mercator, littoraux Natural Earth, marqueurs, itinéraires). |
 | `render.py` | `frames 12.5 40` (images de contrôle) / `inventaire` (relevé des ressources sans vidéo) / `video 300` (rendu complet en segments, 2 processus ; chaque segment garde le relevé `seg_XXX.usage.json` des fichiers chargés et textes affichés). `CW_OUT` change le dossier de sortie. |
 | `music.py` + `music_lib.py` | `python3 music.py` exécute `films/<slug>/score.py` (MIDI → FluidSynth). |
@@ -291,7 +307,9 @@ Règles éditoriales :
 - Un plan de repli (image manquante) doit avoir **son propre crédit exact** : utiliser `pick()` et un crédit conditionnel.
 - Cartes et graphiques sont marqués « Carte animée » / « Animation ».
 - Recadrer les planches qui portent une légende imprimée (paramètre `crop`).
-- Pas de photo de personne réelle récente ; uniquement domaine public.
+- Toute ressource (y compris une photo de personne réelle) doit être conforme à `DROITS.md` et VÉRIFIÉ au registre :
+  domaine public, CC0 ou CC BY ; CC BY-SA et NASA seulement après validation spécifique (Guidelines V1.3 § 11.2).
+  Respecter le droit à l'image des personnes photographiées récemment.
 - Vérifier tout chiffre ajouté à l'écran (recherche web) avant de l'afficher.
 
 ## Leçons
