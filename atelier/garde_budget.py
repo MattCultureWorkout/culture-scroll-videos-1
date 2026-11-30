@@ -12,7 +12,7 @@ Configuration et compteur : branche « compteur-azure » (config.json, compteur.
 les autorisations exceptionnelles ne se modifient qu'avec l'accord écrit de l'éditeur (historique Git).
 Variables (essais uniquement) : CW_BUDGET_REMOTE (dépôt distant du compteur), CW_BUDGET_DIR (copie locale).
 """
-import csv, datetime, fcntl, hashlib, io, json, os, re, subprocess, sys
+import csv, datetime, fcntl, hashlib, io, json, math, os, re, subprocess, sys
 
 BRANCHE = 'compteur-azure'
 COLS = ['n', 'horodatage_utc', 'capsule', 'nature', 'id_requete', 'caracteres_estimes', 'cout_estime_eur',
@@ -115,12 +115,18 @@ def cout(cfg, caracteres):
     return round(caracteres * k, 6)
 
 
+MARGE_OCTETS = 1.03        # marge relative pour les écarts résiduels (décision de l'éditeur, 30/11/2026)
+MARGE_PAR_TEXTE = 8        # caractères ajoutés par texte envoyé
+
+
 def caracteres_factures(ssml_list):
-    """Règle officielle : tout le texte et le balisage SSML, sauf les balises <speak> et <voice>."""
+    """Estimation prudente des caractères facturés : tout le texte et le balisage SSML sauf <speak> et <voice> (règle
+    officielle), compté en octets UTF-8 (constat du 30/11/2026 : Azure facture 5 394 caractères pour 5 392 octets et
+    5 264 caractères ; une lettre accentuée compte double), majoré de 3 % et de 8 caractères par texte."""
     n = 0
     for s in ssml_list:
-        n += len(re.sub(r'</?speak\b[^>]*>|</?voice\b[^>]*>', '', s))
-    return n
+        n += len(re.sub(r'</?speak\b[^>]*>|</?voice\b[^>]*>', '', s).encode('utf-8'))
+    return math.ceil(n * MARGE_OCTETS + MARGE_PAR_TEXTE * len(ssml_list)) if ssml_list else 0
 
 
 def _maintenant():

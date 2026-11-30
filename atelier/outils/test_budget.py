@@ -132,7 +132,7 @@ check('nombre de requêtes par capsule limité (4) : la 5e est refusée, aucune 
 nouveau_compteur(dict(CFG, plafond_capsule_eur_ttc=5.0))
 check('caractères par requête limités (8 000)', synth(['y' * 9000]).startswith('refus'))
 nouveau_compteur(dict(CFG, plafond_capsule_eur_ttc=5.0))
-synth(['y' * 7900]); r = synth(['y' * 7900]); r3 = synth(['y' * 900])
+synth(['y' * 7600]); r = synth(['y' * 7600]); r3 = synth(['y' * 900])   # marge d'estimation (octets × 1,03 + 8)
 check('caractères par capsule limités (16 000)', r == 'ok' and r3.startswith('refus') and 'caractères' in r3, r3)
 
 # 6. erreurs et réponses incertaines
