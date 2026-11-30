@@ -7,6 +7,10 @@ côté de ce dépôt), puis les Guidelines V1.3 (`culture-scroll-bibliotheque/gu
 Mettre à jour `SUIVI.md` à l’issue de chaque étape importante. Ce dépôt est **public** : n’y écrire aucune information
 confidentielle ni aucun secret.
 
+**Budget Azure (impératif)** : aucun appel à Azure (synthèse, `voice_azure.py --test` compris) tant que la protection
+budgétaire n'est pas validée et en place ; jamais d'appel direct à Azure hors `atelier/voice_azure.py` ; ne jamais modifier
+le plafond ni le compteur sans l'accord de l'éditeur. Voir `SUIVI.md` § 8.
+
 Hébergement des capsules vidéo de l'appli **Culture Scroll** (dépôt `MattCultureWorkout/culture-scroll`), servies par GitHub Pages :
 `https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/<slug>.mp4`.
 

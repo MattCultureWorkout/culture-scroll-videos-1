@@ -108,10 +108,12 @@ export CW_FILM=/home/claude/films/<slug>
 
 ## Chaîne de production d'une capsule
 
-0. **Avant chaque production** : `python3 voice_azure.py --test` (≈ 8 s, n'écrit aucun fichier) doit répondre
+0. **Plafond budgétaire Azure (30/11/2026)** : **aucun appel à Azure, y compris le test ci-dessous, tant que la protection
+   budgétaire n'est pas validée et en place** (`SUIVI.md`, dépôt privé) ; jamais d'appel direct à Azure hors `voice_azure.py`.
+   Ensuite, **avant chaque production** : `python3 voice_azure.py --test` (≈ 8 s, n'écrit aucun fichier, compté au budget) doit répondre
    `OK : fr-FR-VivienneMultilingualNeural, offre S0, … mots minutés`. Sinon, ne pas commencer : voir « Configuration Azure ».
-   La voix doit aussi être **VÉRIFIÉ au registre** (VOX-0003, encore À VÉRIFIER au 30/11/2026) : sinon le contrôle
-   final bloque la capsule.
+   La voix est **VÉRIFIÉ au registre** (VOX-0003, depuis le 30/11/2026) ; crédit obligatoire dans les sources et crédits :
+   « Voix de synthèse : Microsoft Azure AI Speech — Vivienne ».
 1. **Texte** dans `script.py`. Prononciation Azure : `SPOKEN_AZURE` (remplacements) et `LEXIQUE_AZURE` (API IPA) ;
    les anciens `SPOKEN` / `FIX` (graphies pour Piper, ex. « Djouzèppé ») ne servent plus.
 2. `python3 voice_azure.py 1.0` → durée affichée. Faire écouter la voix à l'utilisateur (on ne peut pas l'écouter soi-même).
