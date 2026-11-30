@@ -10,7 +10,7 @@ XF = 0.32  # default crossfade
 # ------------------------------------------------------------------ timeline
 TIM = json.load(open(f'{WORK}/vo/timing.json'))
 ORDER = list(TIM.keys())
-START = 0.7
+START = getattr(_CFG, 'START', 0.7)   # départ de la voix (V1.3 : laisser vivre le mini-générique)
 SCENE_GAP = {k: 0.45 for k in ORDER}
 SCENE_GAP['intro'] = 0.75      # let the title breathe
 SCENE_GAP.update(getattr(_CFG, 'SCENE_GAP', {}))
@@ -53,12 +53,12 @@ class Shot:
 
 class ImgShot(Shot):
     def __init__(self, t0, t1, name, mode='sepia', layout='cover', z=(1.0, 1.12), c0=(0.5, 0.5), c1=None,
-                 credit=None, band=None, gamma=1.0, crop=None, ease='io', xf=XF, bgdim=0.42, feather=170):
+                 credit=None, band=None, gamma=1.0, crop=None, ease='io', xf=XF, bgdim=0.42, feather=170, bgblur=18):
         self.t0, self.t1, self.xf = t0, t1, xf
         self.name, self.mode, self.layout = name, mode, layout
         self.z, self.c0, self.c1 = z, c0, c1 or c0
         self.credit, self.crop, self.gamma, self.ease, self.bgdim = credit, crop, gamma, ease, bgdim
-        self.band, self.feather = band, feather
+        self.band, self.feather, self.bgblur = band, feather, bgblur
         self._img = None
 
     def _prep(self):
@@ -87,7 +87,7 @@ class ImgShot(Shot):
         self._img = treat(self.name, self.mode, min_long=max(1400, long_side), gamma=self.gamma, crop=self.crop)
         if self.layout != 'cover':
             small = self._img.copy(); small.thumbnail((700, 700))
-            small = small.filter(ImageFilter.GaussianBlur(18))
+            small = small.filter(ImageFilter.GaussianBlur(self.bgblur))
             a = np.asarray(small, np.float32) * self.bgdim
             self._bg = Image.fromarray(a.astype(np.uint8))
 
@@ -320,11 +320,11 @@ def draw_subs(fr, t, chunks):
 
 # ------------------------------------------------------------------ compositor
 class Film:
-    def __init__(self, shots, overlays, chunks, post=None):
+    def __init__(self, shots, overlays, chunks, post=None, vignette=None):
         self.shots = sorted(shots, key=lambda s: s.t0)
         self.overlays = overlays
         self.chunks = chunks
-        self.vig = make_vignette()
+        self.vig = make_vignette(**(vignette or {}))   # V1.3 § 9 : vignette={'bottom': 0.08, 'top': 0.06} par exemple
         self.grain = make_grain()
         self.post = post or []
         # auto credits

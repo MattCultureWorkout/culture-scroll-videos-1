@@ -9,6 +9,9 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
+- **jules-cesar** : pilote Guidelines V1.3 (30/11/2026), **modèle de référence** : mini-générique « affiche », couleurs
+  fidèles, objets de musée entiers sur leur fond (`obj_shot`), triptyque de portraits, plan gravé animé (siège d'Alésia),
+  cartes antiques (`build_rome.py` : Cliopatria + limites classiques redessinées), vignette indépendante (`VIGNETTE`).
 
 ## Documents de référence (mémoire du projet)
 
@@ -45,11 +48,17 @@ moment où le récit l'évoque et diversifier l'iconographie** (§ 8.1) ; **fond
 **zones de flou et d'assombrissement réduites en haut et en bas, texte adapté à l'image** (§ 9) ; **couverture
 iconographique vérifiée avant fabrication** (§ 11.1) ; et tous les autres points du § 14.
 
-**Écarts connus entre l'atelier actuel et la V1.3** (outils non modifiés à ce jour ; à traiter lors du pilote, avec
-accord de l'éditeur pour toute modification d'outil) : `lib.make_vignette` assombrit systématiquement le haut (≈ 22 %) et
-le bas (≈ 28 %) de l'image ; les images non plein cadre sont posées sur un fond flou et assombri (`engine.py`,
-`bgdim=0.42`) ; `kit.flag_shot` (drapeau vectoriel animé) et `kit.blur_bg` (fond flou pour cartons) relèvent de ce que
-le § 8.1 proscrit ou réserve aux exceptions : ne pas les utiliser dans les nouvelles capsules.
+**Écarts entre l'atelier et la V1.3 : adaptations ponctuelles faites pendant le pilote Jules César (30/11/2026)**,
+toutes optionnelles (valeurs par défaut inchangées : les films antérieurs se rendent à l'identique) :
+- `lib.make_vignette(strength, bottom, top)` et `Film(..., vignette={...})` : assombrissement haut/bas réglable
+  (Jules César : `{'strength': 0.4, 'bottom': 0.07, 'top': 0.05}` au lieu de 0,28 / 0,22).
+- `engine.START` lu dans `script.py` (`START = 2.4`) : le mini-générique vit avant la voix.
+- `ImgShot(..., bgblur=)` : flou du fond réglable pour les images non plein cadre (à éviter : préférer `obj_shot` du film
+  Jules César, qui pose l'objet entier sur le fond prolongé de sa propre photographie de musée, ou un cadrage `cover`).
+- Ne plus utiliser `kit.flag_shot` ni `kit.blur_bg` dans les nouvelles capsules (§ 8.1) ; mode `color` par défaut pour
+  les œuvres (le sépia autocontrasté assombrit les gravures).
+- Textes sur image : halo localisé + contour sombre (`label` dans `films/jules-cesar/film.py`), jamais de bandeau ;
+  aucun texte au-dessus de y ≈ 300 (ligne des crédits à y ≈ 236).
 
 ## Installation (nouvelle session)
 
@@ -335,3 +344,9 @@ Règles éditoriales :
 - Rendu complet ≈ 7 à 8 min pour 3 min de film avec 2 processus (≈ 15 min pour 5 min) ; segments déjà rendus réutilisés si `CW_OUT` inchangé.
 - L'encodage final (preset medium, 1080p) prend plusieurs minutes : le lancer en arrière-plan.
 - Ne pas utiliser `rm` avec un joker sur des chemins relatifs (bloqué) : changer plutôt de dossier de sortie.
+- Pilote Jules César (30/11/2026) : `wt()` ignore casse et accents, et « en », « le », « à » reviennent souvent : viser un
+  mot rare ou compter les occurrences ; pré-construire les cartes (`F.getmap`) avant tout rendu parallèle d'images de
+  contrôle (sinon cache corrompu) ; un titre « Ce qu’il faut retenir. » sur deux lignes n'est pas reconnu par le
+  contrôle : l'afficher en une seule chaîne ; Azure annonce un peu plus de caractères facturés que l'estimation
+  (+2,5 % sur Jules César : 5 394 contre 5 264), ce qui inscrit une ligne INCERTAIN et bloque le garde-budget jusqu'à
+  examen par l'éditeur ; Commons : 429 avec attente de 600 s fréquente, prévoir les téléchargements en arrière-plan.

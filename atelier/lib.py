@@ -160,14 +160,16 @@ def render_cam(img, rect, zoom, cx, cy, out_size=(W, H)):
     return img.transform(out_size, Image.AFFINE, aff, resample=Image.BICUBIC)
 
 # ---------------------------------------------------------------- static layers
-def make_vignette(strength=0.55):
+def make_vignette(strength=0.55, bottom=0.28, top=0.22):
+    """Vignettage. Guidelines V1.3 § 9 : réduire les zones assombries en haut et en bas (bottom/top réglables ;
+    valeurs par défaut = films antérieurs)."""
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     nx, ny = (x - W / 2) / (W / 2), (y - H / 2) / (H / 2)
     r = np.sqrt(nx ** 2 * 1.0 + ny ** 2 * 0.75)
     v = 1 - strength * np.clip((r - 0.45) / 0.85, 0, 1) ** 1.6
     # extra darkening top/bottom for text legibility
-    v *= 1 - 0.28 * np.clip((ny - 0.35) / 0.65, 0, 1) ** 1.5
-    v *= 1 - 0.22 * np.clip((-ny - 0.55) / 0.45, 0, 1) ** 1.5
+    v *= 1 - bottom * np.clip((ny - 0.35) / 0.65, 0, 1) ** 1.5
+    v *= 1 - top * np.clip((-ny - 0.55) / 0.45, 0, 1) ** 1.5
     return v[..., None]
 
 def make_grain(n=10, amp=7.0, seed=3):
