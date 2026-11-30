@@ -634,7 +634,7 @@ ov(wt('rubicon', 'sort') - 0.15, t34 + 0.15, quote)                 # ≈ 3,4 s 
 NOSUB.append((wt('rubicon', 'sort') - 0.2, wt('rubicon', 'jeté', end=True) + 0.3))
 t35 = S('guerre') - 0.2
 K(t34, t35, 'c_yvon_rubicon.jpg', a=(0.62, 0.45), at=(0.5, 0.45), z=(1.0, 1.06), dx=0.1)
-lab(wt('rubicon', 'déclenche') - 0.2, t35 + 0.4, 'GUERRE CIVILE', '49-45 av. J.-C.', y=TAG_Y)
+lab(wt('rubicon', 'déclenche') - 0.2, t35 + 0.1, 'GUERRE CIVILE', '49-45 av. J.-C.', y=TAG_Y)
 
 # ================================================================== 6. PHARSALE, L'ÉGYPTE, CLÉOPÂTRE (une seule image pour Cléopâtre)
 t36 = wt('guerre', 'Grèce') - 0.3

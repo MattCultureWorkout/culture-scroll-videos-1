@@ -44,7 +44,7 @@ hit(q(wt('pouvoir', '44')), 0.9)
 section(S['ides'], wt('ides', 'assassine') - 0.2, ['Dm', 'Eb', 'Dm', 'Eb'], bar=1.0, layers=('pad', 'low', 'trem', 'roll'), vel=0.85)
 hit(q(wt('ides', 'assassine')), 1.0)
 section(wt('ides', 'assassine') + 1.8, S['auguste'], ['Dm', 'Gm', 'A'], bar=2.0, layers=('pad', 'low'), vel=0.45)
-melody(wt('ides', 'Ils'), [(57, 2), (58, 1), (57, 1), (55, 2)], ch=11, vel=62)
+melody(wt('ides', 'conspirateurs', 2), [(57, 2), (58, 1), (57, 1), (55, 2)], ch=11, vel=62)
 # d'Octave à Auguste : nouvelle guerre, puis l'Empire
 section(S['auguste'], wt('auguste', 'En') - 0.2, ['Dm', 'Bb', 'C', 'A'], layers=('pad', 'low', 'ost16', 'drums'), vel=0.8)
 section(wt('auguste', 'En') - 0.2, wt('auguste', 'La') - 0.2, ['F', 'C', 'Bb', 'F'], layers=('pad', 'low', 'horn', 'brass', 'choir', 'timp'), vel=0.9)

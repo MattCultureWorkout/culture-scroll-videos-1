@@ -432,6 +432,7 @@ def partiel(script, lots, estimer=False):
                 audio = audio[lead:tail]
                 if ref_rms:
                     audio = audio * (ref_rms / np.sqrt((audio[np.abs(audio) > 0.02 * a_abs.max()] ** 2).mean()))
+                    audio = audio * min(1.0, 0.97 / max(1e-6, np.abs(audio).max()))     # jamais d'écrêtage (crête ≤ 0,97)
                 else:
                     audio = audio / max(1e-6, np.abs(audio).max()) * 0.89
                 for w, (s0, s1) in zip(disp.split(), word_times(disp, v, spans, bounds, len(audio) / SR)):
