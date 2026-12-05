@@ -9,7 +9,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
-- **jules-cesar** : pilote (30/11/2026), V6 conforme aux Guidelines V1.8 (V1 à V5 conservées : `film_v1.py` à `film_v5.py`) : **modèle de production de référence** (voir
+- **jules-cesar** : pilote (30/11/2026), V7 conforme aux Guidelines V1.9 (V1 à V6 conservées : `film_v1.py` à `film_v6.py`) : **modèle de production de référence** (voir
   « Modèle de production » ci-dessous) : mini-générique « affiche », couleurs fidèles, plans `K` (zoom avant, panoramique
   latéral ou plan fixe, sans dérive verticale, vérifiés par `verifier_camera()`), portraits cadrés au-dessus des
   sous-titres (`bust`), objets de musée entiers sur leur fond (`coin`/`obj_shot`), triptyque de portraits, précisions
@@ -31,14 +31,19 @@ Principes de fonctionnement : production **intégralement dans le cloud** (sessi
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.8
+## Référence : Guidelines V1.9
 
-Les **Guidelines V1.8** (05/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.8.md`, export
-`.docx` ; V1.2 à V1.7 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.9** (05/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.9.md`, export
+`.docx` ; V1.2 à V1.8 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), production cloud, contrôle
 qualité (§ 14). Les lire avant toute production.
+
+**Nouveauté V1.9** (retour de l'éditeur sur Jules César V6) : dans un triptyque ou un diptyque (`TRI`, `m_diptyque`),
+régler `(cx, cy, z)` **portrait par portrait** d'après la position du visage dans l'image source (le cadre 344×700 du
+triptyque ne montre qu'environ un tiers de la largeur d'une photo 3:2) ; prévisualiser début et fin de l'animation
+(`render.py frames`) avant le rendu ; z < 1 laisse des bandes noires : ne pas descendre sous 1 sans fond adapté.
 
 **Nouveauté V1.8** (retour de l'éditeur sur Jules César V5) : un personnage dont le portrait est d'identification
 incertaine garde sa représentation historique conventionnelle (ex. Crassus, tête du Louvre), avec son seul nom à l'écran ;

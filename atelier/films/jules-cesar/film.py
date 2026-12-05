@@ -411,7 +411,7 @@ def quote(fr, t, dur):
 # ------------------------------------------------------------------ triumvirat : trois portraits, trois noms (V2 : légendes homogènes)
 TRI = [('aic_39277.jpg', 'CÉSAR', None, (0.36, 0.3, 1.7)),
        ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0)),
-       ('c_crassus.jpg', 'CRASSUS', None, (0.52, 0.55, 1.0))]   # V6 : portrait rétabli, nom seul ; identification incertaine précisée dans la fiche
+       ('c_crassus.jpg', 'CRASSUS', None, (0.455, 0.5, 1.0))]   # V7 : cadrage centré sur le visage ; V6 : portrait rétabli, nom seul ; identification incertaine précisée dans la fiche
 def m_triumvirat(t, sh):
     times = [wt('triumvirat', 'César') - sh.t0, wt('triumvirat', 'Pompée') - sh.t0 - 0.1, wt('triumvirat', 'Crassus') - sh.t0 - 0.1]
     t_title = wt('triumvirat', 'premier') - sh.t0 - 0.3
@@ -449,7 +449,7 @@ def m_diptyque(t, sh):
     fr = np.zeros((H, W, 3), np.float32) + np.array([14, 11, 9], np.float32)
     PW, PH, X0, Y0, G = 520, 760, 14, 330, 12
     d = sh.t1 - sh.t0 + sh.xf
-    for i, (name, nm, note, (cx, cy, z)) in enumerate([('c_crassus.jpg', 'CRASSUS', None, (0.52, 0.55, 1.0)),
+    for i, (name, nm, note, (cx, cy, z)) in enumerate([('c_crassus.jpg', 'CRASSUS', None, (0.47, 0.5, 1.0)),
                                                         ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0))]):
         a = ease_out((t - times[i]) / 0.5)
         if a <= 0:
