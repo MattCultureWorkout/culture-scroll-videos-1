@@ -411,7 +411,7 @@ def quote(fr, t, dur):
 # ------------------------------------------------------------------ triumvirat : trois portraits, trois noms (V2 : légendes homogènes)
 TRI = [('aic_39277.jpg', 'CÉSAR', None, (0.36, 0.3, 1.7)),
        ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0)),
-       ('met_698174.jpg', 'CRASSUS', None, (0.3, 0.45, 1.0))]
+       ('c_crassus.jpg', 'CRASSUS', None, (0.52, 0.55, 1.0))]   # V6 : portrait rétabli, nom seul ; identification incertaine précisée dans la fiche
 def m_triumvirat(t, sh):
     times = [wt('triumvirat', 'César') - sh.t0, wt('triumvirat', 'Pompée') - sh.t0 - 0.1, wt('triumvirat', 'Crassus') - sh.t0 - 0.1]
     t_title = wt('triumvirat', 'premier') - sh.t0 - 0.3
@@ -449,8 +449,8 @@ def m_diptyque(t, sh):
     fr = np.zeros((H, W, 3), np.float32) + np.array([14, 11, 9], np.float32)
     PW, PH, X0, Y0, G = 520, 760, 14, 330, 12
     d = sh.t1 - sh.t0 + sh.xf
-    for i, (name, nm, note, (cx, cy, z)) in enumerate([('c_crassus.jpg', 'CRASSUS', 'vers 115 – 53 av. J.-C.', (0.52, 0.55, 1.0)),
-                                                        ('c_pompee.jpg', 'POMPÉE', '106 – 48 av. J.-C.', (0.5, 0.47, 1.0))]):
+    for i, (name, nm, note, (cx, cy, z)) in enumerate([('c_crassus.jpg', 'CRASSUS', None, (0.52, 0.55, 1.0)),
+                                                        ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0))]):
         a = ease_out((t - times[i]) / 0.5)
         if a <= 0:
             continue
@@ -464,11 +464,7 @@ def m_diptyque(t, sh):
             fr[ya:yb, xa:xb] = fr[ya:yb, xa:xb] * (1 - a) + g * a
         n_im = cached(('dpn', nm), lambda: gradient_text(nm, font('cinzel9', 52), tracking=3, glow=8))
         paste_rgba(fr, n_im, x0 + PW / 2, Y0 + PH + 56, a)
-        r_im = cached(('dpr', note), lambda: draw_text_rgba(note, font('corm_i', 46), fill=(226, 214, 190), shadow=8))
-        paste_rgba(fr, r_im, x0 + PW / 2, Y0 + PH + 112, a)
-        if i == 0:                                   # attribution traditionnelle du portrait (V1.6 : mention sobre)
-            p_im = cached(('dpp',), lambda: draw_text_rgba('portrait présumé', font('corm_i', 38), fill=(200, 188, 166), shadow=8))
-            paste_rgba(fr, p_im, x0 + PW / 2, Y0 + PH + 166, a * ease_out((t - times[i] - 0.3) / 0.4))
+        # V6 : noms seuls ; l'identification incertaine du portrait de Crassus est précisée dans la fiche Sources et crédits
     return fr
 
 # ------------------------------------------------------------------ « Ce qu'il faut retenir. » : fiche de révision (V1.4 § 5.1)
@@ -608,8 +604,7 @@ K(t24, t26, 'cleveland_1930-583-8.jpg', a=(0.3, 0.55), at=(0.5, 0.5), z=(1.2, 1.
 t27 = wt('rubicon', 'Crassus') - 0.4
 K(t26, t27, 'aic_100350.jpg', a=(0.3, 0.45), at=(0.5, 0.45), z=(1.0, 1.04), dx=0.15)   # Gérôme : Rome, le Grand Cirque
 t29 = wt('rubicon', 'Sénat') - 0.45
-K(t27, t29, 'c_pompee.jpg', a=(0.5, 0.42), at=(0.5, 0.4), z=(1.0, 1.06))   # Pompée, le grand rival
-lab(wt('rubicon', 'Pompée') - 0.1, t29 + 0.1, 'POMPÉE', None, y=1580)
+fn(t27, t29, m_diptyque)   # V6 : double portrait Crassus–Pompée rétabli
 t30 = wt('rubicon', 'En') - 0.2
 K(t29, t30, 'aic_84247.jpg', a=(0.72, 0.55), at=(0.5, 0.5), z=(1.12, 1.18))   # les sénateurs assis (détail du médaillon)
 t31 = wt('rubicon', 'Il') - 0.2

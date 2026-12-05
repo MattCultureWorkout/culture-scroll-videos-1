@@ -3,7 +3,7 @@
 ## Reprise de session (mémoire du projet)
 
 Avant toute action, lire `SUIVI.md`, `PROJET.md` et `DROITS.md` (dépôt privé `culture-scroll-bibliotheque`, cloné à
-côté de ce dépôt), puis les Guidelines V1.7 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.7.md`) et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
+côté de ce dépôt), puis les Guidelines V1.8 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.8.md`) et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
 Mettre à jour `SUIVI.md` à l’issue de chaque étape importante. Ce dépôt est **public** : n’y écrire aucune information
 confidentielle ni aucun secret.
 
@@ -16,7 +16,7 @@ Hébergement des capsules vidéo de l'appli **Culture Scroll** (dépôt `MattCul
 `https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/<slug>.mp4`.
 
 - `videos/` : vidéos en 720p (< 100 Mo chacune) et leur affiche `.jpg`.
-- `atelier/` : l'atelier qui fabrique les capsules. **Lire les Guidelines V1.7 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.7.md`, dépôt privé : règles éditoriales et de droits, communes à ChatGPT et Claude) puis `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
+- `atelier/` : l'atelier qui fabrique les capsules. **Lire les Guidelines V1.8 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.8.md`, dépôt privé : règles éditoriales et de droits, communes à ChatGPT et Claude) puis `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
 - Bibliothèque centrale des ressources : dépôts privés `MattCultureWorkout/culture-scroll-bibliotheque` (registre, preuves) et
   `culture-scroll-bibliotheque-fichiers-1` (fichiers exacts), clonés à côté de ce dépôt. Seules les ressources VÉRIFIÉ entrent
   dans une vidéo. Ce dépôt public ne contient aucun fichier de la bibliothèque : ne jamais en ajouter ici.
