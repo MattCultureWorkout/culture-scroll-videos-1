@@ -85,16 +85,54 @@ PRONONCIATION_COMMUNE = _DICO['remplacements']
 LEXIQUE_COMMUN = _DICO['phonemes']
 
 
+def montants(words):
+    """Montants et grands nombres affichés selon l'usage français (Inflation, 05/12/2026) : « 1 000 € », « 112,20 € ».
+    Les mots sont séparés par des espaces (fines insécables comprises) : l'affichage garde un mot par élément, la voix
+    reçoit la forme prononcée (« mille euros », « cent douze euros et vingt centimes »). Renvoie {indice: texte vocal}."""
+    sp = lambda w: re.match(r'^([«“(]*)(.*?)([»”),.;:!?…]*)$', w).groups()
+    force, i = {}, 0
+    while i < len(words):
+        pre, core, post = sp(words[i])
+        j = i + 1
+        if re.fullmatch(r'\d{1,3}', core) and not post:                # 1 000 ; 12 500 000
+            while j < len(words) and re.fullmatch(r'\d{3}', sp(words[j])[1]) and not sp(words[j - 1])[2]:
+                j += 1
+        if j > i + 1:
+            n = int(''.join(sp(w)[1] for w in words[i:j]))
+            force[i] = pre + lettres(n) + sp(words[j - 1])[2]
+            for k in range(i + 1, j):
+                force[k] = ''
+        else:
+            n = None
+        num = n if n is not None else (int(core) if re.fullmatch(r'\d+', core) else None)
+        dec = re.fullmatch(r'(\d+),(\d{2})', core) if n is None else None
+        if j < len(words) and sp(words[j])[1] == '€' and (num is not None or dec):
+            p2, _, q2 = sp(words[j])
+            if dec:
+                e, c = int(dec.group(1)), int(dec.group(2))
+                force[i] = pre + lettres(e)
+                force[j] = p2 + ('euro' if e == 1 else 'euros') + (f' et {lettres(c)} centime' + ('s' if c > 1 else '') if c else '') + q2
+            else:
+                force[j] = p2 + ('euro' if num in (0, 1) else 'euros') + q2
+            j += 1
+        i = j
+    return force
+
+
 def texte_vocal(disp, spoken_map):
     """Renvoie (texte vocal, [(début, fin) de chaque mot affiché dans le texte vocal] ou None)."""
     s = disp
     for a, b in {**PRONONCIATION_COMMUNE, **spoken_map}.items():
         s = s.replace(a, b)
     words = s.split()
+    force = montants(words)
     parts, spans, pos, prev = [], [], 0, ''
-    for w in words:
-        v = mot_vocal(w, prev)
+    for i, w in enumerate(words):
+        v = force[i] if i in force else mot_vocal(w, prev)
         prev = w
+        if not v:                      # groupe de milliers déjà prononcé avec le mot précédent
+            spans.append((max(pos - 1, 0), max(pos - 1, 0)))
+            continue
         parts.append(v)
         spans.append((pos, pos + len(v)))
         pos += len(v) + 1

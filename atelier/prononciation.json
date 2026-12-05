@@ -6,7 +6,10 @@
  "phonemes": {
   "triumvirat": "tʁijɔmviʁa",
   "triumvirats": "tʁijɔmviʁa",
-  "Crassus": "kʁasys"
+  "Crassus": "kʁasys",
+  "Insee": "ɛ̃se",
+  "BCE": "beseø",
+  "Covid": "kɔvid"
  },
  "journal": [
   {
@@ -40,6 +43,38 @@
    "constat": "prononcé à peu près « Crassiusse »",
    "regle": "« Cra-ssusse » [kʁa.sys] : « us » final prononcé « usse », sans « i »",
    "solution": "phonème IPA kʁasys (≈ 45 caractères facturés de plus par occurrence, 2 occurrences dans Jules César) ; aucune voix régénérée (décision de l'éditeur du 05/12/2026 : retouche éventuelle après validation des corrections visuelles)"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "inflation",
+   "mot": "Insee",
+   "constat": "risque de lecture lettre par lettre ou erronée (vigilance demandée par l'éditeur)",
+   "regle": "« Insee » se prononce comme un mot : « in-sé » [ɛ̃se]",
+   "solution": "phonème IPA ɛ̃se (préventif, avant la première synthèse)"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "inflation",
+   "mot": "BCE",
+   "constat": "sigle à prononcer lettre par lettre (vigilance demandée par l'éditeur)",
+   "regle": "« bé-cé-eu » [be se ø]",
+   "solution": "phonème IPA beseø (préventif)"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "inflation",
+   "mot": "Covid",
+   "constat": "mot d'origine anglaise (vigilance demandée par l'éditeur)",
+   "regle": "prononciation française usuelle « ko-vid » [kɔvid]",
+   "solution": "phonème IPA kɔvid (préventif)"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "inflation",
+   "mot": "montants (100 €, 1 000 €, 112,20 €)",
+   "constat": "la conversion automatique ne traitait ni « € », ni les milliers séparés par une espace, ni les centimes",
+   "regle": "voix : « cent euros », « mille euros », « cent douze euros et vingt centimes » ; affichage : 100 €, 1 000 €, 112,20 € (espaces fines insécables)",
+   "solution": "fonction montants() de voice_azure.py (un mot affiché = une forme prononcée, minutage conservé)"
   }
  ]
 }

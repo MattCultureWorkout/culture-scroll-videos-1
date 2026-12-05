@@ -26,7 +26,7 @@ def main(film, out=None):
     out = out or f'{film}/controle'
     os.makedirs(out, exist_ok=True)
     slug = c['video']
-    tete = f"SOURCES ET CRÉDITS — {slug}\nDocumentaire Culture Workout · Culture Scroll\n"
+    tete = f"SOURCES ET CRÉDITS — {c.get('titre_video') or slug}\nDocumentaire Culture Workout · Culture Scroll\n"
     complet = [tete]
     for s in c['sections']:
         complet.append(f"\n{s['titre'].upper()}\n" + '\n'.join(ligne(x) for x in s['elements']))

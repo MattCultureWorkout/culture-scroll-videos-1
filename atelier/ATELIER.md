@@ -24,7 +24,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.7 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.7.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.9 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.9.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
 Principes de fonctionnement : production **intégralement dans le cloud** (sessions Claude Code, environnement
@@ -404,6 +404,23 @@ enrichir. Elles restent tolérées en l'état jusqu'à leur remplacement ; toute
 - Données : Cliopatria (`Seshat-Global-History-Databank/cliopatria`, fichier zippé de 47 Mo) pour les frontières d'une année ;
   recaler sur les côtes Natural Earth (voir `films/garibaldi/build_italie.py`).
 
+- **Photographies contemporaines** (première capsule d'économie, « L'inflation », 05/12/2026) : Commons reste la source
+  principale, mais l'API est bridée (429). Méthode qui marche : chercher, puis lire le wikitexte **sans API**
+  (`commons.wikimedia.org/w/index.php?title=File:<nom>&action=raw`) et télécharger la vignette **3 840 px** du serveur
+  `thumb.wikimedia.org` (rapide ; jamais d'agrandissement ; TIFF : préfixe `lossy-page1-<n>px-`) :
+  `films/inflation/recherche/dlr.py` (notice + wikitexte conservés comme justificatifs), inscription
+  `films/inflation/recherche/inscrire.py`. Openverse : 429 dès la première requête ; StockSnap : Cloudflare 403 ;
+  Library of Congress : résultats hors sujet pour l'actualité économique.
+  Licences : photos **Unsplash** reprises sur Commons = CC0 seulement si publiées avant juin 2017 (date lisible dans
+  l'identifiant `photo-<horodatage unix en ms>` de l'URL Unsplash) ; **Pixabay** = CC0 seulement si mises en ligne avant
+  janvier 2019 et confirmées (`{{Pixabay|status=confirmed}}`) ; **service audiovisuel de la Commission européenne**
+  (`{{EC-Audiovisual Center}}`) = CC BY 4.0, mention « © Union européenne, <année> » ; billets en euros : reproduction
+  admise si elle ne peut être confondue avec un vrai billet (décision BCE/2013/10) ; bâtiments récents : liberté de
+  panorama du pays de prise de vue. Exclure : photos d'origine douteuse (comptes Flickr qui reprennent des images
+  d'agences), marques en gros plan, panneaux portant des noms ou téléphones de particuliers, personnes identifiables
+  en situation dévalorisante. Une photo générique moderne n'est jamais présentée comme une archive : pour la crise du
+  Covid, photos authentiques datées (Londres, printemps 2020), sans date affichée.
+
 Règles éditoriales :
 - Chaque œuvre porte un crédit (artiste · titre · date) ; une œuvre postérieure à l'événement est datée pour qu'on ne la prenne pas pour un document d'époque.
 - Un plan de repli (image manquante) doit avoir **son propre crédit exact** : utiliser `pick()` et un crédit conditionnel.
@@ -429,3 +446,12 @@ Règles éditoriales :
   contrôle : l'afficher en une seule chaîne ; Azure annonce un peu plus de caractères facturés que l'estimation
   (+2,5 % sur Jules César : 5 394 contre 5 264), ce qui inscrit une ligne INCERTAIN et bloque le garde-budget jusqu'à
   examen par l'éditeur ; Commons : 429 avec attente de 600 s fréquente, prévoir les téléchargements en arrière-plan.
+- Capsule « L'inflation » (05/12/2026, sujet contemporain et abstrait) : montants à l'écran avec espace fine insécable
+  avant € et % (`NB` dans script.py) ; `voice_azure.py` lit ces montants en toutes lettres (`montants()`, vérifier avec
+  `--texte`) ; les groupes de chiffres sont fusionnés en un seul mot de sous-titre (`_joint` dans engine.py, séparateur
+  des milliers en espace insécable U+00A0 : U+202F est presque invisible en Montserrat) ; `fiche_retenir.py` accepte
+  une fiche sans identité (`nom=''`, `message=None`), des intitulés sur deux lignes (`\n`), `polices`, `interligne` et
+  `frise` ; clé de la dernière idée de la fiche : viser un mot rare (« Une » se trouvait déjà plus haut dans la scène :
+  ligne ATTENTION affichée trop tôt, corrigée par `('retenir', 'baisse')`) ; seuls les segments concernés ont été
+  rendus à nouveau (supprimer `out_v1/seg_0NN.*` puis relancer `render.py video 300`). `credits_complements.json`
+  accepte `titre_video` et `titre_sources` (« Sources historiques et documentaires »).

@@ -210,14 +210,16 @@ class Controle:
                 secs.append({'titre': titre, 'elements': items})
         # Compléments propres au film (V1.7) : précisions sur les illustrations, sources historiques. Fichier facultatif
         # <film>/credits_complements.json : {"precisions": [{titre, auteur}], "sources_historiques": [{titre, auteur, date, source}]}
+        # Clés facultatives : 'titre_sources' (intitulé de la section, défaut « Sources historiques »), 'titre_video'.
         comp = f'{self.film}/credits_complements.json'
+        c = {}
         if os.path.exists(comp):
             c = json.load(open(comp))
             if c.get('precisions'):
                 secs.insert(1 if secs else 0, {'titre': 'Précisions sur les illustrations', 'elements': c['precisions']})
             if c.get('sources_historiques'):
-                secs.append({'titre': 'Sources historiques', 'elements': c['sources_historiques']})
-        return {'video': self.slug, 'genere_le': datetime.date.today().isoformat(), 'registre': URL_RAPPORT.format(slug=self.slug),
+                secs.append({'titre': c.get('titre_sources', 'Sources historiques'), 'elements': c['sources_historiques']})
+        return {'video': self.slug, 'titre_video': c.get('titre_video', ''), 'genere_le': datetime.date.today().isoformat(), 'registre': URL_RAPPORT.format(slug=self.slug),
                 'note': 'Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public '
                         'restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.',
                 'sections': secs}

@@ -1,0 +1,60 @@
+{
+ "_lisezmoi": "Compléments de la fiche « Sources et crédits » (Guidelines § 11.3-11.4), fusionnés par controle.py. 'sources_historiques' : sources documentaires indiquées par l'éditeur (05/12/2026).",
+ "titre_video": "L’inflation — Pourquoi tout devient plus cher",
+ "titre_sources": "Sources historiques et documentaires",
+ "precisions": [
+  {
+   "titre": "Montants",
+   "auteur": "Les montants cités (100 €, 110 €, 112,20 €, 1 000 €) et les taux de 5 % et 10 % sont des exemples pédagogiques, et non des données statistiques. L’objectif de 2 % est celui de la Banque centrale européenne (stratégie de politique monétaire)."
+  },
+  {
+   "titre": "Crise du Covid",
+   "auteur": "Les photographies de rayons vides ont été prises à Londres au printemps 2020, pendant la pandémie de Covid-19. Les autres photographies sont des illustrations contemporaines, et non des documents d’archives liés aux événements évoqués."
+  },
+  {
+   "titre": "Guerre en Ukraine",
+   "auteur": "Les photographies de blé, de moisson et d’énergie illustrent les matières premières évoquées ; elles n’ont pas été prises en Ukraine."
+  },
+  {
+   "titre": "Photographies de la Commission européenne",
+   "auteur": "Pièces, billets et tickets de caisse : photographies du service audiovisuel de la Commission européenne, « © Union européenne, 2023 », réutilisées sous licence CC BY 4.0."
+  }
+ ],
+ "sources_historiques": [
+  {
+   "titre": "Inflation — définition",
+   "auteur": "Insee",
+   "source": "https://www.insee.fr/fr/metadonnees/definition/c1473"
+  },
+  {
+   "titre": "Indice des prix à la consommation — définition",
+   "auteur": "Insee",
+   "source": "https://www.insee.fr/fr/metadonnees/definition/c1557"
+  },
+  {
+   "titre": "Pouvoir d’achat — définition",
+   "auteur": "Insee",
+   "source": "https://www.insee.fr/fr/metadonnees/definition/c1299"
+  },
+  {
+   "titre": "Quelles sont les causes de l’inflation post-pandémie en France ?",
+   "auteur": "Banque de France",
+   "source": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/quelles-sont-les-causes-de-linflation-post-pandemie-en-france"
+  },
+  {
+   "titre": "Pourquoi la stabilité des prix est-elle importante ?",
+   "auteur": "Banque centrale européenne",
+   "source": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/stableprices.fr.html"
+  },
+  {
+   "titre": "Posez-nous vos questions",
+   "auteur": "Banque centrale européenne",
+   "source": "https://www.ecb.europa.eu/ecb-and-you/ask_us/html/index.fr.html"
+  },
+  {
+   "titre": "Déclaration de stratégie de politique monétaire (2025)",
+   "auteur": "Banque centrale européenne",
+   "source": "https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.fr.html"
+  }
+ ]
+}

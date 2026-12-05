@@ -221,6 +221,14 @@ RED_WORDS = getattr(_CFG, 'RED_WORDS', [])
 SUB_Y = 1340
 SUB_MAXW = 860
 
+def _joint(ts):
+    """Relie les mots d'une expression ; espace fine insécable avant € et %, espace insécable (plus lisible à l'écran) entre groupes de milliers (« 1 000 € »)."""
+    out = ts[0]['w']
+    for a, b in zip(ts, ts[1:]):
+        mille = re.fullmatch(r'\d{1,3}', a['w']) and re.fullmatch(r'\d{3}', b['w'])
+        out += ('\u00a0' if mille else '\u202f' if b['w'] in ('€', '%') else ' ') + b['w']
+    return out
+
 def build_chunks():
     chunks = []
     for sc in ORDER:
@@ -240,7 +248,7 @@ def build_chunks():
                 n = len(ph.split(' '))
                 cand = ' '.join(norm(t['w']).strip('.,?:;! ') for t in toks[i:i + n])
                 if n > 1 and cand == ph and all(t['sent'] == toks[i]['sent'] for t in toks[i:i + n]):
-                    merged.append(dict(w=' '.join(t['w'] for t in toks[i:i + n]), s=toks[i]['s'], e=toks[i + n - 1]['e'], sent=toks[i]['sent'], parts=toks[i:i + n]))
+                    merged.append(dict(w=_joint(toks[i:i + n]), s=toks[i]['s'], e=toks[i + n - 1]['e'], sent=toks[i]['sent'], parts=toks[i:i + n]))
                     i += n; done = True; break
             if not done:
                 merged.append(dict(toks[i], parts=[toks[i]])); i += 1
