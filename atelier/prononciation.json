@@ -1,5 +1,5 @@
 {
- "_lisezmoi": "Dictionnaire permanent de prononciation de la collection (Guidelines § 6). Appliqué par voice_azure.py au seul texte vocal, jamais aux sous-titres ni aux textes affichés. 'remplacements' : graphie vocale (même nombre de mots, pour conserver le minutage des sous-titres ; aucun caractère facturé en plus). 'phonemes' : transcription API (alphabet IPA) envoyée en SSML <phoneme> (fr-FR : élément pris en charge pour Vivienne d'après le tableau Microsoft consulté le 30/11/2026 ; environ 45 caractères facturés en plus par occurrence). 'journal' : difficultés constatées et solution retenue. Ajouter chaque nouvelle difficulté signalée par l'éditeur.",
+ "_lisezmoi": "Dictionnaire permanent de prononciation de la collection (Guidelines § 6). Appliqué par voice_azure.py au seul texte vocal, jamais aux sous-titres ni aux textes affichés. 'remplacements' : graphie vocale (même nombre de mots, pour conserver le minutage des sous-titres ; aucun caractère facturé en plus). 'phonemes' : transcription API (alphabet IPA) envoyée en SSML <phoneme> (fr-FR : élément pris en charge pour Vivienne d'après le tableau Microsoft consulté le 30/11/2026 ; environ 45 caractères facturés en plus par occurrence). 'journal' : difficultés constatées et solution retenue. Ajouter chaque nouvelle difficulté signalée par l'éditeur. 'liaisons' : expressions de plusieurs mots dont la liaison obligatoire n'est pas faite par la voix ; transcription IPA avec les symboles de liaison de Microsoft (n‿, z‿, t‿ : tableau fr-FR des alphabets phonétiques SSML, consulté le 05/12/2026), envoyée en <phoneme> sur l'expression entière ; casse indifférente.",
  "remplacements": {
   "Jésus-Christ": "Jésus-Cri"
  },
@@ -7,7 +7,7 @@
   "triumvirat": "tʁijɔmviʁa",
   "triumvirats": "tʁijɔmviʁa",
   "Crassus": "kʁasys",
-  "Insee": "ɛ̃se",
+  "Insee": "in.se",
   "BCE": "beseø",
   "Covid": "kɔvid"
  },
@@ -75,6 +75,34 @@
    "constat": "la conversion automatique ne traitait ni « € », ni les milliers séparés par une espace, ni les centimes",
    "regle": "voix : « cent euros », « mille euros », « cent douze euros et vingt centimes » ; affichage : 100 €, 1 000 €, 112,20 € (espaces fines insécables)",
    "solution": "fonction montants() de voice_azure.py (un mot affiché = une forme prononcée, minutage conservé)"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "inflation",
+   "mot": "Insee",
+   "constat": "phonème préventif ɛ̃se : la voix dit « ain-sé » (retour de l'éditeur sur la V1, vers 0:21)",
+   "regle": "« ine-cé » [in.se], avec le son i initial (usage de l'Insee)",
+   "solution": "phonème IPA in.se ; phrase régénérée par synthèse partielle (V2)"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "inflation",
+   "mot": "de moins en moins",
+   "constat": "liaison absente entre « moins » et « en » (V1, vers 1:25)",
+   "regle": "liaison obligatoire en z : « moin-z-en-moins »",
+   "solution": "liaison IPA « moins en » → mwɛ̃z‿ɑ̃ ; synthèse partielle (V2)"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "inflation",
+   "mot": "en augmentant",
+   "constat": "liaison absente entre « en » et « augmentant » (V1, vers 1:44)",
+   "regle": "liaison obligatoire en n après « en » devant voyelle : « en-n-augmentant »",
+   "solution": "liaison IPA « en augmentant » → ɑ̃n‿ɔgmɑ̃tɑ̃ ; synthèse partielle (V2). Règle générale : relire chaque « en », « les », « des », « ses », « mes », « nous », « vous », « ils », « elles », « plus », « moins », « très », « tout » suivis d’une voyelle"
   }
- ]
+ ],
+ "liaisons": {
+  "moins en": "mwɛ̃z‿ɑ̃",
+  "en augmentant": "ɑ̃n‿ɔgmɑ̃tɑ̃"
+ }
 }

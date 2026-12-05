@@ -287,11 +287,12 @@ def generique(fr, t, dur):
 # ================================================================== PLANS (calés sur la voix)
 w = wt
 # 1. ACCROCHE — la même photographie : 100 € puis 110 €
-t1 = w('accroche', 'Quand') - 0.25
+# V2 : 110 € et +10 % restent lisibles ≈ 3 s (bascule sur « il te faut », sans rien dévoiler plus tôt) ; plan prolongé
+t1 = w('accroche', "l'économie,") - 0.1
 K(0, t1, HERO, z=(1.0, 1.1), **HERO_CAM)
 ov(0, 3.2, generique)
-ov(w('accroche', '100') - 0.1, t1 + 0.2, prix_fn(w('accroche', '100'), w('accroche', '110')), f'100 € 110 €')
-t2 = w('accroche', 'on') - 0.2
+ov(w('accroche', '100') - 0.1, t1 + 0.2, prix_fn(w('accroche', '100'), w('accroche', 'faut') - 0.1), f'100 € 110 €')
+t2 = w('accroche', "d'inflation") - 0.15
 K(t1, t2, 'c_port_rotterdam.jpg', a=(0.5, 0.5), z=(1.0, 1.05), dx=0.08)
 t3 = S('mesure') - 0.25
 K(t2, t3, 'c_rayon_client.jpg', a=(0.5, 0.55), z=(1.02, 1.08))
@@ -374,7 +375,7 @@ lab(w('bce', 'taux') - 0.1, w('taux', 'pourcentage') + 0.6, 'TAUX D’INTÉRÊT'
 
 # 10. LES TAUX — crédit, logement, consommation, investissement
 t29 = w('taux', 'augmentant') - 0.35
-K(t28, t29, 'c_grues.jpg', a=(0.5, 0.5), z=(1.0, 1.06), dx=0.05)
+K(t28, t29, 'c_contrat.jpg', a=(0.5, 0.62), z=(1.3, 1.4))   # V2 : l'emprunt (contrat de prêt à signer) au lieu des grues
 t30 = w('taux', 'ménages') - 0.35
 K(t29, t30, 'c_logements.jpg', a=(0.5, 0.5), z=(1.0, 1.06))
 t31 = w('taux', 'investissent') - 0.25

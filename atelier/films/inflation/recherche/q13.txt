@@ -1,0 +1,7 @@
+pret30|"signing a document"
+pret31|fountain pen signature paper
+pret32|"EC-Audiovisual Center" bank customer
+pret33|"EC-Audiovisual Center" signature contract
+pret34|"bank" "customer" counter adviser
+pret35|"personal loan"
+pret36|"credit agreement"

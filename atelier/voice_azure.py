@@ -82,7 +82,7 @@ def mot_vocal(w, prev=''):
 # Appliqué au seul texte vocal, jamais à l'affichage ; les remplacements gardent le même nombre de mots (minutage).
 _DICO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prononciation.json'), encoding='utf-8'))
 PRONONCIATION_COMMUNE = _DICO['remplacements']
-LEXIQUE_COMMUN = _DICO['phonemes']
+LEXIQUE_COMMUN = {**_DICO['phonemes'], **_DICO.get('liaisons', {})}   # liaisons : expressions de plusieurs mots (V2 inflation)
 
 
 def montants(words):
@@ -201,8 +201,9 @@ def _appel_unique(method, url, body, with_key):
 
 def ssml(text, lexique):
     t = html.escape(text, quote=False)
-    for w, ipa in lexique.items():
-        t = re.sub(rf'\b{re.escape(w)}\b', f'<phoneme alphabet="ipa" ph="{html.escape(ipa)}">{w}</phoneme>', t)
+    # casse indifférente (« En augmentant » en début de phrase), texte d'origine conservé ; expressions longues d'abord
+    for w, ipa in sorted(lexique.items(), key=lambda kv: -len(kv[0])):
+        t = re.sub(rf'(?<![\w>])\b{re.escape(w)}\b(?![^<]*</phoneme>)', lambda m, ipa=ipa: f'<phoneme alphabet="ipa" ph="{html.escape(ipa)}">{m.group(0)}</phoneme>', t, flags=re.I)
     return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="fr-FR">'
             f'<voice name="{VOICE}"><lang xml:lang="fr-FR">{t}</lang></voice></speak>')   # voix multilingue : français imposé
 
