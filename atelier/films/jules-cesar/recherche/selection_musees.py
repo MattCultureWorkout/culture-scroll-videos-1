@@ -77,3 +77,10 @@ SEL4 = {
 SEL5 = {
  'met_254473': ('oeuvre', 'Camée en sardonyx : portrait de l’empereur Auguste', '', '', 'vers 41-54 apr. J.-C.', 'Camée romain · portrait d’Auguste · vers 41-54 apr. J.-C.', 'auguste octave camee portrait'),
 }
+SEL6 = {
+ 'met_437885': ('oeuvre', 'Le Triomphe de Paul-Émile', 'Carle Vernet', '1836', '1789', 'Carle Vernet · Le Triomphe de Paul-Émile · 1789', 'rome republique triomphe peinture'),
+ 'met_437788': ('oeuvre', 'Le Triomphe de Marius', 'Giovanni Battista Tiepolo', '1770', '1729', 'Giovanni Battista Tiepolo · Le Triomphe de Marius · 1729', 'rome consul triomphe marius peinture'),
+ 'met_352200': ('oeuvre', 'Une légion romaine, d’après la colonne Trajane', 'Marco Dente', '1527', 'avant 1527', 'Marco Dente · Une légion romaine, d’après la colonne Trajane · XVIe siècle', 'legion soldats romains armee gravure'),
+ 'aic_100350': ('oeuvre', 'La Course de chars', 'Jean-Léon Gérôme', '1904', '1876', 'Jean-Léon Gérôme · La Course de chars · 1876', 'rome cirque maxime course de chars peinture'),
+ 'met_698174': ('oeuvre', 'Vaisselle d’argent du trésor de Tivoli', 'Orfèvre romain (anonyme)', '', 'milieu du Ier siècle av. J.-C.', 'Vaisselle d’argent du trésor de Tivoli · milieu du Ier siècle av. J.-C.', 'richesse argent vaisselle romaine tresor'),
+}

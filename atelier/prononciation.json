@@ -5,11 +5,41 @@
  },
  "phonemes": {
   "triumvirat": "tʁijɔmviʁa",
-  "triumvirats": "tʁijɔmviʁa"
+  "triumvirats": "tʁijɔmviʁa",
+  "Crassus": "kʁasys"
  },
  "journal": [
-  {"date": "2026-11-30", "capsule": "jules-cesar", "mot": "Jésus-Christ", "constat": "le « st » final est prononcé", "regle": "prononcer « Jésus-cri » (« st » muet)", "solution": "remplacement vocal « Jésus-Cri »"},
-  {"date": "2026-11-30", "capsule": "jules-cesar", "mot": "triumvirat", "constat": "prononciation non conforme", "regle": "« tri-om-vi-ra » : « um » se prononce « ome » (Académie française), t final muet", "solution": "phonème IPA tʁijɔmviʁa"},
-  {"date": "2026-11-30", "capsule": "jules-cesar", "mot": "bat (il bat Pompée)", "constat": "« bat » entendu comme « bête »", "regle": "éviter « il bat » en position accentuée", "solution": "reformulation du texte validée par l'éditeur : « Il remporte une victoire décisive sur Pompée… »"}
+  {
+   "date": "2026-11-30",
+   "capsule": "jules-cesar",
+   "mot": "Jésus-Christ",
+   "constat": "le « st » final est prononcé",
+   "regle": "prononcer « Jésus-cri » (« st » muet)",
+   "solution": "remplacement vocal « Jésus-Cri »"
+  },
+  {
+   "date": "2026-11-30",
+   "capsule": "jules-cesar",
+   "mot": "triumvirat",
+   "constat": "prononciation non conforme",
+   "regle": "« tri-om-vi-ra » : « um » se prononce « ome » (Académie française), t final muet",
+   "solution": "phonème IPA tʁijɔmviʁa"
+  },
+  {
+   "date": "2026-11-30",
+   "capsule": "jules-cesar",
+   "mot": "bat (il bat Pompée)",
+   "constat": "« bat » entendu comme « bête »",
+   "regle": "éviter « il bat » en position accentuée",
+   "solution": "reformulation du texte validée par l'éditeur : « Il remporte une victoire décisive sur Pompée… »"
+  },
+  {
+   "date": "2026-12-05",
+   "capsule": "jules-cesar",
+   "mot": "Crassus",
+   "constat": "prononcé à peu près « Crassiusse »",
+   "regle": "« Cra-ssusse » [kʁa.sys] : « us » final prononcé « usse », sans « i »",
+   "solution": "phonème IPA kʁasys (≈ 45 caractères facturés de plus par occurrence, 2 occurrences dans Jules César) ; aucune voix régénérée (décision de l'éditeur du 05/12/2026 : retouche éventuelle après validation des corrections visuelles)"
+  }
  ]
 }

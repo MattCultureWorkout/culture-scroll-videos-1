@@ -46,15 +46,8 @@ def caption(t0, t1, text):
     ov(t0, t1, caption_fn(text)); LECTURES.append((t0, t1, text))
 
 # précision utile par ressource : date d'une représentation postérieure, nature d'un objet, identification incertaine
-CAP = {   # V1.6 : seulement l'indispensable (document authentique d'époque, œuvre postérieure qui pourrait passer pour antique, vestige)
- 'met_192717.jpg': 'Buste sculpté vers 1512', 'cleveland_2009-271.jpg': 'Relief sculpté vers 1460',
- 'met_247009.jpg': 'Aristocrates romaines · fresque, vers 50-40 av. J.-C.', 'met_363420.jpg': 'Le Forum en ruine, gravé vers 1775',
- 'met_366647.jpg': 'Le Forum en ruine, gravé au XVIIIe s.', 'aic_53262.jpg': 'Le Forum en ruine, gravé vers 1755',
- 'cleveland_1943-270.jpg': 'Le Forum en ruine, dessiné en 1665',
- 'met_254473.jpg': 'Camée romain, Ier s. apr. J.-C.',
- 'met_247011.jpg': 'Fresque romaine du temps de César',
-}
-MAPCAP = 'Frontières : Cliopatria (CC BY 4.0)'
+CAP = {}   # V1.7 : aucune légende documentaire en haut de l'écran par défaut (sources et crédits : fiche dédiée)
+MAPCAP = None   # V1.7 : attribution Cliopatria (CC BY 4.0) dans la fiche « Sources et crédits »
 
 # ------------------------------------------------------------------ caméra (V1.4 § 9.1) : zoom avant, panoramique latéral, plan fixe
 def dims(name, crop=None):
@@ -236,7 +229,7 @@ def m_provinces(t, sh):
     for txt, lon, lat in [('Narbonnaise', 3.8, 43.9), ('Gaule cisalpine', 10.2, 45.6), ('Illyricum', 16.6, 43.6)]:
         x, y = m.to_screen(aff, lon, lat)
         map_label(fr, txt, x, y, size=50, alpha=ease_out((t - 0.5) / 0.5), f='corm_i', tracking=2)
-    legend(fr, [('Provinces confiées à César (59 av. J.-C.)', OR_, 1.0)], y0=1560, alpha=ease_out(t / 0.6), x=90)
+    legend(fr, [('Provinces confiées à César', OR_, 1.0)], y0=1560, alpha=ease_out(t / 0.6), x=90)
     return fr
 
 def m_gaule(t, sh):
@@ -274,7 +267,7 @@ def m_gaule(t, sh):
     ag = ease_out((t - 2.0) / 0.6)
     x, y = m.to_screen(aff, 2.6, 48.2)
     map_label(fr, 'GAULE', x, y, size=64, alpha=ag * (1 - a_fr * 0.6), tracking=14)
-    legend(fr, [('Territoire romain en 58 av. J.-C.', ROUGE, 1.0), ('Gaule conquise de 58 à 50 av. J.-C.', OR_, ag)], y0=1530, alpha=ease_out(t / 0.6), x=90)
+    legend(fr, [('Territoire romain en 58 av. J.-C.', ROUGE, 1.0), ('Gaule conquise par César', OR_, ag)], y0=1530, alpha=ease_out(t / 0.6), x=90)
     return fr
 
 def m_rubicon(t, sh):
@@ -297,7 +290,7 @@ def m_rubicon(t, sh):
         map_label(fr, txt, x, y - (40 if txt in ('Ravenne', 'Rome') else 0), size=46 if txt == 'ITALIE' else 38,
                   alpha=ease_out((t - 0.4) / 0.5), f='cinzel' if txt == 'ITALIE' else 'corm_i', tracking=10 if txt == 'ITALIE' else 2)
     a = ease_out((t - 1.4) / 0.5)
-    legend(fr, [('Gaule cisalpine : province de César', OR_, 1.0), ('Limite : interdit d’en sortir en armes', (255, 236, 180), a)], y0=1530, alpha=ease_out(t / 0.5), x=90)
+    legend(fr, [('Province de César', OR_, 1.0), ('Limite de son commandement', (255, 236, 180), a)], y0=1530, alpha=ease_out(t / 0.5), x=90)
     return fr
 
 def m_pharsale(t, sh):
@@ -317,7 +310,7 @@ def m_pharsale(t, sh):
     marker(fr, x, y, t, color=(150, 210, 250), label='ALEXANDRIE', sub='Égypte', side='left', alpha=ease_out((t - 2.6) / 0.5))
     x, y = m.to_screen(aff, *P_ROME)
     map_label(fr, 'Rome', x, y - 40, size=38, alpha=ease_out(t / 0.5), f='corm_i', tracking=2)
-    legend(fr, [('Territoire romain', ROUGE, 1.0), ('Égypte des Ptolémées', BLEU, ease_out((t - 1.8) / 0.6))], y0=1560, alpha=ease_out(t / 0.6), x=90)
+    legend(fr, [('Territoire romain', ROUGE, 1.0), ('Égypte', BLEU, ease_out((t - 1.8) / 0.6))], y0=1560, alpha=ease_out(t / 0.6), x=90)
     return fr
 
 def m_empire(t, sh):
@@ -336,8 +329,8 @@ def calendrier_texte(fr, t, dur):
     if a <= 0:
         return
     paste_rgba(fr, halo(1060, 430, 0.85), W / 2, 1585, a)
-    lines = [('LE CALENDRIER JULIEN', 'cinzel9', 60, GOLD2, 1480, 0.0), ('365 jours, + 1 jour tous les 4 ans', 'corm', 54, CREAM, 1570, 0.35),
-             ('à l’origine de notre calendrier', 'corm_i', 50, (236, 222, 196), 1645, 0.7)]
+    lines = [('LE CALENDRIER JULIEN', 'cinzel9', 60, GOLD2, 1520, 0.0),
+             ('à l’origine de notre calendrier', 'corm_i', 52, (236, 222, 196), 1610, 0.4)]
     for txt, f_, sz, col, y, t0 in lines:
         im = cached(('cal3', txt), lambda: (gradient_text(txt, font(f_, sz), tracking=4, glow=10) if f_ == 'cinzel9'
                                             else draw_text_rgba(txt, font(f_, sz), fill=col, shadow=10, stroke=1, stroke_fill=(10, 8, 6))))
@@ -418,7 +411,7 @@ def quote(fr, t, dur):
 # ------------------------------------------------------------------ triumvirat : trois portraits, trois noms (V2 : légendes homogènes)
 TRI = [('aic_39277.jpg', 'CÉSAR', None, (0.36, 0.3, 1.7)),
        ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0)),
-       ('c_crassus.jpg', 'CRASSUS', 'portrait présumé', (0.52, 0.55, 1.0))]
+       ('met_698174.jpg', 'CRASSUS', None, (0.3, 0.45, 1.0))]
 def m_triumvirat(t, sh):
     times = [wt('triumvirat', 'César') - sh.t0, wt('triumvirat', 'Pompée') - sh.t0 - 0.1, wt('triumvirat', 'Crassus') - sh.t0 - 0.1]
     t_title = wt('triumvirat', 'premier') - sh.t0 - 0.3
@@ -557,13 +550,11 @@ def m_fiche(t, sh):
 # ================================================================== 0. GÉNÉRIQUE + ACCROCHE (générique de la V1 conservé)
 t1 = wt('accroche', 'Son') - 0.15
 fn(0, t1, m_generique, xf=0.4)
-caption(2.6, t1 + 0.1, CAP['met_192717.jpg'])
 t2 = wt('accroche', 'Pourtant') - 0.25
 coin(t1, t2, 'aic_5588.jpg', (0.03, 0.06, 0.48, 0.97), size=1000, cy=800)        # monnaie justifiée : le nom « CAESAR »
-lab(t1 + 0.35, t2 + 0.15, 'CÆSAR', 'd’où « Kaiser » et « tsar »', y=1560, size=72)
+lab(t1 + 0.3, t2 + 0.3, 'CÆSAR', 'd’où « Kaiser » et « tsar »', y=1560, size=72)
 t4 = S('republique') - 0.15
 K(t2, t4, 'met_732433.jpg', a=(0.6, 0.3), at=(0.5, 0.4), z=(1.12, 1.3))          # une seule image forte jusqu'à la question
-lab(t2 + 0.2, wt('accroche', 'Comment') + 0.6, 'JAMAIS EMPEREUR', 'malgré sa place en tête des « Douze Césars »', y=TAG_Y)
 
 # ================================================================== 1. LA RÉPUBLIQUE
 t6 = wt('republique', 'À') - 0.2
@@ -572,14 +563,14 @@ stamp('republique', '100', 'VERS 100', 'av. J.-C. · naissance de César', y=152
 t7 = wt('republique', 'Mais') - 0.2
 fn(t6, t7, m_med, cap=MAPCAP)
 t8 = wt('republique', 'Sénat') - 0.35
-K(t7, t8, 'met_363420.jpg', a=(0.3, 0.5), at=(0.5, 0.5), z=(1.02, 1.08), dx=0.3)
-lab(wt('republique', 'république') - 0.1, t8 + 0.1, 'LA RÉPUBLIQUE ROMAINE', 'res publica : « la chose publique »', y=TAG_Y)
+K(t7, t8, 'met_437885.jpg', a=(0.2, 0.62), at=(0.5, 0.55), z=(1.0, 1.03), dx=0.16)   # Vernet : triomphe d'un général de la République
+lab(wt('republique', 'république') - 0.1, t8 + 0.1, 'LA RÉPUBLIQUE ROMAINE', None, y=TAG_Y)
 t10 = wt('republique', 'Mais', 2) - 0.2
 K(t8, t10, 'aic_84247.jpg', a=(0.5, 0.4), at=(0.5, 0.45), z=(1.1, 1.2))
 lab(t8 + 0.25, t10 + 0.15, 'LE SÉNAT ET LES CONSULS', None, y=TAG_Y)
 t11 = S('triumvirat') - 0.15
 K(t10, t11, 'met_707456.jpg', a=(0.38, 0.5), at=(0.5, 0.5), z=(1.12, 1.18), dx=0.24)
-lab(wt('republique', 'rivalités') - 0.3, t11 + 0.1, 'GUERRES CIVILES', 'Marius contre Sylla, 88-82 av. J.-C.', y=TAG_Y)
+lab(wt('republique', 'rivalités') - 0.3, t11 + 0.1, 'GUERRES CIVILES', None, y=TAG_Y)
 
 # ================================================================== 2. LE PREMIER TRIUMVIRAT
 t12 = wt('triumvirat', 'César') - 0.35
@@ -588,24 +579,24 @@ t13 = wt('triumvirat', 'César', 2) - 0.25
 fn(t12, t13, m_triumvirat)
 stamp('triumvirat', '60', '60', 'av. J.-C.', y=1530, size=130)
 t14 = wt('triumvirat', 'puis') - 0.2
-K(t13, t14, 'cleveland_1925-442.jpg', a=(0.5, 0.5), at=(0.5, 0.5), z=(1.08, 1.18))
+K(t13, t14, 'met_437788.jpg', a=(0.5, 0.55), at=(0.5, 0.5), z=(1.45, 1.5))   # Tiepolo : un consul de la République en triomphe
 t15 = wt('triumvirat', 'Il') - 0.2
 fn(t14, t15, m_provinces, cap=MAPCAP)
 t16 = S('gaule') - 0.25
-K(t15, t16, 'cleveland_1930-583-9.jpg', a=(0.4, 0.33), at=(0.5, 0.4), z=(1.2, 1.25), dx=0.2)
+K(t15, t16, 'met_352200.jpg', a=(0.3, 0.5), at=(0.5, 0.5), z=(1.0, 1.04), dx=0.3)   # une légion romaine en marche
 
 # ================================================================== 3. LA CONQUÊTE DE LA GAULE
 t17 = wt('gaule', 'Les') - 0.3
 fn(t16, t17, m_gaule, cap=MAPCAP)
-stamp('gaule', '58', '58', 'av. J.-C. · guerre des Gaules', y=400, size=170, dur=3.1)
+stamp('gaule', '58', '58', 'av. J.-C.', y=400, size=170, dur=3.1)
 t19 = wt('gaule', 'chef') - 0.5
 K(t17, t19, 'met_438541.jpg', a=(0.62, 0.45), at=(0.5, 0.45), z=(1.08, 1.14), dx=-0.25)   # les Gaulois rejoignent Vercingétorix
-lab(t17 + 0.35, wt('gaule', '52') + 0.5, 'LES PEUPLES GAULOIS', 'une soixantaine de peuples', y=TAG_Y)
+lab(t17 + 0.35, wt('gaule', '52') + 0.5, 'LES PEUPLES GAULOIS', None, y=TAG_Y)
 stamp('gaule', '52', '52', 'av. J.-C.', y=1520, size=150, dur=2.4)
 t21 = wt('alesia', 'fortune') - 0.75
-K(t19, t21, 'c_royer_g41040.jpg', a=(0.30, 0.47), at=(0.5, 0.47), z=(1.38, 1.42), dx=0.5)
-lab(wt('gaule', 'Vercingétorix') - 0.1, wt('alesia', 'victoire') - 0.3, 'VERCINGÉTORIX', 'chef arverne', y=TAG_Y)
-lab(wt('alesia', 'victoire') - 0.2, t21 + 0.2, 'ALÉSIA', 'Vercingétorix se rend', y=TAG_Y)
+K(t19, t21, 'c_royer_g41040.jpg', a=(0.33, 0.47), at=(0.5, 0.47), z=(1.38, 1.42), dx=0.25)
+lab(wt('gaule', 'Vercingétorix') - 0.1, wt('alesia', 'victoire') - 0.3, 'VERCINGÉTORIX', None, y=TAG_Y)
+lab(wt('alesia', 'victoire') - 0.2, t21 + 0.2, 'ALÉSIA', None, y=TAG_Y)
 
 # ================================================================== 4. APRÈS ALÉSIA : butin, prestige, armée, puis le prix humain
 t24 = wt('alesia', 'Pour') - 0.2
@@ -615,11 +606,12 @@ K(t24, t26, 'cleveland_1930-583-8.jpg', a=(0.3, 0.55), at=(0.5, 0.5), z=(1.2, 1.
 
 # ================================================================== 5. LE RUBICON
 t27 = wt('rubicon', 'Crassus') - 0.4
-K(t26, t27, 'met_366647.jpg', a=(0.62, 0.5), at=(0.5, 0.5), z=(1.02, 1.08), dx=-0.2, cap=None)
+K(t26, t27, 'aic_100350.jpg', a=(0.3, 0.45), at=(0.5, 0.45), z=(1.0, 1.04), dx=0.15)   # Gérôme : Rome, le Grand Cirque
 t29 = wt('rubicon', 'Sénat') - 0.45
-fn(t27, t29, m_diptyque)
+K(t27, t29, 'c_pompee.jpg', a=(0.5, 0.42), at=(0.5, 0.4), z=(1.0, 1.06))   # Pompée, le grand rival
+lab(wt('rubicon', 'Pompée') - 0.1, t29 + 0.1, 'POMPÉE', None, y=1580)
 t30 = wt('rubicon', 'En') - 0.2
-K(t29, t30, 'aic_4302.jpg', a=(0.5, 0.5), at=(0.5, 0.5), z=(1.08, 1.18))
+K(t29, t30, 'aic_84247.jpg', a=(0.72, 0.55), at=(0.5, 0.5), z=(1.12, 1.18))   # les sénateurs assis (détail du médaillon)
 t31 = wt('rubicon', 'Il') - 0.2
 K(t30, t31, 'c_boulanger_rubicon.jpg', a=(0.47, 0.3), at=(0.5, 0.38), z=(1.0, 1.08))
 stamp('rubicon', '49', '49', 'av. J.-C.', color='red', y=1520, size=170)
@@ -631,7 +623,7 @@ ov(wt('rubicon', 'sort') - 0.15, t34 + 0.15, quote)                 # ≈ 3,4 s 
 NOSUB.append((wt('rubicon', 'sort') - 0.2, wt('rubicon', 'jeté', end=True) + 0.3))
 t35 = S('guerre') - 0.2
 K(t34, t35, 'c_yvon_rubicon.jpg', a=(0.62, 0.45), at=(0.5, 0.45), z=(1.0, 1.06), dx=0.1)
-lab(wt('rubicon', 'déclenche') - 0.2, t35 + 0.1, 'GUERRE CIVILE', '49-45 av. J.-C.', y=TAG_Y)
+lab(wt('rubicon', 'déclenche') - 0.5, t35 + 0.15, 'GUERRE CIVILE', None, y=TAG_Y)
 
 # ================================================================== 6. PHARSALE, L'ÉGYPTE, CLÉOPÂTRE (une seule image pour Cléopâtre)
 t36 = wt('guerre', 'Grèce') - 0.3
@@ -641,26 +633,24 @@ fn(t36, t37, m_pharsale, cap=MAPCAP)
 stamp('guerre', '48', '48', 'av. J.-C. · Pharsale', y=380, size=150)
 t40 = S('pouvoir') - 0.15
 K(t37, t40, 'met_12649.jpg', a=(0.4, 0.3), at=(0.5, 0.33), z=(1.18, 1.22), cap=None)     # sculpture du XIXe s. (précisée à l'écran)
-lab(t37 + 0.4, t40 + 0.1, 'CLÉOPÂTRE VII', 'reine d’Égypte · statue de W. W. Story, 1858', y=1580)
+lab(t37 + 0.4, t40 + 0.1, 'CLÉOPÂTRE', 'reine d’Égypte · statue du XIXe siècle', y=1580)
 
 # ================================================================== 7. CÉSAR AU POUVOIR
 t41 = wt('pouvoir', 'César') - 0.2
 K(t40, t41, 'aic_4299.jpg', a=(0.62, 0.6), at=(0.5, 0.5), z=(1.2, 1.25), dx=0.12)
 t42 = wt('pouvoir', 'Il') - 0.15
-K(t41, t42, 'met_634341.jpg', a=(0.66, 0.27), at=(0.5, 0.38), z=(1.3, 1.42))
-lab(t41 + 0.35, t42 + 0.3, 'MAÎTRE DE ROME', None, y=TAG_Y)
 t44 = wt('pouvoir', 'calendrier') - 0.75
-K(t42, t44, 'aic_53262.jpg', a=(0.3, 0.55), at=(0.5, 0.5), z=(1.02, 1.08), dx=0.3)
+K(t41, t44, 'met_634341.jpg', a=(0.66, 0.27), at=(0.5, 0.38), z=(1.3, 1.46))
+lab(t41 + 0.35, t42 + 0.3, 'MAÎTRE DE ROME', None, y=TAG_Y)
 t45 = wt('pouvoir', 'Mais') - 0.2
 K(t44, t45, 'met_247011.jpg', a=(0.6, 0.27), at=(0.5, 0.3), z=(1.08, 1.16))
 ov(wt('pouvoir', 'calendrier', 2) - 0.6, t45 + 0.3, calendrier_texte)   # ≈ 3,7 s de lecture
 t47 = wt('pouvoir', 'dictature') - 0.35
 K(t45, t47, 'aic_39277.jpg', a=(0.4, 0.5), at=(0.5, 0.5), z=(1.0, 1.06))  # visage et inscription « dictateur perpétuel »
 stamp('pouvoir', '44', '44', 'av. J.-C.', color='red', y=1520, size=170)
-lab(wt('pouvoir', 'nommé') - 0.1, t47 + 0.2, 'DICTATEUR À VIE', 'dictator perpetuo', y=300)
+lab(wt('pouvoir', 'nommé') - 0.1, t47 + 0.2, 'DICTATEUR À VIE', None, y=300)
 t48 = wt('pouvoir', 'César', 2) - 0.2
-K(t47, t48, 'met_363420.jpg', a=(0.55, 0.45), at=(0.5, 0.45), z=(1.3, 1.36), dx=0.15)
-lab(t47 + 0.35, t48 + 0.2, 'LA DICTATURE', 'normalement six mois au plus', y=TAG_Y)
+K(t47, t48, 'met_437885.jpg', a=(0.74, 0.6), at=(0.5, 0.55), z=(1.0, 1.03), dx=0.08)   # Vernet : le général triomphant, un pouvoir d'exception
 t49 = wt('pouvoir', 'Pour') - 0.2
 K(t48, t49, 'met_192717.jpg', a=(0.49, 0.215), at=(0.5, 0.36), z=(2.3, 2.45))
 t50 = S('ides') - 0.25
@@ -669,7 +659,7 @@ coin(t49, t50, 'aic_84247.jpg', (0.0, 0.0, 1.0, 1.0), size=1040, cy=760, z=(1.0,
 # ================================================================== 8. LES IDES DE MARS
 t52 = wt('ides', 'Brutus', 2) - 0.25
 K(t50, t52, 'met_338349.jpg', a=(0.3, 0.5), at=(0.5, 0.5), z=(1.0, 1.06), dx=0.35)   # l'assassinat, sans identifier les personnages
-ov(wt('ides', '15') - 0.1, wt('ides', '15') + 2.8, date_stamp('15 MARS', 'an 44 av. J.-C. · les ides de mars', y=400, color='red', size=150))
+ov(wt('ides', '15') - 0.1, wt('ides', '15') + 2.8, date_stamp('15 MARS', 'an 44 av. J.-C.', y=400, color='red', size=150))
 t54 = wt('ides', 'conspirateurs', 2) - 0.25
 K(t52, t54, 'met_401177.jpg', a=(0.3, 0.45), at=(0.5, 0.45), z=(1.0, 1.06), dx=0.12)  # César se voile le visage
 t56 = S('auguste') - 0.2
@@ -678,7 +668,7 @@ K(t54, t56, 'c_gerome_mort.jpg', a=(0.52, 0.6), at=(0.5, 0.5), z=(1.05, 1.08), d
 # ================================================================== 9. D'OCTAVE À AUGUSTE
 t57 = wt('auguste', 'Octave') - 0.2
 K(t56, t57, 'aic_147056.jpg', a=(0.5, 0.45), at=(0.5, 0.45), z=(1.15, 1.25))
-lab(t56 + 0.3, t57 + 0.4, 'ACTIUM, 31 av. J.-C.', 'contre Antoine', y=TAG_Y)
+lab(t56 + 0.15, t57 + 0.45, 'NOUVELLES GUERRES CIVILES', None, y=TAG_Y)
 t60 = wt('auguste', 'premier') - 0.3
 coin(t57, t60, 'met_254473.jpg', (0.285, 0.288, 0.715, 0.705), size=1020, cy=760, z=(1.0, 1.07), bgcol=(22, 17, 13))   # camée, portrait d'Auguste
 lab(wt('auguste', 'Octave') - 0.05, wt('auguste', 'En') - 0.1, 'OCTAVE', 'futur Auguste', y=1580)
