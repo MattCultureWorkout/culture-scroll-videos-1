@@ -1,0 +1,233 @@
+{
+ "video": "jules-cesar",
+ "mode": "final",
+ "date": "2026-12-06T09:45:12",
+ "statut": "VALIDÉ",
+ "fichier_video": "jules-cesar.mp4",
+ "sha256_video": "432ab17471bee34d71f15a81e35b1aff7030b3656ade6e32d8f97b0e5f65cff9",
+ "nb_ressources": 40,
+ "nb_reutilisees": 9,
+ "nb_nouvelles": 31,
+ "ressources": [
+  "ART-0035",
+  "ART-0036",
+  "ART-0040",
+  "ART-0043",
+  "ART-0044",
+  "ART-0046",
+  "ART-0053",
+  "ART-0055",
+  "ART-0060",
+  "ART-0061",
+  "ART-0068",
+  "ART-0074",
+  "ART-0075",
+  "ART-0077",
+  "ART-0081",
+  "ART-0083",
+  "ART-0084",
+  "ART-0091",
+  "ART-0092",
+  "ART-0093",
+  "ART-0094",
+  "ART-0095",
+  "ART-0096",
+  "ART-0097",
+  "ART-0103",
+  "ART-0105",
+  "ART-0106",
+  "ART-0107",
+  "ART-0108",
+  "ART-0109",
+  "FNT-0001",
+  "FNT-0002",
+  "FNT-0004",
+  "FNT-0005",
+  "FNT-0006",
+  "MAP-0001",
+  "MAP-0003",
+  "MAP-0007",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "FNT-0001",
+  "FNT-0002",
+  "FNT-0004",
+  "FNT-0005",
+  "FNT-0006",
+  "MAP-0001",
+  "MAP-0003",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0035",
+  "ART-0036",
+  "ART-0040",
+  "ART-0043",
+  "ART-0044",
+  "ART-0046",
+  "ART-0053",
+  "ART-0055",
+  "ART-0060",
+  "ART-0061",
+  "ART-0068",
+  "ART-0074",
+  "ART-0075",
+  "ART-0077",
+  "ART-0081",
+  "ART-0083",
+  "ART-0084",
+  "ART-0091",
+  "ART-0092",
+  "ART-0093",
+  "ART-0094",
+  "ART-0095",
+  "ART-0096",
+  "ART-0097",
+  "ART-0103",
+  "ART-0105",
+  "ART-0106",
+  "ART-0107",
+  "ART-0108",
+  "ART-0109",
+  "MAP-0007"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "ART-0096 c_boulanger_rubicon.jpg : le nom « Gustave Boulanger » n’apparaît dans aucun crédit à l’écran",
+  "ART-0095 c_gerome_mort.jpg : le nom « Jean-Léon Gérôme » n’apparaît dans aucun crédit à l’écran",
+  "ART-0097 c_yvon_rubicon.jpg : le nom « Adolphe Yvon » n’apparaît dans aucun crédit à l’écran"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0003": [
+   "cartes animées",
+   "cartes animées"
+  ],
+  "MAP-0007": [
+   "cartes animées",
+   "cartes animées"
+  ],
+  "ART-0109": [
+   "alesia 83.7–85.9 s"
+  ],
+  "ART-0068": [
+   "ides 167.9–169.8 s"
+  ],
+  "ART-0053": [
+   "rubicon 110.8–113.5 s"
+  ],
+  "ART-0043": [
+   "pouvoir 134.2–141.1 s"
+  ],
+  "ART-0084": [
+   "guerre 121.4–123.5 s"
+  ],
+  "ART-0040": [
+   "dès 4.6 s"
+  ],
+  "ART-0046": [
+   "republique 29.5–31.6 s",
+   "rubicon 89.1–91.9 s"
+  ],
+  "ART-0096": [
+   "rubicon 91.9–96.0 s",
+   "rubicon 102.6–108.7 s"
+  ],
+  "ART-0092": [
+   "dès 42.2 s"
+  ],
+  "ART-0095": [
+   "ides 163.6–167.9 s"
+  ],
+  "ART-0093": [
+   "dès 40.1 s"
+  ],
+  "ART-0094": [
+   "gaule 68.0–74.4 s"
+  ],
+  "ART-0097": [
+   "rubicon 108.7–110.8 s"
+  ],
+  "ART-0081": [
+   "alesia 79.0–83.7 s"
+  ],
+  "ART-0036": [
+   "republique 35.4–38.1 s"
+  ],
+  "ART-0103": [
+   "guerre 117.4–121.4 s"
+  ],
+  "ART-0035": [
+   "pouvoir 144.3–146.7 s",
+   "pouvoir 144.3–146.7 s"
+  ],
+  "ART-0074": [
+   "accroche 14.2–18.6 s"
+  ],
+  "ART-0075": [
+   "pouvoir 129.2–134.2 s"
+  ],
+  "ART-0105": [
+   "dès 169.8 s"
+  ],
+  "ART-0060": [
+   "pouvoir 150.6–158.1 s"
+  ],
+  "ART-0077": [
+   "alesia 74.4–79.0 s"
+  ],
+  "ART-0108": [
+   "triumvirat 53.1–56.2 s"
+  ],
+  "ART-0061": [
+   "ides 158.1–163.6 s"
+  ],
+  "ART-0107": [
+   "triumvirat 49.2–50.8 s"
+  ],
+  "ART-0106": [
+   "republique 22.5–29.5 s",
+   "pouvoir 141.1–144.3 s"
+  ],
+  "ART-0055": [
+   "gaule 62.9–68.0 s"
+  ],
+  "ART-0083": [
+   "pouvoir 123.5–129.2 s"
+  ],
+  "ART-0091": [
+   "republique 31.6–35.4 s"
+  ],
+  "ART-0044": [
+   "accroche 6.8–14.2 s"
+  ],
+  "MAP-0001": [
+   "cartes animées",
+   "cartes animées"
+  ],
+  "FNT-0001": [
+   "dès 15.5 s"
+  ],
+  "FNT-0002": [
+   "dès 0.0 s",
+   "toute la vidéo"
+  ],
+  "FNT-0004": [
+   "dès 0.0 s",
+   "toute la vidéo"
+  ],
+  "FNT-0005": [
+   "dès 186.3 s"
+  ],
+  "FNT-0006": [
+   "dès 2.3 s"
+  ]
+ },
+ "presomptions": [],
+ "sha256_affiche": "4569c1a5d6ea43cb7d85d74d6f75cb5147c36bb9ba4517174b0be390e64eeeaa"
+}

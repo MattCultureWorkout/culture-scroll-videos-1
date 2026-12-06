@@ -1,0 +1,646 @@
+{
+ "video": "inflation",
+ "titre_video": "L’inflation — Pourquoi tout devient plus cher",
+ "genere_le": "2026-12-06",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/inflation.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "PHO-0022",
+     "titre": "Baguettes au marché Edgar-Quinet (Paris)",
+     "auteur": "Paul Asman and Jill Lenoble",
+     "dates_auteur": "",
+     "date": "2014-05-31",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ABaguettes_at_the_Edgar_Quinet_market.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Baguettes au marché Edgar-Quinet (Paris) · photo Paul Asman and Jill Lenoble (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "couts 43.6–46.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0018",
+     "titre": "Baguettes dans une boulangerie de Saint-Maurice-de-Beynost (Ain)",
+     "auteur": "Benoît Prieur",
+     "dates_auteur": "",
+     "date": "2017-12-24",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ABoulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Baguettes dans une boulangerie de Saint-Maurice-de-Beynost (Ain) · photo Benoît Prieur (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "mesure 34.5–36.6 s",
+      "taux 120.7–126.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0033",
+     "titre": "Blé mûr et moissonneuse (Turquie)",
+     "auteur": "meriç tuna tuna59",
+     "dates_auteur": "",
+     "date": "2017-01-08",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AHarvesting_the_Wheat_Crop_%28Unsplash%29.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Blé mûr et moissonneuse (Turquie) · photo meriç tuna tuna59 (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ukraine 70.2–71.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0019",
+     "titre": "Boulangers au travail, façonnage de la pâte",
+     "auteur": "Jarkko Laine",
+     "dates_auteur": "",
+     "date": "2013-07-23",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ABakers_at_work%2C_2013.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Boulangers au travail, façonnage de la pâte · photo Jarkko Laine (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "couts 36.6–39.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0023",
+     "titre": "Caisses d’un supermarché Publix (Orlando)",
+     "auteur": "Nielsoncaetanosalmeron",
+     "dates_auteur": "",
+     "date": "Taken on 2",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3APublix_checkout_aisles.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Caisses d’un supermarché Publix (Orlando) · photo Nielsoncaetanosalmeron (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "couts 46.0–48.9 s",
+      "taux 108.1–110.8 s"
+     ]
+    },
+    {
+     "id": "PHO-0042",
+     "titre": "Chantier d’un immeuble de bureaux, Nuremberg",
+     "auteur": "Flocci Nivis",
+     "dates_auteur": "",
+     "date": "Taken on 7",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3A20230107_Construction_Site_Nuremberg.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Chantier d’un immeuble de bureaux, Nuremberg · photo Flocci Nivis (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "taux 110.8–112.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0012",
+     "titre": "Chariots de supermarché, la nuit",
+     "auteur": "Clark Young clark1",
+     "dates_auteur": "",
+     "date": "2016-09-30",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AClark_Young_2016-09-30_%28Unsplash_ueZXMrZFFKQ%29.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Chariots de supermarché, la nuit · photo Clark Young clark1 (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 0.0–13.3 s",
+      "confusion 126.3–140.1 s",
+      "intro 0.0–13.3 s",
+      "confusion 126.3–140.1 s"
+     ]
+    },
+    {
+     "id": "PHO-0014",
+     "titre": "Client dans un rayon de supermarché (Rouses Market, La Nouvelle-Orléans)",
+     "auteur": "osseous",
+     "dates_auteur": "",
+     "date": "2016-12-23",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ADecember_24%2C_2016_-_Rouse_Market_New_Orleans.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Client dans un rayon de supermarché (Rouses Market, La Nouvelle-Orléans) · photo osseous (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "accroche 14.4–18.7 s",
+      "taux 112.0–115.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0027",
+     "titre": "Clients attablés vus du dessus (salle de restaurant)",
+     "auteur": "Mervyn Chan mervynckw",
+     "dates_auteur": "",
+     "date": "2017-05-19",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AWhere_is_my_seat%3F_%28Unsplash%29.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Clients attablés vus du dessus (salle de restaurant) · photo Mervyn Chan mervynckw (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "covid 57.3–59.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0043",
+     "titre": "Contrat prêt à signer, stylo-plume posé sur la ligne de signature",
+     "auteur": "Blogtrepreneur (howtostartablogonline.net/legal)",
+     "dates_auteur": "",
+     "date": "2016-06-21",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ALegal_Contract_%26_Signature_-_Warm_Tones.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Contrat prêt à signer, stylo-plume posé sur la ligne de signature · photo Blogtrepreneur (CC BY 2.0), howtostartablogonline.net/legal",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "bce 98.5–104.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0021",
+     "titre": "Croissants en fin de cuisson dans un four (Suède, 2026)",
+     "auteur": "W.carter",
+     "dates_auteur": "",
+     "date": "2026-11-15",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AAlmost_ready_croissants_in_an_oven_in_Tuntorp%2C_Brastad.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Croissants en fin de cuisson dans un four (Suède, 2026) · photo W.carter (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "couts 40.9–43.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0020",
+     "titre": "Enfournement du pain",
+     "auteur": "Jeremy Keith",
+     "dates_auteur": "",
+     "date": "2011-07-20",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3APutting_bread_in_the_oven_%285958998763%29.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Enfournement du pain · photo Jeremy Keith (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "couts 39.5–40.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0024",
+     "titre": "Files d’attente aux caisses d’un magasin IKEA (Singapour)",
+     "auteur": "Kai Hendry",
+     "dates_auteur": "",
+     "date": "2012-12-16",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ACheckout_aisles_at_IKEA_store_in_Alexandra_Hill.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Files d’attente aux caisses d’un magasin IKEA (Singapour) · photo Kai Hendry (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "demande 48.9–50.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0032",
+     "titre": "Flamme d’un brûleur de gazinière",
+     "auteur": "Lisafern",
+     "dates_auteur": "",
+     "date": "2013-05-18",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AGas_stove_burner_flame.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Flamme d’un brûleur de gazinière · photo Lisafern (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ukraine 68.3–70.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0028",
+     "titre": "Halle d’usine sidérurgique",
+     "auteur": "Ant Rozetsky rozetsky",
+     "dates_auteur": "",
+     "date": "2017-05-31",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AHeavy_industry_%28Unsplash%29.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Halle d’usine sidérurgique · photo Ant Rozetsky rozetsky (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "covid 59.0–61.8 s"
+     ]
+    },
+    {
+     "id": "PHO-0041",
+     "titre": "Immeubles de logements récents (Vantaa, Finlande)",
+     "auteur": "Simo Räsänen (Ximonic)",
+     "dates_auteur": "",
+     "date": "2022-07-02",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AApartment_buildings_from_the_2010s_by_Nukenkaulus_street_in_Koivuhaka%2C_Vantaa%2C_Finland%2C_2022_July.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Immeubles de logements récents (Vantaa, Finlande) · photo Simo Räsänen (Ximonic) (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "taux 104.2–108.1 s"
+     ]
+    },
+    {
+     "id": "PHO-0031",
+     "titre": "Moissonneuse-batteuse dans un champ de blé",
+     "auteur": "kie-ker",
+     "dates_auteur": "",
+     "date": "2016-07-13",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AAgricultural_machinery_in_wheat_field.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Moissonneuse-batteuse dans un champ de blé · photo kie-ker (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "covid 66.1–68.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0016",
+     "titre": "Panier de courses (légumes frais)",
+     "auteur": "leonie wise leoniewise",
+     "dates_auteur": "",
+     "date": "Taken on 1",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AHealthy_Grocery_Shopping_%28Unsplash%29.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Panier de courses (légumes frais) · photo leonie wise leoniewise (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "mesure 20.6–29.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0037",
+     "titre": "Pièce de 2 € croate tenue entre les doigts",
+     "auteur": "© Union européenne, 2023 — Commission européenne (service audiovisuel)",
+     "dates_auteur": "",
+     "date": "2022-12-20",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ACroatian_euro_coins_%282%29.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Pièce de 2 € croate tenue entre les doigts · © Union européenne, 2023 (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "pouvoir 80.0–87.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0034",
+     "titre": "Pièces en euros et tickets de caisse (introduction de l’euro en Croatie, 2023)",
+     "auteur": "© Union européenne, 2023 — Commission européenne (service audiovisuel)",
+     "dates_auteur": "",
+     "date": "2023-01-09",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AP059776-902916.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Pièces en euros et tickets de caisse (introduction de l’euro en Croatie, 2023) · © Union européenne, 2023 (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ukraine 71.5–73.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0029",
+     "titre": "Porte-conteneurs en chargement, port de Long Beach",
+     "auteur": "biofriendly",
+     "dates_auteur": "",
+     "date": "2008-10-15",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AContainer_ship_being_loaded_in_Long_Beach_container_port.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Porte-conteneurs en chargement, port de Long Beach · photo biofriendly (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "covid 61.8–64.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0030",
+     "titre": "Porte-conteneurs sous les portiques, port de Los Angeles, la nuit",
+     "auteur": "Evan Blaser",
+     "dates_auteur": "",
+     "date": "2011-01-18",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AEvergreen_container_ships_%285369620658%29.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Porte-conteneurs sous les portiques, port de Los Angeles, la nuit · photo Evan Blaser (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "covid 64.3–66.1 s"
+     ]
+    },
+    {
+     "id": "PHO-0013",
+     "titre": "Porte-conteneurs à quai, port de Rotterdam",
+     "auteur": "Guilhem Vellut",
+     "dates_auteur": "",
+     "date": "2016-10-20",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AContainer_crane_%40_Container_terminal_%40_Harbour_Tour_%40_Spido_%40_Rotterdam_%2830478861881%29.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Porte-conteneurs à quai, port de Rotterdam · photo Guilhem Vellut (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "accroche 13.3–14.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0015",
+     "titre": "Rayon de conserves de sardines (São Paulo)",
+     "auteur": "Wilfredo Rafael Rodriguez Hernandez",
+     "dates_auteur": "",
+     "date": "2016-02-08",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AShelves_of_canned_sardines_in_a_supermarket%2C_S%C3%A3o_Paulo.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Rayon de conserves de sardines (São Paulo) · photo Wilfredo Rafael Rodriguez Hernandez (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "accroche 18.7–20.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0035",
+     "titre": "Rayon de magasin dans la pénombre, silhouette",
+     "auteur": "Tom Sodoge tomsdg",
+     "dates_auteur": "",
+     "date": "2016-02-01",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3ATom_Sodoge_2016-02-01_%28Unsplash%29.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Rayon de magasin dans la pénombre, silhouette · photo Tom Sodoge tomsdg (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "pouvoir 73.9–77.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0026",
+     "titre": "Rayons de fruits et légumes vides à Londres, printemps 2020 (pandémie de Covid-19)",
+     "auteur": "citytransportinfo",
+     "dates_auteur": "",
+     "date": "2020-04-17",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AEmpty-Shelves-P1630832.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Rayons de fruits et légumes vides à Londres, printemps 2020 (pandémie de Covid-19) · photo citytransportinfo (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "demande 54.6–57.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0025",
+     "titre": "Rayons vides dans un supermarché de Londres, printemps 2020 (pandémie de Covid-19)",
+     "auteur": "citytransportinfo",
+     "dates_auteur": "",
+     "date": "2020-04-17",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AEmpty-Shelves-P1630833.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Rayons vides dans un supermarché de Londres, printemps 2020 (pandémie de Covid-19) · photo citytransportinfo (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "demande 50.9–54.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0039",
+     "titre": "Siège de la Banque centrale européenne à Francfort",
+     "auteur": "acediscovery",
+     "dates_auteur": "",
+     "date": "2019-07-19",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AEuropean_Central_Bank_building%2C_Frankfurt.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Siège de la Banque centrale européenne à Francfort · photo acediscovery (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "bce 92.4–98.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0038",
+     "titre": "Siège de la Banque centrale européenne à Francfort, au coucher du soleil",
+     "auteur": "Tobias ToBeFree Frei",
+     "dates_auteur": "",
+     "date": "2022-04-17",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AFrankfurt_am_Main_Deutschherrnbr%C3%BCcke_sunset_2022-04-17_02.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Siège de la Banque centrale européenne à Francfort, au coucher du soleil · photo Tobias ToBeFree Frei (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "epargne 87.6–92.4 s",
+      "taux 115.3–120.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0036",
+     "titre": "Tiroir-caisse avec billets et pièces en euros (Croatie, 2023)",
+     "auteur": "© Union européenne, 2023 — Commission européenne (service audiovisuel)",
+     "dates_auteur": "",
+     "date": "2023-01-10",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AIntroduction_of_the_Euro_in_Croatia_-_2023_-_P059776-530100.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Tiroir-caisse avec billets et pièces en euros (Croatie, 2023) · © Union européenne, 2023 (CC BY 4.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "pouvoir 77.5–80.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0017",
+     "titre": "Étal d’asperges sur un marché, France",
+     "auteur": "Winniepix",
+     "dates_auteur": "",
+     "date": "2025-04-26",
+     "institution": "Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AGreen_and_white_asparagus_on_a_market_stall_in_France_%2854479163981%29.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Étal d’asperges sur un marché, France · photo Winniepix (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "mesure 29.4–34.5 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "Montants",
+     "auteur": "Les montants cités (100 €, 110 €, 112,20 €, 1 000 €) et les taux de 5 % et 10 % sont des exemples pédagogiques, et non des données statistiques. L’objectif de 2 % est celui de la Banque centrale européenne (stratégie de politique monétaire)."
+    },
+    {
+     "titre": "Crise du Covid",
+     "auteur": "Les photographies de rayons vides ont été prises à Londres au printemps 2020, pendant la pandémie de Covid-19. Les autres photographies sont des illustrations contemporaines, et non des documents d’archives liés aux événements évoqués."
+    },
+    {
+     "titre": "Guerre en Ukraine",
+     "auteur": "Les photographies de blé, de moisson et d’énergie illustrent les matières premières évoquées ; elles n’ont pas été prises en Ukraine."
+    },
+    {
+     "titre": "Photographies de la Commission européenne",
+     "auteur": "Pièces, billets et tickets de caisse : photographies du service audiovisuel de la Commission européenne, « © Union européenne, 2023 », réutilisées sous licence CC BY 4.0."
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0006",
+     "titre": "Montserrat (variable)",
+     "auteur": "The Montserrat Project Authors (Julieta Ulanovsky)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://github.com/JulietaUla/Montserrat",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Police Montserrat (SIL Open Font License 1.1)",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "dès 0.0 s",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Sources historiques et documentaires",
+   "elements": [
+    {
+     "titre": "Inflation — définition",
+     "auteur": "Insee",
+     "source": "https://www.insee.fr/fr/metadonnees/definition/c1473"
+    },
+    {
+     "titre": "Indice des prix à la consommation — définition",
+     "auteur": "Insee",
+     "source": "https://www.insee.fr/fr/metadonnees/definition/c1557"
+    },
+    {
+     "titre": "Pouvoir d’achat — définition",
+     "auteur": "Insee",
+     "source": "https://www.insee.fr/fr/metadonnees/definition/c1299"
+    },
+    {
+     "titre": "Quelles sont les causes de l’inflation post-pandémie en France ?",
+     "auteur": "Banque de France",
+     "source": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/quelles-sont-les-causes-de-linflation-post-pandemie-en-france"
+    },
+    {
+     "titre": "Pourquoi la stabilité des prix est-elle importante ?",
+     "auteur": "Banque centrale européenne",
+     "source": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/stableprices.fr.html"
+    },
+    {
+     "titre": "Posez-nous vos questions",
+     "auteur": "Banque centrale européenne",
+     "source": "https://www.ecb.europa.eu/ecb-and-you/ask_us/html/index.fr.html"
+    },
+    {
+     "titre": "Déclaration de stratégie de politique monétaire (2025)",
+     "auteur": "Banque centrale européenne",
+     "source": "https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.fr.html"
+    }
+   ]
+  }
+ ]
+}

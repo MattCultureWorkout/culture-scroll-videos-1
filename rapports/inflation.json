@@ -1,0 +1,198 @@
+{
+ "video": "inflation",
+ "mode": "final",
+ "date": "2026-12-06T09:45:20",
+ "statut": "VALIDÉ",
+ "fichier_video": "inflation.mp4",
+ "sha256_video": "8ebd074908d358222dd50a8032aae1c8fc34a7b86379a153c02e08a3808014be",
+ "nb_ressources": 34,
+ "nb_reutilisees": 3,
+ "nb_nouvelles": 31,
+ "ressources": [
+  "FNT-0006",
+  "PHO-0012",
+  "PHO-0013",
+  "PHO-0014",
+  "PHO-0015",
+  "PHO-0016",
+  "PHO-0017",
+  "PHO-0018",
+  "PHO-0019",
+  "PHO-0020",
+  "PHO-0021",
+  "PHO-0022",
+  "PHO-0023",
+  "PHO-0024",
+  "PHO-0025",
+  "PHO-0026",
+  "PHO-0027",
+  "PHO-0028",
+  "PHO-0029",
+  "PHO-0030",
+  "PHO-0031",
+  "PHO-0032",
+  "PHO-0033",
+  "PHO-0034",
+  "PHO-0035",
+  "PHO-0036",
+  "PHO-0037",
+  "PHO-0038",
+  "PHO-0039",
+  "PHO-0041",
+  "PHO-0042",
+  "PHO-0043",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "FNT-0006",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "PHO-0012",
+  "PHO-0013",
+  "PHO-0014",
+  "PHO-0015",
+  "PHO-0016",
+  "PHO-0017",
+  "PHO-0018",
+  "PHO-0019",
+  "PHO-0020",
+  "PHO-0021",
+  "PHO-0022",
+  "PHO-0023",
+  "PHO-0024",
+  "PHO-0025",
+  "PHO-0026",
+  "PHO-0027",
+  "PHO-0028",
+  "PHO-0029",
+  "PHO-0030",
+  "PHO-0031",
+  "PHO-0032",
+  "PHO-0033",
+  "PHO-0034",
+  "PHO-0035",
+  "PHO-0036",
+  "PHO-0037",
+  "PHO-0038",
+  "PHO-0039",
+  "PHO-0041",
+  "PHO-0042",
+  "PHO-0043"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "PHO-0022": [
+   "couts 43.6–46.0 s"
+  ],
+  "PHO-0018": [
+   "mesure 34.5–36.6 s",
+   "taux 120.7–126.3 s"
+  ],
+  "PHO-0039": [
+   "bce 92.4–98.5 s"
+  ],
+  "PHO-0038": [
+   "epargne 87.6–92.4 s",
+   "taux 115.3–120.7 s"
+  ],
+  "PHO-0033": [
+   "ukraine 70.2–71.5 s"
+  ],
+  "PHO-0019": [
+   "couts 36.6–39.5 s"
+  ],
+  "PHO-0023": [
+   "couts 46.0–48.9 s",
+   "taux 108.1–110.8 s"
+  ],
+  "PHO-0024": [
+   "demande 48.9–50.9 s"
+  ],
+  "PHO-0042": [
+   "taux 110.8–112.0 s"
+  ],
+  "PHO-0012": [
+   "intro 0.0–13.3 s",
+   "confusion 126.3–140.1 s",
+   "intro 0.0–13.3 s",
+   "confusion 126.3–140.1 s"
+  ],
+  "PHO-0043": [
+   "bce 98.5–104.2 s"
+  ],
+  "PHO-0021": [
+   "couts 40.9–43.6 s"
+  ],
+  "PHO-0032": [
+   "ukraine 68.3–70.2 s"
+  ],
+  "PHO-0020": [
+   "couts 39.5–40.9 s"
+  ],
+  "PHO-0041": [
+   "taux 104.2–108.1 s"
+  ],
+  "PHO-0017": [
+   "mesure 29.4–34.5 s"
+  ],
+  "PHO-0031": [
+   "covid 66.1–68.3 s"
+  ],
+  "PHO-0016": [
+   "mesure 20.6–29.4 s"
+  ],
+  "PHO-0037": [
+   "pouvoir 80.0–87.6 s"
+  ],
+  "PHO-0034": [
+   "ukraine 71.5–73.9 s"
+  ],
+  "PHO-0029": [
+   "covid 61.8–64.3 s"
+  ],
+  "PHO-0030": [
+   "covid 64.3–66.1 s"
+  ],
+  "PHO-0013": [
+   "accroche 13.3–14.4 s"
+  ],
+  "PHO-0014": [
+   "accroche 14.4–18.7 s",
+   "taux 112.0–115.3 s"
+  ],
+  "PHO-0015": [
+   "accroche 18.7–20.6 s"
+  ],
+  "PHO-0035": [
+   "pouvoir 73.9–77.5 s"
+  ],
+  "PHO-0026": [
+   "demande 54.6–57.3 s"
+  ],
+  "PHO-0025": [
+   "demande 50.9–54.6 s"
+  ],
+  "PHO-0027": [
+   "covid 57.3–59.0 s"
+  ],
+  "PHO-0036": [
+   "pouvoir 77.5–80.0 s"
+  ],
+  "PHO-0028": [
+   "covid 59.0–61.8 s"
+  ],
+  "FNT-0006": [
+   "dès 0.0 s",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [],
+ "sha256_affiche": "aa2208540a758dfaec1cad40edd087fd05c44a8e90711de92aabb15dd3b0246e"
+}
