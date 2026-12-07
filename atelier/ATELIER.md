@@ -4,18 +4,44 @@ Pipeline qui produit une capsule documentaire verticale (1080×1920, 30 fps) à 
 voix de synthèse française synchronisée mot à mot, œuvres d'époque avec mouvements de caméra, cartes animées,
 dates et graphiques, sous-titres dynamiques, musique orchestrale, puis publication dans l'appli Culture Scroll.
 
+**Identité audiovisuelle (depuis le 07/12/2026)** : toute nouvelle production suit la charte `DIRECTION_ARTISTIQUE.md`
+(dépôt privé `culture-scroll-bibliotheque`) et utilise le module **`da/charte.py`** de cet atelier, qui en code tous les
+paramètres (Outfit, palette corail / safran / bleu canard, quart d'anneau, ouverture, dates, étiquettes, sous-titres,
+cartes, fiche « Ce qu'il faut retenir » en frise ou en puces, caméra, rendu). Ne pas réinterpréter : reproduire.
+Aucun logo ni nom de collection dans les vidéos. Iconographie en couleurs uniquement.
+
 Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) :
-- **napoleon** : le premier film, référence de style.
+- **napoleon-da** (07/12/2026) : **modèle de référence de la nouvelle identité** : refonte complète de Napoléon avec
+  `da/charte.py` (`film.py` : cartes ; `plans.py` : découpage ; `sous_titres.py` : sous-titres découpés à la main ;
+  `ressources.py` : clé → identifiant du registre). Bande-son reprise de la vidéo publiée, minutage par `aligner.py`.
+- **napoleon** : le premier film (ancienne identité, images monochromes), remplacé par `napoleon-da` après validation.
 - **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
-- **jules-cesar** : pilote (30/11/2026), V7 conforme aux Guidelines V1.9 (V1 à V6 conservées : `film_v1.py` à `film_v6.py`) : **modèle de production de référence** (voir
+- **jules-cesar** : pilote (30/11/2026), V7 conforme aux Guidelines V1.9 (V1 à V6 conservées : `film_v1.py` à `film_v6.py`) : modèle de production pour la méthode (recherche, contrôle des cadrages, des temps de lecture et des droits) ; son habillage graphique (polices, fiche `fiche_retenir.py`) relève de l'**ancienne identité** et n'est plus à reproduire (voir
   « Modèle de production » ci-dessous) : mini-générique « affiche », couleurs fidèles, plans `K` (zoom avant, panoramique
   latéral ou plan fixe, sans dérive verticale, vérifiés par `verifier_camera()`), portraits cadrés au-dessus des
   sous-titres (`bust`), objets de musée entiers sur leur fond (`coin`/`obj_shot`), triptyque de portraits, précisions
   courtes et lisibles (`CAP`, `caption`), cartes antiques (`build_rome.py`), fiche finale « Ce qu’il faut retenir. »
   (`m_fiche`, validée par l'éditeur ; modèle commun : `fiche_retenir.py`), diptyque Crassus–Pompée, contrôle des temps
   de lecture (`LECTURES`), vignette indépendante (`VIGNETTE`).
+
+## Identité audiovisuelle : `da/charte.py`
+
+- `da/charte.py` : constantes normatives (format, couleurs, `F(taille, graisse)` pour Outfit, ombres), courbes (`ease`,
+  `smooth`, `fade`), quart d'anneau (`ring_layer`, `put_ring`, `ring_svg`), textes (`text_layer`, exposant de « Ier »),
+  caméra `Photo` (zoom avant, panoramique latéral, plan fixe), `veil_layer`, `degrade_bas`, surimpressions
+  (`ouverture`, `date`, `etiquette`), `SousTitres` (voile automatique sur zone claire, jamais deux sous-titres superposés),
+  cartes (`Carte`, `carte_titre`, `carte_legende`, `carte_point`, `pastille`), `fiche` (frise ou puces), `Film` (plans,
+  fondus de 0,30 s, surimpressions, sous-titres, rendu 1080p + 720p).
+- `da/polices/` : Outfit (SIL OFL 1.1, fichier variable) et sa licence ; `da/references.py` : éléments vectoriels de la
+  charte (quarts d'anneau SVG, géométrie, palette).
+- Contrôle de non-régression : le module reproduit au pixel près les écrans validés (ouverture, date, étiquette, fiche ;
+  écart nul vérifié le 07/12/2026). Toute modification d'une valeur exige l'accord écrit de l'éditeur et la mise à jour
+  de `DIRECTION_ARTISTIQUE.md`.
+- Démarrer un film : copier `films/napoleon-da/` (structure `film.py` / `plans.py` / `sous_titres.py` / `ressources.py`),
+  minutage mot à mot de la voix (`timing.json` de `voice_azure.py`, ou alignement d'une bande existante : `aligner.py`),
+  `python3 film.py planche` (planche contact début / milieu / fin de chaque plan) avant tout rendu, puis `film.py video`.
 
 ## Documents de référence (mémoire du projet)
 
@@ -24,21 +50,28 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.10 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.10.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.11 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.11.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| `DIRECTION_ARTISTIQUE.md` | `culture-scroll-bibliotheque` (privé), références visuelles dans `direction_artistique/` | charte audiovisuelle : paramètres exacts, usages, interdits, enseignements des itérations — **à lire avant toute production** |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
 Principes de fonctionnement : production **intégralement dans le cloud** (sessions Claude Code, environnement
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.10
+## Référence : Guidelines V1.11 et charte DIRECTION_ARTISTIQUE.md
 
-Les **Guidelines V1.10** (05/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.10.md`, export
-`.docx` ; V1.2 à V1.8 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.11** (07/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.11.md`, export
+`.docx` ; V1.2 à V1.10 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), production cloud, contrôle
-qualité (§ 14). Les lire avant toute production.
+qualité (§ 14). Les lire avant toute production, avec la charte **`DIRECTION_ARTISTIQUE.md`** (même dépôt).
+
+**Nouveautés V1.11** (nouvelle identité validée le 07/12/2026) : charte graphique de référence ; aucun logo ni nom de
+collection ; fiche finale sur fond blanc en **frise** (sujet chronologique) ou en **puces corail** (sinon), sans
+numérotation ni message affiché ; iconographie en couleurs (ni noir et blanc, ni sépia, ni colorisation) ; sous-titres
+Outfit sans contour ni bandeau ; cartes à fond blanc et aplats. Mise en œuvre : `da/charte.py` (voir « Identité
+audiovisuelle » ci-dessous) ; `fiche_retenir.py` et les polices Cinzel / Cormorant ne servent plus qu'aux anciens films.
 
 **Nouveautés V1.10** (retours de l'éditeur sur « L'inflation » V1) : relire les liaisons obligatoires du script vocal
 et les inscrire au dictionnaire (`prononciation.json`, section `liaisons`, symboles IPA `n‿`, `z‿`, `t‿`) ; correction
