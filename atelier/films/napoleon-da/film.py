@@ -2,7 +2,7 @@
 
 Script, voix et musique : ceux de la vidéo publiée (videos/napoleon.mp4 du dépôt culture-scroll), conservés à la
 demande de l'éditeur ; la bande-son est reprise telle quelle (aucune synthèse, aucune requête Azure).
-Minutage mot à mot : alignement de la voix publiée (minutage_publie.json, voir aligner.py).
+Minutage mot à mot : voix Vivienne (minutage_vivienne.json, issu de vo/timing.json) ; ancienne voix publiée : NAP_VOIX=publie.
 
   python3 film.py info                 plans et sous-titres
   python3 film.py images t1 t2 ...     images de contrôle (dossier $NAP_OUT)
@@ -55,8 +55,14 @@ def img(k):
     v = IMG.get(k)
     return R(v) if isinstance(v, str) else carton(k)
 
-MIN = json.load(open(os.path.join(ICI, 'minutage_publie.json')))
-DUREE = 182.88
+VOIX = os.environ.get('NAP_VOIX', 'vivienne')       # 'vivienne' (refonte, 07/12/2026) ou 'publie' (voix Piper de la vidéo publiée)
+if VOIX == 'vivienne':
+    MIN = json.load(open(os.path.join(ICI, 'minutage_vivienne.json')))
+    DUREE = json.load(open(os.path.join(ICI, 'audio_vivienne.json')))['duree']
+    AUDIO = os.environ.get('NAP_AUDIO', '/home/claude/work/napoleon-da/mix.wav')
+else:
+    MIN = json.load(open(os.path.join(ICI, 'minutage_publie.json')))
+    DUREE = 182.88
 film = Film(MIN, DUREE)
 wt, S, E = film.wt, film.debut, film.fin
 
@@ -219,6 +225,9 @@ construire(sys.modules[__name__])
 
 # ------------------------------------------------------------------ sous-titres
 from sous_titres import CHUNKS
+# fin forcée exprimée en (scène, mot, décalage) → temps absolu sur la narration en cours
+CHUNKS = [(c[0], c[1], {**c[2], 'fin': wt(*c[2]['fin'][:2]) + c[2]['fin'][2]})
+          if len(c) > 2 and isinstance(c[2].get('fin'), tuple) else c for c in CHUNKS]
 film.st = SousTitres(film, CHUNKS)
 
 # ------------------------------------------------------------------ commandes
@@ -248,3 +257,41 @@ if __name__ == '__main__':
         json.dump(man, open(os.path.join(ICI, 'manifeste.json'), 'w'), ensure_ascii=False, indent=1); print(len(man), 'ressources')
     elif cmd == 'video':
         film.rendre(f'{OUT}/napoleon_da', AUDIO, OUT)
+    elif cmd in ('usage', 'vignette'):
+        # Relevé pour controle.py (même format que render.py) : fichiers chargés (empreintes), textes affichés, plans.
+        import hashlib
+        from PIL import ImageDraw as _ID
+        TXT = set(); _txt = _ID.ImageDraw.text
+        def _rec(self, xy, text, *a, **k):
+            if isinstance(text, str) and text.strip(): TXT.add(text)
+            return _txt(self, xy, text, *a, **k)
+        _ID.ImageDraw.text = _rec
+        _fiche = fiche
+        def _fiche_rec(t, *a, **k):       # titre de la fiche dessiné sur deux lignes : relevé aussi d'un seul tenant
+            TXT.add(' '.join(k.get('titre', ('Ce qu’il faut', 'retenir')))); return _fiche(t, *a, **k)
+        globals()['fiche'] = _fiche_rec
+        if cmd == 'usage':
+            for t in np.arange(0, DUREE, 0.25): film.frame(float(t))
+            nom = 'usage.json'
+        else:
+            # vignette indépendante (Guidelines § 7, charte § 13) : composition de l'écran d'ouverture, sans sous-titre
+            fr = photo('gros', (0.50, 0.44), 1.09, grad=True)(0, 0, 1)
+            ouverture(fr, 10.0, 0.0, 'Napoléon', 'Du général à l’empereur')
+            fr.convert('RGB').save(f'{OUT}/vignette.jpg', quality=92)
+            nom = 'vignette.usage.json'
+        REGT = {r['sha256']: r for r in REG.values()}
+        def kind(p, h):
+            c = REGT.get(h, {}).get('categorie', '')
+            return 'carte' if c == 'carte' else 'visuel'
+        chemins = sorted(set(USED.values())) if cmd == 'usage' else [R(IMG['gros'])]
+        res = [dict(chemin=p, sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest()) for p in chemins]
+        for x in res: x['type'] = kind(x['chemin'], x['sha256'])
+        res.append(dict(chemin=POLICE, sha256=hashlib.sha256(open(POLICE, 'rb').read()).hexdigest(), type='police'))
+        u = {'ressources': res, 'textes': sorted(TXT)}
+        if cmd == 'usage':
+            P = sorted(film.plans, key=lambda s: s[0])
+            def scene(t): return max((k for k in MIN if MIN[k]['debut'] <= t + 0.3), key=lambda k: MIN[k]['debut'], default='intro')
+            u['plans'] = [dict(image=os.path.basename(R(IMG[fn.cle])), t0=round(a, 2), t1=round(b, 2), scene=scene(a), credit=None)
+                          for a, b, fn, _ in P if getattr(fn, 'cle', None)]
+        json.dump(u, open(f'{OUT}/{nom}', 'w'), ensure_ascii=False, indent=0)
+        print(nom, len(res), 'ressources,', len(TXT), 'textes')

@@ -1,4 +1,4 @@
-"""Découpage de Napoléon (temps de la bande-son publiée, en secondes). Chaque plan : image en couleurs plein écran,
+"""Découpage de Napoléon (temps de la narration Vivienne, en secondes). Chaque plan : image en couleurs plein écran,
 caméra limitée au zoom avant, au panoramique latéral ou au plan fixe ; une surimpression au plus (date, étiquette)."""
 
 def construire(m):
@@ -113,7 +113,7 @@ def construire(m):
     plan(h1, h2, 'stbernard', (0.50, 0.30), 1.30, (0.50, 0.29), 1.40)
     h3 = cut('heritage', 'Une')
     plan(h2, h3, 'friedland', (0.62, 0.5), 1.0, (0.80, 0.5), 1.0)
-    es0 = cut('essentiel', 'Alors,', d=0.25)
+    es0 = cut('essentiel', 'Ce', d=0.25)
     plan(h3, es0, *m.CADRE['institutions_auj'])
 
     # ============================================================ 13. ce qu'il faut retenir (validée)
@@ -121,5 +121,5 @@ def construire(m):
     items = [('1799', 'Arrive au pouvoir après', 'la Révolution française.', w('arrive')),
              ('1804', 'Devient empereur', 'des Français.', w('devient')),
              ('1815', 'Définitivement vaincu', 'à Waterloo.', w('définitivement'))]
-    film.plan(es0, m.DUREE + 1, lambda t, ts, te: m.fiche(t, w('Alors,') - 0.1, 'Napoléon Bonaparte', '1769 – 1821',
+    film.plan(es0, m.DUREE + 1, lambda t, ts, te: m.fiche(t, w('Ce') - 0.1, 'Napoléon Bonaparte', '1769 – 1821',
                                                           w('Napoléon'), w('1769-1821.'), items), fond_blanc=True)
