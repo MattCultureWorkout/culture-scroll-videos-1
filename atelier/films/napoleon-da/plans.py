@@ -108,7 +108,7 @@ def construire(m):
 
     # ============================================================ 12. héritage
     h1 = cut('heritage', 'Génie')
-    plan(h0, h1, 'dome', (0.50, 0.33), 1.80, (0.50, 0.32), 1.95)   # hors bâche publicitaire (bas de la photo)
+    plan(h0, h1, 'trone', (0.50, 0.30), 1.45, (0.50, 0.28), 1.55)   # 2e emploi d'Ingres, gros plan (dôme exclu)
     h2 = cut('heritage', 'il')
     plan(h1, h2, 'stbernard', (0.50, 0.30), 1.30, (0.50, 0.29), 1.40)
     h3 = cut('heritage', 'Une')
