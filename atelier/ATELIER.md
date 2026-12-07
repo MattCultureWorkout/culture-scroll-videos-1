@@ -47,9 +47,12 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   pour fixer le niveau d'exigence ; écrire ensuite le récit, le découpage et l'iconographie propres au sujet, sans
   recopier les plans, l'ordre, les cartes ou les surimpressions de Napoléon. Avant livraison, comparer la capsule à
   Napoléon critère par critère (Guidelines § 14).
-- Démarrer un film : copier `films/napoleon-da/` (structure `film.py` / `plans.py` / `sous_titres.py` / `ressources.py`),
+- Démarrer un film : copier **`films/victor-hugo/`** (squelette le plus récent, conforme aux règles du 07/12/2026 :
+  titre adaptatif, fiche dans ses zones de sécurité `y_titre=130`, surimpressions ≥ 2 s ; même structure que
+  `films/napoleon-da/`, qui reste le documentaire étalon) (structure `film.py` / `plans.py` / `sous_titres.py` / `ressources.py`),
   minutage mot à mot de la voix (`timing.json` de `voice_azure.py`, ou alignement d'une bande existante : `aligner.py`),
-  `python3 film.py planche` (planche contact début / milieu / fin de chaque plan) avant tout rendu, puis `film.py video`.
+  `python3 film.py planche` (planche contact début / milieu / fin de chaque plan) et
+  **`python3 outils/lecture_surimpressions.py films/<slug>` (code 0 exigé)** avant tout rendu, puis `film.py video`.
 
 ## Documents de référence (mémoire du projet)
 
