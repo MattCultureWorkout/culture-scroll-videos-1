@@ -29,6 +29,11 @@ IMG = {
     'daumier_hugo': 'ILL-0049',
     'napoleon3_aguado': 'PHO-0058',
     'austerlitz': 'ART-0125',
+    'bastille': 'ART-0117',                 # bibliothèque (Napoléon) : Prise de la Bastille
+    'terres': 'MAP-0001',                   # Natural Earth, fond de la carte de l'exil
+    # proposées par l'éditeur, vérifiées et inscrites le 07/12/2026 (approvisionnement complémentaire)
+    'notredame_durand': 'ILL-0050', 'chatiments_affiche': 'DOC-0009', 'retour_slom': 'ILL-0051',
+    'carte_senateur': 'DOC-0010', 'wagon_daumier': 'ART-0146',
 }
 # Ressources inscrites mais À VÉRIFIER (non utilisées sans décision de l'éditeur) :
 A_VERIFIER = {'retour_mouchot': 'ILL-0046', 'hauteville_facade': 'PHO-0054', 'guernesey_plage': 'PHO-0055',

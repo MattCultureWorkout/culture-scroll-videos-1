@@ -87,5 +87,6 @@ PHRASES = ['victor hugo', 'notre-dame de paris', 'les miserables', 'les contempl
            'louis-napoleon bonaparte', 'napoleon iii', "coup d'etat", 'peine de mort', 'second empire', 'moyen age']
 CYAN_WORDS = []
 RED_WORDS = []
-SCENE_GAP = {}
-BOOMS = []
+SCENE_GAP = {'intro': 0.55, 'titre': 1.10, 'hernani': 0.40, 'coup': 0.85, 'chatiments': 0.45,
+             'contemplations': 0.70, 'miserables': 0.60, 'retour': 0.55, 'pantheon': 1.00}   # respirations (aucun mot ajouté)
+BOOMS = [('coup', 'organise')]

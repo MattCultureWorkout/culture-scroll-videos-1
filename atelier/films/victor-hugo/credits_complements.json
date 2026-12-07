@@ -1,0 +1,19 @@
+{
+ "titre_video": "Victor Hugo — L’écrivain qui défia le pouvoir",
+ "precisions": [
+  {"titre": "La première d’Hernani. Avant la bataille (Albert Besnard, 1903)", "auteur": "Œuvre postérieure (1903) évoquant la première d’Hernani en 1830."},
+  {"titre": "Rentrée à Paris de Victor Hugo (Slom, vers 1893)", "auteur": "Évocation postérieure (vers 1893) du retour de septembre 1870."},
+  {"titre": "Les Représentants représentés : Victor Hugo (Honoré Daumier, 1849)", "auteur": "Caricature publiée de son vivant."},
+  {"titre": "Affiche d’une nouvelle édition illustrée des Châtiments", "auteur": "Réédition illustrée postérieure à la première édition (1853)."},
+  {"titre": "Le Pendu ; Souvenir d’un château des Vosges", "auteur": "Dessins de Victor Hugo."},
+  {"titre": "Photographies d’époque (Carjat, Charles Hugo, Aguado, Collard, Lampué)", "auteur": "Monochromes d’origine, présentées sans retouche de couleur."}
+ ],
+ "sources_historiques": [
+  {"titre": "Victor Hugo, ancien sénateur de la Seine (notice biographique)", "auteur": "Sénat", "source": "https://www.senat.fr/senateur-3eme-republique/hugo_victor1354r3.html"},
+  {"titre": "Victor Hugo – Le parlementaire (dossier d’histoire, bicentenaire de la naissance)", "auteur": "Sénat", "source": "https://www.senat.fr/connaitre-le-senat/lhistoire-du-senat/dossiers-dhistoire/bicentenaire-de-la-naissance-de-victor-hugo/victor-hugo-le-parlementaire.html"},
+  {"titre": "Maisons de Victor Hugo Paris-Guernesey (site et notices des collections)", "auteur": "Paris Musées", "source": "https://www.maisonsvictorhugo.paris.fr/"},
+  {"titre": "Victor Hugo (présentation)", "auteur": "Maison natale de Victor Hugo, Besançon", "source": "https://maisonvictorhugo.besancon.fr/en/maison-victor-hugo-2/victor-hugo/"},
+  {"titre": "Dossier de presse Victor Hugo", "auteur": "Ville de Besançon", "source": "https://www.besancon.fr/wp-content/uploads/2019/08/Dossier_Presse_Victor_Hugo_Basse_def.pdf"},
+  {"titre": "Notice de collectivité « Maison natale de Victor Hugo (Besançon) »", "auteur": "Bibliothèque nationale de France", "source": "https://catalogue.bnf.fr/ark:/12148/cb16911425f"}
+ ]
+}
