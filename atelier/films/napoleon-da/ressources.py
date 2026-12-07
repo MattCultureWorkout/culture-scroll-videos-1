@@ -50,10 +50,12 @@ CADRE = {
     'lieutenant': ('general', (0.56, 0.40), 1.0, (0.56, 0.36), 1.10),
     'pyramides': ('pyramides', (0.35, 0.5), 1.0, (0.60, 0.5), 1.0),
     'brumaire': ('brumaire', (0.50, 0.45), 1.0, (0.50, 0.43), 1.08),
-    'code': ('code', (0.50, 0.40), 1.0, (0.50, 0.38), 1.08),
+    # documents historiques (charte : Document) : page entière ou partie haute pleine largeur, jamais recadrés en peinture
+    'code': dict(key='code', box=(96, 1010), foyer=(0.5, 0.12), z1=1.04),          # page entière ; étiquette dessous
     'institutions': ('banque', (0.50, 0.45), 1.0, (0.50, 0.43), 1.08),
     'controverse': ('controverse', (0.30, 0.52), 1.0, (0.70, 0.52), 1.0),   # de Pitt à Bonaparte
-    'esclavage': ('esclavage', (0.50, 0.30), 1.0, (0.50, 0.28), 1.10),
+    'esclavage': dict(key='esclavage', crop=(0, 0, 1, 0.78), box=(96, 1080), fondu_bas=0.12,
+                      foyer=(0.5, 0.40), z1=1.04),   # en-tête, proclamation, « Décret », art. 1 ; date dessous
     'retraite': ('borodino', (0.35, 0.5), 1.0, (0.60, 0.5), 1.0),
     'campagne1814': ('campagne1814', (0.40, 0.49), 2.2, (0.58, 0.49), 2.2),   # dans la toile, sans le cadre doré
     'abdication': ('fontainebleau', (0.50, 0.45), 1.0, (0.50, 0.42), 1.10),
@@ -62,5 +64,5 @@ CADRE = {
     'waterloo': ('waterloo', (0.25, 0.47), 1.32, (0.45, 0.47), 1.32),
     'mort': ('mort', (0.40, 0.5), 1.0, (0.58, 0.5), 1.0),
     'tombeau': ('invalides', (0.515, 0.44), 1.55, (0.515, 0.42), 1.65),   # dans le tirage, sans la page d'album
-    'institutions_auj': ('code', (0.50, 0.62), 1.10, (0.50, 0.60), 1.18),   # 2e emploi du Code civil (lycée exclu)
+    'institutions_auj': dict(key='code', box=(110, 1290), foyer=(0.5, 0.15), z1=1.05),   # 2e emploi du Code civil (page entière)
 }

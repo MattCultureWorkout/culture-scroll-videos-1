@@ -138,6 +138,46 @@ class Photo:
         box = tuple(v * self.s for v in self.box(p))
         return self.im.transform((W, H), Image.EXTENT, box, Image.BICUBIC).convert('RGBA')
 
+FOND_DOC = (241, 239, 235)    # fond clair neutre des documents historiques présentés entiers
+
+class Document:
+    """Document historique (page imprimée, manuscrit, affiche) : JAMAIS recadré comme une peinture. La page est
+    présentée entière, ou, si elle est trop haute, coupée horizontalement sous les éléments essentiels (titre, en-tête,
+    article clé) sur toute sa largeur, avec un fondu vers le fond (fondu_bas) pour ne pas simuler un bord de page.
+    Posée sur FOND_DOC avec une ombre portée douce, dans la boîte verticale box = (haut, bas) qui laisse libres les
+    zones des sous-titres et des surimpressions ; largeur ≤ W − 2 × marge. Caméra : zoom avant très lent (≤ 1,05)
+    vers le foyer (coordonnées relatives dans la partie montrée), jamais de panoramique qui ferait sortir le titre.
+    Sur ce fond clair, sous-titres, dates et légendes passent en NOIR (plan déclaré fond_blanc)."""
+    def __init__(self, path, crop=(0, 0, 1, 1), box=(110, 1290), marge=70, z0=1.0, z1=1.04, foyer=(0.5, 0.3),
+                 fondu_bas=0.0):
+        k = 2
+        src = Image.open(path); src = src.convert('RGB')
+        x0, y0, x1, y1 = crop
+        pg = src.crop((int(x0 * src.width), int(y0 * src.height), int(x1 * src.width), int(y1 * src.height)))
+        hmax, wmax = (box[1] - box[0]), W - 2 * marge
+        s = min(hmax / pg.height, wmax / pg.width)
+        pw, ph = int(pg.width * s), int(pg.height * s)
+        px, py = (W - pw) // 2, box[0] + (hmax - ph) // 2
+        self.rect = (px, py, pw, ph)
+        big = Image.new('RGBA', (W * k, H * k), FOND_DOC + (255,))
+        pgk = pg.resize((pw * k, ph * k), Image.LANCZOS).convert('RGBA')
+        alpha = Image.new('L', pgk.size, 255)
+        if fondu_bas > 0:
+            n = int(ph * k * fondu_bas)
+            g = np.ones(pgk.size[1], np.float32); g[-n:] = np.linspace(1, 0, n) ** 1.4
+            alpha = Image.fromarray((np.tile(g[:, None], (1, pgk.size[0])) * 255).astype(np.uint8))
+        sh = Image.new('L', big.size, 0)
+        sh.paste(alpha.point(lambda v: int(v * 0.30)), (px * k + 6 * k, py * k + 14 * k))
+        sh = sh.filter(ImageFilter.GaussianBlur(22 * k))
+        ombre = Image.new('RGBA', big.size, (40, 32, 20, 0)); ombre.putalpha(sh); big.alpha_composite(ombre)
+        pgk.putalpha(alpha); big.alpha_composite(pgk, (px * k, py * k))
+        self.big, self.k = big, k
+        self.f = (px + foyer[0] * pw, py + foyer[1] * ph); self.z0, self.z1 = z0, z1
+    def frame(self, p):
+        z = self.z0 + (self.z1 - self.z0) * smooth(p); fx, fy = self.f; k = self.k
+        x0, y0 = fx - fx / z, fy - fy / z
+        return self.big.transform((W, H), Image.EXTENT, (x0 * k, y0 * k, (x0 + W / z) * k, (y0 + H / z) * k), Image.BICUBIC)
+
 def veil_layer(box, op=0.36, rad=36):
     """Voile sombre flou et localisé (jamais de bandeau opaque) : seulement sous un texte posé sur une zone claire."""
     def mk():
@@ -184,24 +224,35 @@ def date(frame, t, t0, txt, legende=None, t_leg=None, x=150, base=1060, couleur=
         b = fade(t, (t_leg if t_leg is not None else t0 + 0.5) - 0.1, 0.45)
         put(frame, lab, x + 8, capt[3] + 34 + 10 * (1 - b), b * fo)
 
-def etiquette(frame, t, t0, t1, titre, sous=None, y0=1040, largeur=800, R=130):
-    """Étiquette (nom de personne, de lieu ou notion clé) : bandeau NOIR à 86 % calé à gauche, hauteur 190,
-    entrée en volet 0,5 s, titre Outfit 74/600 blanc, sous-ligne Outfit 44/400, quart d'anneau corail R = 130
-    tracé une fois au bout du bandeau ; sortie en fondu 0,3 s. À placer hors des visages et de l'élément montré."""
+def etiquette(frame, t, t0, t1, titre, sous=None, y0=1040, R=42, **_):
+    """Étiquette (nom de personne, de lieu ou notion clé) : bandeau NOIR à 86 % calé à gauche, hauteur 190, dont la
+    LARGEUR S'ADAPTE AU TEXTE (marge gauche 72, marge droite 56) ; entrée en volet 0,5 s ; titre Outfit 74/600 blanc,
+    sous-ligne Outfit 44/400. Le quart d'anneau corail (R = 42, épaisseur 0,42 R) vient IMMÉDIATEMENT APRÈS LE TITRE,
+    à l'intérieur du bandeau, posé sur sa ligne de base comme une ponctuation typographique (même logique que
+    « retenir » sur la fiche finale) ; tracé une fois. Sortie en fondu 0,3 s. Hors des visages et de l'élément montré.
+    (Décision de l'éditeur du 07/12/2026 : l'ancien grand anneau R = 130 extérieur au bandeau est abandonné.)"""
     y1 = y0 + 190
     p = ease((t - t0) / 0.5); fo = 1 - smooth((t - (t1 - 0.4)) / 0.3)
     if p <= 0 or fo <= 0: return
+    ft, fs = F(74, 600), F(44, 400)
+    yt = y0 + 32 if sous else y0 + 58
+    d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
+    bb = d0.textbbox((72, yt), titre, font=ft)                  # boîte réelle du titre (encre)
+    gap = 14
+    larg = bb[2] + gap + R
+    if sous: larg = max(larg, d0.textbbox((74, y0 + 128), sous, font=fs)[2])
+    largeur = int(larg + 56)
     w = int(largeur * p)
     if w > 2:
         frame.alpha_composite(Image.new('RGBA', (w, y1 - y0), NOIR + (int(255 * 0.86 * fo),)), (0, y0))
     a = fade(t, t0 + 0.22, 0.4) * fo
-    tl = cached(('et_t', titre), lambda: text_layer(titre, F(74, 600), BLANC))
+    tl = cached(('et_t', titre), lambda: text_layer(titre, ft, BLANC))
+    put(frame, tl, 72 - 14 * (1 - a), yt, a)
     if sous:
-        sl = cached(('et_s', sous), lambda: text_layer(sous, F(44, 400), (235, 235, 235)))
-        put(frame, tl, 72 - 14 * (1 - a), y0 + 32, a); put(frame, sl, 74 - 14 * (1 - a), y0 + 128, a)
-    else:
-        put(frame, tl, 72 - 14 * (1 - a), y0 + 58, a)
-    put_ring(frame, largeur + 8, y0 + 50, R, 'br', CORAIL, p=ease((t - t0 - 0.35) / 0.55), op=fo)
+        sl = cached(('et_s', sous), lambda: text_layer(sous, fs, (235, 235, 235)))
+        put(frame, sl, 74 - 14 * (1 - a), y0 + 128, a)
+    base = yt + ft.getmetrics()[0]                              # ligne de base (indépendante des jambages)
+    put_ring(frame, bb[2] + gap, base - R, R, 'br', CORAIL, p=ease((t - t0 - 0.35) / 0.55), op=fo, ep=0.42)
 
 # ======================================================================== sous-titres
 SUB_SIZE, SUB_Y, SUB_WGHT = 63, 1352, 540
@@ -281,6 +332,7 @@ class Carte:
         return [c] if t == 'Polygon' else c if t == 'MultiPolygon' else []
     def fond(self):
         k = self.k; LAND = cached(('land', self.terres), lambda: json.load(open(self.terres)))
+        LAND = cached(('land_deroule', self.terres), lambda: self.derouler(LAND))
         im = Image.new('RGB', (W * k, H * k), BLANC); d = ImageDraw.Draw(im)
         for f in LAND['features']:
             for poly in self.polys(f['geometry']):
@@ -290,6 +342,29 @@ class Carte:
                     pts = [tuple(v * k for v in self.P(*p[:2])) for p in r]
                     if len(pts) > 2: d.polygon(pts, fill=BLANC)
         return im
+    @staticmethod
+    def derouler(G):
+        """Polygones qui franchissent l'antiméridien (Eurasie par la Tchoukotka, île Wrangel) : longitudes négatives
+        décalées de +360° pour supprimer le grand segment qui traverse la carte (bandes parasites sur les cartes à
+        petite échelle). Tous les autres polygones sont inchangés."""
+        out = []
+        for f in G['features']:
+            g = f['geometry']; polys = Carte.polys(g); new = []
+            for poly in polys:
+                xs = [p[0] for p in poly[0]]
+                if max(xs) - min(xs) > 300 and max(abs(b - a) for a, b in zip(xs, xs[1:])) > 300:
+                    def unwrap(r):                       # décalage cumulatif à chaque saut de plus de 180°
+                        o, off, prev = [], 0, r[0][0]
+                        for p in r:
+                            if p[0] - prev < -180: off += 360
+                            elif p[0] - prev > 180: off -= 360
+                            prev = p[0]; o.append([p[0] + off, p[1]])
+                        k = round(float(np.median([q[0] for q in o])) / 360) * 360   # l'essentiel reste en place
+                        return [[q[0] - k, q[1]] for q in o]
+                    poly = [unwrap(r) for r in poly]
+                new.append(poly)
+            out.append({'geometry': {'type': 'MultiPolygon', 'coordinates': new}})
+        return {'features': out}
     def aplat(self, im, features, col):
         im = im.copy(); d = ImageDraw.Draw(im); k = self.k
         for f in features:
@@ -330,13 +405,15 @@ def carte_point(frame, x, y, nom, cote='gauche', a=1.0, taille=36):
 
 # ======================================================================== fiche « Ce qu'il faut retenir »
 FICHE_Y0, FICHE_PAS, FICHE_XT, FICHE_XP = 850, 300, 150, 88
-def fiche(t, t0, nom, dates_vie, t_nom, t_dates, items, frise=True, titre=('Ce qu’il faut', 'retenir')):
+def fiche(t, t0, nom, dates_vie, t_nom, t_dates, items, frise=True, titre=('Ce qu’il faut', 'retenir'), y0=None, pas=None):
     """Fond blanc ; titre Outfit 112/640 sur deux lignes (x 70, y 270 et 392) ; quart d'anneau corail R = 64
     accolé à « retenir » ; nom 58/600 (y 600), dates de vie 46/400 gris (y 676) ; puis les entrées, tous les 300 px
     à partir de y = 850 : date (ou intitulé) 60/640, deux lignes 44/400. frise=True (sujet chronologique) :
     fine ligne corail verticale (3 px, x = 88) reliant de petits points corail (rayon 11) placés en regard de chaque
     date ; frise=False : puces corail indépendantes, sans ligne. Filets fins (2 px, FILET) entre les entrées.
-    items : [(date ou intitulé, ligne 1, ligne 2, instant d'apparition)]. Tout reste affiché jusqu'à la fin."""
+    items : [(date ou intitulé, ligne 1, ligne 2, instant d'apparition)]. Tout reste affiché jusqu'à la fin.
+    Fiche thématique (doctrine du 07/12/2026 : 3 à 5 idées essentielles — repères, notions, conséquences, héritages,
+    contradictions) : frise=False ; à 4 idées, y0 = 820 et pas = 262 ; à 5 idées, y0 = 800 et pas = 222."""
     im = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(im); ft = F(112, 640)
     for i, ln in enumerate(titre):
         a = fade(t, t0 + 0.12 * i, 0.5)
@@ -348,13 +425,13 @@ def fiche(t, t0, nom, dates_vie, t_nom, t_dates, items, frise=True, titre=('Ce q
     if dates_vie:
         a = fade(t, t_dates - 0.05, 0.45)
         put(im, cached(('dv', dates_vie), lambda: text_layer(dates_vie, F(46, 400), GRIS)), 74, 676 + 10 * (1 - a), a)
-    fiche_points(im, d, t, items, frise)
+    fiche_points(im, d, t, items, frise, y0 or FICHE_Y0, pas or FICHE_PAS)
     return im
 
-def fiche_points(im, d, t, items, frise=True):
+def fiche_points(im, d, t, items, frise=True, y00=FICHE_Y0, pas=FICHE_PAS):
     pts = []
     for i, (dt, l1, l2, ti) in enumerate(items):
-        y = FICHE_Y0 + FICHE_PAS * i
+        y = y00 + pas * i
         p = ease((t - ti + 0.15) / 0.55)
         x0 = 72 if i == 0 else FICHE_XT          # premier filet pleine largeur, puis filets alignés sur le texte
         if p > 0: d.line((x0, y - 46, x0 + (W - 72 - x0) * p, y - 46), fill=FILET, width=2)

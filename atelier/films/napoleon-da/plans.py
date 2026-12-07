@@ -65,7 +65,7 @@ def construire(m):
     f1 = cut('reformes', 'Il', 2)
     plan(f0, f1, 'cabinet', (0.50, 0.30), 1.10, (0.50, 0.29), 1.20)
     f2 = cut('reformes', 'Il', 3)
-    plan(f1, f2, *m.CADRE['code'], sur=ET('Le Code civil', None, 'reformes', 'Code', cut('reformes', 'Il', 3) + 0.1, y0=1040))
+    m.doc(f1, f2, **m.CADRE['code'], sur=ET('Le Code civil', None, 'reformes', 'Code', cut('reformes', 'Il', 3) + 0.1, y0=1040))
     f3 = cut('reformes', 'Il', 4)
     plan(f2, f3, *m.CADRE['institutions'])
     s0 = cut('sombre', 'Napoléon')
@@ -78,7 +78,7 @@ def construire(m):
     s2 = cut('sombre', 'En')
     plan(s1, s2, 'eylau', (0.36, 0.5), 1.0, (0.58, 0.5), 1.0)
     ch0 = cut('chute', 'En')
-    plan(s2, ch0, *m.CADRE['esclavage'], sur=D('1802', '1802,', 'sombre', t1=ch0 + 0.15))
+    m.doc(s2, ch0, **m.CADRE['esclavage'], sur=D('1802', '1802,', 'sombre', t1=ch0 + 0.15, base=1290, sombre=True))
 
     # ============================================================ 9. chute
     ch1 = cut('chute', 'Mais')
@@ -114,12 +114,22 @@ def construire(m):
     h3 = cut('heritage', 'Une')
     plan(h2, h3, 'friedland', (0.62, 0.5), 1.0, (0.80, 0.5), 1.0)
     es0 = cut('essentiel', 'Ce', d=0.25)
-    plan(h3, es0, *m.CADRE['institutions_auj'])
+    m.doc(h3, es0, **m.CADRE['institutions_auj'])
 
-    # ============================================================ 13. ce qu'il faut retenir (validée)
-    w = lambda x: wt('essentiel', x)
-    items = [('1799', 'Arrive au pouvoir après', 'la Révolution française.', w('arrive')),
-             ('1804', 'Devient empereur', 'des Français.', w('devient')),
-             ('1815', 'Définitivement vaincu', 'à Waterloo.', w('définitivement'))]
+    # ============================================================ 13. ce qu'il faut retenir
+    w = lambda x, occ=1: wt('essentiel', x, occ)
+    if 'réformateur' in [m.norm(x['w']) for x in m.MIN['essentiel']['words']]:
+        # Fiche thématique (doctrine pédagogique du 07/12/2026) : quatre idées essentielles, puces corail indépendantes,
+        # chaque idée apparaît quand la voix en prononce l'intitulé.
+        items = [('Du général à l’empereur', 'Prise du pouvoir en 1799,', 'empereur en 1804.', w('Du')),
+                 ('Un grand réformateur', 'Code civil, préfets, lycées :', 'des institutions toujours vivantes.', w('Un')),
+                 ('Un dirigeant autoritaire', 'Libertés restreintes,', 'rétablissement de l’esclavage.', w('Un', 2)),
+                 ('La conquête puis la chute', 'Une grande partie de l’Europe dominée,', 'défaite à Waterloo en 1815.', w('La'))]
+        kw = dict(frise=False, y0=820, pas=262)
+    else:                                   # première version (frise chronologique, narration du 07/12/2026 matin)
+        items = [('1799', 'Arrive au pouvoir après', 'la Révolution française.', w('arrive')),
+                 ('1804', 'Devient empereur', 'des Français.', w('devient')),
+                 ('1815', 'Définitivement vaincu', 'à Waterloo.', w('définitivement'))]
+        kw = {}
     film.plan(es0, m.DUREE + 1, lambda t, ts, te: m.fiche(t, w('Ce') - 0.1, 'Napoléon Bonaparte', '1769 – 1821',
-                                                          w('Napoléon'), w('1769-1821.'), items), fond_blanc=True)
+                                                          w('Napoléon'), w('1769-1821.'), items, **kw), fond_blanc=True)

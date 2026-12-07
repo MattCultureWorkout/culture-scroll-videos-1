@@ -78,6 +78,17 @@ def photo(key, c0, z0, c1=None, z1=None, sur=None, grad=False):
     fn.agr = lambda: ph.b * max(ph.z0, ph.z1)      # > 1 : image agrandie (contrôle de qualité de la planche)
     return fn
 
+def doc(t0, t1, key, sur=None, **k):
+    """Plan de document historique (charte : Document) : page entière ou partie haute pleine largeur, fond clair,
+    textes noirs (plan déclaré fond_blanc)."""
+    dc = cached(('doc', key, tuple(sorted(k.items()))), lambda: Document(img(key), **k))
+    def fn(t, ts, te):
+        fr = dc.frame(clamp((t - ts) / (te - ts)))
+        if sur: sur(fr, t)
+        return fr
+    fn.cle = key; fn.agr = lambda: 1.0
+    film.plan(t0, t1, fn, fond_blanc=True)
+
 def plan(t0, t1, key, c0, z0, c1=None, z1=None, sur=None, grad=False):
     film.plan(t0, t1, photo(key, c0, z0, c1, z1, sur, grad))
 
@@ -171,8 +182,10 @@ def europe1812():
 
 ADV = [(23.9, 54.9), (25.28, 54.69), (30.2, 55.19), (32.05, 54.78), (35.82, 55.52), (37.62, 55.75)]   # Niémen → Moscou
 def russie():
-    """« En 1812, Napoléon lance une immense campagne militaire contre la Russie. » Itinéraire tracé jusqu'à Moscou."""
-    C = Carte(20.5, 52.0, 44, yc=980)
+    """« En 1812, Napoléon lance une immense campagne militaire contre la Russie. » Itinéraire tracé jusqu'à Moscou.
+    Cadrage déterminé par l'objectif pédagogique : départ (Paris), tracé entier et destination (Moscou) restent dans
+    l'écran pendant toute l'animation (correction de l'éditeur du 07/12/2026)."""
+    C = Carte(20.6, 52.4, 24.5, yc=1000)
     def calques():
         G = json.load(open(R(IMG['europe1812'])))
         M0 = C.fond(); M1 = C.aplat(M0, [f for f in G['features'] if f['properties']['cls'] == 'empire'], CORAIL)

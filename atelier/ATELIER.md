@@ -50,7 +50,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.11 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.11.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.12 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.12.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `DIRECTION_ARTISTIQUE.md` | `culture-scroll-bibliotheque` (privé), références visuelles dans `direction_artistique/` | charte audiovisuelle : paramètres exacts, usages, interdits, enseignements des itérations — **à lire avant toute production** |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
@@ -58,17 +58,35 @@ Principes de fonctionnement : production **intégralement dans le cloud** (sessi
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.11 et charte DIRECTION_ARTISTIQUE.md
+## Référence : Guidelines V1.12 et charte DIRECTION_ARTISTIQUE.md
 
-Les **Guidelines V1.11** (07/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.11.md`, export
-`.docx` ; V1.2 à V1.10 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.12** (07/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.12.md`, export
+`.docx` ; V1.2 à V1.11 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), production cloud, contrôle
 qualité (§ 14). Les lire avant toute production, avec la charte **`DIRECTION_ARTISTIQUE.md`** (même dépôt).
 
+**Nouveautés V1.12** (retours de l'éditeur sur la vidéo complète de Napoléon, 07/12/2026), mises en œuvre dans
+`da/charte.py` :
+- **Étiquettes** : `etiquette()` calcule la largeur du bandeau d'après le texte (plus de paramètre `largeur`) et pose le
+  quart d'anneau (R = 42) juste après le titre, à l'intérieur du bandeau, sur la ligne de base.
+- **Documents historiques** : jamais `Photo` (recadrage de peinture) mais `Document(chemin, crop, box, foyer, z1,
+  fondu_bas)` : page entière ou partie haute pleine largeur sur fond clair `FOND_DOC`, ombre douce, zoom ≤ 1,05. Le plan
+  est déclaré `fond_blanc=True` : sous-titres noirs sans ombre ; dates `sombre=True`, placées hors de la page (ex. sous
+  elle, ligne de base ≤ 1290). Dans un film : `doc(t0, t1, clé, **réglages)` (Napoléon, `film.py`).
+- **Cartes** : cadrer d'après l'objectif pédagogique (départ, tracé entier, destination, repères) et vérifier avec
+  `film.py planche` ou des images aux instants du tracé que rien ne sort de l'écran pendant l'animation. Les fonds à
+  petite échelle passent par `Carte.derouler` (polygones franchissant l'antiméridien : sans cela, bandes parasites).
+- **Fiche finale** : trois à cinq idées essentielles (Guidelines § 5.1) ; `fiche(..., frise=False, y0=820, pas=262)` à
+  quatre idées (y0 = 800, pas = 222 à cinq) ; intitulé 60/640 + deux lignes ≤ 858 px ; chaque idée apparaît au premier
+  mot de son intitulé dans la voix. Pour refaire la seule fiche d'un film déjà sonorisé : modifier les phrases de la scène
+  `essentiel` de `script.py`, `voice_azure.py --partiel-estimer` (coût, sans appel), accord de l'éditeur, puis `--partiel`
+  (seules les phrases modifiées sont synthétisées ; les autres reprises au bit près) ; la scène étant la dernière, seuls
+  la fin du minutage, la musique (régénérée hors ligne à la nouvelle durée) et le mixage changent.
+
 **Nouveautés V1.11** (nouvelle identité validée le 07/12/2026) : charte graphique de référence ; aucun logo ni nom de
-collection ; fiche finale sur fond blanc en **frise** (sujet chronologique) ou en **puces corail** (sinon), sans
+collection ; fiche finale sur fond blanc en **frise** (sujet chronologique) ou en **puces corail** (sinon ; depuis la V1.12 : idées essentielles en puces par défaut), sans
 numérotation ni message affiché ; iconographie en couleurs (ni noir et blanc, ni sépia, ni colorisation) ; sous-titres
 Outfit sans contour ni bandeau ; cartes à fond blanc et aplats. Mise en œuvre : `da/charte.py` (voir « Identité
 audiovisuelle » ci-dessous) ; `fiche_retenir.py` et les polices Cinzel / Cormorant ne servent plus qu'aux anciens films.
