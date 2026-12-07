@@ -1,8 +1,8 @@
 {
- "duree": 176.88,
- "fin_voix": 170.38,
- "carte_finale": 171.28,
- "mix_sha256": "16d40c2e15a2ed247a50aac6a24c34bb8e9e65813c9ec10d48ea86bccaadfb1b",
- "voix": "Azure fr-FR-VivienneMultilingualNeural (VOX-0003), une requête le 07/12/2026",
+ "duree": 189.54,
+ "fin_voix": 183.04,
+ "carte_finale": 183.94,
+ "mix_sha256": "c00cb9b7205804d378dc3f950db34e2ef237d43ce2a3c808618dfe7e6a3446ba",
+ "voix": "Azure fr-FR-VivienneMultilingualNeural (VOX-0003) : une requête le 07/12/2026 (film entier), puis synthèse partielle le 07/12/2026 (4 phrases de la fiche finale ; 45 phrases reprises au bit près)",
  "musique": "partition films/napoleon/score.py inchangée, FluidR3 (SON-0001), régénérée hors ligne"
 }

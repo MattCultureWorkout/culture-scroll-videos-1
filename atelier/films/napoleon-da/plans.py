@@ -122,7 +122,7 @@ def construire(m):
         # Fiche thématique (doctrine pédagogique du 07/12/2026) : quatre idées essentielles, puces corail indépendantes,
         # chaque idée apparaît quand la voix en prononce l'intitulé.
         items = [('Du général à l’empereur', 'Prise du pouvoir en 1799,', 'empereur en 1804.', w('Du')),
-                 ('Un grand réformateur', 'Code civil, préfets, lycées :', 'des institutions toujours vivantes.', w('Un')),
+                 ('Un grand réformateur', 'Code civil, préfets, lycées.', None, w('Un')),
                  ('Un dirigeant autoritaire', 'Libertés restreintes,', 'rétablissement de l’esclavage.', w('Un', 2)),
                  ('La conquête puis la chute', 'Une grande partie de l’Europe dominée,', 'défaite à Waterloo en 1815.', w('La'))]
         kw = dict(frise=False, y0=820, pas=262)
