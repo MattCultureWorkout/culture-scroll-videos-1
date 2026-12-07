@@ -41,5 +41,52 @@ def ecrire(dest):
     p.append('</svg>\n'); open(f'{v}/palette.svg', 'w').write(''.join(p))
     print('vecteurs →', v)
 
+F1 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../culture-scroll-bibliotheque-fichiers-1/fichiers')
+
+def _planche(images, legendes, sortie, larg=360):
+    """Bande horizontale d'étapes (vignettes 9:16 légendées)."""
+    h = int(larg * H / W); pl = Image.new('RGB', (len(images) * (larg + 20) + 20, h + 90), BLANC)
+    d = ImageDraw.Draw(pl)
+    for i, (im, lg) in enumerate(zip(images, legendes)):
+        pl.paste(im.convert('RGB').resize((larg, h), Image.LANCZOS), (20 + i * (larg + 20), 20))
+        d.text((20 + i * (larg + 20), h + 34), lg, font=F(26, 500), fill=NOIR)
+    pl.save(sortie)
+
+def surimpressions(dest):
+    """Exemples de surimpressions et étapes d'animation, rendus par les fonctions mêmes de charte.py."""
+    s = os.path.join(dest, 'surimpressions'); os.makedirs(s, exist_ok=True)
+    gerard = Photo(f'{F1}/ART-0112.jpg', (0.53, 0.47), 1.06)
+    arc = Photo(f'{F1}/PHO-0045.jpg', (0.47, 0.5), 1.0)
+    gros = Photo(f'{F1}/ART-0111.jpg', (0.50, 0.44), 1.04)
+    def img(ph, fn, t, grad=False):
+        fr = ph.frame(0.5)
+        if grad: fr.alpha_composite(degrade_bas())
+        fn(fr, t); return fr
+    # 1. date avec légende : étapes
+    fd = lambda fr, t: date(fr, t, 0.0, '1804', 'Empereur des Français', 0.9)
+    ts = [0.15, 0.35, 0.6, 1.0, 1.6]
+    ims = [img(gerard, fd, t) for t in ts]
+    ims[-1].convert('RGB').save(f'{s}/date_avec_legende.png')
+    _planche(ims, [f't0 + {t:.2f} s' for t in ts], f'{s}/date_etapes.png')
+    # 2. date seule
+    img(gerard, lambda fr, t: date(fr, t, 0.0, '1799'), 2.0).convert('RGB').save(f'{s}/date_seule.png')
+    # 3. étiquette lieu (dans le ciel, hors du monument) et notion
+    fe = lambda fr, t: etiquette(fr, t, 0.0, 9.0, 'L’Arc de Triomphe', 'Paris', y0=330)
+    ts = [0.1, 0.3, 0.5, 0.9, 1.5]
+    ims = [img(arc, fe, t) for t in ts]
+    ims[-1].convert('RGB').save(f'{s}/etiquette_lieu.png')
+    _planche(ims, [f't0 + {t:.2f} s' for t in ts], f'{s}/etiquette_etapes.png')
+    img(gerard, lambda fr, t: etiquette(fr, t, 0.0, 9.0, 'Premier consul'), 1.5).convert('RGB').save(f'{s}/etiquette_notion.png')
+    # 4. ouverture : étapes
+    fo = lambda fr, t: ouverture(fr, t, 0.0, 'Napoléon', 'Du général à l’empereur')
+    ts = [0.1, 0.3, 0.55, 0.8, 1.4]
+    ims = [img(gros, fo, t, grad=True) for t in ts]
+    _planche(ims, [f't0 + {t:.2f} s' for t in ts], f'{s}/ouverture_etapes.png')
+    # 5. date sur fond blanc (carte) : texte noir sans ombre
+    fr = Image.new('RGBA', (W, H), BLANC + (255,)); date(fr, 2.0, 0.0, '1769', 'Naissance', base=560, sombre=True)
+    fr.convert('RGB').save(f'{s}/date_sur_fond_blanc.png')
+    print('surimpressions →', s)
+
 if __name__ == '__main__':
     ecrire(sys.argv[1])
+    surimpressions(sys.argv[1])

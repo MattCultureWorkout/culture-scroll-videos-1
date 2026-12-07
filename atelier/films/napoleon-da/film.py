@@ -72,17 +72,21 @@ EUROPE1812 = os.environ.get('NAP_1812', None)
 def carte_fn(build):
     return build
 
-def corse():
-    """« Napoléon Bonaparte naît en 1769 à Ajaccio, en Corse. » La Corse en corail, entre la France et l'Italie."""
-    C = Carte(6.2, 44.6, 92, yc=980)
+def corse_calques(C):
     def calques():
-        land = json.load(open(R(IMG['terres'])))
+        R(IMG['terres'])
         base = C.fond()
         cors = [f for f in json.load(open(R(IMG['pays'])))['features'] if f['properties']['name'] == 'France']
         from shapely.geometry import shape, box, mapping
         g = shape(cors[0]['geometry']).intersection(box(8.4, 41.2, 9.7, 43.1))
         M1 = C.aplat(base, [{'geometry': mapping(g)}], CORAIL)
         return C.reduire(base), C.reduire(M1)
+    return calques
+
+def corse():
+    """« Napoléon Bonaparte naît en 1769 à Ajaccio, en Corse. » La Corse en corail, entre la France et l'Italie."""
+    C = Carte(6.2, 44.6, 92, yc=980)
+    calques = corse_calques(C)
     def fn(t, ts, te):
         M0, M1 = cached('corse', calques)
         a = fade(t, wt('origines', 'Corse.') - 0.05, 0.6)
@@ -93,6 +97,23 @@ def corse():
         carte_point(fr, X(x), Y(y), 'Ajaccio', 'gauche', fade(t, wt('origines', 'Ajaccio,') - 0.05, 0.4))
         px, py = C.P(2.35, 48.86); carte_point(fr, X(px), Y(py), 'Paris', 'droite', fade(t, ts + 0.3, 0.4))
         date(fr, t, wt('origines', '1769') - 0.10, '1769', 'Naissance', wt('origines', 'naît') + 0.6, x=150, base=560, sombre=True)
+        return fr
+    return fn
+
+def continent():
+    """« Le jeune Napoléon quitte son île pour suivre une formation militaire sur le continent. » Même carte que la
+    naissance : tracé Ajaccio → Brienne (école militaire, 1779-1784)."""
+    C = Carte(6.2, 44.6, 92, yc=980)
+    def fn(t, ts, te):
+        M0, M1 = cached('corse', corse_calques(C))
+        fr = Image.fromarray(M1.astype(np.uint8)).convert('RGBA')
+        ax, ay = C.P(8.74, 41.92); bx, by = C.P(4.53, 48.39)
+        p = ease((t - (wt('origines', 'quitte') - 0.1)) / 1.6)
+        if p > 0:
+            d = ImageDraw.Draw(fr); d.line([(ax, ay), (ax + (bx - ax) * p, ay + (by - ay) * p)], fill=NOIR, width=7)
+        carte_point(fr, ax, ay, 'Ajaccio', 'gauche')
+        carte_point(fr, bx, by, 'Brienne', 'droite', fade(t, wt('origines', 'formation') - 0.1, 0.4))
+        carte_titre(fr, t, ts + 0.1, 'Vers le continent')
         return fr
     return fn
 

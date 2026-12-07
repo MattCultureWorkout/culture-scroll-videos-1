@@ -147,8 +147,8 @@ l'incertitude est précisée dans `credits_complements.json` (fiche « Sources e
 - Rigueur historique : pas d'œuvre postérieure trompeuse (armures médiévales, costumes Renaissance pour une réalité
   romaine) ; préférer objets et vestiges d'époque (monnaies, armes, casques) ; un schéma programmé n'est gardé que s'il
   explique vraiment (le plan animé d'Alésia de la V1 a été retiré).
-- Fiche finale : `m_fiche` (Jules César) : annonce, identité, frise qui se construit avec la voix, message clé, maintenue
-  jusqu'à la fin, sans sous-titres (`NOSUB`). À adapter à chaque sujet (fond, couleurs, étapes).
+- Fiche finale (ancienne identité) : `m_fiche` (Jules César). **Depuis le 07/12/2026 : `charte.fiche()`** (fond blanc,
+  frise ou puces corail, ni numérotation ni message affiché ; `DIRECTION_ARTISTIQUE.md` § 11).
 
 Règles vérifiées automatiquement par `controle.py` (son code cite encore « V1.2 » : ces règles n'ont pas changé depuis) :
 « Ce qu’il faut retenir. » affiché et prononcé (§ 5) ; ni nom de collection, ni signature, ni appel à s’abonner à
@@ -173,8 +173,9 @@ toutes optionnelles (valeurs par défaut inchangées : les films antérieurs se 
   Jules César, qui pose l'objet entier sur le fond prolongé de sa propre photographie de musée, ou un cadrage `cover`).
 - Ne plus utiliser `kit.flag_shot` ni `kit.blur_bg` dans les nouvelles capsules (§ 8.1) ; mode `color` par défaut pour
   les œuvres (le sépia autocontrasté assombrit les gravures).
-- Textes sur image : halo localisé + contour sombre (`label` dans `films/jules-cesar/film.py`), jamais de bandeau ;
-  précisions courtes à y ≈ 205 (`caption`) : ne pas y placer d'autre texte.
+- Textes sur image (ancienne identité) : halo localisé + contour sombre (`label` dans `films/jules-cesar/film.py`) ;
+  précisions courtes à y ≈ 205 (`caption`). **Nouvelles capsules : `charte.date()`, `charte.etiquette()` (bandeau noir
+  86 % réservé aux étiquettes) et `SousTitres` (ni contour ni bandeau), `DIRECTION_ARTISTIQUE.md` § 7–8.**
 
 ## Installation (nouvelle session)
 
@@ -283,6 +284,10 @@ export CW_FILM=/home/claude/films/<slug>
    Fichiers < 100 Mo ; dépôt < 1 Go (≈ 20 vidéos) → ensuite créer `culture-scroll-videos-2` (l'utilisateur doit le créer et donner l'accès à l'appli Claude).
 
 ## Règles de la collection (depuis le film Révolution)
+
+> Règles de l'ancien moteur, conservées pour les films existants. Pour toute nouvelle capsule, la charte
+> `DIRECTION_ARTISTIQUE.md` prévaut (aucun écran final de signature : le film se termine sur la fiche « Ce qu'il faut
+> retenir »).
 
 - **Aucune signature ni logo** : l'écran final montre titre, dates et phrase d'accroche, rien d'autre (`kit.end_card`).
 - Chaque événement est daté ; dates structurantes en grand (`date_stamp`), les autres en étiquette.

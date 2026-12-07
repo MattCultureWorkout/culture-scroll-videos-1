@@ -24,7 +24,7 @@ def construire(m):
     plan(o2, o3, 'callet', (0.50, 0.30), 1.30, (0.50, 0.29), 1.40,
          sur=ET('Louis XVI', 'Roi de France', 'origines', 'roi.', o3 + 0.1, y0=1040))
     r0 = cut('revolution', 'En')
-    plan(o3, r0, 'brienne', *m.CADRE['brienne'])
+    film.plan(o3, r0, m.continent(), fond_blanc=True)
 
     # ============================================================ 3. révolution
     r1 = cut('revolution', 'La', 2)
