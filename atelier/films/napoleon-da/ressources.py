@@ -15,6 +15,7 @@ IMG = {
     'gros': 'ART-0111', 'gerard': 'ART-0112', 'friedland': 'ART-0113', 'arc': 'PHO-0045',
     'europe1812': 'MAP-0008', 'terres': 'MAP-0001', 'pays': 'MAP-0003',
     'general': 'ART-0114',            # Met, CC0 ; À VÉRIFIER (anonymat à établir), voir SUIVI § 22
+    'controverse': 'ART-0115',        # Gillray, The Plumb-Pudding in Danger (1805), Met, VÉRIFIÉ
     # --------------------------------------------------------------- identifiées, fichier non récupéré
     'callet': C('Antoine-François Callet - Louis XVI, roi de France et de Navarre (1754-1793), revêtu du grand costume royal en 1779 - Google Art Project.jpg', 'Antoine-François Callet', 'domaine public', (3592, 5062)),
     'bastille': C('Prise de la Bastille le 14 juillet 1789. Vue du côté de la porte au double pont-levis, entre la tour de la Bazinières et, D.1544.jpg', 'Jean-Pierre Houël (musée Carnavalet, Paris Musées)', 'CC0', (5730, 4420)),
@@ -35,15 +36,16 @@ IMG = {
     'campagne1814': C("La Campagne de France (Meissonier) (Musée d'Orsay)-WUS-07537.jpg", 'Ernest Meissonier', 'CC0', (4408, 3464)),
     'fontainebleau': C('Napoleon at Fontainebleau, 31 March 1814 (by Hippolyte Paul Delaroche).jpg', 'Paul Delaroche', 'domaine public', (1690, 2250)),
     'elbe': C('Napoleon-Elbe.jpg', 'Ambroise-Louis Garneray', 'domaine public', (1956, 1366)),
+    'cent_jours': C("Retour de Napoleon d' Isle d'Elbe, by Charles de Steuben.jpg", 'Charles de Steuben', 'domaine public', (1574, 1177)),
+    'waterloo': C('Clément-Auguste Andrieux - La bataille de Waterloo. 18 juin 1815.jpg', 'Clément-Auguste Andrieux', 'domaine public (titre exact à confirmer)', (0, 0)),
     'mort': C('Carl von Steuben - Mort de Napoléon - Arenenberg.jpg', 'Charles de Steuben', 'domaine public', (3529, 2534)),
     'tombeau': C('Paris - Dôme des Invalides - Tombeau de Napoléon - 001.jpg', 'Thesupermat', 'CC BY-SA 3.0 — à examiner', (4752, 3168)),
     'dome': C('Dome des Invalides 20200301.jpg', 'Daniel Kraft', 'CC BY-SA 3.0 — à examiner', (3456, 3456)),
     'lycee': C('Lycée Henri IV.JPG', 'Martin Greslou', 'CC BY-SA 3.0 — à examiner', (4592, 3056)),
-    # --------------------------------------------------------------- sans solution satisfaisante
-    'controverse': None,      # piste : caricature anglaise en couleurs (Gillray, « The Plumb-pudding in danger », 1805)
-    'cent_jours': None,       # seul candidat : Steuben, Retour de l'île d'Elbe, 1574 × 1177 (trop petit)
-    'waterloo': None,         # candidats faibles : Raffet (photo de musée CC BY-SA, cadre visible ?), estampe Jazet (couleur ?)
 }
+# Cent-Jours : qualité à juger après cadrage vertical une fois le fichier récupéré (décision de l'éditeur du 07/12).
+# Waterloo : candidats Andrieux puis Steuben (« Steuben - Bataille de Waterloo.jpg », clé waterloo_b du script Mac) ;
+# au Met, seulement un lavis de Bellangé (334433, 599 px en ligne), trop faible.
 REPLI = {'sacre': 'Louis-Léopold Boilly, Le Public regardant « Le Sacre » de David au Louvre (1810), Met, CC0, 1955 × 1456'}
 
 # Cadrages (clé, centre début, zoom début, centre fin, zoom fin) des plans définis par CADRE dans plans.py
@@ -53,7 +55,7 @@ CADRE = {
     'brumaire': ('brumaire', (0.50, 0.45), 1.0, (0.50, 0.43), 1.08),
     'code': ('code', (0.50, 0.40), 1.0, (0.50, 0.38), 1.08),
     'institutions': ('banque', (0.50, 0.45), 1.0, (0.50, 0.43), 1.08),
-    'controverse': ('controverse', (0.5, 0.5), 1.0),
+    'controverse': ('controverse', (0.30, 0.52), 1.0, (0.70, 0.52), 1.0),   # de Pitt à Bonaparte
     'esclavage': ('esclavage', (0.50, 0.30), 1.0, (0.50, 0.28), 1.10),
     'retraite': ('borodino', (0.35, 0.5), 1.0, (0.60, 0.5), 1.0),
     'campagne1814': ('campagne1814', (0.40, 0.5), 1.0, (0.58, 0.5), 1.0),
