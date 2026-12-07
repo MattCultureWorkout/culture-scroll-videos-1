@@ -11,10 +11,12 @@ cartes, fiche « Ce qu'il faut retenir » en frise ou en puces, caméra, rendu).
 Aucun logo ni nom de collection dans les vidéos. Iconographie en couleurs uniquement.
 
 Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) :
-- **napoleon-da** (07/12/2026) : **modèle de référence de la nouvelle identité** : refonte complète de Napoléon avec
-  `da/charte.py` (`film.py` : cartes ; `plans.py` : découpage ; `sous_titres.py` : sous-titres découpés à la main ;
-  `ressources.py` : clé → identifiant du registre). Bande-son reprise de la vidéo publiée, minutage par `aligner.py`.
-- **napoleon** : le premier film (ancienne identité, images monochromes), remplacé par `napoleon-da` après validation.
+- **napoleon-da** (07/12/2026) : **documentaire de référence de la collection** (validé définitivement et publié le
+  07/12/2026, `videos/napoleon-da.mp4`) : niveau d'exigence à atteindre, **pas un découpage à recopier**. Structure
+  de code à réutiliser : `film.py` (outils de plan, documents `doc()`, cartes), `plans.py` (découpage calé sur les mots),
+  `sous_titres.py` (sous-titres découpés à la main), `ressources.py` (clé → identifiant du registre, cadrages).
+  Voix Vivienne (une requête, puis synthèse partielle de la fiche), minutage `minutage_vivienne.json`.
+- **napoleon** : le premier film (ancienne identité, images monochromes), remplacé dans l'appli par `napoleon-da`.
 - **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
@@ -39,6 +41,12 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 - Contrôle de non-régression : le module reproduit au pixel près les écrans validés (ouverture, date, étiquette, fiche ;
   écart nul vérifié le 07/12/2026). Toute modification d'une valeur exige l'accord écrit de l'éditeur et la mise à jour
   de `DIRECTION_ARTISTIQUE.md`.
+- **Démarrage d'une nouvelle production** (ordre impératif) : lire `SUIVI.md`, `PROJET.md`, `DROITS.md`, Guidelines
+  V1.12, `DIRECTION_ARTISTIQUE.md`, puis ce fichier ; **regarder le documentaire de référence** (Napoléon :
+  `productions/napoleon-da/livrables/napoleon_da_720p.mp4` et `direction_artistique/napoleon_reference/`, dépôt privé)
+  pour fixer le niveau d'exigence ; écrire ensuite le récit, le découpage et l'iconographie propres au sujet, sans
+  recopier les plans, l'ordre, les cartes ou les surimpressions de Napoléon. Avant livraison, comparer la capsule à
+  Napoléon critère par critère (Guidelines § 14).
 - Démarrer un film : copier `films/napoleon-da/` (structure `film.py` / `plans.py` / `sous_titres.py` / `ressources.py`),
   minutage mot à mot de la voix (`timing.json` de `voice_azure.py`, ou alignement d'une bande existante : `aligner.py`),
   `python3 film.py planche` (planche contact début / milieu / fin de chaque plan) avant tout rendu, puis `film.py video`.
@@ -563,6 +571,28 @@ Règles éditoriales :
   contrôle : l'afficher en une seule chaîne ; Azure annonce un peu plus de caractères facturés que l'estimation
   (+2,5 % sur Jules César : 5 394 contre 5 264), ce qui inscrit une ligne INCERTAIN et bloque le garde-budget jusqu'à
   examen par l'éditeur ; Commons : 429 avec attente de 600 s fréquente, prévoir les téléchargements en arrière-plan.
+- **Napoléon, documentaire de référence (06-07/12/2026)** :
+  - Ordre de fin de production : `film.py usage` et `film.py vignette` **avant** `film.py video` (le contrôle exige une
+    vidéo postérieure au relevé d'usage et au mixage) ; sinon ré-assembler la vidéo depuis `muet.mp4` + `mix.wav` avec
+    les mêmes commandes ffmpeg que `Film.rendre`.
+  - Le titre de la fiche est dessiné sur deux lignes : `film.py usage` le relève aussi d'un seul tenant (sinon
+    `controle.py` bloque « Ce qu'il faut retenir non affiché »).
+  - Sous-titres : relire la largeur des lignes (≤ 960 px environ) et la durée (≥ 1 s) après chaque nouvelle voix ;
+    regrouper les fragments trop brefs, recouper les lignes trop larges ; `fin` force l'effacement (« Son nom ? » avant
+    le titre d'ouverture).
+  - Planche iconographique avant toute synthèse : début / fin de chaque plan **et facteur d'agrandissement** (> 1 = image
+    agrandie) ; l'éditeur arbitre une fois, sur la planche complète ; aucune requête Azure avant sa validation.
+  - Synthèse partielle : les scènes reprises gardent un audio identique au bit près, mais leur minutage relu peut
+    différer d'1 ms (arrondi) : reprendre le `timing.json` précédent pour ces scènes, afin que les images restent
+    identiques.
+  - **Non-régression après correction** : ne pas comparer les vidéos encodées (les morceaux de rendu se déplacent avec la
+    durée) ; comparer les images brutes de l'ancien code (`git worktree` du commit validé) et du nouveau, toutes les
+    0,5 s (empreinte SHA-256 de `film.frame(t)`), puis examiner chaque intervalle différent.
+  - Documents historiques : `Document` (jamais `Photo`) ; cartes à petite échelle : `Carte.derouler` (antiméridien).
+  - Rendu complet ≈ 10 min pour 3 min (4 processus) ; synthèse complète ≈ 1 min ; contrôle final ≈ 2 min.
+  - Déploiement GitHub Pages : échec passager possible à l'étape `deploy-pages` (« No artifacts named github-pages »)
+    alors que le contrôle est passé : relancer le travail échoué ou le flux une fois ; le site en ligne reste l'ancien,
+    cohérent, en attendant.
 - Capsule « L'inflation » (05/12/2026, sujet contemporain et abstrait) : montants à l'écran avec espace fine insécable
   avant € et % (`NB` dans script.py) ; `voice_azure.py` lit ces montants en toutes lettres (`montants()`, vérifier avec
   `--texte`) ; les groupes de chiffres sont fusionnés en un seul mot de sous-titre (`_joint` dans engine.py, séparateur

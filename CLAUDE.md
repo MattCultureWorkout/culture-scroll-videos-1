@@ -4,6 +4,7 @@
 
 Avant toute action, lire `SUIVI.md`, `PROJET.md` et `DROITS.md` (dépôt privé `culture-scroll-bibliotheque`, cloné à
 côté de ce dépôt), puis les Guidelines V1.12 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.12.md`), la charte graphique `DIRECTION_ARTISTIQUE.md` (même dépôt privé, références visuelles dans `direction_artistique/`) et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
+**Documentaire de référence** : la version finale de Napoléon (publiée le 07/12/2026 ; vidéo dans le dépôt privé, `culture-scroll-bibliotheque/productions/napoleon-da/livrables/`) fixe le niveau d'exigence de toute nouvelle production ; la regarder avant de commencer. C'est une référence de qualité, **jamais un découpage ni une composition à reproduire**.
 Mettre à jour `SUIVI.md` à l’issue de chaque étape importante. Ce dépôt est **public** : n’y écrire aucune information
 confidentielle ni aucun secret.
 
