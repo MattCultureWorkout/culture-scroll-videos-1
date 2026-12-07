@@ -1,0 +1,608 @@
+{
+ "video": "napoleon-da",
+ "titre_video": "",
+ "genere_le": "2026-12-07",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/napoleon-da.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "DOC-0006",
+     "titre": "Code civil des Français, édition originale et seule officielle (page de titre)",
+     "auteur": "Imprimerie de la République",
+     "dates_auteur": "",
+     "date": "1804",
+     "institution": "Imprimé officiel (Commons)",
+     "source": "https://commons.wikimedia.org/wiki/File:Code_civil_des_Français.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Imprimerie de la République · Code civil des Français, édition originale et seule officielle (page de titre) · 1804 · Imprimé officiel (Commons)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "reformes 77.4–83.0 s",
+      "heritage 152.2–155.7 s"
+     ]
+    },
+    {
+     "id": "DOC-0007",
+     "titre": "Loi du 30 floréal an X (20 mai 1802) maintenant l'esclavage et la traite, page 1",
+     "auteur": "Archives nationales (acte officiel)",
+     "dates_auteur": "",
+     "date": "1802",
+     "institution": "Archives nationales, A-1055",
+     "source": "https://commons.wikimedia.org/wiki/File:Décret-loi_autorisant_la_traite_et_l'esclavage_dans_les_colonies_restituées_par_le_traité_d’Amiens-_Archives_nationales-_A-1055_page_1.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Archives nationales (acte officiel) · Loi du 30 floréal an X (20 mai 1802) maintenant l'esclavage et la traite, page 1 · 1802 · Archives nationales, A-1055",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "sombre 96.5–101.7 s"
+     ]
+    },
+    {
+     "id": "ART-0113",
+     "titre": "1807, Friedland (version en couleurs)",
+     "auteur": "Ernest Meissonier",
+     "dates_auteur": "1815-1891",
+     "date": "vers 1861-1875",
+     "institution": "The Metropolitan Museum of Art (87.20.1), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/437052",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Ernest Meissonier · 1807, Friedland · vers 1861-1875 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 4.8–8.1 s",
+      "heritage 149.2–152.2 s"
+     ]
+    },
+    {
+     "id": "ART-0028",
+     "titre": "Bonaparte (inachevé)",
+     "auteur": "Jacques-Louis David",
+     "dates_auteur": "1748-1825",
+     "date": "1797-1798",
+     "institution": "reproduction publiée dans W. R. Valentiner, Jacques Louis David and the French Revolution (1929)",
+     "source": "https://www.gutenberg.org/ebooks/75887",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacques-Louis David · Bonaparte (inachevé) · 1797-1798",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "revolution 36.4–40.9 s"
+     ]
+    },
+    {
+     "id": "ART-0111",
+     "titre": "Bonaparte au pont d’Arcole (étude, version en couleurs)",
+     "auteur": "Antoine-Jean Gros",
+     "dates_auteur": "1771-1835",
+     "date": "1796",
+     "institution": "Musée du Louvre (R.F. 361) ; photographie Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AAntoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Antoine-Jean Gros · Bonaparte au pont d’Arcole · 1796 · musée du Louvre",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 0.0–2.7 s",
+      "intro 12.0–15.4 s",
+      "intro 0.0–2.7 s",
+      "intro 12.0–15.4 s"
+     ]
+    },
+    {
+     "id": "ART-0124",
+     "titre": "Bonaparte franchissant le Grand-Saint-Bernard",
+     "auteur": "Jacques-Louis David",
+     "dates_auteur": "1748-1825",
+     "date": "1800-1803",
+     "institution": "Google Cultural Institute",
+     "source": "https://commons.wikimedia.org/wiki/File:Napoleon_at_the_Great_St._Bernard_-_Jacques-Louis_David_-_Google_Cultural_Institute.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacques-Louis David · Bonaparte franchissant le Grand-Saint-Bernard · 1800-1803 · Google Cultural Institute",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "conquerant 61.2–63.9 s",
+      "heritage 145.8–149.2 s"
+     ]
+    },
+    {
+     "id": "ART-0121",
+     "titre": "Bonaparte, Premier consul",
+     "auteur": "Jean-Auguste-Dominique Ingres",
+     "dates_auteur": "1780-1867",
+     "date": "1804",
+     "institution": "Musée de la Ville de Liège (La Boverie)",
+     "source": "https://commons.wikimedia.org/wiki/File:Napoléon_Bonaparte_premier_consul_-_Ingres.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Auguste-Dominique Ingres · Bonaparte, Premier consul · 1804 · Musée de la Ville de Liège (La Boverie)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "pouvoir 49.0–52.1 s"
+     ]
+    },
+    {
+     "id": "ART-0129",
+     "titre": "Campagne de France, 1814",
+     "auteur": "Ernest Meissonier",
+     "dates_auteur": "1815-1891",
+     "date": "1864",
+     "institution": "Musée d'Orsay (photo CC0)",
+     "source": "https://commons.wikimedia.org/wiki/File:La_Campagne_de_France_(Meissonier)_(Musée_d'Orsay)-WUS-07537.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Ernest Meissonier · Campagne de France, 1814 · 1864 · Musée d'Orsay (photo CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chute 110.8–113.3 s"
+     ]
+    },
+    {
+     "id": "ART-0134",
+     "titre": "Dernière charge des lanciers rouges, à Waterloo",
+     "auteur": "Auguste Raffet",
+     "dates_auteur": "1804-1860",
+     "date": "vers 1834",
+     "institution": "The Cleveland Museum of Art (1922.259), Open Access CC0",
+     "source": "https://clevelandart.org/art/1922.259",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Auguste Raffet · Dernière charge des lanciers rouges, à Waterloo · vers 1834 · The Cleveland Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "centjours 124.3–128.6 s"
+     ]
+    },
+    {
+     "id": "ART-0126",
+     "titre": "L'Empereur Napoléon dans son cabinet de travail aux Tuileries",
+     "auteur": "Jacques-Louis David",
+     "dates_auteur": "1748-1825",
+     "date": "1812",
+     "institution": "National Gallery of Art, Washington (Google Art Project)",
+     "source": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacques-Louis David · L'Empereur Napoléon dans son cabinet de travail aux Tuileries · 1812 · National Gallery of Art, Washington (Google Art Project)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "reformes 73.0–77.4 s"
+     ]
+    },
+    {
+     "id": "ART-0125",
+     "titre": "La Bataille d'Austerlitz, 2 décembre 1805",
+     "auteur": "François Gérard",
+     "dates_auteur": "1770-1837",
+     "date": "1810",
+     "institution": "Château de Versailles",
+     "source": "https://commons.wikimedia.org/wiki/File:La_bataille_d'Austerlitz._2_decembre_1805_(François_Gérard).jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "François Gérard · La Bataille d'Austerlitz, 2 décembre 1805 · 1810 · Château de Versailles",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "conquerant 63.9–68.0 s"
+     ]
+    },
+    {
+     "id": "ART-0128",
+     "titre": "La Bataille de la Moskova (Borodino), 7 septembre 1812",
+     "auteur": "Albrecht Adam",
+     "dates_auteur": "1786-1862",
+     "date": "1835",
+     "institution": "Photographie CC0 (Wilfredo Rodríguez)",
+     "source": "https://commons.wikimedia.org/wiki/File:Painting_by_Albrecht_Adam_depicting_the_Battle_of_Borodino_on_September_7,_1812.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Albrecht Adam · La Bataille de la Moskova (Borodino), 7 septembre 1812 · 1835 · Photographie CC0 (Wilfredo Rodríguez)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chute 105.8–110.8 s"
+     ]
+    },
+    {
+     "id": "ART-0119",
+     "titre": "La Bataille des Pyramides (photographie du tableau)",
+     "auteur": "François-Louis-Joseph Watteau (tableau) ; photo Chatsam",
+     "dates_auteur": "1758-1823",
+     "date": "1798-1799",
+     "institution": "Palais des Beaux-Arts de Lille (photo Commons)",
+     "source": "https://commons.wikimedia.org/wiki/File:La_Bataille_des_Pyramides_Watteau_François_Louis_Joseph.JPG",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "François-Louis-Joseph Watteau · La Bataille des Pyramides · 1798-1799 · Palais des Beaux-Arts de Lille (photo Chatsam, Wikimedia Commons)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "revolution 40.9–43.2 s"
+     ]
+    },
+    {
+     "id": "ART-0118",
+     "titre": "La Journée du 10 août 1792 (prise des Tuileries)",
+     "auteur": "Jacques Bertaux",
+     "dates_auteur": "1745-1818",
+     "date": "1793",
+     "institution": "Château de Versailles",
+     "source": "https://commons.wikimedia.org/wiki/File:Jacques_Bertaux_-_La_Journée_du_10_août_(1792).jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacques Bertaux · La Journée du 10 août 1792 (prise des Tuileries) · 1793 · Château de Versailles",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "revolution 32.3–36.4 s"
+     ]
+    },
+    {
+     "id": "ART-0133",
+     "titre": "La Mort de Napoléon",
+     "auteur": "Charles de Steuben",
+     "dates_auteur": "1788-1856",
+     "date": "1828",
+     "institution": "Napoleonmuseum Arenenberg",
+     "source": "https://commons.wikimedia.org/wiki/File:Carl_von_Steuben_-_Mort_de_Napoléon_-_Arenenberg.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Charles de Steuben · La Mort de Napoléon · 1828 · Napoleonmuseum Arenenberg",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "exil 134.2–137.3 s"
+     ]
+    },
+    {
+     "id": "ART-0132",
+     "titre": "Le Retour de l'île d'Elbe",
+     "auteur": "Charles de Steuben",
+     "dates_auteur": "1788-1856",
+     "date": "1818",
+     "institution": "(Commons)",
+     "source": "https://commons.wikimedia.org/wiki/File:Retour_de_Napoleon_d'_Isle_d'Elbe,_by_Charles_de_Steuben.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Charles de Steuben · Le Retour de l'île d'Elbe · 1818 · (Commons)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "centjours 122.3–124.3 s"
+     ]
+    },
+    {
+     "id": "ART-0122",
+     "titre": "Le Sacre de Napoléon",
+     "auteur": "Jacques-Louis David",
+     "dates_auteur": "1748-1825",
+     "date": "1805-1807",
+     "institution": "Musée du Louvre",
+     "source": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Coronation_of_Napoleon_(1805-1807).jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacques-Louis David · Le Sacre de Napoléon · 1805-1807 · Musée du Louvre",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "empereur 57.0–59.0 s"
+     ]
+    },
+    {
+     "id": "ART-0120",
+     "titre": "Le général Bonaparte au Conseil des Cinq-Cents, 18 brumaire",
+     "auteur": "François Bouchot",
+     "dates_auteur": "1800-1842",
+     "date": "1840",
+     "institution": "Château de Versailles",
+     "source": "https://commons.wikimedia.org/wiki/File:Bouchot_-_Le_general_Bonaparte_au_Conseil_des_Cinq-Cents.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "François Bouchot · Le général Bonaparte au Conseil des Cinq-Cents, 18 brumaire · 1840 · Château de Versailles",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "pouvoir 43.2–49.0 s"
+     ]
+    },
+    {
+     "id": "ART-0116",
+     "titre": "Louis XVI, roi de France et de Navarre, revêtu du grand costume royal",
+     "auteur": "Antoine-François Callet",
+     "dates_auteur": "1741-1823",
+     "date": "1778-1779",
+     "institution": "Château de Versailles (Google Art Project)",
+     "source": "https://commons.wikimedia.org/wiki/File:Antoine-François_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_revêtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Antoine-François Callet · Louis XVI, roi de France et de Navarre, revêtu du grand costume royal · 1778-1779 · Château de Versailles (Google Art Project)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "origines 19.7–23.7 s"
+     ]
+    },
+    {
+     "id": "ART-0112",
+     "titre": "Napoléon Ier en costume du sacre (version en couleurs)",
+     "auteur": "François Gérard (et atelier)",
+     "dates_auteur": "1770-1837",
+     "date": "1805",
+     "institution": "Musée du Louvre (RF 1973 28) ; reproduction Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File%3AFran%C3%A7ois_Gerard_-_Napoleon_I_in_Coronation_Robes.jpeg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "François Gérard · Napoléon Ier en costume du sacre · 1805 · musée du Louvre",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 2.7–4.8 s",
+      "empereur 52.1–57.0 s"
+     ]
+    },
+    {
+     "id": "ART-0123",
+     "titre": "Napoléon Ier sur le trône impérial",
+     "auteur": "Jean-Auguste-Dominique Ingres",
+     "dates_auteur": "1780-1867",
+     "date": "1806",
+     "institution": "Musée de l'Armée, Paris",
+     "source": "https://commons.wikimedia.org/wiki/File:Ingres,_Napoleon_on_his_Imperial_throne.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Auguste-Dominique Ingres · Napoléon Ier sur le trône impérial · 1806 · Musée de l'Armée, Paris",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "empereur 59.0–61.2 s",
+      "heritage 140.7–145.8 s"
+     ]
+    },
+    {
+     "id": "ART-0131",
+     "titre": "Napoléon quittant l'île d'Elbe",
+     "auteur": "Ambroise-Louis Garneray",
+     "dates_auteur": "1783-1857",
+     "date": "vers 1852",
+     "institution": "(Commons)",
+     "source": "https://commons.wikimedia.org/wiki/File:Napoleon-Elbe.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Ambroise-Louis Garneray · Napoléon quittant l'île d'Elbe · vers 1852 · (Commons)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "centjours 116.8–122.3 s"
+     ]
+    },
+    {
+     "id": "ART-0127",
+     "titre": "Napoléon sur le champ de bataille d'Eylau",
+     "auteur": "Antoine-Jean Gros",
+     "dates_auteur": "1771-1835",
+     "date": "1807",
+     "institution": "Musée du Louvre (Google Art Project)",
+     "source": "https://commons.wikimedia.org/wiki/File:Antoine-Jean_Gros_-_Napoleon_on_the_Battlefield_of_Eylau_-_Google_Art_Project.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Antoine-Jean Gros · Napoléon sur le champ de bataille d'Eylau · 1807 · Musée du Louvre (Google Art Project)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "sombre 91.8–96.5 s"
+     ]
+    },
+    {
+     "id": "ART-0130",
+     "titre": "Napoléon à Fontainebleau, 31 mars 1814",
+     "auteur": "Paul Delaroche",
+     "dates_auteur": "1797-1856",
+     "date": "1846",
+     "institution": "Musée de l'Armée, Paris",
+     "source": "https://commons.wikimedia.org/wiki/File:Napoleon_at_Fontainebleau,_31_March_1814_(by_Hippolyte_Paul_Delaroche).jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Paul Delaroche · Napoléon à Fontainebleau, 31 mars 1814 · 1846 · Musée de l'Armée, Paris",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chute 113.3–116.8 s"
+     ]
+    },
+    {
+     "id": "ART-0117",
+     "titre": "Prise de la Bastille le 14 juillet 1789",
+     "auteur": "Jean-Pierre Houël",
+     "dates_auteur": "1735-1813",
+     "date": "1789",
+     "institution": "Musée Carnavalet, Paris Musées (CC0)",
+     "source": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille_le_14_juillet_1789._Vue_du_côté_de_la_porte_au_double_pont-levis,_entre_la_tour_de_la_Bazinières_et,_D.1544.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Pierre Houël · Prise de la Bastille le 14 juillet 1789 · 1789 · Musée Carnavalet, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "revolution 27.7–32.3 s"
+     ]
+    },
+    {
+     "id": "ART-0115",
+     "titre": "The Plumb-Pudding in Danger; or, State Epicures Taking un Petit Souper",
+     "auteur": "James Gillray",
+     "dates_auteur": "1756-1815",
+     "date": "26 février 1805",
+     "institution": "The Metropolitan Museum of Art (42.121(93)), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/367748",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "James Gillray · The Plumb-Pudding in Danger · 1805 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "sombre 89.0–91.8 s"
+     ]
+    },
+    {
+     "id": "PHO-0045",
+     "titre": "Arc de Triomphe de l’Étoile, vue d’ensemble sur ciel bleu (Paris, 2014)",
+     "auteur": "Guilhem Vellut (Flickr)",
+     "dates_auteur": "",
+     "date": "2014-09-13",
+     "institution": "Wikimedia Commons (Flickr)",
+     "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_@_Paris_(15457845892).jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Arc de Triomphe de l’Étoile · photo Guilhem Vellut (CC BY 2.0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 8.1–12.0 s",
+      "reformes 86.0–89.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0046",
+     "titre": "Hôtel de Toulouse, Banque de France, rue Radziwill (Paris)",
+     "auteur": "Guilhem Vellut",
+     "dates_auteur": "",
+     "date": "2016",
+     "institution": "Photographie Commons (Flickr)",
+     "source": "https://commons.wikimedia.org/wiki/File:Hôtel_de_Toulouse,_Banque_de_France,_Paris_18_September_2016.jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/deed.fr",
+     "credit": "Guilhem Vellut · Hôtel de Toulouse, Banque de France, rue Radziwill (Paris) · 2016 · Wikimedia Commons, CC-BY-2.0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "reformes 83.0–86.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0050",
+     "titre": "Hôtel des Invalides (le dôme)",
+     "auteur": "Édouard Baldus",
+     "dates_auteur": "1813-1889",
+     "date": "années 1850-1860",
+     "institution": "The Metropolitan Museum of Art (262460), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/262460",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Édouard Baldus · Hôtel des Invalides · années 1850-1860 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "exil 137.3–140.7 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Cartes",
+   "elements": [
+    {
+     "id": "MAP-0008",
+     "titre": "Frontières historiques : Europe en 1812, version corrigée (dérivée de Cliopatria)",
+     "auteur": "Seshat Global History Databank — jeu de données Cliopatria ; regroupement et corrections de l’atelier",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Frontières historiques : Cliopatria, Seshat Global History Databank (CC BY 4.0), données regroupées, simplifiées et corrigées",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    },
+    {
+     "id": "MAP-0003",
+     "titre": "Natural Earth 1:10m — countries10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    },
+    {
+     "id": "MAP-0001",
+     "titre": "Natural Earth 1:10m — land10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  }
+ ]
+}

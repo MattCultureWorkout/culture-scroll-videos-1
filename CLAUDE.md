@@ -29,4 +29,5 @@ Le déploiement GitHub Pages (`.github/workflows/pages.yml`) refuse toute vidéo
 Limite du dépôt : ~1 Go (≈ 20 vidéos). Au-delà, demander à l'utilisateur de créer `culture-scroll-videos-2` et de donner l'accès à l'appli Claude.
 Tout en français avec l'utilisateur.
 
-Exception : la première vidéo (Napoléon) est hébergée dans le dépôt de l'appli, `culture-scroll/videos/napoleon.mp4`.
+Napoléon : la version de 2026-11 était hébergée dans le dépôt de l'appli (`culture-scroll/videos/napoleon.mp4`) ; depuis le
+07/12/2026, la nouvelle version validée (documentaire de référence) est ici, `videos/napoleon-da.mp4`.

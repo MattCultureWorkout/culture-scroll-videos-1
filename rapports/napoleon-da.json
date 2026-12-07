@@ -1,0 +1,231 @@
+{
+ "video": "napoleon-da",
+ "mode": "final",
+ "date": "2026-12-07T13:57:52",
+ "statut": "VALIDÉ",
+ "fichier_video": "napoleon_da_720p.mp4",
+ "sha256_video": "4cb1d6820b036f6ba4676fc83d87a9a7df1e5b3abcd724a64ac83fa00eba0ec1",
+ "nb_ressources": 35,
+ "nb_reutilisees": 5,
+ "nb_nouvelles": 30,
+ "ressources": [
+  "ART-0028",
+  "ART-0111",
+  "ART-0112",
+  "ART-0113",
+  "ART-0115",
+  "ART-0116",
+  "ART-0117",
+  "ART-0118",
+  "ART-0119",
+  "ART-0120",
+  "ART-0121",
+  "ART-0122",
+  "ART-0123",
+  "ART-0124",
+  "ART-0125",
+  "ART-0126",
+  "ART-0127",
+  "ART-0128",
+  "ART-0129",
+  "ART-0130",
+  "ART-0131",
+  "ART-0132",
+  "ART-0133",
+  "ART-0134",
+  "DOC-0006",
+  "DOC-0007",
+  "FNT-0007",
+  "MAP-0001",
+  "MAP-0003",
+  "MAP-0008",
+  "PHO-0045",
+  "PHO-0046",
+  "PHO-0050",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "ART-0028",
+  "MAP-0001",
+  "MAP-0003",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0111",
+  "ART-0112",
+  "ART-0113",
+  "ART-0115",
+  "ART-0116",
+  "ART-0117",
+  "ART-0118",
+  "ART-0119",
+  "ART-0120",
+  "ART-0121",
+  "ART-0122",
+  "ART-0123",
+  "ART-0124",
+  "ART-0125",
+  "ART-0126",
+  "ART-0127",
+  "ART-0128",
+  "ART-0129",
+  "ART-0130",
+  "ART-0131",
+  "ART-0132",
+  "ART-0133",
+  "ART-0134",
+  "DOC-0006",
+  "DOC-0007",
+  "FNT-0007",
+  "MAP-0008",
+  "PHO-0045",
+  "PHO-0046",
+  "PHO-0050"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "ART-0028 david_bonaparte.jpg : le nom « Jacques-Louis David » n’apparaît dans aucun crédit à l’écran",
+  "ART-0111 c_gros_arcole.jpg : le nom « Antoine-Jean Gros » n’apparaît dans aucun crédit à l’écran",
+  "ART-0112 c_gerard_sacre.jpg : le nom « François Gérard (et atelier) » n’apparaît dans aucun crédit à l’écran",
+  "ART-0113 c_meissonier_friedland.jpg : le nom « Ernest Meissonier » n’apparaît dans aucun crédit à l’écran",
+  "ART-0115 gillray_plumb_pudding_met367748.jpg : le nom « James Gillray » n’apparaît dans aucun crédit à l’écran",
+  "ART-0116 napoleon_da_callet.jpg : le nom « Antoine-François Callet » n’apparaît dans aucun crédit à l’écran",
+  "ART-0117 napoleon_da_bastille.jpg : le nom « Jean-Pierre Houël » n’apparaît dans aucun crédit à l’écran",
+  "ART-0118 napoleon_da_tuileries.jpg : le nom « Jacques Bertaux » n’apparaît dans aucun crédit à l’écran",
+  "ART-0119 napoleon_da_pyramides.jpg : le nom « François-Louis-Joseph Watteau (tableau) ; photo Chatsam » n’apparaît dans aucun crédit à l’écran",
+  "ART-0120 napoleon_da_brumaire.jpg : le nom « François Bouchot » n’apparaît dans aucun crédit à l’écran",
+  "ART-0121 napoleon_da_consul.jpg : le nom « Jean-Auguste-Dominique Ingres » n’apparaît dans aucun crédit à l’écran",
+  "ART-0122 napoleon_da_sacre.jpg : le nom « Jacques-Louis David » n’apparaît dans aucun crédit à l’écran",
+  "ART-0123 napoleon_da_trone.jpg : le nom « Jean-Auguste-Dominique Ingres » n’apparaît dans aucun crédit à l’écran",
+  "ART-0124 napoleon_da_stbernard.jpg : le nom « Jacques-Louis David » n’apparaît dans aucun crédit à l’écran",
+  "ART-0125 napoleon_da_austerlitz.jpg : le nom « François Gérard » n’apparaît dans aucun crédit à l’écran",
+  "ART-0126 napoleon_da_cabinet.jpg : le nom « Jacques-Louis David » n’apparaît dans aucun crédit à l’écran",
+  "ART-0127 napoleon_da_eylau.jpg : le nom « Antoine-Jean Gros » n’apparaît dans aucun crédit à l’écran",
+  "ART-0128 napoleon_da_borodino.jpg : le nom « Albrecht Adam » n’apparaît dans aucun crédit à l’écran",
+  "ART-0129 napoleon_da_campagne1814.jpg : le nom « Ernest Meissonier » n’apparaît dans aucun crédit à l’écran",
+  "ART-0130 napoleon_da_fontainebleau.jpg : le nom « Paul Delaroche » n’apparaît dans aucun crédit à l’écran",
+  "ART-0131 napoleon_da_elbe.jpg : le nom « Ambroise-Louis Garneray » n’apparaît dans aucun crédit à l’écran",
+  "ART-0132 napoleon_da_cent_jours.jpg : le nom « Charles de Steuben » n’apparaît dans aucun crédit à l’écran",
+  "ART-0133 napoleon_da_mort.jpg : le nom « Charles de Steuben » n’apparaît dans aucun crédit à l’écran",
+  "ART-0134 napoleon_da_waterloo_raffet_cma1922-259.jpg : le nom « Auguste Raffet » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0050 napoleon_da_invalides_baldus_met262460.jpg : le nom « Édouard Baldus » n’apparaît dans aucun crédit à l’écran"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0003": [
+   "cartes animées"
+  ],
+  "MAP-0001": [
+   "cartes animées"
+  ],
+  "ART-0028": [
+   "revolution 36.4–40.9 s"
+  ],
+  "ART-0111": [
+   "intro 0.0–2.7 s",
+   "intro 12.0–15.4 s",
+   "intro 0.0–2.7 s",
+   "intro 12.0–15.4 s"
+  ],
+  "ART-0112": [
+   "intro 2.7–4.8 s",
+   "empereur 52.1–57.0 s"
+  ],
+  "ART-0113": [
+   "intro 4.8–8.1 s",
+   "heritage 149.2–152.2 s"
+  ],
+  "ART-0115": [
+   "sombre 89.0–91.8 s"
+  ],
+  "ART-0116": [
+   "origines 19.7–23.7 s"
+  ],
+  "ART-0117": [
+   "revolution 27.7–32.3 s"
+  ],
+  "ART-0118": [
+   "revolution 32.3–36.4 s"
+  ],
+  "ART-0119": [
+   "revolution 40.9–43.2 s"
+  ],
+  "ART-0120": [
+   "pouvoir 43.2–49.0 s"
+  ],
+  "ART-0121": [
+   "pouvoir 49.0–52.1 s"
+  ],
+  "ART-0122": [
+   "empereur 57.0–59.0 s"
+  ],
+  "ART-0123": [
+   "empereur 59.0–61.2 s",
+   "heritage 140.7–145.8 s"
+  ],
+  "ART-0124": [
+   "conquerant 61.2–63.9 s",
+   "heritage 145.8–149.2 s"
+  ],
+  "ART-0125": [
+   "conquerant 63.9–68.0 s"
+  ],
+  "ART-0126": [
+   "reformes 73.0–77.4 s"
+  ],
+  "ART-0127": [
+   "sombre 91.8–96.5 s"
+  ],
+  "ART-0128": [
+   "chute 105.8–110.8 s"
+  ],
+  "ART-0129": [
+   "chute 110.8–113.3 s"
+  ],
+  "ART-0130": [
+   "chute 113.3–116.8 s"
+  ],
+  "ART-0131": [
+   "centjours 116.8–122.3 s"
+  ],
+  "ART-0132": [
+   "centjours 122.3–124.3 s"
+  ],
+  "ART-0133": [
+   "exil 134.2–137.3 s"
+  ],
+  "ART-0134": [
+   "centjours 124.3–128.6 s"
+  ],
+  "DOC-0006": [
+   "reformes 77.4–83.0 s",
+   "heritage 152.2–155.7 s"
+  ],
+  "DOC-0007": [
+   "sombre 96.5–101.7 s"
+  ],
+  "MAP-0008": [
+   "cartes animées"
+  ],
+  "PHO-0045": [
+   "intro 8.1–12.0 s",
+   "reformes 86.0–89.0 s"
+  ],
+  "PHO-0046": [
+   "reformes 83.0–86.0 s"
+  ],
+  "PHO-0050": [
+   "exil 137.3–140.7 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [],
+ "sha256_affiche": "261db8e2fe6f47547fd1a393efa2090012d8e79b268f0c4991c4818881fc559c"
+}

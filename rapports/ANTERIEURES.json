@@ -21,16 +21,6 @@
    "depot": "culture-scroll-videos-1",
    "fichier": "videos/revolution.jpg",
    "sha256": "a0957e64d125447648bce1d1772c8939bf89a06a2c57871e462e4ad0ebad04cf"
-  },
-  {
-   "depot": "culture-scroll",
-   "fichier": "videos/napoleon.mp4",
-   "sha256": "6035502802a748137619dbc9c0bbd03765272cc488cedb79cbc98885b97b69dc"
-  },
-  {
-   "depot": "culture-scroll",
-   "fichier": "videos/napoleon.jpg",
-   "sha256": "8539f3e8a2815b4fe1548631acb6a857952a4eba78c27eb3113144a47789e382"
   }
  ]
 }
