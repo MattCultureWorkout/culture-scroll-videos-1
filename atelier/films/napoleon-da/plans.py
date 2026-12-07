@@ -32,13 +32,13 @@ def construire(m):
     r2 = cut('revolution', 'Dans')
     plan(r1, r2, 'tuileries', (0.35, 0.5), 1.0, (0.62, 0.5), 1.0, sur=D('1792', '1792', 'revolution', t1=r2 + 0.15))
     r3 = cut('revolution', 'Ses')
-    plan(r2, r3, 'lieutenant', *m.CADRE['lieutenant'])
+    plan(r2, r3, *m.CADRE['lieutenant'])
     p0 = cut('pouvoir', 'En')
-    plan(r3, p0, 'pyramides', *m.CADRE['pyramides'])
+    plan(r3, p0, *m.CADRE['pyramides'])
 
     # ============================================================ 4. pouvoir
     p1 = cut('pouvoir', 'Il')
-    plan(p0, p1, 'brumaire', *m.CADRE['brumaire'], sur=D('1799', '1799,', 'pouvoir', t1=wt('pouvoir', 'profitant') + 1.6))
+    plan(p0, p1, *m.CADRE['brumaire'], sur=D('1799', '1799,', 'pouvoir', t1=wt('pouvoir', 'profitant') + 1.6))
     e0 = cut('empereur', 'Cinq')
     plan(p1, e0, 'consul', (0.50, 0.26), 1.45, (0.50, 0.25), 1.58,
          sur=ET('Premier consul', None, 'pouvoir', 'Premier', e0 + 0.1))
@@ -108,7 +108,7 @@ def construire(m):
 
     # ============================================================ 12. héritage
     h1 = cut('heritage', 'Génie')
-    plan(h0, h1, 'gerard', (0.50, 0.40), 1.0, (0.50, 0.38), 1.08)
+    plan(h0, h1, 'dome', (0.50, 0.5), 1.0, (0.50, 0.46), 1.10)
     h2 = cut('heritage', 'il')
     plan(h1, h2, 'stbernard', (0.50, 0.30), 1.30, (0.50, 0.29), 1.40)
     h3 = cut('heritage', 'Une')

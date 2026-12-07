@@ -381,6 +381,61 @@ enrichir. Elles restent tolérées en l'état jusqu'à leur remplacement ; toute
 
 ## Trouver des images (contrainte réseau)
 
+### Méthode d'approvisionnement (règle opérationnelle du 07/12/2026, à éprouver)
+
+Leçon de l'incident du 07/12/2026 : un téléchargement Commons qui attendait 10 min à chaque refus 429 (`retry-after: 600`),
+avec 4 tentatives par image et 27 images, aurait pu tourner des heures sans rien produire. Pour ~200 capsules,
+l'approvisionnement doit rester court, borné et traçable.
+
+1. **Bibliothèque d'abord** (`biblio.py chercher <mots>`) : toute ressource VÉRIFIÉ pertinente est réutilisée ; toute
+   nouvelle ressource récupérée y est inscrite (fichier exact, notice, preuves), même si elle n'est finalement pas montée.
+2. **Budget de temps** : **20 minutes au total par capsule** pour la recherche et les téléchargements (hors rendu).
+   Noter l'heure de début (`date -u +%s > t0`) et vérifier le temps écoulé à chaque étape ; à l'échéance, **arrêter**,
+   même s'il manque des images, et ne pas prolonger de sa propre initiative.
+3. **Trois sources au plus par image manquante**, dans l'ordre : bibliothèque → Paris Musées (Carnavalet…) → Met /
+   Art Institute of Chicago / Cleveland → autres institutions libres et accessibles → Wikimedia Commons. **Première
+   image pertinente, de bonne qualité et juridiquement exploitable trouvée = retenue** (pas de quête du mieux).
+   La facilité de téléchargement n'est jamais un critère de choix ; une carte doit avoir une fonction pédagogique réelle,
+   jamais compenser l'absence d'un tableau ; pas d'image de remplissage ; limiter les réemplois d'une même œuvre.
+4. **Délais d'expiration partout** : chaque requête `curl -m 15` à `-m 20` (notice, recherche) et `-m 80` (fichier), le
+   tout sous `timeout <s>` ; chaque commande de lot sous `timeout` (≤ 300 s) ; **aucune boucle d'attente prolongée,
+   aucun téléchargement en arrière-plan non surveillé**, aucun `sleep` de plusieurs minutes.
+5. **Erreurs 429 et 403 : abandon de la source pour la session**, sans nouvelle tentative (respect des restrictions du
+   fournisseur ; ne jamais les contourner). Un 403 « agent proxy: no rule … allows this host » vient de l'environnement
+   (hôte non autorisé) : le noter, ne pas insister. Un `000` (connexion refusée) = hôte bloqué par le réseau.
+6. **Intégrité** de chaque fichier reçu : code HTTP 200, taille plausible, ouverture et `Image.verify()` par Pillow
+   (une page d'erreur HTML enregistrée en `.jpg` est le cas typique), résolution relevée (côté court ≥ 1 080 px pour un
+   plan plein cadre sans agrandissement excessif), empreinte SHA-256 ; réduction à 3 000 px au plus ; puis inscription.
+7. **Identifier ≠ récupérer.** Une ressource excellente mais non téléchargeable est consignée comme **IDENTIFIÉE** (titre
+   exact, auteur, notice, URL de la page, lien direct du fichier, licence relevée et justificatifs, passage du film) —
+   dans `ressources.py` du film et une liste `A_RECUPERER.md` livrée à l'éditeur — mais n'est **ni disponible ni
+   vérifiée** tant que le fichier n'a pas été récupéré, contrôlé et inscrit. Ne pas confondre indisponibilité technique
+   et absence de ressource. Le film remplace ces plans par un carton « À FOURNIR » (`NAP_ESSAI=1`) et refuse le rendu
+   définitif tant qu'il en reste.
+8. **Quand le réseau de la session bloque** : (a) l'éditeur télécharge lui-même les fichiers de la liste et les dépose
+   (dossier de la conversation ou dépôt privé), puis Claude contrôle et inscrit ; (b) relancer plus tard dans une autre
+   session (l'adresse de sortie change parfois) ; (c) demander l'autorisation d'un hôte dans les réglages de
+   l'environnement s'il s'agit d'un refus du proxy. Jamais de contournement d'une limite du fournisseur.
+9. **Livraison groupée** : à la fin de la phase, une planche contact (une vignette par plan, dans l'ordre, avec le
+   passage illustré, la source et l'état : disponible / à vérifier / à fournir / sans solution) et la liste des
+   problèmes ; pas de validation image par image pendant la recherche ; rendu seulement après validation de la planche
+   (`films/napoleon-da/planche_icono.py`).
+
+**État des sources constaté (07/12/2026, depuis l'environnement cloud)** :
+
+| Source | État | Remarque |
+| --- | --- | --- |
+| Bibliothèque (`biblio.py`) | fiable | réutiliser avant toute recherche |
+| Metropolitan Museum (API v1.1, `images.metmuseum.org`) | fiable, rapide | `isPublicDomain` par objet ; peu de grands tableaux napoléoniens |
+| Art Institute of Chicago (API, IIIF) | fiable, rapide | `is_public_domain` par objet |
+| Europeana (`api2demo`) | répond | surtout des gravures, vignettes 400 px ; original chez le fournisseur |
+| Paris Musées | difficile | recherche du site en JavaScript, page « Service indisponible » ; API à jeton |
+| Wikimedia Commons | **instable** | 429 sur `upload.wikimedia.org` (`retry-after: 600`) puis sur l'API ; vignettes : largeurs standard seulement (… 1280, 1920, 3840) sinon 400 |
+| National Gallery of Art, Rijksmuseum | bloqués | connexion refusée par le réseau de la session (`000`) |
+| Gallica | bloqué | 403 Cloudflare |
+
+### Sources et accès (détail)
+
 - **GitHub** est toujours joignable. **GITenberg** (miroirs des livres Gutenberg, illustrations incluses) :
   `git clone --depth 1 https://github.com/GITenberg/<Titre-avec-tirets>_<numéro>` ; chercher les dépôts avec
   `curl "https://api.github.com/search/repositories?q=<mots>+user:GITenberg"` (10 recherches/minute sans jeton).
@@ -427,9 +482,9 @@ enrichir. Elles restent tolérées en l'état jusqu'à leur remplacement ; toute
   en ligne limitée aux cartes et plans) ; Archives municipales de Lyon (Licence ouverte, recherche
   `recherches.archives-lyon.fr/search/results?q=…&facet_media=image` ; conditions au-delà de 100 fichiers : voir
   `DROITS.md`) ; FranceArchives et DVIDS : mur anti-robot ; NARA : clé d'API requise.
-- **Wikimedia Commons** : joignable, mais l'adresse de sortie partagée reçoit des **HTTP 429** fréquents
-  (`retry-after` de 20 s à 600 s ; Wikidata est sur la même infrastructure). Respecter intégralement `retry-after`,
-  une requête à la fois : compter ≈ 1 à 2 min par fichier. `outils/cq.py search "requête"` pour les noms exacts.
+- **Wikimedia Commons** : l'adresse de sortie partagée reçoit des **HTTP 429** fréquents (`retry-after` jusqu'à
+  600 s ; Wikidata est sur la même infrastructure). **Au premier 429, abandonner Commons pour la session** (règle du
+  07/12/2026, ci-dessus) et consigner les ressources identifiées. `outils/cq.py search "requête"` pour les noms exacts.
 - **Gallica** (SRU, IIIF, site) : bloqué par Cloudflare (403 « Attention Required ») depuis l'espace de travail.
   Nombre de fichiers Gallica sont copiés sur Commons, mais leur notice BnF porte la mention
   `NoC-OKLR` (réutilisation commerciale payante) : **exclus** par décision de l'éditeur (30/11/2026), y compris leurs

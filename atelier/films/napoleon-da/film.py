@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ICI, '..', '..', 'da'))
 from charte import *
 from PIL import Image, ImageDraw
 import numpy as np
+ICI = os.path.dirname(os.path.abspath(__file__))     # (charte.py définit aussi ICI)
 
 BIB = os.environ.get('CW_BIB', os.path.join(ICI, '..', '..', '..', '..', 'culture-scroll-bibliotheque'))
 MAG = os.environ.get('CW_MAG', os.path.join(BIB, '..', 'culture-scroll-bibliotheque-fichiers-1'))
@@ -26,13 +27,33 @@ os.makedirs(OUT, exist_ok=True)
 # ------------------------------------------------------------------ ressources (registre, statut VÉRIFIÉ exigé)
 REG = {r['id']: r for r in csv.DictReader(open(os.path.join(BIB, 'registre.csv'), encoding='utf-8'))}
 USED = {}
+ESSAI = os.environ.get('NAP_ESSAI') == '1'          # planche iconographique : ressources À VÉRIFIER tolérées
 def R(rid):
     r = REG[rid]
-    if r['statut'] != 'VÉRIFIÉ': raise SystemExit(f'{rid} n’est pas VÉRIFIÉ ({r["statut"]})')
-    p = os.path.join(MAG, r['fichier'].split(':', 1)[1]); USED[rid] = p
+    if r['statut'] != 'VÉRIFIÉ' and not (ESSAI and r['statut'] == 'À VÉRIFIER'):
+        raise SystemExit(f'{rid} n’est pas VÉRIFIÉ ({r["statut"]})')
+    if r['fichier']: p = os.path.join(MAG, r['fichier'].split(':', 1)[1])
+    else: p = os.path.join('/home/claude', r['fichier_original'])   # fonds Natural Earth régénérés par setup.sh
+    USED[rid] = p
     return p
-from ressources import IMG                                  # clé → identifiant du registre
-def img(k): return R(IMG[k])
+from ressources import IMG, CADRE                           # clé → identifiant du registre (ou ressource à fournir)
+MANQUE = {}
+def carton(k):
+    """Carton « À FOURNIR » pour une ressource identifiée mais non récupérée, ou sans solution (rendu interdit)."""
+    if not ESSAI: raise SystemExit(f'ressource non disponible pour le plan « {k} » : {IMG.get(k)}')
+    e = IMG.get(k); MANQUE[k] = e
+    p = f'{OUT}/carton_{k}.png'
+    if not os.path.exists(p):
+        im = Image.new('RGB', (W, H), (200, 200, 200)); d = ImageDraw.Draw(im)
+        d.text((70, 700), 'À FOURNIR' if e else 'SANS SOLUTION', font=F(90, 640), fill=NOIR)
+        import textwrap
+        txt = (e['titre'] + '  —  ' + e['auteur']) if e else k
+        for i, l in enumerate(textwrap.wrap(txt, 30)[:8]): d.text((70, 860 + i * 62), l, font=F(48, 450), fill=NOIR)
+        im.save(p)
+    return p
+def img(k):
+    v = IMG.get(k)
+    return R(v) if isinstance(v, str) else carton(k)
 
 MIN = json.load(open(os.path.join(ICI, 'minutage_publie.json')))
 DUREE = 182.88
@@ -47,6 +68,7 @@ def photo(key, c0, z0, c1=None, z1=None, sur=None, grad=False):
         if grad: fr.alpha_composite(degrade_bas())
         if sur: sur(fr, t)
         return fr
+    fn.cle = key
     return fn
 
 def plan(t0, t1, key, c0, z0, c1=None, z1=None, sur=None, grad=False):
