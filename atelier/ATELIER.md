@@ -259,7 +259,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `mix.py` | Voix + musique (baisse automatique sous la voix) + souffles aux transitions et impacts sur les dates, normalisation −14 LUFS. |
 | `europe1812.geojson` | Frontières de 1812 (film Napoléon). Les autres films ont leurs propres fichiers de frontières. |
 | `caps.py` | Liste les illustrations d'un livre Gutenberg avec leur légende : `python3 caps.py livre/xxx-h/xxx-h.htm`. |
-| `outils/` | `test_budget.py` (24 tests du garde-budget Azure, réseau simulé, aucune requête payante), `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
+| `outils/` | `lecture_surimpressions.py` (durée de lecture effective des surimpressions, ≥ 2 s), `test_budget.py` (24 tests du garde-budget Azure, réseau simulé, aucune requête payante), `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
 
 ## Chaîne de production d'une capsule
 
@@ -286,6 +286,21 @@ export CW_FILM=/home/claude/films/<slug>
    `python3 film.py` signale trous, chevauchements et images manquantes. Charger les fichiers de données avec `load_geo()`
    (jamais `json.load(open(…))`), sinon ils échappent au relevé des ressources.
 5. **Contrôle visuel** : `python3 render.py frames ...` sur les moments chargés, assembler une planche et regarder.
+   **Contrôles systématiques avant tout rendu (règles du 07/12/2026, retours de l'éditeur sur Victor Hugo)** :
+   - **lecture des surimpressions** : `python3 outils/lecture_surimpressions.py films/<slug>` → 0 surimpression sous
+     2 s de lecture effective (entrée, sortie et fondus exclus ; ≥ 2,5 s au-delà de 25 caractères) ; sinon avancer
+     l'apparition (début de phrase ou de plan) ou déplacer la coupe ; à défaut, supprimer la surimpression ;
+   - **écran titre et vignette** sur image fixe : anneau entier ou presque (`echelle_titre()` le garantit) ;
+   - **fiche finale dans son état final** (toutes les idées affichées) : contenu entre y ≈ 150 et y ≤ 1650 ;
+   - **pertinence narrative** : pour chaque plan, se demander si l'image montre ce que dit la phrase (personnage,
+     lieu, institution, événement) ; une image d'ambiance n'illustre pas une évolution politique ou une idée
+     abstraite quand une image directement liée existe (V1 de Victor Hugo : Johannot remplacé par Hugo représentant
+     du peuple, Lafosse 1849, présenté en document) ;
+   - **bords** : aucun montage, passe-partout, cadre doré ni bord de toile visible au début ou à la fin d'un mouvement.
+   - **Prononciation** : relire le texte vocal pour les noms propres et les liaisons ; toute correction va dans
+     `prononciation.json` (phonèmes IPA en SSML, texte affiché inchangé) ; corriger une voix livrée par synthèse
+     partielle (`voice_azure.py --partiel-estimer`, puis `--partiel` après accord de l'éditeur sur le coût, voix
+     précédente conservée dans `vo_v1/` et désignée par `CW_VOIX_PRECEDENTE`).
    Zones : sous-titres à y≈1340 ; étiquettes vers y≈1150 ; légendes de carte sous 1450 ; crédit en haut à gauche (y≈236).
 6. **Contrôle des droits avant rendu** : `python3 controle.py avant-rendu $CW_FILM` (≈ 1 min). Tant qu'il est BLOQUÉ,
    remplacer les ressources signalées (pistes proposées dans `controle/rapport.md`, sinon recherche externe documentée).

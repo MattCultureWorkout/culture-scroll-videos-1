@@ -194,16 +194,29 @@ def degrade_bas(y0=1080, h=640, op=0.62):
     return cached(('grad', y0, h, op), mk)
 
 # ======================================================================== surimpressions
+def echelle_titre(titre, x=68, R=270, taille=164, debord=0.06, taille_min=120):
+    """Règle de l'écran titre (décision de l'éditeur du 07/12/2026, film Victor Hugo) : le titre et son quart d'anneau
+    forment un ENSEMBLE TYPOGRAPHIQUE dont la largeur est contrôlée. L'anneau ne peut déborder du bord droit que de
+    debord × R (6 % : il garde sa forme caractéristique) ; sinon titre, anneau et écart sont réduits ensemble, dans la
+    même proportion (hiérarchie conservée), jusqu'à taille_min. Renvoie le facteur d'échelle s (1 = valeurs de la charte ;
+    « Napoléon » : s = 1, « Victor Hugo » : s ≈ 0,86)."""
+    w = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox((0, 0), titre, font=F(taille, 620))[2]
+    s = (W - x) / (w + 34 + R * (1 - debord))
+    return max(taille_min / taille, min(1.0, s))
+
 def ouverture(frame, t, t0, titre, sous_titre, x=68, y=1352, R=270, taille=164):
     """Écran d'ouverture : titre Outfit 164/620, sous-titre 60/380, quart d'anneau corail R = 270 tracé une seule
-    fois en 0,75 s, qui prolonge le titre et déborde du bord droit. Dégradé localisé à poser sous ce texte."""
-    ft = F(taille, 620)
-    lay = cached(('titre', titre), lambda: text_layer(titre, ft, BLANC, SH_TEXTE))
+    fois en 0,75 s, qui prolonge le titre ; il touche ou effleure le bord droit sans être coupé au-delà de 6 % de son
+    rayon. Titre long : titre, anneau et écarts réduits ensemble (echelle_titre). Dégradé localisé sous ce texte."""
+    s = echelle_titre(titre, x, R, taille)
+    ts, Rs = round(taille * s), round(R * s)
+    ft = F(ts, 620)
+    lay = cached(('titre', titre, ts), lambda: text_layer(titre, ft, BLANC, SH_TEXTE))
     sub = cached(('stitre', sous_titre), lambda: text_layer(sous_titre, F(60, 380), BLANC, SH_LEGENDE))
     tw = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox((x, y), titre, font=ft)
-    put_ring(frame, tw[2] + 34, y - 84, R, 'br', CORAIL, p=ease((t - t0) / 0.75))
+    put_ring(frame, tw[2] + round(34 * s), y - round(84 * s), Rs, 'br', CORAIL, p=ease((t - t0) / 0.75))
     a = fade(t, t0 + 0.12, 0.5); put(frame, lay, x, y + 18 * (1 - a), a)
-    b = fade(t, t0 + 0.45, 0.5); put(frame, sub, x + 6, y + 208 + 12 * (1 - b), b)
+    b = fade(t, t0 + 0.45, 0.5); put(frame, sub, x + 6, y + round(208 * s) + 12 * (1 - b), b)
 
 def date(frame, t, t0, txt, legende=None, t_leg=None, x=150, base=1060, couleur=SAFRAN, t1=None, quad='tl', sombre=False):
     """Date en surimpression : chiffre Outfit 210/600, quart d'anneau SAFRAN R = 96 qui encadre l'angle supérieur
@@ -405,7 +418,8 @@ def carte_point(frame, x, y, nom, cote='gauche', a=1.0, taille=36):
 
 # ======================================================================== fiche « Ce qu'il faut retenir »
 FICHE_Y0, FICHE_PAS, FICHE_XT, FICHE_XP = 850, 300, 150, 88
-def fiche(t, t0, nom, dates_vie, t_nom, t_dates, items, frise=True, titre=('Ce qu’il faut', 'retenir'), y0=None, pas=None):
+def fiche(t, t0, nom, dates_vie, t_nom, t_dates, items, frise=True, titre=('Ce qu’il faut', 'retenir'), y0=None, pas=None,
+          y_titre=270):
     """Fond blanc ; titre Outfit 112/640 sur deux lignes (x 70, y 270 et 392) ; quart d'anneau corail R = 64
     accolé à « retenir » ; nom 58/600 (y 600), dates de vie 46/400 gris (y 676) ; puis les entrées, tous les 300 px
     à partir de y = 850 : date (ou intitulé) 60/640, deux lignes 44/400. frise=True (sujet chronologique) :
@@ -413,18 +427,22 @@ def fiche(t, t0, nom, dates_vie, t_nom, t_dates, items, frise=True, titre=('Ce q
     date ; frise=False : puces corail indépendantes, sans ligne. Filets fins (2 px, FILET) entre les entrées.
     items : [(date ou intitulé, ligne 1, ligne 2, instant d'apparition)]. Tout reste affiché jusqu'à la fin.
     Fiche thématique (doctrine du 07/12/2026 : 3 à 5 idées essentielles — repères, notions, conséquences, héritages,
-    contradictions) : frise=False ; à 4 idées, y0 = 820 et pas = 262 ; à 5 idées, y0 = 800 et pas = 222."""
+    contradictions) : frise=False ; à 4 idées, y0 = 820 et pas = 262 ; à 5 idées, y0 = 800 et pas = 222.
+    Zones de sécurité (décision de l'éditeur du 07/12/2026, Victor Hugo) : la composition se vérifie dans son ÉTAT
+    FINAL (toutes les entrées affichées) ; marge haute ≈ 150 px (haut des lettres), bas du dernier bloc à y ≤ 1650 (≥ 270 px libres pour
+    les contrôles du lecteur). y_titre remonte tout l'en-tête (titre, anneau, nom, dates) ; valeurs à 4 idées sur deux
+    lignes : y_titre = 130, y0 = 676, pas = 258 (Napoléon, antérieur à la règle : y_titre = 270 par défaut)."""
     im = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(im); ft = F(112, 640)
     for i, ln in enumerate(titre):
         a = fade(t, t0 + 0.12 * i, 0.5)
-        put(im, cached(('ft', ln), lambda: text_layer(ln, ft, NOIR)), 70, 270 + 122 * i + 16 * (1 - a), a)
-    bb = d.textbbox((70, 392), titre[-1], font=ft)
+        put(im, cached(('ft', ln), lambda: text_layer(ln, ft, NOIR)), 70, y_titre + 122 * i + 16 * (1 - a), a)
+    bb = d.textbbox((70, y_titre + 122), titre[-1], font=ft)
     put_ring(im, bb[2] + 18, bb[3] - 64, 64, 'br', CORAIL, p=ease((t - t0 - 0.45) / 0.6), ep=0.42)
     a = fade(t, t_nom - 0.05, 0.45)
-    put(im, cached(('nom', nom), lambda: text_layer(nom, F(58, 600), NOIR)), 72, 600 + 12 * (1 - a), a)
+    put(im, cached(('nom', nom), lambda: text_layer(nom, F(58, 600), NOIR)), 72, y_titre + 330 + 12 * (1 - a), a)
     if dates_vie:
         a = fade(t, t_dates - 0.05, 0.45)
-        put(im, cached(('dv', dates_vie), lambda: text_layer(dates_vie, F(46, 400), GRIS)), 74, 676 + 10 * (1 - a), a)
+        put(im, cached(('dv', dates_vie), lambda: text_layer(dates_vie, F(46, 400), GRIS)), 74, y_titre + 406 + 10 * (1 - a), a)
     fiche_points(im, d, t, items, frise, y0 or FICHE_Y0, pas or FICHE_PAS)
     return im
 

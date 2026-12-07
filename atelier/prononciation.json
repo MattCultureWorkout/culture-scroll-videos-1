@@ -9,7 +9,9 @@
   "Crassus": "kʁasys",
   "Insee": "in.se",
   "BCE": "beseø",
-  "Covid": "kɔvid"
+  "Covid": "kɔvid",
+  "Valjean": "valʒɑ̃",
+  "Quasimodo": "kazimɔdo"
  },
  "journal": [
   {
@@ -99,10 +101,35 @@
    "constat": "liaison absente entre « en » et « augmentant » (V1, vers 1:44)",
    "regle": "liaison obligatoire en n après « en » devant voyelle : « en-n-augmentant »",
    "solution": "liaison IPA « en augmentant » → ɑ̃n‿ɔgmɑ̃tɑ̃ ; synthèse partielle (V2). Règle générale : relire chaque « en », « les », « des », « ses », « mes », « nous », « vous », « ils », « elles », « plus », « moins », « très », « tout » suivis d’une voyelle"
+  },
+  {
+   "date": "2026-12-07",
+   "capsule": "victor-hugo",
+   "mot": "Valjean",
+   "constat": "la voix ajoute une syllabe (« Val-e-jean » / « Valjé-an ») (retour de l’éditeur sur la V1)",
+   "regle": "« Val » suivi du prénom « Jean » : [valʒɑ̃], sans syllabe supplémentaire",
+   "solution": "phonème IPA valʒɑ̃ ; synthèse partielle des seules phrases concernées (V2)"
+  },
+  {
+   "date": "2026-12-07",
+   "capsule": "victor-hugo",
+   "mot": "Quasimodo",
+   "constat": "S prononcé sourd (« Kassimodo ») (retour de l’éditeur sur la V1)",
+   "regle": "S sonore entre deux voyelles : « Kazimodo » [kazimɔdo]",
+   "solution": "phonème IPA kazimɔdo ; synthèse partielle des seules phrases concernées (V2)"
+  },
+  {
+   "date": "2026-12-07",
+   "capsule": "victor-hugo",
+   "mot": "Moyen Âge",
+   "constat": "enchaînement absent : « Moyen / Âge » sans le N (retour de l’éditeur sur la V1)",
+   "regle": "liaison en n : « Moyen-n-Âge » [mwajɛn‿ɑʒ]",
+   "solution": "liaison IPA « Moyen Âge » → mwajɛn‿ɑʒ ; synthèse partielle des seules phrases concernées (V2)"
   }
  ],
  "liaisons": {
   "moins en": "mwɛ̃z‿ɑ̃",
-  "en augmentant": "ɑ̃n‿ɔgmɑ̃tɑ̃"
+  "en augmentant": "ɑ̃n‿ɔgmɑ̃tɑ̃",
+  "Moyen Âge": "mwajɛn‿ɑʒ"
  }
 }
