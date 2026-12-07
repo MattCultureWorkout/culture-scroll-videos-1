@@ -22,7 +22,7 @@ def construire(m):
     film.plan(o1, o2, m.corse(), fond_blanc=True)
     o3 = cut('origines', 'Le')
     plan(o2, o3, 'callet', (0.50, 0.30), 1.30, (0.50, 0.29), 1.40,
-         sur=ET('Louis XVI', 'Roi de France', 'origines', 'roi.', o3 + 0.1, y0=1040))
+         sur=ET('Louis XVI', 'Roi de France', 'origines', 'monarchie,', o3 + 0.1, y0=1040))
     r0 = cut('revolution', 'En')
     film.plan(o3, r0, m.continent(), fond_blanc=True)
 
@@ -108,7 +108,7 @@ def construire(m):
 
     # ============================================================ 12. héritage
     h1 = cut('heritage', 'Génie')
-    plan(h0, h1, 'dome', (0.50, 0.5), 1.0, (0.50, 0.46), 1.10)
+    plan(h0, h1, 'dome', (0.50, 0.33), 1.80, (0.50, 0.32), 1.95)   # hors bâche publicitaire (bas de la photo)
     h2 = cut('heritage', 'il')
     plan(h1, h2, 'stbernard', (0.50, 0.30), 1.30, (0.50, 0.29), 1.40)
     h3 = cut('heritage', 'Une')

@@ -69,6 +69,7 @@ def photo(key, c0, z0, c1=None, z1=None, sur=None, grad=False):
         if sur: sur(fr, t)
         return fr
     fn.cle = key
+    fn.agr = lambda: ph.b * max(ph.z0, ph.z1)      # > 1 : image agrandie (contrôle de qualité de la planche)
     return fn
 
 def plan(t0, t1, key, c0, z0, c1=None, z1=None, sur=None, grad=False):
