@@ -204,15 +204,18 @@ def echelle_titre(titre, x=68, R=270, taille=164, debord=0.06, taille_min=120):
     s = (W - x) / (w + 34 + R * (1 - debord))
     return max(taille_min / taille, min(1.0, s))
 
-def ouverture(frame, t, t0, titre, sous_titre, x=68, y=1352, R=270, taille=164):
+def ouverture(frame, t, t0, titre, sous_titre, x=68, y=1352, R=270, taille=164, taille_min=120):
     """Écran d'ouverture : titre Outfit 164/620, sous-titre 60/380, quart d'anneau corail R = 270 tracé une seule
     fois en 0,75 s, qui prolonge le titre ; il touche ou effleure le bord droit sans être coupé au-delà de 6 % de son
-    rayon. Titre long : titre, anneau et écarts réduits ensemble (echelle_titre). Dégradé localisé sous ce texte."""
-    s = echelle_titre(titre, x, R, taille)
+    rayon. Titre long : titre, anneau et écarts réduits ensemble (echelle_titre ; taille_min abaissable pour un titre
+    très long, décision du 08/12/2026, La guerre froide). Sous-titre trop long pour l'écran (marge droite 40 px) :
+    réduit au plus juste, sinon 60 px inchangé. Dégradé localisé sous ce texte."""
+    s = echelle_titre(titre, x, R, taille, taille_min=taille_min)
     ts, Rs = round(taille * s), round(R * s)
     ft = F(ts, 620)
     lay = cached(('titre', titre, ts), lambda: text_layer(titre, ft, BLANC, SH_TEXTE))
-    sub = cached(('stitre', sous_titre), lambda: text_layer(sous_titre, F(60, 380), BLANC, SH_LEGENDE))
+    tsub = min(60, int(60 * (W - x - 6 - 40) / max(1, text_width(sous_titre, F(60, 380)))))
+    sub = cached(('stitre', sous_titre, tsub), lambda: text_layer(sous_titre, F(tsub, 380), BLANC, SH_LEGENDE))
     tw = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox((x, y), titre, font=ft)
     put_ring(frame, tw[2] + round(34 * s), y - round(84 * s), Rs, 'br', CORAIL, p=ease((t - t0) / 0.75))
     a = fade(t, t0 + 0.12, 0.5); put(frame, lay, x, y + 18 * (1 - a), a)

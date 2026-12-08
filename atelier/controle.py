@@ -189,6 +189,9 @@ class Controle:
 
     # ----------------------------------------------------------- sorties
     def credits(self):
+        _cp = f'{self.film}/credits_complements.json'
+        # clé facultative 'modifications' : {ID: texte} remplace la mention générique de modification (08/12/2026)
+        MODS = json.load(open(_cp)).get('modifications', {}) if os.path.exists(_cp) else {}
         secs = []
         for titre, cats in SECTIONS:
             items = []
@@ -200,7 +203,7 @@ class Controle:
                     'id': r['id'], 'titre': r['titre'], 'auteur': r['auteur'], 'dates_auteur': r['auteur_dates'],
                     'date': r['date_oeuvre'], 'institution': r['institution'], 'source': r['url_source'],
                     'licence': r['licence'], 'licence_url': r['licence_url'], 'credit': r['credit'],
-                    'modification': MODIF.get(kind, ''),
+                    'modification': MODS.get(r['id'], MODIF.get(kind, '')),
                     'apparitions': getattr(self, 'app', {}).get(r['id'], []),
                 })
             if titre == 'Musique':

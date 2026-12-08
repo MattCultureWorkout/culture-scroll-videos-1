@@ -26,14 +26,21 @@ def sel(cls=None, noms=None):
 def pays(*noms):
     return [f for f in cached('gf_cc', lambda: json.load(open('/home/claude/countries10.geojson'))['features']) if f['properties']['name'] in noms]
 
-def derouler(fs):
-    """Coupe à l'antiméridien (la pointe de la Tchoukotka au-delà de 180° est omise)."""
-    b = box(-179.99, -89, 179.99, 89); out = []
-    for f in fs:
-        g = shape(f['geometry']).buffer(0).intersection(b)
-        parts = [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and q.bounds[2] - q.bounds[0] < 180]
-        out.append({'geometry': mapping(MultiPolygon(parts))})
-    return out
+REPUBLIQUES = ['Russia', 'Ukraine', 'Belarus', 'Moldova', 'Lithuania', 'Latvia', 'Estonia', 'Georgia', 'Armenia',
+               'Azerbaijan', 'Kazakhstan', 'Uzbekistan', 'Turkmenistan', 'Kyrgyzstan', 'Tajikistan']
+def _deroules(noms):
+    """Les 15 républiques, prises dans countries10 (MAP-0003) et déroulées à l'antiméridien par Carte.derouler de la
+    charte (longitudes décalées de +360° : la Tchoukotka reste d'un seul tenant au-delà de 180°)."""
+    return [dict(f, properties={'nom': n}) for n, f in zip(noms, Carte.derouler({'features': [pays(n)[0] for n in noms]})['features'])]
+def reps():
+    return cached('gf_reps', lambda: _deroules(REPUBLIQUES))
+def urss():
+    """L'URSS d'un seul tenant : union des républiques déroulées (aucune frontière intérieure)."""
+    from shapely.ops import unary_union
+    def mk():
+        g = unary_union([shape(f['geometry']).buffer(0) for f in reps()]).buffer(0)
+        return [{'geometry': mapping(g if g.geom_type == 'MultiPolygon' else MultiPolygon([g]))}]
+    return cached('gf_urss', mk)
 
 # ---------------------------------------------------------------- textes en cartouche (contraste garanti)
 def largeur(txt, f): return ImageDraw.Draw(Image.new('L', (1, 1))).textlength(txt, font=f)
@@ -112,7 +119,7 @@ def lignes(geom):
 def aplats_blocs(C, M0, espagne=True, chute=()):
     M = C.aplat(M0, sel('neutre'), TERRE)
     M = C.aplat(M, sel('ouest'), CANARD)
-    M = C.aplat(M, [f for f in sel('est') if f['properties']['nom'] not in chute] + derouler(sel('urss')), CORAIL)
+    M = C.aplat(M, [f for f in sel('est') if f['properties']['nom'] not in chute] + urss(), CORAIL)
     if chute: M = C.aplat(M, [f for f in sel('est') if f['properties']['nom'] in chute], TERRE)
     if espagne: M = hachures(M, C, sel('espagne'), CANARD)
     return M
@@ -123,10 +130,14 @@ EST = Carte(21.0, 49.5, 36.0, yc=820)                     # 1989 : Europe centra
 LEG_EUR = lambda a=1: [(CANARD, 'OTAN : alliés des États-Unis', a), (CORAIL, 'Pacte de Varsovie : domination soviétique', a),
                        ('hachures', 'Espagne : alliée des États-Unis hors OTAN', a), (TERRE, 'Hors des deux alliances', a)]
 def europe_calques():
-    M0 = EUR.fond(); return EUR.reduire(M0), EUR.reduire(aplats_blocs(EUR, M0))
-def etat_europe(p_blocs=1.0, p_rideau=0.0):
-    M0, M1 = cached('gf_eur', europe_calques)
-    fr = Image.fromarray((M0 + (M1 - M0) * p_blocs).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr)
+    M0 = EUR.fond(); Mo = EUR.aplat(M0, sel('ouest'), CANARD); Mo = EUR.aplat(Mo, sel('neutre'), TERRE)
+    return EUR.reduire(M0), EUR.reduire(hachures(Mo, EUR, sel('espagne'), CANARD)), EUR.reduire(aplats_blocs(EUR, M0))
+def etat_europe(p_blocs=1.0, p_rideau=0.0, p_ouest=None, p_est=None):
+    """p_ouest, p_est (film) : l'Ouest puis l'Est prennent leur couleur sur leurs mots ; p_blocs : les deux ensemble."""
+    M0, Mo, M1 = cached('gf_eur', europe_calques)
+    po = p_blocs if p_ouest is None else p_ouest; pe = p_blocs if p_est is None else p_est
+    fr = Image.fromarray((M0 + (Mo - M0) * po + (M1 - Mo) * pe).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr)
+    p_blocs = pe
     if p_rideau > 0:
         lat_min = 55.0 - (55.0 - 39.5) * ease(p_rideau)
         for l in lignes(sel('rideau')[0]['geometry']):
@@ -137,7 +148,7 @@ def etat_europe(p_blocs=1.0, p_rideau=0.0):
         if p_rideau > 0.6: fleche(d, [(x0 + 10, y0), (x1 - 6, y1 + 4)], NOIR, 4, 18)
     x, y = EUR.P(45, 57); texte(fr, x, y, 'URSS', 50, 640, BLANC, 'c', a=p_blocs, fond=False)
     titre(fr, 'L’Europe divisée', 'en 1955')
-    legende(fr, LEG_EUR(p_blocs), y=1130)
+    lg = LEG_EUR(1); legende(fr, [(lg[0][0], lg[0][1], po), (lg[1][0], lg[1][1], pe), (lg[2][0], lg[2][1], po), (lg[3][0], lg[3][1], po)], y=1130)
     return fr
 ORDRE_1989 = [('Poland', 'Pologne'), ('Hungary', 'Hongrie'), ('RDA', 'RDA'), ('Bulgaria', 'Bulgarie'),
               ('Tchécoslovaquie', 'Tchécoslovaquie'), ('Romania', 'Roumanie')]
@@ -145,11 +156,15 @@ NOM_POS = {'Poland': (19.4, 52.2), 'Hungary': (19.3, 47.1), 'RDA': (12.6, 52.0),
            'Tchécoslovaquie': (17.2, 49.4), 'Romania': (24.8, 45.8)}
 def etat_effondrement(n=6):
     """1989 : les régimes communistes d'Europe de l'Est tombent les uns après les autres (couleur terre)."""
-    chute = tuple(k for k, _ in ORDRE_1989[:n])
-    M = cached(('gf_ch', chute), lambda: EST.reduire(aplats_blocs(EST, EST.fond(), chute=chute)))
+    def calque(i):
+        chute = tuple(k for k, _ in ORDRE_1989[:i])
+        return cached(('gf_ch', chute), lambda: EST.reduire(aplats_blocs(EST, EST.fond(), chute=chute)))
+    i = int(math.floor(n)); f = n - i
+    M = calque(i) if f <= 0 or i >= 6 else calque(i) + (calque(i + 1) - calque(i)) * smooth(f)
     fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA')
-    for k, nom in ORDRE_1989[:n]:
-        x, y = EST.P(*NOM_POS[k]); texte(fr, x, y - 20, nom, 40, 620, NOIR, 'c')
+    for j, (k, nom) in enumerate(ORDRE_1989):
+        a = clamp(n - j)
+        if a > 0: x, y = EST.P(*NOM_POS[k]); texte(fr, x, y - 20, nom, 40, 620, NOIR, 'c', a=a)
     x, y = EST.P(31, 54.5); texte(fr, x, y, 'URSS', 56, 660, BLANC, 'c', fond=False)
     titre(fr, 'L’Europe de l’Est', 'en 1989')
     legende(fr, [(CORAIL, 'Régime communiste', 1), (TERRE, 'Fin du régime communiste en 1989', 1)], y=1210)
@@ -263,7 +278,7 @@ def etat_compromis(p_cuba=0.0, p_turquie=0.0):
     """Le compromis : missiles soviétiques retirés de Cuba ; missiles américains retirés de Turquie (accord secret)."""
     def calques():
         M0 = MON.fond(); M = MON.aplat(M0, pays('United States of America'), CANARD)
-        M = MON.aplat(M, sel('ouest'), CANARD); M = MON.aplat(M, sel('est') + derouler(sel('urss')), CORAIL)
+        M = MON.aplat(M, sel('ouest'), CANARD); M = MON.aplat(M, sel('est') + urss(), CORAIL)
         return MON.reduire(MON.aplat(M, pays('Cuba'), (205, 200, 192)))
     fr = Image.fromarray(cached('gf_mon', calques).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr, 'RGBA')
     # pictogrammes posés hors des territoires des deux puissances (mer ou pays tiers), reliés au pays par un filet
@@ -289,13 +304,15 @@ ASI = Carte(98.0, 34.0, 14.0, yc=880)
 CONFLITS = [('Corée', '1950 – 1953', 127.5, 38.3, 'g'), ('Vietnam', '1955 – 1975', 106.0, 16.0, 'd'),
             ('Afghanistan', '1979 – 1989', 66.0, 33.9, 'd')]
 def etat_monde(n=3):
-    M = cached('gf_asi', lambda: ASI.reduire(ASI.aplat(ASI.fond(), derouler(sel('urss')), CORAIL)))
+    M = cached('gf_asi', lambda: ASI.reduire(ASI.aplat(ASI.fond(), urss(), CORAIL)))
     fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA')
     x, y = ASI.P(95, 56); texte(fr, x, y, 'URSS', 56, 660, BLANC, 'c', fond=False)
-    for nom, dt, lo, la, cote in CONFLITS[:n]:
-        x, y = ASI.P(lo, la); pastille(fr, x, y, 24, SAFRAN); pastille(fr, x, y, 9, NOIR)
+    for i, (nom, dt, lo, la, cote) in enumerate(CONFLITS):
+        a = clamp(n - i)
+        if a <= 0: continue
+        x, y = ASI.P(lo, la); pastille(fr, x, y, 24 * (0.6 + 0.4 * ease(a)), SAFRAN, a); pastille(fr, x, y, 9, NOIR, a)
         dx = -36 if cote == 'g' else 36; anc = 'd' if cote == 'g' else 'g'
-        texte(fr, x + dx, y - 40, nom, 46, 660, ancre=anc); texte(fr, x + dx, y + 22, dt, 36, 520, (50, 50, 50), ancre=anc)
+        texte(fr, x + dx, y - 40, nom, 46, 660, ancre=anc, a=a); texte(fr, x + dx, y + 22, dt, 36, 520, (50, 50, 50), ancre=anc, a=a)
     titre(fr, 'Des guerres indirectes', '1950 – 1989')
     return fr
 
@@ -307,16 +324,16 @@ def etat_fin_urss(p=1.0):
     """p ∈ [0, 0.4] : les frontières des 15 républiques apparaissent (filets) ; [0.4, 1] : le corail de l'URSS cède
     la place à la couleur terre (États indépendants, frontières en gris foncé) ; noms des principaux États."""
     def calques():
-        M0 = EUA.fond(); reps = derouler(sel('rep'))
-        A = EUA.aplat(M0, derouler(sel('urss')), CORAIL)                     # URSS d'un seul tenant
+        M0 = EUA.fond(); RP = reps()
+        A = EUA.aplat(M0, urss(), CORAIL)                     # URSS d'un seul tenant
         im = A.copy(); d = ImageDraw.Draw(im); k = EUA.k
-        for f in reps:
+        for f in RP:
             for poly in EUA.polys(f['geometry']):
                 pts = [tuple(v * k for v in EUA.P(*q[:2])) for q in poly[0]]
                 if len(pts) > 2: d.line(pts + [pts[0]], fill=BLANC, width=5 * k)
         B = im                                                              # frontières apparues
-        im2 = EUA.aplat(M0, reps, (222, 214, 204)); d2 = ImageDraw.Draw(im2)
-        for f in reps:
+        im2 = EUA.aplat(M0, RP, (222, 214, 204)); d2 = ImageDraw.Draw(im2)
+        for f in RP:
             for poly in EUA.polys(f['geometry']):
                 pts = [tuple(v * k for v in EUA.P(*q[:2])) for q in poly[0]]
                 if len(pts) > 2: d2.line(pts + [pts[0]], fill=(70, 70, 70), width=2 * k)
@@ -332,6 +349,83 @@ def etat_fin_urss(p=1.0):
     legende(fr, [(CORAIL, 'Union soviétique', 1 - smooth(v) * 0.0 if v < 1 else 0), ((222, 214, 204), '15 États indépendants', smooth(v))], y=430)
     return fr
 
+# ====================================================================== 7. Deux vainqueurs (1945), une seule superpuissance (1991)
+# Deux cartes superposées, chacune à son échelle (le format vertical ne permet pas une carte du monde lisible) :
+# en haut l'URSS (Eurasie), en bas les États-Unis ; filet gris entre les deux panneaux (échelles différentes).
+P_URSS = Carte(97.0, 61.0, 5.4, yc=640)
+P_US = Carte(-97.0, 38.5, 11.8, yc=1110)
+Y_SEP = 905
+def etat_puissances(p_us=1.0, p_urss=1.0, seule=False):
+    """1945 : les deux vainqueurs ; 1991 (seule=True) : l'URSS a laissé place à 15 États (couleur terre), les
+    États-Unis restent seuls en couleur."""
+    def calques():
+        H0 = P_URSS.fond(); B0 = P_US.fond(); us = pays('United States of America'); k = P_URSS.k
+        RP = reps()
+        H1 = P_URSS.aplat(H0, urss(), CORAIL)
+        H2 = P_URSS.aplat(H0, RP, (222, 214, 204)); d2 = ImageDraw.Draw(H2)
+        for f in RP:
+            for poly in P_URSS.polys(f['geometry']):
+                pts = [tuple(v * k for v in P_URSS.P(*q[:2])) for q in poly[0]]
+                if len(pts) > 2: d2.line(pts + [pts[0]], fill=(70, 70, 70), width=2 * k)
+        B1 = P_US.aplat(B0, us, CANARD)
+        def mix(top, bas):
+            a = np.concatenate([P_URSS.reduire(top)[:Y_SEP], P_US.reduire(bas)[Y_SEP:]], 0); return a
+        return mix(H0, B0), mix(H0, B1), mix(H1, B1), mix(H2, B1)
+    M00, M01, M11, M21 = cached('gf_puiss', calques)
+    if seule: arr = M21
+    else: arr = M00 + (M01 - M00) * p_us + (M11 - M01) * p_urss
+    fr = Image.fromarray(arr.astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr)
+    d.line([(0, Y_SEP), (W, Y_SEP)], fill=(150, 150, 150), width=3)
+    x, y = P_US.P(-99, 39.5); texte(fr, x, y - 30, 'États-Unis', 60, 660, BLANC, 'c', a=p_us, fond=False)
+    if not seule:
+        x, y = P_URSS.P(92, 61); texte(fr, x, y - 30, 'URSS', 66, 660, BLANC, 'c', a=p_urss, fond=False)
+        titre(fr, 'Deux vainqueurs', 'en 1945')
+    else:
+        x, y = P_URSS.P(98, 63); texte(fr, x, y - 26, 'Russie', 54, 640, NOIR, 'c', fond=False)
+        titre(fr, 'Une seule superpuissance', 'en 1991')
+    texte(fr, W - 70, Y_SEP + 18, 'échelles différentes', 30, 460, (90, 90, 90), 'd', fond=False)
+    return fr
+
+# ====================================================================== 8. Deux modèles de société (schéma)
+MODELES = [('États-Unis', CANARD, ['Capitalisme', 'Démocratie', 'libérale']), ('URSS', CORAIL, ['Communisme', 'Économie', 'contrôlée par', 'l’État', 'Parti unique'])]
+def etat_modeles(p_us=(1, 1), p_urss=(1, 1, 1)):
+    """Schéma en deux colonnes (Ouest à gauche, Est à droite) ; chaque notion apparaît sur le mot prononcé.
+    p_us = (capitalisme, démocratie libérale) ; p_urss = (communisme, économie contrôlée par l'État, parti unique)."""
+    fr = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(fr)
+    titre(fr, 'Deux modèles opposés')
+    blocs = [(70, CANARD, 'États-Unis', [('Capitalisme',), ('Démocratie', 'libérale')], p_us),
+             (560, CORAIL, 'URSS', [('Communisme',), ('Économie', 'contrôlée', 'par l’État'), ('Parti unique',)], p_urss)]
+    LH, GAP = 70, 64
+    for x0, col, nom, notions, ps in blocs:
+        d.rounded_rectangle((x0, 480, x0 + 450, 630), 24, fill=col)
+        texte(fr, x0 + 225, 522, nom, 62, 660, BLANC, 'c', fond=False)
+        y = 700
+        for lignes_, p in zip(notions, ps):
+            a = ease(clamp(p))
+            if a > 0:
+                d.rectangle((x0, y + 6, x0 + 10, y + LH * len(lignes_) - 6), fill=col + (int(255 * a),))
+                for k, ln in enumerate(lignes_):
+                    lay = cached(('gf_mod2', ln), lambda: text_layer(ln, F(56, 580), NOIR))
+                    put(fr, lay, x0 + 34 + 14 * (1 - a), y + k * LH - 4, a)
+            y += LH * len(lignes_) + GAP
+    return fr
+
+# ====================================================================== 9. Gagarine : premier vol habité (schéma, en attendant la photographie)
+def etat_orbite(p=1.0):
+    """La Terre (arc en bas d'écran), l'orbite en tirets, la capsule Vostok 1 qui avance (12 avril 1961)."""
+    fr = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(fr)
+    cx, cy, R = 540, 1650, 900
+    d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=TERRE)
+    Ro = 1060; a0, a1 = math.radians(200), math.radians(340)
+    pts = [(cx + Ro * math.cos(a), cy + Ro * math.sin(a)) for a in np.linspace(a0, a1, 160)]
+    tirets(d, pts, NOIR, 5)
+    a = a0 + (a1 - a0) * (0.12 + 0.76 * ease(clamp(p))); x, y = cx + Ro * math.cos(a), cy + Ro * math.sin(a)
+    pastille(fr, x, y, 26, CORAIL); pastille(fr, x, y, 10, BLANC)
+    texte(fr, 540, 930, 'Vostok 1', 60, 660, ancre='c', fond=False)
+    texte(fr, 540, 1010, '108 minutes autour de la Terre', 40, 480, (60, 60, 60), 'c', fond=False)
+    titre(fr, 'Le premier homme', 'dans l’espace, 12 avril 1961')
+    return fr
+
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, 'apercus')
     os.makedirs(out, exist_ok=True)
@@ -342,6 +436,8 @@ if __name__ == '__main__':
              ('09_cuba_blocus', lambda: etat_cuba(1, 0, 1, 1)), ('10_compromis_debut', lambda: etat_compromis(0, 0)),
              ('11_compromis_fin', lambda: etat_compromis(1, 1)), ('12_guerres', lambda: etat_monde()),
              ('13_effondrement_1989', lambda: etat_effondrement(6)), ('14_fin_urss_frontieres', lambda: etat_fin_urss(0.4)),
-             ('15_fin_urss_etats', lambda: etat_fin_urss(1))]
+             ('15_fin_urss_etats', lambda: etat_fin_urss(1)), ('16_vainqueurs_1945', lambda: etat_puissances()),
+             ('17_superpuissance_1991', lambda: etat_puissances(seule=True)), ('18_modeles', lambda: etat_modeles()),
+             ('19_orbite', lambda: etat_orbite(0.5)), ('20_europe_ouest', lambda: etat_europe(0, 0, 1, 0))]
     for n, f in etats:
         f().convert('RGB').save(os.path.join(out, n + '.png')); print(n)
