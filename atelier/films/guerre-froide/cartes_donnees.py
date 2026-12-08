@@ -12,15 +12,24 @@ from shapely.ops import unary_union, linemerge
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 OUEST = ['United Kingdom', 'France', 'Belgium', 'Netherlands', 'Luxembourg', 'Norway', 'Denmark', 'Iceland',
-         'Italy', 'Portugal', 'Greece', 'Turkey']                          # OTAN (1949-1952) ; + RFA (1955)
+         'Italy', 'Portugal', 'Greece', 'Turkey',                           # OTAN (1949-1952) ; + RFA (mai 1955)
+         'Cyprus', 'N. Cyprus', 'Akrotiri', 'Dhekelia', 'Cyprus U.N. Buffer Zone', 'Malta']   # colonies britanniques en 1955
 EST = ['Poland', 'Czechia', 'Slovakia', 'Hungary', 'Romania', 'Bulgaria', 'Albania']   # + RDA ; URSS à part
-NEUTRE = ['Austria', 'Switzerland', 'Sweden', 'Finland', 'Ireland', 'Spain', 'Liechtenstein',
+ESPAGNE = ['Spain']    # alliée des États-Unis hors OTAN (pacte de Madrid, 1953) : hachures bleu canard
+NEUTRE = ['Austria', 'Switzerland', 'Sweden', 'Finland', 'Ireland', 'Liechtenstein',
           'Slovenia', 'Croatia', 'Bosnia and Herz.', 'Serbia', 'Montenegro', 'Kosovo', 'Macedonia']   # dont Yougoslavie
 URSS = ['Russia', 'Ukraine', 'Belarus', 'Moldova', 'Lithuania', 'Latvia', 'Estonia', 'Georgia', 'Armenia',
         'Azerbaijan', 'Kazakhstan', 'Uzbekistan', 'Turkmenistan', 'Kyrgyzstan', 'Tajikistan']
 RDA_LAND = ['Mecklenburg-Vorpommern', 'Brandenburg', 'Berlin', 'Sachsen', 'Sachsen-Anhalt', 'Thüringen']
 FUSION = {'Tchécoslovaquie': ['Czechia', 'Slovakia'],
           'Yougoslavie': ['Slovenia', 'Croatia', 'Bosnia and Herz.', 'Serbia', 'Montenegro', 'Kosovo', 'Macedonia']}
+
+# Limite Berlin-Est / Berlin-Ouest, du nord (Lübars / Blankenfelde) au sud (Rudow / Altglienicke), tracé simplifié.
+MUR_BERLIN = [(13.352, 52.660), (13.356, 52.628), (13.362, 52.600), (13.371, 52.581), (13.384, 52.567),
+              (13.398, 52.555), (13.404, 52.548), (13.394, 52.540), (13.381, 52.533), (13.371, 52.527),
+              (13.377, 52.519), (13.377, 52.513), (13.377, 52.507), (13.391, 52.507), (13.408, 52.508),
+              (13.425, 52.507), (13.445, 52.501), (13.456, 52.493), (13.467, 52.481), (13.478, 52.467),
+              (13.492, 52.450), (13.506, 52.430), (13.518, 52.410), (13.525, 52.380)]
 
 def main(countries, admin1):
     C = {f['properties']['name']: shape(f['geometry']).buffer(0) for f in json.load(open(countries))['features']}
@@ -39,18 +48,28 @@ def main(countries, admin1):
         if n not in pris: add(n, C[n], 'est')
     for n in NEUTRE:
         if n not in pris: add(n, C[n], 'neutre')
+    for n in ESPAGNE: add(n, C[n], 'espagne')
     add('RFA', rfa, 'ouest'); add('RDA', rda, 'est')
     for n in URSS: add(n, C[n], 'rep')                       # républiques (dissolution de 1991)
     urss = unary_union([C[n] for n in URSS]).buffer(0)
     add('URSS', urss, 'urss')
     # rideau de fer : limite entre le bloc soviétique (URSS comprise) et le reste de l'Europe, de la Baltique à la mer Noire
     est = unary_union([urss, rda] + [C[n] for n in EST]).buffer(0)
-    autres = unary_union([rfa] + [C[n] for n in OUEST + NEUTRE if n != 'Finland' and n != 'Norway']).buffer(0.02)
+    autres = unary_union([rfa] + [C[n] for n in OUEST + NEUTRE if n not in ('Finland', 'Norway')]).buffer(0.02)
     ligne = est.boundary.intersection(autres)
     ligne = ligne.intersection(shape({'type': 'Polygon', 'coordinates': [[(5, 35), (30, 35), (30, 55.5), (5, 55.5), (5, 35)]]}))
     ligne = linemerge([g for g in getattr(ligne, 'geoms', [ligne]) if g.geom_type in ('LineString', 'MultiLineString')])
     add('Rideau de fer', ligne, 'rideau')
     add('Berlin', berlin, 'berlin')
+    # Berlin-Ouest : Land de Berlin (Natural Earth) découpé par un TRACÉ SIMPLIFIÉ de la limite des secteurs
+    # (≈ 25 points, précision de quelques centaines de mètres ; à mentionner dans les sources).
+    from shapely.geometry import LineString
+    from shapely.ops import split
+    mur = LineString(MUR_BERLIN)
+    parts = sorted(split(berlin, mur).geoms, key=lambda g: g.centroid.x)
+    ouest_b = parts[0]
+    add('Berlin-Ouest', ouest_b, 'berlin_ouest')
+    add('Mur intra-urbain', mur.intersection(berlin.buffer(0.001)), 'mur')
     os.makedirs(os.path.join(ICI, 'donnees'), exist_ok=True)
     out = os.path.join(ICI, 'donnees', 'blocs.geojson')
     for f in feats: f["geometry"] = mapping(shape(f["geometry"]).simplify(0.004, preserve_topology=True))   # ≈ 400 m : invisible aux échelles du film

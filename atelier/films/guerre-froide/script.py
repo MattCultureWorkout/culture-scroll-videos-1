@@ -5,7 +5,7 @@
 SCENES = [
  ("intro", [
    "En octobre 1962, le monde retient son souffle.",
-   "Les États-Unis découvrent que l'Union soviétique installe des missiles nucléaires à Cuba, à quelques centaines de kilomètres de leurs côtes.",
+   "Les États-Unis découvrent que l'Union soviétique installe des missiles nucléaires à Cuba, à seulement 150 kilomètres des côtes de la Floride.",
    "Pendant plusieurs jours, une guerre nucléaire semble possible.",
    "Cette crise est l'un des épisodes les plus dangereux de la guerre froide.",
  ]),
@@ -17,7 +17,7 @@ SCENES = [
    "Alliés contre l'Allemagne nazie, ils deviennent rapidement rivaux.",
    "Ils défendent deux modèles de société opposés.",
    "Les États-Unis défendent le capitalisme et la démocratie libérale.",
-   "L'Union soviétique impose un système communiste, fondé sur une économie contrôlée par l'État et un parti unique.",
+   "L'Union soviétique défend un modèle communiste, fondé sur une économie contrôlée par l'État et un parti unique.",
    "Chacune de ces puissances cherche à étendre son influence.",
  ]),
  ("europe", [

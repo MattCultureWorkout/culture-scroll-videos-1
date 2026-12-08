@@ -1,65 +1,33 @@
-"""Cartes et animation pédagogiques de « La guerre froide » (charte : da/charte.py, Carte ; DIRECTION_ARTISTIQUE.md § 9).
+"""Cartes et schémas de « La guerre froide » (charte : da/charte.py, Carte ; DIRECTION_ARTISTIQUE.md § 9).
 
-Couleurs constantes tout le film, sans signification morale : bleu canard = États-Unis et leurs alliés,
-corail = Union soviétique et pays sous sa domination ; terre = pays neutres ou non alignés.
-Quatre fonds seulement : Europe (blocs, rideau de fer, Allemagne, effondrement de 1989), vue polaire (dissuasion,
-puis disparition de l'URSS), Caraïbes (Cuba, deux échelles), Asie (guerres indirectes).
-Chaque fonction `etat_*` renvoie l'image d'un état de l'animation (0 ≤ p ≤ 1 : progression) ; le film les anime."""
+Couleurs constantes tout le film, sans signification morale : bleu canard = États-Unis et leurs alliés (OTAN),
+corail = Union soviétique et pays sous sa domination (pacte de Varsovie) ; couleur terre = États hors des deux
+alliances (neutres, non-alignés) ; Espagne franquiste hachurée de bleu canard (alliée des États-Unis hors OTAN).
+Corrections du 08/12/2026 (éditeur) : cartes datées ; cartouches blancs sous titres, légendes et noms (contraste) ;
+légende sous le titre, hors de la zone des sous-titres ; tout contenu utile entre y = 150 et y = 1340 (sous-titres à
+partir de y = 1352, contrôles du lecteur sous y = 1650) ; Berlin-Ouest matérialisé ; compromis de Cuba explicite ;
+dissolution de l'URSS par la couleur et les frontières ; dissuasion traitée en schéma conceptuel.
+Chaque fonction `etat_*` renvoie l'image d'un état de l'animation (p de 0 à 1) ; le film les anime."""
 import json, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..'))
-from da.charte import (W, H, CORAIL, CANARD, SAFRAN, TERRE, BLANC, NOIR, GRIS, FILET, F, Carte, cached, text_layer,
-                       put, carte_titre, carte_legende, carte_point, pastille, ease, clamp)
-from shapely.geometry import shape, box, mapping, Point
+from da.charte import (W, H, CORAIL, CANARD, SAFRAN, TERRE, BLANC, NOIR, GRIS, F, Carte, cached, text_layer, put,
+                       pastille, ease, clamp, smooth)
+from shapely.geometry import shape, box, mapping, MultiPolygon
 
 BLOCS = os.path.join(ICI, 'donnees', 'blocs.geojson')
+Y_MAX = 1340                      # bas du contenu utile (sous-titres à partir de 1352)
+FOND_CART = (255, 255, 255)       # cartouche blanc à 92 %
 def feats(): return cached('gf_blocs', lambda: json.load(open(BLOCS))['features'])
 def sel(cls=None, noms=None):
     return [f for f in feats() if (cls is None or f['properties']['cls'] == cls) and (noms is None or f['properties']['nom'] in noms)]
-LEG_BLOCS = lambda a=1, b=1, c=1: [(CANARD, 'Alliés des États-Unis', a), (CORAIL, 'Domination soviétique', b),
-                                     (TERRE, 'Pays neutres ou non alignés', c)]
-def blanc_terre(): return Image.new('RGB', (W, H), BLANC)
-
-def tirets(d, pts, col, w, on=22, off=14):
-    """Polyligne en tirets (blocus)."""
-    L = [0] + list(np.cumsum([math.dist(a, b) for a, b in zip(pts, pts[1:])]))
-    s = 0.0
-    while s < L[-1]:
-        e = min(s + on, L[-1]); seg = []
-        for a, b, la, lb in zip(pts, pts[1:], L, L[1:]):
-            for u in (s, e):
-                pass
-        def at(x):
-            for a, b, la, lb in zip(pts, pts[1:], L, L[1:]):
-                if la <= x <= lb: f = (x - la) / max(lb - la, 1e-9); return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
-            return pts[-1]
-        seg = [at(s)] + [p for p, l in zip(pts, L) if s < l < e] + [at(e)]
-        d.line(seg, fill=col, width=w); s += on + off
-
-def fleche(d, pts, col, w=8, tete=30):
-    d.line(pts, fill=col, width=w, joint='curve')
-    (x0, y0), (x1, y1) = pts[-2], pts[-1]; a = math.atan2(y1 - y0, x1 - x0)
-    d.polygon([(x1 + 6 * math.cos(a), y1 + 6 * math.sin(a)), (x1 - tete * math.cos(a - 0.45), y1 - tete * math.sin(a - 0.45)),
-               (x1 - tete * math.cos(a + 0.45), y1 - tete * math.sin(a + 0.45))], fill=col)
-
-def bezier(p0, p1, p2, n=60, jusqu_a=1.0):
-    return [((1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0], (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1])
-            for u in np.linspace(0, jusqu_a, max(2, int(n * jusqu_a)))]
-
-def lignes(geom):
-    g = geom['coordinates']
-    return [g] if geom['type'] == 'LineString' else g
-
-def nom(fr, x, y, txt, taille=42, col=NOIR, wght=560, centre=True, a=1.0, droite=False):
-    f = F(taille, wght); lay = cached(('gf_nom', txt, taille, col, wght), lambda: text_layer(txt, f, col))
-    w = ImageDraw.Draw(Image.new('L', (1, 1))).textlength(txt, font=f)
-    put(fr, lay, x - (w if droite else w / 2 if centre else 0), y - taille * 0.62, a)
+def pays(*noms):
+    return [f for f in cached('gf_cc', lambda: json.load(open('/home/claude/countries10.geojson'))['features']) if f['properties']['name'] in noms]
 
 def derouler(fs):
-    """Coupe à l'antiméridien (la pointe de la Tchoukotka au-delà de 180° est omise : hors cadre dans tous les plans)."""
-    from shapely.geometry import MultiPolygon
+    """Coupe à l'antiméridien (la pointe de la Tchoukotka au-delà de 180° est omise)."""
     b = box(-179.99, -89, 179.99, 89); out = []
     for f in fs:
         g = shape(f['geometry']).buffer(0).intersection(b)
@@ -67,201 +35,313 @@ def derouler(fs):
         out.append({'geometry': mapping(MultiPolygon(parts))})
     return out
 
-def legende(fr, items, y=1560):
-    """carte_legende de la charte ; le carré « terre » reçoit un filet gris pour rester visible sur les terres."""
-    carte_legende(fr, items, y)
+# ---------------------------------------------------------------- textes en cartouche (contraste garanti)
+def largeur(txt, f): return ImageDraw.Draw(Image.new('L', (1, 1))).textlength(txt, font=f)
+def cartouche(fr, x0, y0, x1, y1, a=1.0):
+    if a <= 0: return
+    fr.alpha_composite(Image.new('RGBA', (int(x1 - x0), int(y1 - y0)), FOND_CART + (int(235 * a),)), (int(x0), int(y0)))
+def texte(fr, x, y, txt, taille=40, wght=560, col=NOIR, ancre='g', a=1.0, fond=True):
+    """Texte posé à (x, y = haut des capitales) ; ancre g (gauche), c (centre), d (droite) ; cartouche blanc si fond."""
+    if a <= 0: return
+    f = F(taille, wght); w = largeur(txt, f)
+    x0 = x - {'g': 0, 'c': w / 2, 'd': w}[ancre]
+    x0 = min(max(x0, 64), W - 64 - w)                             # marges latérales de sécurité
+    if fond: cartouche(fr, x0 - 12, y - 10, x0 + w + 12, y + taille * 1.02 + 8, a)
+    lay = cached(('gf_t', txt, taille, wght, col), lambda: text_layer(txt, f, col))
+    put(fr, lay, x0, y - taille * 0.22, a)
+def titre(fr, txt, sous=None, a=1.0):
+    """Titre Outfit 80/620 noir (x = 70, y = 236) sur cartouche ; sous-titre (date) Outfit 50/480 gris foncé."""
+    f = F(80, 620); w = largeur(txt, f); h = 104
+    if sous: w = max(w, largeur(sous, F(50, 480)))
+    cartouche(fr, 52, 222, 70 + w + 22, 236 + h + (66 if sous else 0), a)
+    put(fr, cached(('gf_tit', txt), lambda: text_layer(txt, f, NOIR)), 70, 236 - 14, a)
+    if sous: put(fr, cached(('gf_st', sous), lambda: text_layer(sous, F(50, 480), (60, 60, 60))), 72, 236 + 92, a)
+def legende(fr, items, y=None, a=1.0):
+    """items : [(couleur ou 'hachures', texte, opacité)] ; sous le titre, dans un cartouche commun."""
+    items = [it for it in items if it[2] > 0]
+    if not items: return
+    y = y or 430; f = F(40, 460); w = max(largeur(t, f) for _, t, _ in items); pas = 58
+    cartouche(fr, 52, y - 14, 130 + w + 22, y + pas * len(items) + 2, max(i[2] for i in items) * a)
     d = ImageDraw.Draw(fr)
-    for i, (col, txt, a) in enumerate(items):
-        if col == TERRE and a > 0: d.rectangle((72, y + 8 + i * 66, 111, y + 47 + i * 66), outline=GRIS + (int(255 * a),), width=2)
+    for i, (col, txt, op) in enumerate(items):
+        yy = y + i * pas; op *= a
+        if col == 'hachures':
+            sq = Image.new('RGBA', (40, 40), TERRE + (int(255 * op),)); ds = ImageDraw.Draw(sq)
+            for k in range(-40, 40, 10): ds.line([(k, 40), (k + 40, 0)], fill=CANARD + (int(255 * op),), width=3)
+            fr.alpha_composite(sq, (72, yy + 4))
+        else:
+            fr.alpha_composite(Image.new('RGBA', (40, 40), col + (int(255 * op),)), (72, yy + 4))
+            if col == TERRE: d.rectangle((72, yy + 4, 111, yy + 43), outline=GRIS + (int(255 * op),), width=2)
+        put(fr, cached(('gf_leg', txt), lambda: text_layer(txt, f, NOIR)), 130, yy - 4, op)
 
-# ====================================================================== 1. Europe divisée
-EUR = Carte(15.0, 51.0, 21.5, yc=1010)
+def hachures(im, C, fs, col, pas=9):
+    """Hachures diagonales (Espagne : alliée des États-Unis hors OTAN), suréchantillonnées comme les aplats."""
+    k = C.k; m = Image.new('L', im.size, 0); dm = ImageDraw.Draw(m)
+    for f in fs:
+        for poly in C.polys(f['geometry']):
+            pts = [tuple(v * k for v in C.P(*p[:2])) for p in poly[0]]
+            if len(pts) > 2: dm.polygon(pts, fill=255)
+    h = Image.new('RGB', im.size, TERRE); dh = ImageDraw.Draw(h)
+    for x in range(-im.size[1], im.size[0], pas * k): dh.line([(x, im.size[1]), (x + im.size[1], 0)], fill=col, width=2 * k)
+    im = im.copy(); im.paste(h, (0, 0), m); return im
+
+def tirets(d, pts, col, w, on=22, off=14):
+    L = [0] + list(np.cumsum([math.dist(a, b) for a, b in zip(pts, pts[1:])]))
+    def at(x):
+        for a, b, la, lb in zip(pts, pts[1:], L, L[1:]):
+            if la <= x <= lb: f = (x - la) / max(lb - la, 1e-9); return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+        return pts[-1]
+    s = 0.0
+    while s < L[-1]:
+        e = min(s + on, L[-1]); d.line([at(s)] + [p for p, l in zip(pts, L) if s < l < e] + [at(e)], fill=col, width=w); s += on + off
+def fleche(d, pts, col, w=8, tete=30):
+    d.line(pts, fill=col, width=w, joint='curve')
+    (x0, y0), (x1, y1) = pts[-2], pts[-1]; a = math.atan2(y1 - y0, x1 - x0)
+    d.polygon([(x1 + 6 * math.cos(a), y1 + 6 * math.sin(a)), (x1 - tete * math.cos(a - 0.45), y1 - tete * math.sin(a - 0.45)),
+               (x1 - tete * math.cos(a + 0.45), y1 - tete * math.sin(a + 0.45))], fill=col)
+def bezier(p0, p1, p2, n=60, jusqu_a=1.0):
+    return [((1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0], (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1])
+            for u in np.linspace(0, jusqu_a, max(2, int(n * jusqu_a)))]
+def missile(d, x, y, col, s=1.0):
+    """Pictogramme de missile (corps, ogive, ailerons)."""
+    d.polygon([(x, y - 34 * s), (x + 11 * s, y - 14 * s), (x + 11 * s, y + 20 * s), (x + 20 * s, y + 32 * s), (x - 20 * s, y + 32 * s),
+               (x - 11 * s, y + 20 * s), (x - 11 * s, y - 14 * s)], fill=col)
+def lignes(geom):
+    g = geom['coordinates']; return [g] if geom['type'] == 'LineString' else g
+
+def aplats_blocs(C, M0, espagne=True, chute=()):
+    M = C.aplat(M0, sel('neutre'), TERRE)
+    M = C.aplat(M, sel('ouest'), CANARD)
+    M = C.aplat(M, [f for f in sel('est') if f['properties']['nom'] not in chute] + derouler(sel('urss')), CORAIL)
+    if chute: M = C.aplat(M, [f for f in sel('est') if f['properties']['nom'] in chute], TERRE)
+    if espagne: M = hachures(M, C, sel('espagne'), CANARD)
+    return M
+
+# ====================================================================== 1. L'Europe divisée (1955) et 1989
+EUR = Carte(15.0, 52.0, 17.0, yc=770)
+EST = Carte(21.0, 49.5, 36.0, yc=820)                     # 1989 : Europe centrale et orientale, plus grande
+LEG_EUR = lambda a=1: [(CANARD, 'OTAN : alliés des États-Unis', a), (CORAIL, 'Pacte de Varsovie : domination soviétique', a),
+                       ('hachures', 'Espagne : alliée des États-Unis hors OTAN', a), (TERRE, 'Hors des deux alliances', a)]
 def europe_calques():
-    C = EUR; M0 = C.fond()
-    M1 = C.aplat(M0, sel('neutre'), TERRE)
-    M1 = C.aplat(M1, sel('ouest'), CANARD)
-    M1 = C.aplat(M1, sel('est') + derouler(sel('urss')), CORAIL)
-    return M0, M1
-def etat_europe(p_blocs=1.0, p_rideau=0.0, chute=()):
-    """p_blocs : apparition des aplats ; p_rideau : tracé du rideau de fer du nord au sud ;
-    chute : noms des pays dont le régime communiste tombe (retour à la couleur terre, 1989)."""
-    M0, M1 = cached('gf_eur', lambda: tuple(EUR.reduire(m) for m in europe_calques()))
-    arr = M0 + (M1 - M0) * p_blocs
-    if chute:
-        Mc = cached(('gf_chute', tuple(chute)), lambda: EUR.reduire(EUR.aplat(EUR.aplat(europe_calques()[1],
-                    sel(noms=list(chute)), TERRE), sel(noms=['RFA']), CANARD)))
-        arr = Mc
-    fr = Image.fromarray(arr.astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr)
+    M0 = EUR.fond(); return EUR.reduire(M0), EUR.reduire(aplats_blocs(EUR, M0))
+def etat_europe(p_blocs=1.0, p_rideau=0.0):
+    M0, M1 = cached('gf_eur', europe_calques)
+    fr = Image.fromarray((M0 + (M1 - M0) * p_blocs).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr)
     if p_rideau > 0:
-        L = sel('rideau')[0]['geometry']; lat_min = 55.5 - (55.5 - 39.0) * ease(p_rideau)
-        for l in lignes(L):
+        lat_min = 55.0 - (55.0 - 39.5) * ease(p_rideau)
+        for l in lignes(sel('rideau')[0]['geometry']):
             seg = [EUR.P(*q) for q in l if q[1] >= lat_min]
-            if len(seg) > 1: d.line(seg, fill=NOIR, width=7, joint='curve')
-    carte_titre(fr, 0, -1, 'L’Europe divisée')
-    legende(fr, LEG_BLOCS(p_blocs, p_blocs, p_blocs), y=1560)
-    if p_rideau > 0.6:
-        x, y = EUR.P(15.2, 56.0); nom(fr, x, y, 'Rideau de fer', 44, NOIR, 620, a=clamp((p_rideau - 0.6) / 0.3))
+            if len(seg) > 1: d.line(seg, fill=NOIR, width=6, joint='curve')
+        x, y = EUR.P(-4.5, 47.2); texte(fr, x, y, 'Rideau de fer', 44, 640, a=clamp((p_rideau - 0.5) / 0.3))
+        x0, y0 = x + 270, y + 30; x1, y1 = EUR.P(12.6, 48.8)
+        if p_rideau > 0.6: fleche(d, [(x0 + 10, y0), (x1 - 6, y1 + 4)], NOIR, 4, 18)
+    x, y = EUR.P(45, 57); texte(fr, x, y, 'URSS', 50, 640, BLANC, 'c', a=p_blocs, fond=False)
+    titre(fr, 'L’Europe divisée', 'en 1955')
+    legende(fr, LEG_EUR(p_blocs), y=1130)
     return fr
-
-# ====================================================================== 2. Allemagne divisée, Berlin
-ALL = Carte(11.0, 51.0, 74, yc=1060)
-def etat_allemagne(p=1.0, berlin=1.0):
-    def calques():
-        C = ALL; M0 = C.fond()
-        M1 = C.aplat(M0, sel('neutre'), TERRE); M1 = C.aplat(M1, sel('ouest'), CANARD); M1 = C.aplat(M1, sel('est') + derouler(sel('urss')), CORAIL)
-        return C.reduire(M1)
-    M = cached('gf_all', calques)
+ORDRE_1989 = [('Poland', 'Pologne'), ('Hungary', 'Hongrie'), ('RDA', 'RDA'), ('Bulgaria', 'Bulgarie'),
+              ('Tchécoslovaquie', 'Tchécoslovaquie'), ('Romania', 'Roumanie')]
+NOM_POS = {'Poland': (19.4, 52.2), 'Hungary': (19.3, 47.1), 'RDA': (12.6, 52.0), 'Bulgaria': (25.3, 42.7),
+           'Tchécoslovaquie': (17.2, 49.4), 'Romania': (24.8, 45.8)}
+def etat_effondrement(n=6):
+    """1989 : les régimes communistes d'Europe de l'Est tombent les uns après les autres (couleur terre)."""
+    chute = tuple(k for k, _ in ORDRE_1989[:n])
+    M = cached(('gf_ch', chute), lambda: EST.reduire(aplats_blocs(EST, EST.fond(), chute=chute)))
     fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA')
-    x, y = ALL.P(8.6, 50.4); nom(fr, x, y, 'RFA', 64, BLANC, 640, a=p)
-    nom(fr, x, y + 62, 'Allemagne de l’Ouest', 36, BLANC, 480, a=p)
-    x, y = ALL.P(12.9, 51.15); nom(fr, x, y + 40, 'RDA', 64, BLANC, 640, a=p)
-    nom(fr, x, y + 102, 'Allemagne de l’Est', 36, BLANC, 480, a=p)
-    bx, by = ALL.P(13.40, 52.52)
-    if berlin > 0:
-        pastille(fr, bx, by, 13, NOIR, berlin); nom(fr, bx + 26, by, 'Berlin', 46, NOIR, 620, centre=False, a=berlin)
-    carte_titre(fr, 0, -1, 'L’Allemagne divisée')
+    for k, nom in ORDRE_1989[:n]:
+        x, y = EST.P(*NOM_POS[k]); texte(fr, x, y - 20, nom, 40, 620, NOIR, 'c')
+    x, y = EST.P(31, 54.5); texte(fr, x, y, 'URSS', 56, 660, BLANC, 'c', fond=False)
+    titre(fr, 'L’Europe de l’Est', 'en 1989')
+    legende(fr, [(CORAIL, 'Régime communiste', 1), (TERRE, 'Fin du régime communiste en 1989', 1)], y=1210)
     return fr
 
-# ====================================================================== 3. Vue polaire : dissuasion, puis fin de l'URSS
-POL_C, POL_S, POL_LON0 = (540, 870), 11.0, -95.0      # États-Unis en bas, URSS en haut, face à face par le pôle Nord
-def PP(lon, lat):
-    r = (90 - lat) * POL_S; a = math.radians(lon - POL_LON0)
-    return POL_C[0] + r * math.sin(a), POL_C[1] + r * math.cos(a)
-def _poly_pol(d, g, col, k):
-    for poly in Carte.polys(g):
-        pts = [tuple(v * k for v in PP(*q[:2])) for q in poly[0]]
-        if len(pts) > 2: d.polygon(pts, fill=col); d.line(pts + [pts[0]], fill=BLANC, width=2 * k)
-def polaire_calques():
-    k = 2; hemi = box(-180, 8, 180, 90)
-    def fond():
-        im = Image.new('RGB', (W * k, H * k), BLANC); d = ImageDraw.Draw(im)
-        for f in json.load(open('/home/claude/land10.geojson'))['features']:
-            g = shape(f['geometry']).buffer(0).intersection(hemi)
-            if not g.is_empty:
-                for poly in Carte.polys(mapping(g)):
-                    pts = [tuple(v * k for v in PP(*q[:2])) for q in poly[0]]
-                    if len(pts) > 2: d.polygon(pts, fill=TERRE)
-        return im
-    M0 = fond()
-    def plus(im, fs, col):
-        im = im.copy(); d = ImageDraw.Draw(im)
-        for f in fs:
-            g = shape(f['geometry']).buffer(0).intersection(hemi)
-            if not g.is_empty: _poly_pol(d, mapping(g), col, k)
-        return im
-    usa = [f for f in json.load(open('/home/claude/countries10.geojson'))['features'] if f['properties']['name'] == 'United States of America']
-    M1 = plus(plus(M0, usa, CANARD), derouler(sel('urss')), CORAIL)
-    M2 = plus(plus(M0, usa, CANARD), sel('rep'), CORAIL)          # républiques séparées par le filet blanc
-    rd = lambda m: np.asarray(m.resize((W, H), Image.LANCZOS), np.float32)
-    return rd(M1), rd(M2)
-def etat_dissuasion(p_ouest=1.0, p_est=1.0, notion=0.0):
-    """p_ouest / p_est : progression des deux trajectoires, tracées EN MÊME TEMPS (aucun des deux n'est l'agresseur)."""
-    M1, _ = cached('gf_pol', polaire_calques)
-    fr = Image.fromarray(M1.astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr)
-    wa, mo = PP(-77.04, 38.90), PP(37.62, 55.75)
-    for p, a, b, c in ((p_ouest, wa, mo, (wa[0] - 190, (wa[1] + mo[1]) / 2)), (p_est, mo, wa, (mo[0] + 190, (wa[1] + mo[1]) / 2))):
-        if p > 0: fleche(d, bezier(a, c, b, jusqu_a=ease(p)), NOIR, 8)
-    carte_point(fr, *wa, 'Washington', 'dessous'); carte_point(fr, *mo, 'Moscou', 'droite')
-    x, y = PP(-100, 45); nom(fr, x, y, 'États-Unis', 46, BLANC, 640)
-    x, y = PP(80, 58); nom(fr, x, y, 'URSS', 52, BLANC, 640)
-    carte_titre(fr, 0, -1, 'La dissuasion nucléaire')
+# ====================================================================== 2. Allemagne divisée, Berlin-Ouest
+ALL = Carte(11.6, 51.5, 74, yc=820)
+BER = Carte(13.40, 52.50, 1150, yc=820)
+def _berlin_calques(C):
+    M0 = C.fond(); M = aplats_blocs(C, M0, espagne=False)
+    M = C.aplat(M, sel('berlin_ouest'), CANARD)
+    return C.reduire(M)
+def etat_allemagne(p_berlin=1.0):
+    M = cached('gf_all', lambda: _berlin_calques(ALL))
+    fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA')
+    x, y = ALL.P(8.7, 50.6); texte(fr, x, y, 'RFA', 64, 640, BLANC, 'c', fond=False); texte(fr, x, y + 76, 'Allemagne de l’Ouest', 36, 500, BLANC, 'c', fond=False)
+    x, y = ALL.P(12.6, 51.25); texte(fr, x, y, 'RDA', 64, 640, BLANC, 'c', fond=False); texte(fr, x, y + 76, 'Allemagne de l’Est', 36, 500, BLANC, 'c', fond=False)
+    bx, by = ALL.P(13.25, 52.52)
+    if p_berlin > 0:
+        d = ImageDraw.Draw(fr); d.ellipse((bx - 34, by - 34, bx + 34, by + 34), outline=NOIR + (int(255 * p_berlin),), width=4)
+        texte(fr, bx + 46, by - 74, 'Berlin-Ouest', 40, 640, a=p_berlin)
+    titre(fr, 'L’Allemagne divisée', 'deux États depuis 1949')
     return fr
-def etat_fin_urss(p=1.0):
-    M1, M2 = cached('gf_pol', polaire_calques)
-    fr = Image.fromarray((M1 + (M2 - M1) * p).astype(np.uint8)).convert('RGBA')
-    x, y = PP(-100, 45); nom(fr, x, y, 'États-Unis', 46, BLANC, 640)
-    lab = [('Russie', 95, 63), ('Ukraine', 31, 49), ('Kazakhstan', 67, 48)]
-    for n, lo, la in lab:
-        x, y = PP(lo, la); nom(fr, x, y, n, 36, BLANC, 560, a=clamp((p - 0.5) * 2))
-    x, y = PP(80, 58); nom(fr, x, y, 'URSS', 52, BLANC, 640, a=clamp(1 - p * 2))
-    carte_titre(fr, 0, -1, 'La fin de l’URSS')
+def etat_berlin(p_mur=1.0):
+    """Zoom : Berlin-Ouest (bleu canard), enclave dans la RDA ; le Mur (1961) entoure Berlin-Ouest."""
+    M = cached('gf_ber', lambda: _berlin_calques(BER))
+    fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr)
+    if p_mur > 0:
+        b = shape(sel('berlin_ouest')[0]['geometry'])
+        ring = list(max(getattr(b, 'geoms', [b]), key=lambda g: g.area).exterior.coords)
+        pts = [BER.P(*q) for q in ring]; n = max(2, int(len(pts) * ease(p_mur)))
+        d.line(pts[:n], fill=NOIR, width=7, joint='curve')
+    x, y = BER.P(13.25, 52.50); texte(fr, x, y, 'Berlin-Ouest', 52, 640, BLANC, 'c', fond=False)
+    x, y = BER.P(13.56, 52.53); texte(fr, x, y, 'Berlin-Est', 52, 640, BLANC, 'c', fond=False)
+    x, y = BER.P(13.40, 52.71); texte(fr, x, y, 'RDA', 48, 640, BLANC, 'c', fond=False)
+    titre(fr, 'Berlin, 1961', 'le Mur encercle Berlin-Ouest')
+    legende(fr, [(NOIR, 'Mur de Berlin (tracé simplifié)', p_mur)], y=430)
     return fr
 
-# ====================================================================== 4. Cuba (deux échelles)
-CUB = Carte(-81.0, 27.5, 52, yc=880)
-SITES = [(-83.1, 22.7), (-82.6, 22.9), (-80.0, 22.6), (-79.6, 22.3)]      # sites de missiles (approx. : San Cristóbal, Guanajay, Sagua la Grande, Remedios)
+# ====================================================================== 3. Dissuasion : schéma conceptuel
+def etat_dissuasion(p_armes=1.0, p_fleches=1.0, p_equilibre=0.0):
+    """Schéma, pas une carte : deux puissances face à face, chacune son arsenal ; une attaque entraînerait une riposte
+    (flèches identiques, simultanées, sans trajectoire géographique) ; puis l'équilibre (fléau horizontal)."""
+    fr = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(fr)
+    yA, yB = 580, 1210                                       # URSS en haut, États-Unis en bas
+    for y, col, nom in ((yA, CORAIL, 'URSS'), (yB, CANARD, 'États-Unis')):
+        d.rounded_rectangle((150, y - 105, 930, y + 105), 26, fill=col)
+        texte(fr, 540, y - 70, nom, 64, 660, BLANC, 'c', fond=False)
+        for k in range(5):
+            missile(d, 340 + k * 100, y + 52, BLANC + (int(255 * clamp(p_armes * 5 - k)),), 0.9)
+    for sens, dx in ((1, -110), (-1, 110)):
+        if p_fleches > 0:
+            a, b = (540 + dx, yA + 135), (540 + dx, yB - 135)
+            if sens == -1: a, b = b, a
+            pts = bezier(a, (540 + dx * 1.9, (yA + yB) / 2), b, jusqu_a=ease(p_fleches))
+            fleche(d, pts, NOIR, 9, 34)
+    if p_fleches > 0.5 and p_equilibre <= 0:
+        texte(fr, 540 - 250, 790, 'attaque', 42, 560, NOIR, 'c', a=clamp((p_fleches - 0.5) * 3))
+        texte(fr, 540 + 250, 790, 'riposte', 42, 560, NOIR, 'c', a=clamp((p_fleches - 0.5) * 3))
+    if p_equilibre > 0:
+        e = ease(p_equilibre); ang = (1 - e) * 0.18
+        cx, cy, L = 540, (yA + yB) / 2 - 10, 230
+        p1 = (cx - L * math.cos(ang), cy - L * math.sin(ang)); p2 = (cx + L * math.cos(ang), cy + L * math.sin(ang))
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); do = ImageDraw.Draw(ov)
+        do.rectangle((cx - 300, cy - 70, cx + 300, cy + 90), fill=BLANC + (int(245 * e),))
+        do.line([p1, p2], fill=NOIR + (int(255 * e),), width=10); do.polygon([(cx, cy), (cx - 30, cy + 60), (cx + 30, cy + 60)], fill=NOIR + (int(255 * e),))
+        for (x, y), col in ((p1, CORAIL), (p2, CANARD)): do.ellipse((x - 26, y - 26, x + 26, y + 26), fill=col + (int(255 * e),))
+        fr.alpha_composite(ov)
+    titre(fr, 'La dissuasion nucléaire', 'l’équilibre de la terreur' if p_equilibre > 0 else 'attaque et riposte')
+    return fr
+
+# ====================================================================== 4. Cuba
+CUB = Carte(-81.5, 27.0, 48, yc=880)
+SITES = [(-83.1, 22.7), (-82.6, 22.9), (-80.0, 22.6), (-79.6, 22.3)]   # San Cristóbal, Guanajay, Sagua la Grande, Remedios (approx.)
 def cercle_geo(lon, lat, km, n=180):
-    R = 6371.0; d = km / R; la1, lo1 = math.radians(lat), math.radians(lon); out = []
+    R = 6371.0; dd = km / R; la1, lo1 = math.radians(lat), math.radians(lon); out = []
     for i in range(n + 1):
         b = 2 * math.pi * i / n
-        la2 = math.asin(math.sin(la1) * math.cos(d) + math.cos(la1) * math.sin(d) * math.cos(b))
-        lo2 = lo1 + math.atan2(math.sin(b) * math.sin(d) * math.cos(la1), math.cos(d) - math.sin(la1) * math.sin(la2))
+        la2 = math.asin(math.sin(la1) * math.cos(dd) + math.cos(la1) * math.sin(dd) * math.cos(b))
+        lo2 = lo1 + math.atan2(math.sin(b) * math.sin(dd) * math.cos(la1), math.cos(dd) - math.sin(la1) * math.sin(la2))
         out.append((math.degrees(lo2), math.degrees(la2)))
     return out
-def missile(d, x, y, col, s=1.0):
-    d.polygon([(x, y - 26 * s), (x + 9 * s, y - 8 * s), (x + 9 * s, y + 18 * s), (x - 9 * s, y + 18 * s), (x - 9 * s, y - 8 * s)], fill=col)
-def etat_cuba(missiles=1.0, portee=0.0, blocus=0.0, retrait=0.0):
+def etat_cuba(missiles=1.0, distance=0.0, portee=0.0, blocus=0.0):
     def calques():
-        C = CUB; M0 = C.fond()
-        usa = [f for f in json.load(open('/home/claude/countries10.geojson'))['features'] if f['properties']['name'] in ('United States of America',)]
-        cuba = [f for f in json.load(open('/home/claude/countries10.geojson'))['features'] if f['properties']['name'] == 'Cuba']
-        M1 = C.aplat(M0, usa, CANARD)
-        return C.reduire(M1), cuba
-    M, cuba = cached('gf_cub', calques)
-    fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr, 'RGBA')
+        M0 = CUB.fond(); M = CUB.aplat(M0, pays('United States of America'), CANARD)
+        return CUB.reduire(CUB.aplat(M, pays('Cuba'), (205, 200, 192)))
+    fr = Image.fromarray(cached('gf_cub', calques).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr, 'RGBA')
     if portee > 0:
-        pts = [CUB.P(*q) for q in cercle_geo(-82.9, 22.8, 2000)]
-        tirets(d, pts, CORAIL + (int(255 * portee),), 7)
+        tirets(d, [CUB.P(*q) for q in cercle_geo(-82.9, 22.8, 2000)], CORAIL + (int(255 * portee),), 7)
     if blocus > 0:
-        pts = [CUB.P(*q) for q in cercle_geo(-79.5, 22.0, 900)][int(180 * 0.18): int(180 * 0.18) + int(180 * 0.62 * ease(blocus))]
-        if len(pts) > 1: tirets(d, pts, NOIR, 6)
-    a = missiles * (1 - retrait)
+        c = cercle_geo(-79.2, 21.8, 800); pts = [CUB.P(*q) for q in c[95:180]]   # arc sud-est → nord, au large de l'île
+        pts = pts[:max(2, int(len(pts) * ease(blocus)))]; tirets(d, pts, NOIR, 7)
     for x, y in SITES:
-        if a > 0: missile(d, *CUB.P(x, y), CORAIL + (int(255 * a),), 1.4)
-    wa = CUB.P(-77.04, 38.90); carte_point(fr, *wa, 'Washington', 'droite')
-    mi = CUB.P(-80.19, 25.76); carte_point(fr, *mi, 'Miami', 'droite')
-    x, y = CUB.P(-78.6, 21.0); nom(fr, x, y + 60, 'Cuba', 52, NOIR, 640)
-    x, y = CUB.P(-89.0, 33.5); nom(fr, x, y, 'États-Unis', 52, BLANC, 640)
-    carte_titre(fr, 0, -1, 'La crise de Cuba')
-    if portee > 0.3: legende(fr, [(CORAIL, 'Portée des missiles soviétiques', portee)], y=1560)
-    if blocus > 0.5: x, y = CUB.P(-73.2, 24.6); nom(fr, x, y, 'Blocus', 44, NOIR, 620, a=clamp((blocus - 0.5) * 2))
+        if missiles > 0: missile(d, *CUB.P(x, y), CORAIL + (int(255 * missiles),), 0.9)
+    if distance > 0:
+        a, b = CUB.P(-81.78, 24.56), CUB.P(-81.72, 23.15)
+        d.line([a, b], fill=NOIR + (int(255 * distance),), width=4)
+        for p in (a, b): d.line([(p[0] - 14, p[1]), (p[0] + 14, p[1])], fill=NOIR + (int(255 * distance),), width=4)
+        texte(fr, a[0] + 26, (a[1] + b[1]) / 2 - 22, '150 km', 44, 640, a=distance)
+    wa = CUB.P(-77.04, 38.90); pastille(fr, *wa, 9, NOIR); texte(fr, wa[0] + 20, wa[1] - 22, 'Washington', 36, 560)
+    mi = CUB.P(-80.19, 25.76); pastille(fr, *mi, 9, NOIR); texte(fr, mi[0] + 20, mi[1] - 22, 'Miami', 36, 560)
+    x, y = CUB.P(-78.6, 21.2); texte(fr, x, y + 30, 'Cuba', 50, 660, ancre='c')
+    x, y = CUB.P(-87.5, 31.2); texte(fr, x, y, 'États-Unis', 52, 660, BLANC, 'c', fond=False)
+    x, y = CUB.P(-84.0, 27.3); texte(fr, x, y, 'Floride', 36, 560, BLANC, 'c', fond=False)
+    titre(fr, 'La crise de Cuba', 'octobre 1962')
+    legende(fr, [(CORAIL, 'Missiles soviétiques et leur portée', max(missiles, portee) if portee > 0 else 0),
+                 (NOIR, 'Blocus naval américain', blocus)], y=430)
     return fr
-MON = Carte(-32.0, 36.0, 7.6, yc=1000)
-def etat_compromis(p_cuba=1.0, p_turquie=1.0):
-    """Le compromis : retrait des missiles de Cuba et, par un accord secret, des missiles américains de Turquie."""
+MON = Carte(-28.0, 33.0, 7.4, yc=900)
+def etat_compromis(p_cuba=0.0, p_turquie=0.0):
+    """Le compromis : missiles soviétiques retirés de Cuba ; missiles américains retirés de Turquie (accord secret)."""
     def calques():
-        C = MON; M0 = C.fond(); cc = json.load(open('/home/claude/countries10.geojson'))['features']
-        M1 = C.aplat(M0, [f for f in cc if f['properties']['name'] in ('United States of America', 'Canada')] , TERRE)
-        M1 = C.aplat(M1, [f for f in cc if f['properties']['name'] == 'United States of America'], CANARD)
-        M1 = C.aplat(M1, sel('ouest'), CANARD)
-        M1 = C.aplat(M1, sel('est') + derouler(sel('urss')), CORAIL)
-        return C.reduire(M1)
-    M = cached('gf_mon', calques)
-    fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr, 'RGBA')
-    cx, cy = MON.P(-79.5, 22.0); tx, ty = MON.P(27.2, 38.4)
-    missile(d, cx, cy - 40, CORAIL + (int(255 * (1 - p_cuba)),), 1.3)
-    missile(d, tx, ty + 70, CANARD + (int(255 * (1 - p_turquie)),), 1.3)
-    nom(fr, cx, cy + 40, 'Cuba', 44, NOIR, 640); nom(fr, tx, ty + 130, 'Turquie', 44, NOIR, 640)
-    carte_titre(fr, 0, -1, 'Le compromis')
+        M0 = MON.fond(); M = MON.aplat(M0, pays('United States of America'), CANARD)
+        M = MON.aplat(M, sel('ouest'), CANARD); M = MON.aplat(M, sel('est') + derouler(sel('urss')), CORAIL)
+        return MON.reduire(MON.aplat(M, pays('Cuba'), (205, 200, 192)))
+    fr = Image.fromarray(cached('gf_mon', calques).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr, 'RGBA')
+    # pictogrammes posés hors des territoires des deux puissances (mer ou pays tiers), reliés au pays par un filet
+    for (lon, lat), (ilon, ilat), col, p, nom, ligne2, cote in (
+            ((-79.5, 21.8), (-68.0, 21.0), CORAIL, p_cuba, 'Cuba', 'missiles soviétiques', 'g'),
+            ((32.5, 39.0), (31.0, 31.0), CANARD, p_turquie, 'Turquie', 'missiles américains', 'd')):
+        x, y = MON.P(lon, lat); ix, iy = MON.P(ilon, ilat)
+        d.line([(x, y), (ix, iy + 30)], fill=NOIR + (90,), width=3)
+        missile(d, ix, iy - 50 * ease(p), col + (int(255 * (1 - ease(p))),), 1.5)
+        if p > 0.15:                                                    # croix de retrait
+            a = int(255 * clamp((p - 0.15) * 3)); r = 44
+            d.line([(ix - r, iy - r), (ix + r, iy + r)], fill=NOIR + (a,), width=9)
+            d.line([(ix - r, iy + r), (ix + r, iy - r)], fill=NOIR + (a,), width=9)
+        pastille(fr, x, y, 10, NOIR)
+        tx = ix + (70 if cote == 'g' else -70)
+        texte(fr, tx, iy - 52, nom, 46, 660, ancre=cote)
+        texte(fr, tx, iy + 10, ligne2 + (' retirés' if p > 0.4 else ''), 34, 560, ancre=cote)
+    titre(fr, 'Le compromis', 'octobre 1962')
     return fr
 
 # ====================================================================== 5. Guerres indirectes
-ASI = Carte(97.0, 32.0, 14.0, yc=960)
-CONFLITS = [('Corée', '1950 – 1953', 127.5, 38.3, 'gauche'), ('Vietnam', '1955 – 1975', 106.0, 16.0, 'droite'),
-            ('Afghanistan', '1979 – 1989', 66.0, 33.9, 'droite')]
+ASI = Carte(98.0, 34.0, 14.0, yc=880)
+CONFLITS = [('Corée', '1950 – 1953', 127.5, 38.3, 'g'), ('Vietnam', '1955 – 1975', 106.0, 16.0, 'd'),
+            ('Afghanistan', '1979 – 1989', 66.0, 33.9, 'd')]
 def etat_monde(n=3):
-    def calques():
-        C = ASI; M0 = C.fond(); M1 = C.aplat(M0, derouler(sel('urss')), CORAIL)
-        return C.reduire(M1)
-    M = cached('gf_asi', calques)
+    M = cached('gf_asi', lambda: ASI.reduire(ASI.aplat(ASI.fond(), derouler(sel('urss')), CORAIL)))
     fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA')
-    x, y = ASI.P(90, 60); nom(fr, x, y, 'URSS', 52, BLANC, 640)
-    for i, (n_, dt, lo, la, cote) in enumerate(CONFLITS[:n]):
-        x, y = ASI.P(lo, la); pastille(fr, x, y, 22, SAFRAN); pastille(fr, x, y, 9, NOIR)
-        if cote == 'droite': nom(fr, x + 36, y - 8, n_, 46, NOIR, 640, centre=False); nom(fr, x + 36, y + 42, dt, 36, GRIS, 500, centre=False)
-        elif cote == 'gauche': nom(fr, x - 36, y - 8, n_, 46, NOIR, 640, centre=False, droite=True); nom(fr, x - 36, y + 42, dt, 36, GRIS, 500, centre=False, droite=True)
-        else: nom(fr, x, y + 60, n_, 46, NOIR, 640); nom(fr, x, y + 110, dt, 36, GRIS, 500)
-    carte_titre(fr, 0, -1, 'Des guerres indirectes')
+    x, y = ASI.P(95, 56); texte(fr, x, y, 'URSS', 56, 660, BLANC, 'c', fond=False)
+    for nom, dt, lo, la, cote in CONFLITS[:n]:
+        x, y = ASI.P(lo, la); pastille(fr, x, y, 24, SAFRAN); pastille(fr, x, y, 9, NOIR)
+        dx = -36 if cote == 'g' else 36; anc = 'd' if cote == 'g' else 'g'
+        texte(fr, x + dx, y - 40, nom, 46, 660, ancre=anc); texte(fr, x + dx, y + 22, dt, 36, 520, (50, 50, 50), ancre=anc)
+    titre(fr, 'Des guerres indirectes', '1950 – 1989')
+    return fr
+
+# ====================================================================== 6. Disparition de l'URSS (1991)
+EUA = Carte(88.0, 52.0, 6.9, yc=880)
+NOMS_REP = {'Russia': ('Russie', 98, 62), 'Ukraine': ('Ukraine', 31.5, 49.0), 'Kazakhstan': ('Kazakhstan', 67, 48.3),
+            'Uzbekistan': ('Ouzbékistan', 63.0, 41.3)}      # les autres États se lisent par leurs frontières
+def etat_fin_urss(p=1.0):
+    """p ∈ [0, 0.4] : les frontières des 15 républiques apparaissent (filets) ; [0.4, 1] : le corail de l'URSS cède
+    la place à la couleur terre (États indépendants, frontières en gris foncé) ; noms des principaux États."""
+    def calques():
+        M0 = EUA.fond(); reps = derouler(sel('rep'))
+        A = EUA.aplat(M0, derouler(sel('urss')), CORAIL)                     # URSS d'un seul tenant
+        im = A.copy(); d = ImageDraw.Draw(im); k = EUA.k
+        for f in reps:
+            for poly in EUA.polys(f['geometry']):
+                pts = [tuple(v * k for v in EUA.P(*q[:2])) for q in poly[0]]
+                if len(pts) > 2: d.line(pts + [pts[0]], fill=BLANC, width=5 * k)
+        B = im                                                              # frontières apparues
+        im2 = EUA.aplat(M0, reps, (222, 214, 204)); d2 = ImageDraw.Draw(im2)
+        for f in reps:
+            for poly in EUA.polys(f['geometry']):
+                pts = [tuple(v * k for v in EUA.P(*q[:2])) for q in poly[0]]
+                if len(pts) > 2: d2.line(pts + [pts[0]], fill=(70, 70, 70), width=2 * k)
+        return EUA.reduire(A), EUA.reduire(B), EUA.reduire(im2)
+    A, B, C2 = cached('gf_eua', calques)
+    u = clamp(p / 0.4); v = clamp((p - 0.4) / 0.6)
+    arr = A + (B - A) * smooth(u); arr = arr + (C2 - arr) * smooth(v)
+    fr = Image.fromarray(arr.astype(np.uint8)).convert('RGBA')
+    x, y = EUA.P(90, 60); texte(fr, x, y, 'URSS', 60, 660, BLANC, 'c', a=1 - smooth(clamp(p / 0.3)), fond=False)
+    for k_, (nom, lo, la) in NOMS_REP.items():
+        x, y = EUA.P(lo, la); texte(fr, x, y - 16, nom, 36 if k_ != 'Russia' else 52, 620, NOIR, 'c', a=smooth(v), fond=False)
+    titre(fr, 'La fin de l’URSS', 'décembre 1991')
+    legende(fr, [(CORAIL, 'Union soviétique', 1 - smooth(v) * 0.0 if v < 1 else 0), ((222, 214, 204), '15 États indépendants', smooth(v))], y=430)
     return fr
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, 'apercus')
     os.makedirs(out, exist_ok=True)
-    etats = [('01_europe_blocs', lambda: etat_europe(1, 0)), ('02_europe_rideau', lambda: etat_europe(1, 1)),
-             ('03_allemagne', lambda: etat_allemagne()), ('04_dissuasion', lambda: etat_dissuasion(1, 1)),
-             ('05_cuba_proximite', lambda: etat_cuba(1, 0, 0)), ('06_cuba_portee', lambda: etat_cuba(1, 1, 0)),
-             ('07_cuba_blocus', lambda: etat_cuba(1, 0.35, 1)), ('08_compromis', lambda: etat_compromis(0.5, 0.0)),
-             ('09_guerres', lambda: etat_monde()), ('10_effondrement', lambda: etat_europe(1, 1, ('Poland', 'Hungary', 'RDA'))),
-             ('11_fin_urss', lambda: etat_fin_urss(1))]
+    etats = [('01_europe_1955', lambda: etat_europe(1, 0)), ('02_europe_rideau', lambda: etat_europe(1, 1)),
+             ('03_allemagne', lambda: etat_allemagne()), ('04_berlin_mur', lambda: etat_berlin(1)),
+             ('05_dissuasion_attaque_riposte', lambda: etat_dissuasion(1, 1, 0)), ('06_dissuasion_equilibre', lambda: etat_dissuasion(1, 1, 1)),
+             ('07_cuba_150km', lambda: etat_cuba(1, 1, 0, 0)), ('08_cuba_portee', lambda: etat_cuba(1, 0, 1, 0)),
+             ('09_cuba_blocus', lambda: etat_cuba(1, 0, 1, 1)), ('10_compromis_debut', lambda: etat_compromis(0, 0)),
+             ('11_compromis_fin', lambda: etat_compromis(1, 1)), ('12_guerres', lambda: etat_monde()),
+             ('13_effondrement_1989', lambda: etat_effondrement(6)), ('14_fin_urss_frontieres', lambda: etat_fin_urss(0.4)),
+             ('15_fin_urss_etats', lambda: etat_fin_urss(1))]
     for n, f in etats:
         f().convert('RGB').save(os.path.join(out, n + '.png')); print(n)
