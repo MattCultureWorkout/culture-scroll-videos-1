@@ -37,6 +37,12 @@ IMG = {
     'mur_28dec89': 'PHO-0094',               # Aad van der Drift, CC BY 2.0, 28 décembre 1989
     # V3 (retouches de l'éditeur du 08/12/2026, nuit)
     'drapeau_us': 'PHO-0095',                # NASA (KSC-02pd0205), 2002, recadré sur le seul drapeau
+    # V4 (crise de Cuba en archives ; droits commerciaux vérifiés le 08/12/2026) — brouillon en attente de validation
+    'kennedy_1962': 'PHO-0096',              # Leffler (U.S. News), Maison-Blanche, 24 octobre 1962
+    'mcnamara_1962': 'PHO-0097',             # Trikosko (U.S. News), conférence de presse sur Cuba, 23 octobre 1962
+    'salinger_1962': 'PHO-0098',             # Leffler (U.S. News), conférence de presse sur Cuba, 25 octobre 1962
+    'manif_paix_1962': 'PHO-0099',           # Stanziola (NYWT&S, photo de la rédaction), New York, 1962
+    'jupiter_1957': 'PHO-0100',              # NASA / ABMA, 16 janvier 1957 : type de missile, jamais présenté comme en Turquie
     'terres': 'MAP-0001', 'pays': 'MAP-0003', 'blocs': 'MAP-0009',
 }
 # Bordures de film (négatifs, tirages) retirées en mémoire, sans modifier le fichier du registre (fractions de l'image)
@@ -48,5 +54,8 @@ RECADRAGE = {
     'manif_vietnam': (0.0, 0.0, 0.99, 0.985), 'mur_1990': (0.0, 0.0, 1.0, 1.0),
     'place_rouge': (0.0, 0.0, 1.0, 1.0),
     'drapeau_us': (0.075, 0.0, 0.541, 0.52),   # 9:16 sur le drapeau ; la personne de la photo d'origine reste hors cadre
+    # V4 (brouillon) : bords de négatif et de tirage retirés
+    'kennedy_1962': (0.035, 0.015, 0.97, 0.985), 'mcnamara_1962': (0.02, 0.05, 0.975, 0.95),
+    'salinger_1962': (0.01, 0.04, 0.99, 0.93), 'manif_paix_1962': (0.055, 0.05, 0.935, 0.94),
 }
 NOIR_ET_BLANC = {'brandebourg'}   # copie couleur à dominante violette d'un original noir et blanc : restitution
