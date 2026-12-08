@@ -131,7 +131,7 @@ def construire(m):
     carte(f6, f7, lambda t: K.etat_fin_urss(sl(t, tdis + 0.2, tdis + 2.4)))
     es0 = cut('essentiel', 'Ce', d=0.30)
     # V3 : « seule superpuissance mondiale » : drapeau américain qui flotte, en plein cadre (carte polaire retirée)
-    plan(f7, es0, 'drapeau_us', (0.5, 0.5), 1.0, (0.5, 0.47), 1.07, grad=True)   # dégradé : sous-titres lisibles sur les rayures
+    plan(f7, es0, 'drapeau_us', (0.5, 0.5), 1.0, (0.5, 0.47), 1.07, grad=(860, 1060, 0.78))   # dégradé renforcé : sous-titres lisibles sur les rayures blanches
 
     # ============================================================ 9. ce qu'il faut retenir (contenu fixé par l'éditeur)
     we_ = lambda x, occ=1: wt('essentiel', x, occ)

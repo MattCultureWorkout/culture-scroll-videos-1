@@ -58,7 +58,7 @@ def photo(key, c0, z0, c1=None, z1=None, sur=None, grad=False):
     ph = cached(('ph', key, c0, z0, c1, z1), lambda: PhotoR(key, c0, z0, c1, z1))
     def fn(t, ts, te):
         fr = ph.frame(clamp((t - ts) / (te - ts)))
-        if grad: fr.alpha_composite(degrade_bas())
+        if grad: fr.alpha_composite(degrade_bas(*grad) if isinstance(grad, tuple) else degrade_bas())   # tuple : (y0, h, opacité)
         if sur: sur(fr, t)
         return fr
     fn.cle = key
@@ -151,7 +151,8 @@ if __name__ == '__main__':
         _ch._FILM = film
         refaire = [int(x) for x in os.environ.get('GF_SEGS', '').split(',') if x]   # morceaux à refaire (corrections ciblées)
         a_faire = [jb for j, jb in enumerate(jobs) if not refaire or j in refaire]
-        with Pool(4) as pool: pool.map(_ch._worker, a_faire)
+        if os.environ.get('GF_ASSEMBLER') != '1':                                     # GF_ASSEMBLER=1 : réassemblage seul
+            with Pool(4) as pool: pool.map(_ch._worker, a_faire)
         parts = [jb[2] for jb in jobs]
         open(f'{OUT}/segs.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
         sortie, sil = f'{OUT}/guerre_froide', f'{OUT}/muet.mp4'
