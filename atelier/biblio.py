@@ -62,6 +62,12 @@ BASES = {
     'licence_libre': "licence libre autorisant l'usage commercial et la modification",
     'creation_originale': "création originale de l'atelier (aucun droit de tiers)",
     'contrat_commercial': "contrat ou offre payante autorisant l'exploitation commerciale",
+    # Doctrine du 08/12/2026 (décision de l'éditeur ; DROITS.md § 3 bis) : jamais sur la seule mention
+    # « No known restrictions » ; la preuve doit citer l'acte du titulaire, ressource par ressource.
+    'dedicace_titulaire': "droits dédiés au public, ou réutilisation sans restriction autorisée, explicitement par le "
+                          "titulaire (acte de don ou déclaration de l'institution qui le cite), sans limite territoriale",
+    'oeuvre_federale_us': "œuvre d'un agent fédéral américain dans ses fonctions (17 U.S.C. § 105) ET conditions publiées "
+                          "par l'agence autorisant l'usage, y compris commercial, sans limite territoriale",
 }
 LICENCES_OK = {
     'Domaine public', 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-3.0', 'CC-BY-2.5', 'CC-BY-2.0',
@@ -264,6 +270,11 @@ def problemes(r, an=None):
             d = annee(r['date_oeuvre'])
             if not d or d > lim:
                 p.append('acte officiel : date absente ou trop récente')
+        elif base in ('dedicace_titulaire', 'oeuvre_federale_us'):
+            if not r['justification'].strip():
+                p.append('acte du titulaire ou conditions de l’agence non cités (justification vide)')
+            if not any(x.strip().startswith('doctrine__') for x in r['preuves'].split(';')):
+                p.append('preuve de l’acte du titulaire ou des conditions de l’agence manquante (preuves/doctrine__*)')
         elif base not in ('donnees_publiques',):
             p.append('domaine public sans base juridique adaptée')
     if lic.startswith('CC-BY'):
