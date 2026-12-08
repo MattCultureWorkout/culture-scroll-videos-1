@@ -81,6 +81,12 @@ SPOKEN = {
   "Napoléon III": "Napoléon trois",
 }
 SPOKEN_AZURE = dict(SPOKEN)
+# V3 (retours de l'éditeur du 08/12/2026, texte vocal seulement, affichage inchangé) : remplacements appliqués dans
+# l'ordre, après « Napoléon III » → « Napoléon trois » ; même nombre de mots sauf « Napoléon-trois » (fiche finale,
+# sans sous-titres : minutage proportionnel dans cette seule phrase).
+SPOKEN_AZURE["disputes entre"] = "disputes, entre"                              # légère respiration (Hernani)
+SPOKEN_AZURE["opposition à Napoléon trois"] = "opposition à Napoléon-trois"     # d'un seul tenant (fiche finale)
+# « Moyen Âge » → « moyenne âge » : dictionnaire permanent (prononciation.json, remplacements).
 LEXIQUE_AZURE = {}
 
 PHRASES = ['victor hugo', 'notre-dame de paris', 'les miserables', 'les contemplations', 'les chatiments', 'jean valjean',

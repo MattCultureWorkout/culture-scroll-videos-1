@@ -304,6 +304,10 @@ export CW_FILM=/home/claude/films/<slug>
      `prononciation.json` (phonèmes IPA en SSML, texte affiché inchangé) ; corriger une voix livrée par synthèse
      partielle (`voice_azure.py --partiel-estimer`, puis `--partiel` après accord de l'éditeur sur le coût, voix
      précédente conservée dans `vo_v1/` et désignée par `CW_VOIX_PRECEDENTE`).
+     Règles de préparation du texte vocal (`prononciation.json`, clé `regles_preparation`, 08/12/2026) : préférer
+     une graphie vocale à un phonème IPA pour une liaison (échec de l'IPA sur « Moyen Âge » → « moyenne âge ») ; une
+     virgule du seul texte vocal pour une respiration ; un trait d'union pour souder un nom et son numéro de règne
+     (« Napoléon-trois »), de préférence dans une phrase sans sous-titres (minutage proportionnel).
    Zones : sous-titres à y≈1340 ; étiquettes vers y≈1150 ; légendes de carte sous 1450 ; crédit en haut à gauche (y≈236).
 6. **Contrôle des droits avant rendu** : `python3 controle.py avant-rendu $CW_FILM` (≈ 1 min). Tant qu'il est BLOQUÉ,
    remplacer les ressources signalées (pistes proposées dans `controle/rapport.md`, sinon recherche externe documentée).

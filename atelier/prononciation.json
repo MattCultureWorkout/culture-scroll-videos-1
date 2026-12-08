@@ -1,7 +1,9 @@
 {
  "_lisezmoi": "Dictionnaire permanent de prononciation de la collection (Guidelines § 6). Appliqué par voice_azure.py au seul texte vocal, jamais aux sous-titres ni aux textes affichés. 'remplacements' : graphie vocale (même nombre de mots, pour conserver le minutage des sous-titres ; aucun caractère facturé en plus). 'phonemes' : transcription API (alphabet IPA) envoyée en SSML <phoneme> (fr-FR : élément pris en charge pour Vivienne d'après le tableau Microsoft consulté le 30/11/2026 ; environ 45 caractères facturés en plus par occurrence). 'journal' : difficultés constatées et solution retenue. Ajouter chaque nouvelle difficulté signalée par l'éditeur. 'liaisons' : expressions de plusieurs mots dont la liaison obligatoire n'est pas faite par la voix ; transcription IPA avec les symboles de liaison de Microsoft (n‿, z‿, t‿ : tableau fr-FR des alphabets phonétiques SSML, consulté le 05/12/2026), envoyée en <phoneme> sur l'expression entière ; casse indifférente.",
  "remplacements": {
-  "Jésus-Christ": "Jésus-Cri"
+  "Jésus-Christ": "Jésus-Cri",
+  "Moyen Âge": "moyenne âge",
+  "Moyen-Âge": "moyenne âge"
  },
  "phonemes": {
   "triumvirat": "tʁijɔmviʁa",
@@ -125,11 +127,40 @@
    "constat": "enchaînement absent : « Moyen / Âge » sans le N (retour de l’éditeur sur la V1)",
    "regle": "liaison en n : « Moyen-n-Âge » [mwajɛn‿ɑʒ]",
    "solution": "liaison IPA « Moyen Âge » → mwajɛn‿ɑʒ ; synthèse partielle des seules phrases concernées (V2)"
+  },
+  {
+   "date": "2026-12-08",
+   "capsule": "victor-hugo",
+   "mot": "Moyen Âge",
+   "constat": "la liaison IPA mwajɛn‿ɑʒ n'est pas respectée : la voix dit encore « Moyait âge » (V2)",
+   "regle": "entendre « moyenne âge »",
+   "solution": "remplacement vocal « Moyen Âge » → « moyenne âge » ; liaison IPA retirée du dictionnaire ; synthèse partielle des seules phrases concernées (V3)"
+  },
+  {
+   "date": "2026-12-08",
+   "capsule": "victor-hugo",
+   "mot": "disputes entre (Victor Hugo, Hernani)",
+   "constat": "mots trop rapprochés (V2, vers 0:39)",
+   "regle": "légère respiration après « disputes »",
+   "solution": "virgule dans le texte vocal du film : « disputes, entre » ; synthèse partielle des seules phrases concernées (V3)"
+  },
+  {
+   "date": "2026-12-08",
+   "capsule": "victor-hugo",
+   "mot": "Napoléon III (fiche finale)",
+   "constat": "pause artificielle entre « Napoléon » et « trois », comme deux phrases (V2)",
+   "regle": "« Napoléon trois » d'un seul tenant",
+   "solution": "trait d'union dans le texte vocal de la phrase de la fiche : « Napoléon-trois » ; les deux autres occurrences du film (coup d'État, Châtiments) jugées correctes, inchangées ; synthèse partielle des seules phrases concernées (V3)"
   }
  ],
  "liaisons": {
   "moins en": "mwɛ̃z‿ɑ̃",
-  "en augmentant": "ɑ̃n‿ɔgmɑ̃tɑ̃",
-  "Moyen Âge": "mwajɛn‿ɑʒ"
- }
+  "en augmentant": "ɑ̃n‿ɔgmɑ̃tɑ̃"
+ },
+ "regles_preparation": [
+  "Les phonèmes IPA et les symboles de liaison en SSML ne sont pas toujours respectés par Vivienne (échec constaté sur « Moyen Âge », 08/12/2026) : pour une liaison ou un enchaînement, préférer une graphie vocale (remplacements) qui produit le son voulu, en gardant le même nombre de mots.",
+  "Respiration : une virgule ajoutée au seul texte vocal (SPOKEN_AZURE du film, ou remplacements) crée une pause brève et naturelle, sans changer le nombre de mots ni l'affichage.",
+  "Nom suivi d'un numéro de règne (Napoléon III, Louis XIV…) : si la voix marque une pause ou une intonation de fin de phrase entre le nom et le numéro, souder l'expression par un trait d'union dans le texte vocal (« Napoléon-trois ») ; le nombre de mots change, le minutage de cette phrase devient proportionnel : réserver ce traitement aux phrases sans sous-titres (fiche finale) ou vérifier la synchronisation des sous-titres de la phrase.",
+  "Toute correction : texte vocal seulement (sous-titres, script de référence et textes affichés inchangés) ; vérifier avec voice_azure.py --texte puis estimer par --partiel-estimer avant toute requête."
+ ]
 }
