@@ -88,13 +88,21 @@ def gc(a, b, n=90):
         out.append((math.degrees(math.atan2(r[1], r[0])), math.degrees(math.asin(r[2]))))
     return out
 TIR_URSS, CIBLE_US = (84.0, 56.0), (-82.0, 38.5)      # points symboliques (Sibérie occidentale → Est des États-Unis)
-TIR_US, CIBLE_URSS = (-104.0, 45.0), (40.0, 54.5)     # Grandes Plaines → Russie d'Europe
+TIR_US, CIBLE_URSS = (-104.0, 49.0), (40.0, 54.5)     # Grandes Plaines → Russie d'Europe
 def _ogive(d, pts, col, p, w=7):
     """Trajectoire balistique : tracé plein qui progresse, tête en pastille ; p de 0 à 1."""
     n = max(2, int(len(pts) * ease(p))); seg = pts[:n]
     d.line(seg, fill=col, width=w, joint='curve')
     x, y = seg[-1]; d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=col)
-def etat_polaire(p_us=1.0, p_urss=1.0, fin=0.0, attaque=0.0, riposte=0.0, equilibre=0.0, mode='1945', a_pole=1.0):
+def _pol_allies():
+    """Alliances de 1955 (OTAN, pacte de Varsovie) en teintes claires, superpuissances en teintes pleines."""
+    M0 = POL.fond()
+    C = POL.aplat(M0, sel('ouest'), mix(CANARD, BLANC, 0.45), 'ouest')
+    C = POL.aplat(C, sel('est'), mix(CORAIL, BLANC, 0.40), 'est')
+    C = POL.aplat(POL.aplat(C, USA(), CANARD, 'usa'), urss(), CORAIL, 'urss')
+    return POL.reduire(C)
+def etat_polaire(p_us=1.0, p_urss=1.0, fin=0.0, attaque=0.0, riposte=0.0, equilibre=0.0, mode='1945', a_pole=1.0,
+                 p_allies=0.0, p_armes=0.0):
     """mode '1945' : deux vainqueurs ; 'froide' : face à face par l'Arctique ; 'dissuasion' : attaque puis riposte ;
     '1991' (fin de 0 à 1) : l'URSS laisse place à 15 États, les États-Unis seule superpuissance."""
     M0, A, B = cached('gf2_pol', _pol_calques)
@@ -104,6 +112,7 @@ def etat_polaire(p_us=1.0, p_urss=1.0, fin=0.0, attaque=0.0, riposte=0.0, equili
         mU = cached('gf2_mu', lambda: (np.abs(POL.reduire(POL.aplat(POL.fond(), USA(), (0, 0, 0), 'usa')) - M0).sum(2) > 30)[..., None])
         mR = cached('gf2_mr', lambda: (np.abs(POL.reduire(POL.aplat(POL.fond(), urss(), (0, 0, 0), 'urss')) - M0).sum(2) > 30)[..., None])
         arr = M0 + (A - M0) * (mU * p_us + mR * p_urss)
+        if p_allies > 0: arr = arr + (cached('gf2_allies', _pol_allies) - arr) * smooth(p_allies)
     fr = Image.fromarray(arr.astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr, 'RGBA')
     # pôle Nord et cercle polaire arctique (repères géographiques constants)
     px, py = POL.P(0, 90)
@@ -111,9 +120,13 @@ def etat_polaire(p_us=1.0, p_urss=1.0, fin=0.0, attaque=0.0, riposte=0.0, equili
     tirets(d, cerc, (150, 150, 150, int(200 * a_pole)), 2, 10, 10)
     pastille(fr, px, py, 8, NOIR, a_pole); texte(fr, px + 18, py - 20, 'pôle Nord', 34, 560, a=a_pole)
     xu, yu = POL.P(-103, 39.5); xr, yr = POL.P(88, 60)
-    if mode != '1991' or fin < 1:
-        texte(fr, xr, yr - 30, 'URSS', 60, 660, BLANC, 'c', a=p_urss * (1 - smooth(clamp(fin * 2))), fond=False)
-    texte(fr, xu, yu - 30, 'États-Unis', 56, 660, BLANC, 'c', a=p_us, fond=False)
+    if p_allies > 0:
+        a = smooth(p_allies)
+        legende(fr, [(mix(CANARD, BLANC, 0.45), 'alliés des États-Unis (OTAN)', a), (mix(CORAIL, BLANC, 0.40), 'alliés de l’URSS (pacte de Varsovie)', a)], y=430)
+    if p_armes > 0:                                                  # arsenaux nucléaires (pictogrammes, sans échelle)
+        a = smooth(p_armes)
+        for (lo, la), col in ((TIR_URSS, CORAIL), (TIR_US, CANARD)):
+            x, y = POL.P(lo, la); K.missile(d, x, y, mix(col, NOIR, 0.35) + (int(255 * a),), 1.3)
     if mode == 'dissuasion':
         def arc(a, b, lift):
             pts = [POL.P(*q) for q in gc(a, b)]; (x0, y0), (x1, y1) = pts[0], pts[-1]
@@ -128,11 +141,16 @@ def etat_polaire(p_us=1.0, p_urss=1.0, fin=0.0, attaque=0.0, riposte=0.0, equili
         texte(fr, mr[0] + 30, mr[1] - 24, 'riposte', 44, 640, CANARD, 'g', a=clamp(riposte * 3 - 1.2))
         if equilibre > 0:
             texte(fr, 70, 452, 'l’équilibre de la terreur', 50, 660, NOIR, 'g', a=smooth(equilibre))
+    # noms des deux puissances dessinés après les trajectoires (jamais coupés par un tracé)
+    if mode != '1991' or fin < 1:
+        texte(fr, xr, yr - 30, 'URSS', 60, 660, BLANC, 'c', a=p_urss * (1 - smooth(clamp(fin * 2))), fond=False)
+    dy_us = 8 if (p_armes > 0 or mode == 'dissuasion') else -30          # sous le pictogramme de l'arsenal
+    texte(fr, xu + 45, yu + dy_us, 'États-Unis', 56, 660, BLANC, 'c', a=p_us, fond=False)
     if mode == '1991':
         a = smooth(clamp((fin - 0.4) / 0.6))
         x, y = POL.P(95, 62); texte(fr, x, y - 20, 'Russie et 14 autres États', 40, 620, NOIR, 'c', a=a)
     t = {'1945': ('Deux vainqueurs', 'en 1945'), 'froide': ('Face à face', 'par-dessus l’Arctique'),
-         'dissuasion': ('La dissuasion nucléaire', 'la route la plus courte passe par le pôle'),
+         'dissuasion': ('La dissuasion nucléaire', 'schéma de principe'), 'influence': ('Deux blocs', 'les alliances en 1955'),
          '1991': ('Une seule superpuissance', 'en 1991')}[mode]
     titre(fr, *t)
     return blanc_bas(fr)
@@ -183,10 +201,10 @@ def _clip_feats(C, fs, marge=0.3):
         gs = [g] if g.geom_type == 'Polygon' else [x for x in getattr(g, 'geoms', []) if x.geom_type == 'Polygon']
         if gs: out.append({'geometry': mapping(MultiPolygon(gs))})
     return out
-def etat_vers_berlin(z=0.0, p_all=0.0, p_point=0.0, p_sect=0.0, p_fusion=0.0, p_mur=0.0):
-    """Mouvement continu. z : 0 Europe, 1 Allemagne, 2 Berlin ; p_all : RFA / RDA nommées ; p_point : Berlin
-    localisée ; p_sect : les quatre secteurs ; p_fusion : les trois secteurs occidentaux forment Berlin-Ouest ;
-    p_mur : le Mur se dessine (limite Est-Ouest puis tour complet de Berlin-Ouest)."""
+from functools import lru_cache
+@lru_cache(maxsize=4)
+def _berlin_base(z, p_ouest, p_est, p_sect, p_fusion):
+    """Fond raster du mouvement Europe → Berlin (mis en cache : les états tenus ne sont calculés qu'une fois)."""
     C = vue(z); C.k = 2
     import json
     LAND = cached(('land', C.terres), lambda: json.load(open(C.terres)))
@@ -196,10 +214,11 @@ def etat_vers_berlin(z=0.0, p_all=0.0, p_point=0.0, p_sect=0.0, p_fusion=0.0, p_
         for poly in C.polys(f['geometry']):
             d.polygon([tuple(v * 2 for v in C.P(*p[:2])) for p in poly[0]], fill=TERRE)
     cl = lambda fs: _clip_feats(C, fs)
-    M = C.aplat(im, cl(sel('neutre')), TERRE); M = C.aplat(M, cl(sel('ouest')), CANARD)
+    po, pe = smooth(p_ouest), smooth(p_est)
+    M = C.aplat(im, cl(sel('neutre')), TERRE); M = C.aplat(M, cl(sel('ouest')), mix(TERRE, CANARD, po))
     zb = smooth(clamp(z - 1.35))                                    # près de Berlin, la RDA s'éclaircit (repère)
-    M = C.aplat(M, cl(sel('est') + urss()), mix(CORAIL, BLANC, 0.45 * zb))
-    if z < 1.2: M = hachures(M, C, cl(sel('espagne')), CANARD)
+    M = C.aplat(M, cl(sel('est') + urss()), mix(TERRE, mix(CORAIL, BLANC, 0.45 * zb), pe))
+    if z < 1.2 and po > 0.5: M = hachures(M, C, cl(sel('espagne')), CANARD)
     S = secteurs()
     if p_sect > 0 or p_fusion > 0:
         ps = smooth(p_sect); pf = smooth(p_fusion)
@@ -211,7 +230,17 @@ def etat_vers_berlin(z=0.0, p_all=0.0, p_point=0.0, p_sect=0.0, p_fusion=0.0, p_
             M = C.aplat(M, [S[k_]], col)
         if pf > 0.5:                                                 # plus de limites internes à l'Ouest
             M = C.aplat(M, [S['wb']], CANARD)
-    M = C.reduire(M); fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA'); dr = ImageDraw.Draw(fr, 'RGBA')
+    return C.reduire(M)
+
+def etat_vers_berlin(z=0.0, p_all=0.0, p_point=0.0, p_sect=0.0, p_fusion=0.0, p_mur=0.0, p_ouest=1.0, p_est=1.0, p_rideau=0.0, p_leg=None):
+    """Mouvement continu. z : 0 Europe, 1 Allemagne, 2 Berlin ; p_all : RFA / RDA nommées ; p_point : Berlin
+    localisée ; p_sect : les quatre secteurs ; p_fusion : les trois secteurs occidentaux forment Berlin-Ouest ;
+    p_mur : le Mur se dessine (limite Est-Ouest puis tour complet de Berlin-Ouest). V2 : l'Europe de 1955 (Ouest puis
+    Est : p_ouest, p_est ; rideau de fer : p_rideau ; légende : p_leg) est dessinée dans la même projection que le
+    zoom, si bien que le plan Europe et le zoom vers Berlin ne font qu'un (aucun changement de cadrage)."""
+    z, p_ouest, p_est, p_sect, p_fusion = (round(float(v), 4) for v in (z, p_ouest, p_est, p_sect, p_fusion))
+    C = vue(z); C.k = 2; S = secteurs(); zb = smooth(clamp(z - 1.35)); po, pe = smooth(p_ouest), smooth(p_est)
+    M = _berlin_base(z, p_ouest, p_est, p_sect, p_fusion).copy(); fr = Image.fromarray(M.astype(np.uint8)).convert('RGBA'); dr = ImageDraw.Draw(fr, 'RGBA')
     # contour de Berlin (repère constant dès qu'il est lisible)
     if z > 1.3:
         a = smooth(clamp((z - 1.3) / 0.4))
@@ -219,7 +248,21 @@ def etat_vers_berlin(z=0.0, p_all=0.0, p_point=0.0, p_sect=0.0, p_fusion=0.0, p_
             dr.line([C.P(*q[:2]) for q in poly[0]] + [C.P(*poly[0][0][:2])], fill=NOIR + (int(160 * a),), width=3)
     # noms : Europe / Allemagne (s'effacent avec le zoom) ; RDA conservée en repère jusque dans Berlin
     aE = 1 - smooth(clamp(z * 2.5))
-    x, y = C.P(45, 57); texte(fr, x, y, 'URSS', 50, 640, BLANC, 'c', a=aE, fond=False)
+    x, y = C.P(45, 57); texte(fr, x, y, 'URSS', 50, 640, BLANC, 'c', a=aE * pe, fond=False)
+    if p_rideau > 0 and z < 0.6:                                     # rideau de fer : de la Baltique à l'Adriatique
+        ar = 1 - smooth(clamp(z / 0.4))
+        lat_min = 55.0 - (55.0 - 39.5) * ease(p_rideau)
+        for l in K.lignes(sel('rideau')[0]['geometry']):
+            seg = [C.P(*q[:2]) for q in l if q[1] >= lat_min]
+            if len(seg) > 1: dr.line(seg, fill=NOIR + (int(255 * ar),), width=6, joint='curve')
+        a = clamp((p_rideau - 0.5) / 0.3) * ar
+        x, y = C.P(-2.0, 46.0); texte(fr, x, y, 'Rideau de fer', 44, 640, a=a)
+        x0, y0 = x + 280, y + 30; x1, y1 = C.P(12.0, 49.3)
+        if a > 0: fleche(dr, [(x0 + 10, y0), (x1 - 6, y1 + 4)], NOIR + (int(255 * a),), 4, 18)
+    al = (1 - smooth(clamp(z / 0.35))) if p_leg is None else p_leg
+    if al > 0:
+        lg = K.LEG_EUR(1)
+        legende(fr, [(lg[0][0], lg[0][1], po * al), (lg[1][0], lg[1][1], pe * al), (lg[2][0], lg[2][1], po * al), (lg[3][0], lg[3][1], po * al)], y=430)
     if p_all > 0 and z < 1.6:
         a = smooth(p_all) * (1 - smooth(clamp((z - 1.25) / 0.3)))
         x, y = C.P(8.7, 50.6); texte(fr, x, y, 'RFA', 64, 660, BLANC, 'c', a=a, fond=False); texte(fr, x, y + 74, 'Allemagne de l’Ouest', 36, 520, BLANC, 'c', a=a, fond=False)
@@ -258,13 +301,32 @@ def etat_vers_berlin(z=0.0, p_all=0.0, p_point=0.0, p_sect=0.0, p_fusion=0.0, p_
 
 # ====================================================================== 3. Cuba : version lisible (V1 + bas blanc)
 def etat_cuba(*a, **k): return blanc_bas(K.etat_cuba(*a, **k))
-def etat_compromis(*a, **k):
-    """V1 avec des noms agrandis (Cuba, Turquie : 46 → 54 px ; légendes 34 → 42 px) : lisibles sur smartphone."""
-    import cartes
-    tx = cartes.texte
-    cartes.texte = lambda fr, x, y, txt, taille=40, *r, **kk: tx(fr, x, y, txt, {46: 54, 34: 42}.get(taille, taille), *r, **kk)
-    try: fr = K.etat_compromis(*a, **k)
-    finally: cartes.texte = tx
+def etat_compromis(p_cuba=0.0, p_turquie=0.0):
+    """Le compromis (V1 corrigée) : noms agrandis (54 / 42 px), légende de la Turquie placée AU-DESSUS de son
+    pictogramme (en V1 agrandie, « missiles américains retirés » chevauchait « Cuba ») ; pictogramme effacé une fois
+    retiré (aucun résidu noir)."""
+    from cartes import MON, missile, pays
+    def calques():
+        M0 = MON.fond(); M = MON.aplat(M0, pays('United States of America'), CANARD)
+        M = MON.aplat(M, sel('ouest'), CANARD); M = MON.aplat(M, sel('est') + urss(), CORAIL)
+        return MON.reduire(MON.aplat(M, pays('Cuba'), (205, 200, 192)))
+    fr = Image.fromarray(cached('gf_mon', calques).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(fr, 'RGBA')
+    for (lon, lat), (ilon, ilat), col, p, nom, ligne2, cote, dy in (
+            ((-79.5, 21.8), (-68.0, 21.0), CORAIL, p_cuba, 'Cuba', 'missiles soviétiques', 'g', 0),
+            ((32.5, 39.0), (31.0, 31.0), CANARD, p_turquie, 'Turquie', 'missiles américains', 'd', 150)):
+        x, y = MON.P(lon, lat); ix, iy = MON.P(ilon, ilat)
+        d.line([(x, y), (ix, iy + 30)], fill=NOIR + (90,), width=3)
+        am = 1 - ease(p)
+        if am > 0.03: missile(d, ix, iy - 50 * ease(p), col + (int(255 * am),), 1.5)
+        if p > 0.15:                                                    # croix de retrait
+            a = int(255 * clamp((p - 0.15) * 3)); r = 44
+            d.line([(ix - r, iy - r), (ix + r, iy + r)], fill=NOIR + (a,), width=9)
+            d.line([(ix - r, iy + r), (ix + r, iy - r)], fill=NOIR + (a,), width=9)
+        pastille(fr, x, y, 10, NOIR)
+        tx = ix + (70 if cote == 'g' else -70)
+        texte(fr, tx, iy - 56 - dy, nom, 54, 660, ancre=cote)
+        texte(fr, tx, iy + 10 - dy, ligne2 + (' retirés' if p > 0.4 else ''), 42, 560, ancre=cote)
+    titre(fr, 'Le compromis', 'octobre 1962')
     return blanc_bas(fr)
 def etat_monde(*a, **k): return blanc_bas(K.etat_monde(*a, **k))
 def etat_effondrement(*a, **k): return blanc_bas(K.etat_effondrement(*a, **k))

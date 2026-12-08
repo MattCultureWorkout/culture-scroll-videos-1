@@ -29,10 +29,12 @@ IMG = {
     'coree_patrouille': 'PHO-0084',          # NIMH, CC0, guerre de Corée
     'gorbatchev_tallinn': 'PHO-0085',        # Järvamaa Muuseum, CC0, 1987
     'file_attente_1990': 'PHO-0086',         # Enno Kapstas, Virumaa Muuseumid, CC BY 4.0, 1990
-    'kennedy_1962': 'PHO-0087',              # À VÉRIFIER (repronégatif Anefo) : arbitrage de l'éditeur
-    'khrouchtchev_1962': 'PHO-0088',         # À VÉRIFIER (repronégatif Anefo)
-    'soekarno_khrouchtchev': 'PHO-0089',     # À VÉRIFIER (repronégatif Anefo)
+    # PHO-0087 à 0089 (repronégatifs Anefo) : EXCLU, refus de l'éditeur du 08/12/2026
     'chaine_balte': 'PHO-0090',              # Eesti Rahva Muuseum, CC BY 4.0, 23 août 1989
+    'gagarine_helsinki': 'PHO-0091',         # Hufvudstadsbladet / Museovirasto, CC BY 4.0, Helsinki 30 juin 1961
+    'titan_silo': 'PHO-0092',                # Stephen Cobb, CC0, 2018 : objet de musée (Titan Missile Museum)
+    'mur_1dec89': 'PHO-0093',                # Aad van der Drift, CC BY 2.0, 1er décembre 1989
+    'mur_28dec89': 'PHO-0094',               # Aad van der Drift, CC BY 2.0, 28 décembre 1989
     'terres': 'MAP-0001', 'pays': 'MAP-0003', 'blocs': 'MAP-0009',
 }
 # Bordures de film (négatifs, tirages) retirées en mémoire, sans modifier le fichier du registre (fractions de l'image)
@@ -42,7 +44,6 @@ RECADRAGE = {
     'manifestants_1959': (0.02, 0.02, 0.985, 0.97), 'nixon_khrouchtchev': (0.01, 0.02, 0.99, 0.97),
     'exposition_moscou': (0.02, 0.03, 0.975, 0.94), 'blesses_vietnam': (0.0, 0.0, 1.0, 0.985),
     'manif_vietnam': (0.0, 0.0, 0.99, 0.985), 'mur_1990': (0.0, 0.0, 1.0, 1.0),
-    'kennedy_1962': (0.255, 0.255, 0.765, 0.765), 'khrouchtchev_1962': (0.255, 0.225, 0.765, 0.785),
-    'soekarno_khrouchtchev': (0.245, 0.315, 0.755, 0.775), 'place_rouge': (0.0, 0.0, 1.0, 1.0),
+    'place_rouge': (0.0, 0.0, 1.0, 1.0),
 }
 NOIR_ET_BLANC = {'brandebourg'}   # copie couleur à dominante violette d'un original noir et blanc : restitution

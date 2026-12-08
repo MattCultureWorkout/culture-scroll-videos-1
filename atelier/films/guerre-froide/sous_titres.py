@@ -27,7 +27,8 @@ CHUNKS = [
  ('europe', 'L’Europe se retrouve|divisée en deux.'),
  ('europe', 'À l’Ouest, les pays|alliés des États-Unis.'),
  ('europe', 'À l’Est, ceux placés|sous domination soviétique.'),
- ('europe', 'C’est ce qu’on appelle|le rideau de fer.', {'hl': ['rideau', 'de', 'fer.']}),
+ ('europe', 'Dès 1946,|Winston Churchill déclare'),
+ ('europe', 'qu’un rideau de fer|est tombé sur l’Europe.'),
  # allemagne
  ('allemagne', 'L’Allemagne elle-même|est divisée en deux États.'),
  ('allemagne', 'Et en 1961, un mur est construit|au cœur de Berlin'),

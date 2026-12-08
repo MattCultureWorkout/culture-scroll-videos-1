@@ -3,32 +3,36 @@
  "titre_sources": "Sources historiques et précisions éditoriales",
  "precisions": [
   {
-   "titre": "Caricatures d’Edmund Valtman (1962, 1980, 1991)",
-   "auteur": "Caricatures d’époque publiées dans la presse américaine : un point de vue partisan, présentées comme telles et non comme des représentations objectives du conflit."
+   "titre": "Missile Titan II (photographie de Stephen Cobb, 2018)",
+   "auteur": "Objet historique conservé dans son silo d’origine, aujourd’hui le Titan Missile Museum (Arizona) ; missile en service de 1963 à 1987, présenté à l’écran comme objet de musée."
   },
   {
-   "titre": "Le mur de Berlin (photographie de John Zukowsky)",
-   "auteur": "Photographie de février 1990 (démolition par les passants), et non de la nuit du 9 novembre 1989."
+   "titre": "Le mur de Berlin (photographie d’Aad van der Drift, 28 décembre 1989)",
+   "auteur": "Photographie du 28 décembre 1989, quelques semaines après l’ouverture du Mur, et non de la nuit du 9 novembre 1989 ; datée à l’écran."
   },
   {
-   "titre": "Berlin, porte de Brandebourg (Toni Frissell, 1961)",
-   "auteur": "Original noir et blanc numérisé en couleur avec une dominante violette : noir et blanc restitué ; bords du négatif retirés."
+   "titre": "Winston Churchill (photographie de Koos Raucamp, Anefo, 10 mai 1946)",
+   "auteur": "Churchill fait citoyen d’honneur d’Amsterdam, deux mois après son discours de Fulton (5 mars 1946) sur le « rideau de fer » ; la photographie ne montre pas ce discours."
+  },
+  {
+   "titre": "Youri Gagarine (Hufvudstadsbladet, 30 juin 1961)",
+   "auteur": "Photographie prise à Helsinki lors d’une conférence de presse, deux mois et demi après le vol du 12 avril 1961."
   },
   {
    "titre": "Exposé sur Cuba au département d’État (Warren K. Leffler, 1963)",
    "auteur": "La vue aérienne projetée du site de San Cristóbal date du 14 octobre 1962 ; la photographie de l’exposé est de 1963."
   },
   {
-   "titre": "Mikhaïl Gorbatchev (R. Michael Jenkins, 1990)",
-   "auteur": "Photographie du sommet de Washington (31 mai 1990), postérieure à l’arrivée au pouvoir de 1985."
+   "titre": "Mikhaïl Gorbatchev à Tallinn (19 février 1987)",
+   "auteur": "Photographie postérieure à l’arrivée au pouvoir de 1985 (Järvamaa Muuseum)."
   },
   {
-   "titre": "Photographies de la Library of Congress (U.S. News & World Report, Frissell, Zukowsky, CQ Roll Call)",
+   "titre": "Photographies de la Library of Congress (U.S. News & World Report, Frissell)",
    "auteur": "Bords de négatif ou de tirage retirés à l’affichage ; aucune autre retouche."
   },
   {
    "titre": "Cartes et schémas",
-   "auteur": "Créations de l’atelier sur fonds Natural Earth (domaine public). Europe datée de 1955 ; Espagne alliée des États-Unis par les accords de Madrid (1953), hors OTAN jusqu’en 1982. Limite entre Berlin-Ouest et Berlin-Est : tracé simplifié (précision de quelques centaines de mètres). Distance Key West – Cuba ≈ 150 km ; portée des missiles R-12 ≈ 2 000 km. Le schéma de la dissuasion ne représente aucune trajectoire réelle."
+   "auteur": "Créations de l’atelier sur fonds Natural Earth (domaine public). Carte mondiale centrée sur le pôle Nord (projection azimutale équidistante). Europe et alliances datées de 1955 ; Espagne alliée des États-Unis par les accords de Madrid (1953), hors OTAN jusqu’en 1982. Secteurs d’occupation de Berlin et tracé du Mur : géométries simplifiées reconstruites par l’atelier d’après la carte « Occupation zones and sectors » de German History in Documents and Images (précision de l’ordre du kilomètre). Distance Key West – Cuba ≈ 150 km ; portée des missiles R-12 ≈ 2 000 km. La carte de la dissuasion est un schéma de principe : elle ne représente ni des bases ni des trajectoires réelles."
   }
  ],
  "sources_historiques": [
@@ -81,20 +85,22 @@
  "modifications": {
   "PHO-0061": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
   "PHO-0065": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
-  "PHO-0066": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
   "PHO-0070": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
   "PHO-0079": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
   "PHO-0062": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
-  "PHO-0071": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
-  "PHO-0072": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
   "PHO-0073": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
-  "PHO-0074": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
   "PHO-0075": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
   "PHO-0076": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
   "PHO-0077": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
-  "PHO-0063": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif retirés, noir et blanc de l’original restitué (copie numérique à dominante violette).",
-  "ILL-0052": "Caricature d’époque présentée entière, sur fond clair, avec un zoom très lent ; légendée « Caricature d’époque » à l’écran.",
-  "ILL-0053": "Caricature d’époque présentée entière, sur fond clair, avec un zoom très lent ; légendée « Caricature d’époque » à l’écran.",
-  "ILL-0054": "Caricature d’époque présentée entière, sur fond clair, avec un zoom très lent ; légendée « Caricature d’époque » à l’écran."
+  "PHO-0080": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0081": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0082": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0085": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0086": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0091": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0092": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0094": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+  "PHO-0083": "Photographie présentée entière (document), sur fond clair, avec un zoom très lent ; aucune autre retouche.",
+  "PHO-0090": "Photographie présentée entière (document), sur fond clair, avec un zoom très lent ; aucune autre retouche."
  }
 }

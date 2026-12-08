@@ -89,6 +89,6 @@ PHRASES = ['guerre froide', 'union sovietique', 'etats-unis', 'rideau de fer', '
            'conquete spatiale', 'europe de l\'est', 'seule superpuissance']
 CYAN_WORDS = []
 RED_WORDS = []
-SCENE_GAP = {'intro': 0.60, 'titre': 1.10, 'blocs': 0.40, 'europe': 0.30, 'allemagne': 0.70, 'dissuasion': 0.70,
+SCENE_GAP = {'intro': 0.60, 'titre': 1.10, 'blocs': 0.40, 'europe': 0.60, 'allemagne': 1.70, 'dissuasion': 0.70,
              'cuba': 0.60, 'monde': 0.40, 'espace': 0.70, 'fin': 1.00}   # respirations (aucun mot ajouté)
 BOOMS = []

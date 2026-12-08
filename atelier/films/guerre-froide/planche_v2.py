@@ -1,3 +1,5 @@
+# OBSOLÈTE (08/12/2026) : aperçu du découpage V2 proposé avant validation ; PHO-0087 à 0089 refusées par l’éditeur (EXCLU).
+# Le découpage retenu est plans_v2.py ; ce fichier ne tourne plus et est conservé pour mémoire.
 """Planche contact du découpage V2 (retour de l'éditeur du 08/12/2026, soir), SANS synthèse ni rendu intégral.
 
 Une vignette par plan (plusieurs pour les cartes animées), avec l'extrait de narration qu'elle illustre. Les ressources

@@ -3,7 +3,7 @@
 Structure de code reprise du squelette films/victor-hugo (outils de plan, rendu), découpage propre au sujet.
 Voix Vivienne (une requête, 08/12/2026), minutage mot à mot minutage_vivienne.json (minutage.py, depuis vo/timing.json
 et les respirations SCENE_GAP de script.py) ; musique originale score.py ; mixage mix.py de l'atelier.
-Cartes et schémas animés : cartes.py (données MAP-0009, dérivées de Natural Earth).
+Cartes et schémas animés : cartes.py (V1) et cartes_v2.py (V2 : carte polaire commune, zoom continu jusqu'à Berlin).
 
   python3 film.py info | images t1 t2 ... | planche | usage | vignette | video
 """
@@ -102,7 +102,7 @@ def carte(t0, t1, etat, donnees=('terres', 'pays', 'blocs'), zoom=0.025, cle=Non
 def rampe(t, t0, d=0.8): return ease((t - t0) / d)
 
 # ------------------------------------------------------------------ découpage
-from plans import construire
+from plans_v2 import construire      # V2 (08/12/2026, soir) ; découpage V1 : plans.py
 construire(sys.modules[__name__])
 
 # ------------------------------------------------------------------ sous-titres
@@ -142,7 +142,26 @@ if __name__ == '__main__':
         lignes = [f"{i}\n{tc(s['t0'])} --> {tc(s['t1'])}\n" + '\n'.join(s['lines']) + '\n' for i, s in enumerate(film.st.subs, 1)]
         open(f'{OUT}/guerre_froide.srt', 'w', encoding='utf-8').write('\n'.join(lignes)); print(f'{OUT}/guerre_froide.srt', len(lignes))
     elif cmd == 'video':
-        film.rendre(f'{OUT}/guerre_froide', AUDIO, OUT)
+        # même chaîne que Film.rendre (charte), découpée en 12 morceaux sur 4 processus : les cartes lourdes
+        # (zoom vers Berlin) ne pèsent plus sur un seul processus
+        import charte as _ch, subprocess
+        from multiprocessing import Pool
+        N = int(math.ceil(film.duree * FPS)); step = math.ceil(N / 12)
+        jobs = [(i, min(N, i + step), f'{OUT}/seg_{j:02d}.mp4') for j, i in enumerate(range(0, N, step))]
+        _ch._FILM = film
+        refaire = [int(x) for x in os.environ.get('GF_SEGS', '').split(',') if x]   # morceaux à refaire (corrections ciblées)
+        a_faire = [jb for j, jb in enumerate(jobs) if not refaire or j in refaire]
+        with Pool(4) as pool: pool.map(_ch._worker, a_faire)
+        parts = [jb[2] for jb in jobs]
+        open(f'{OUT}/segs.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
+        sortie, sil = f'{OUT}/guerre_froide', f'{OUT}/muet.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/segs.txt', '-c', 'copy', sil], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', AUDIO, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow',
+                        '-b:v', '9M', '-maxrate', '12M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+                        '-movflags', '+faststart', '-shortest', f'{sortie}_1080p.mp4'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{sortie}_1080p.mp4', '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264',
+                        '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart',
+                        f'{sortie}_720p.mp4'], check=True)
     elif cmd in ('usage', 'vignette'):
         import hashlib
         from PIL import ImageDraw as _ID
@@ -159,14 +178,14 @@ if __name__ == '__main__':
             for t in np.arange(0, DUREE, 0.25): film.frame(float(t))
             nom = 'usage.json'
         else:
-            fr = photo('brandebourg', (0.5, 0.42), 1.0, grad=True)(0, 0, 1)
+            fr = photo('titan_silo', (0.45, 0.42), 1.08, grad=True)(0, 0, 1)
             ouverture(fr, 10.0, 0.0, 'La guerre froide', 'Quarante ans au bord de l’affrontement', taille_min=100)
             fr.convert('RGB').save(f'{OUT}/vignette.jpg', quality=92)
             nom = 'vignette.usage.json'
         REGT = {r['sha256']: r for r in REG.values()}
         def kind(p, h):
             return 'carte' if REGT.get(h, {}).get('categorie', '') == 'carte' else 'visuel'
-        chemins = sorted(set(USED.values())) if cmd == 'usage' else [R(IMG['brandebourg'])]
+        chemins = sorted(set(USED.values())) if cmd == 'usage' else [R(IMG['titan_silo'])]
         res = [dict(chemin=p, sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest()) for p in chemins]
         for x in res: x['type'] = kind(x['chemin'], x['sha256'])
         res.append(dict(chemin=POLICE, sha256=hashlib.sha256(open(POLICE, 'rb').read()).hexdigest(), type='police'))
