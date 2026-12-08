@@ -1,0 +1,707 @@
+{
+ "video": "victor-hugo",
+ "titre_video": "Victor Hugo — L’écrivain qui défia le pouvoir",
+ "genere_le": "2026-12-08",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/victor-hugo.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "DOC-0009",
+     "titre": "Affiche pour la publication d'une nouvelle édition illustrée des « Châtiments »",
+     "auteur": "Fortuné Louis Méaulle (graveur) ; Émile Antoine Bayard (dessinateur) ; Albert Quantin (imprimeur)",
+     "dates_auteur": "1843-1916 ; 1837-1891 ; 1850-1933",
+     "date": "non datée (édition Quantin, années 1880)",
+     "institution": "Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/affiche-pour-la-publication-d-une-nouvelle-edition-illustree-des",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Fortuné Louis Méaulle · Affiche pour la publication d'une nouvelle édition illustrée des « Châtiments » · non datée (édition Quantin, années 1880) · Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chatiments 114.6–120.0 s"
+     ]
+    },
+    {
+     "id": "DOC-0010",
+     "titre": "Carte de sénateur de Victor Hugo",
+     "auteur": "Sénat",
+     "dates_auteur": "",
+     "date": "1876",
+     "institution": "Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/carte-de-senateur-de-victor-hugo",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Sénat · Carte de sénateur de Victor Hugo · 1876 · Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "retour 156.8–159.8 s"
+     ]
+    },
+    {
+     "id": "DOC-0008",
+     "titre": "Exemplaire de la première édition d'Hernani (page de titre, 1830), reproduite dans Le Gaulois du dimanche (1899)",
+     "auteur": "Victor Hugo (texte) ; Mame et Delaunay-Vallée (éditeur, 1830) ; photograveur anonyme (1899)",
+     "dates_auteur": "1802-1885",
+     "date": "1830",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/exemplaire-de-la-premiere-edition-d-hernani",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Victor Hugo (texte) · Exemplaire de la première édition d'Hernani (page de titre, 1830), reproduite dans Le Gaulois du dimanche (1899) · 1830 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "hernani 36.1–39.4 s"
+     ]
+    },
+    {
+     "id": "ILL-0037",
+     "titre": "Esméralda et Quasimodo dans une tour de Notre-Dame",
+     "auteur": "Théophile Gautier",
+     "dates_auteur": "1811-1872",
+     "date": "entre 1831 et 1872",
+     "institution": "Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/esmeralda-et-quasimodo-dans-une-tour-de-notre-dame",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Théophile Gautier · Esméralda et Quasimodo dans une tour de Notre-Dame · entre 1831 et 1872 · Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "notredame 46.9–49.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0042",
+     "titre": "Frontispice des Contemplations",
+     "auteur": "Louis Boulanger",
+     "dates_auteur": "1806-1867",
+     "date": "entre 1854 et 1856",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/frontispice-des-contemplations",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Louis Boulanger · Frontispice des Contemplations · entre 1854 et 1856 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "contemplations 120.0–124.6 s"
+     ]
+    },
+    {
+     "id": "ILL-0043",
+     "titre": "Jean Valjean",
+     "auteur": "Gustave Brion",
+     "dates_auteur": "1824-1877",
+     "date": "1862",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/jean-valjean-1",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Gustave Brion · Jean Valjean · 1862 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "miserables 134.4–141.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0044",
+     "titre": "Jean Valjean et Cosette",
+     "auteur": "Gustave Brion",
+     "dates_auteur": "1824-1877",
+     "date": "1862",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/jean-valjean-et-cosette-0",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Gustave Brion · Jean Valjean et Cosette · 1862 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "miserables 128.9–134.4 s",
+      "miserables 141.8–147.5 s"
+     ]
+    },
+    {
+     "id": "ILL-0047",
+     "titre": "Le Pendu (Ecce lex)",
+     "auteur": "Victor Hugo",
+     "dates_auteur": "1802-1885",
+     "date": "vers 1855-1860",
+     "institution": "The Metropolitan Museum of Art (2003.144), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/359567",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Victor Hugo · Le Pendu (Ecce lex) · vers 1855-1860 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "depute 77.1–80.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0039",
+     "titre": "Maison natale de Victor Hugo à Besançon",
+     "auteur": "Hubert Clerget",
+     "dates_auteur": "1818-1899",
+     "date": "XIXe siècle",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/maison-natale-de-victor-hugo-a-besancon",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Hubert Clerget · Maison natale de Victor Hugo à Besançon · XIXe siècle · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "jeunesse 18.8–21.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0038",
+     "titre": "Notre-Dame de Paris : frontispice",
+     "auteur": "graveur anonyme ; Everat (imprimeur-éditeur)",
+     "dates_auteur": "",
+     "date": "vers 1839",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/notre-dame-de-paris-frontispice-19",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "graveur anonyme · Notre-Dame de Paris : frontispice · vers 1839 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "notredame 44.1–46.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0051",
+     "titre": "Rentrée à Paris de Victor Hugo",
+     "auteur": "Slom (André Slomszynski, dit)",
+     "dates_auteur": "1844-1909",
+     "date": "vers 1893",
+     "institution": "Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/rentree-a-paris-de-victor-hugo",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Slom · Rentrée à Paris de Victor Hugo · vers 1893 · Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "retour 150.4–156.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0048",
+     "titre": "Souvenir d'un château des Vosges",
+     "auteur": "Victor Hugo",
+     "dates_auteur": "1802-1885",
+     "date": "1857",
+     "institution": "The Metropolitan Museum of Art (2012.17), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/400924",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Victor Hugo · Souvenir d'un château des Vosges · 1857 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "exil 110.8–112.1 s"
+     ]
+    },
+    {
+     "id": "ILL-0040",
+     "titre": "Victor Hugo (Assemblée nationale, galerie des représentants)",
+     "auteur": "Jean-Baptiste Adolphe Lafosse",
+     "dates_auteur": "1810-1879",
+     "date": "1849",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/victor-hugo-268",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Baptiste Adolphe Lafosse · Victor Hugo (Assemblée nationale, galerie des représentants) · 1849 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "politique 58.9–62.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0049",
+     "titre": "Victor Hugo (Les Représentants représentés)",
+     "auteur": "Honoré Daumier",
+     "dates_auteur": "1808-1879",
+     "date": "20 juillet 1849",
+     "institution": "The Metropolitan Museum of Art (54.557.7), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/393289",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Honoré Daumier · Victor Hugo (Les Représentants représentés) · 20 juillet 1849 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "depute 72.4–77.1 s"
+     ]
+    },
+    {
+     "id": "ILL-0050",
+     "titre": "Vue de Notre-Dame de Paris",
+     "auteur": "André Durand (dessinateur-lithographe) ; Lemercier, Bénard et Cie (imprimeur)",
+     "dates_auteur": "1807-1867",
+     "date": "1839",
+     "institution": "Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/vue-de-notre-dame-de-paris",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "André Durand · Vue de Notre-Dame de Paris · 1839 · Maisons de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "notredame 49.9–55.5 s"
+     ]
+    },
+    {
+     "id": "ILL-0041",
+     "titre": "Vue du balcon de Hauteville House",
+     "auteur": "Ernest-Ange Duez",
+     "dates_auteur": "1843-1896",
+     "date": "août 1890",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/vue-du-balcon-de-hauteville-house",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Ernest-Ange Duez · Vue du balcon de Hauteville House · août 1890 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "exil 107.6–110.8 s"
+     ]
+    },
+    {
+     "id": "ART-0144",
+     "titre": "Alphonse Baudin (1811-1851) sur la barricade du faubourg Saint-Antoine, le 3 décembre 1851",
+     "auteur": "Ernest Pichio",
+     "dates_auteur": "1840-1893",
+     "date": "1869",
+     "institution": "Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/alphonse-baudin-1811-1851-sur-la-barricade-du-faubourg-saint-antoine-le-3-0",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Ernest Pichio · Alphonse Baudin (1811-1851) sur la barricade du faubourg Saint-Antoine, le 3 décembre 1851 · 1869 · Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "coup 91.9–94.9 s"
+     ]
+    },
+    {
+     "id": "ART-0136",
+     "titre": "Funérailles de Victor Hugo",
+     "auteur": "Yamamoto Hōsui",
+     "dates_auteur": "1850-1906",
+     "date": "1885",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/funerailles-de-victor-hugo",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Yamamoto Hōsui · Funérailles de Victor Hugo · 1885 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 0.0–3.8 s",
+      "miserables 147.5–150.4 s"
+     ]
+    },
+    {
+     "id": "ART-0125",
+     "titre": "La Bataille d'Austerlitz, 2 décembre 1805",
+     "auteur": "François Gérard",
+     "dates_auteur": "1770-1837",
+     "date": "1810",
+     "institution": "Château de Versailles",
+     "source": "https://commons.wikimedia.org/wiki/File:La_bataille_d'Austerlitz._2_decembre_1805_(François_Gérard).jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "François Gérard · La Bataille d'Austerlitz, 2 décembre 1805 · 1810 · Château de Versailles",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "jeunesse 24.4–25.8 s"
+     ]
+    },
+    {
+     "id": "ART-0140",
+     "titre": "La première d'Hernani. Avant la bataille",
+     "auteur": "Albert Besnard",
+     "dates_auteur": "1849-1934",
+     "date": "1903",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/la-premiere-d-hernani-avant-la-bataille",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Albert Besnard · La première d'Hernani. Avant la bataille · 1903 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "hernani 39.4–44.1 s"
+     ]
+    },
+    {
+     "id": "ART-0146",
+     "titre": "Le Wagon de troisième classe",
+     "auteur": "Honoré Daumier",
+     "dates_auteur": "1808-1879",
+     "date": "1864",
+     "institution": "The Metropolitan Museum of Art (29.100.129), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/436095",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Honoré Daumier · Le Wagon de troisième classe · 1864 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "politique 69.0–72.4 s",
+      "depute 80.2–86.0 s"
+     ]
+    },
+    {
+     "id": "ART-0135",
+     "titre": "Les funérailles de Victor Hugo, le cortège rue Soufflot",
+     "auteur": "Edmond Lachenal",
+     "dates_auteur": "1855-1948",
+     "date": "1885",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/les-funerailles-de-victor-hugo-le-cortege-rue-soufflot",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Edmond Lachenal · Les funérailles de Victor Hugo, le cortège rue Soufflot · 1885 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 3.8–6.2 s",
+      "pantheon 159.8–164.6 s"
+     ]
+    },
+    {
+     "id": "ART-0145",
+     "titre": "Léopoldine au Livre d'Heures",
+     "auteur": "Auguste de Châtillon",
+     "dates_auteur": "1808-1881",
+     "date": "1835",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/leopoldine-au-livre-d-heures",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Auguste de Châtillon · Léopoldine au Livre d'Heures · 1835 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "contemplations 124.6–128.9 s"
+     ]
+    },
+    {
+     "id": "ART-0137",
+     "titre": "Portrait de Victor Hugo",
+     "auteur": "Aimé Morot",
+     "dates_auteur": "1850-1913",
+     "date": "1885",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/portrait-de-victor-hugo-1",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Aimé Morot · Portrait de Victor Hugo · 1885 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 10.9–18.8 s",
+      "pantheon 168.3–173.1 s",
+      "intro 10.9–18.8 s",
+      "pantheon 168.3–173.1 s"
+     ]
+    },
+    {
+     "id": "ART-0139",
+     "titre": "Portrait de Victor Hugo (1802-1885), écrivain",
+     "auteur": "François-Joseph Heim",
+     "dates_auteur": "1787-1865",
+     "date": "vers 1835",
+     "institution": "Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/portrait-de-victor-hugo-1802-1885-ecrivain-0",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "François-Joseph Heim · Portrait de Victor Hugo (1802-1885), écrivain · vers 1835 · Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "jeunesse 25.8–27.0 s",
+      "politique 55.5–58.9 s"
+     ]
+    },
+    {
+     "id": "ART-0138",
+     "titre": "Portrait de Victor Hugo avec son fils François-Victor Hugo",
+     "auteur": "Auguste de Châtillon",
+     "dates_auteur": "1808-1881",
+     "date": "1836",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/portrait-de-victor-hugo-avec-son-fils-francois-victor-hugo",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Auguste de Châtillon · Portrait de Victor Hugo avec son fils François-Victor Hugo · 1836 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "jeunesse 27.0–29.6 s",
+      "jeunesse 29.6–36.1 s"
+     ]
+    },
+    {
+     "id": "ART-0117",
+     "titre": "Prise de la Bastille le 14 juillet 1789",
+     "auteur": "Jean-Pierre Houël",
+     "dates_auteur": "1735-1813",
+     "date": "1789",
+     "institution": "Musée Carnavalet, Paris Musées (CC0)",
+     "source": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille_le_14_juillet_1789._Vue_du_côté_de_la_porte_au_double_pont-levis,_entre_la_tour_de_la_Bazinières_et,_D.1544.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Pierre Houël · Prise de la Bastille le 14 juillet 1789 · 1789 · Musée Carnavalet, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "jeunesse 21.9–24.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0051",
+     "titre": "Compagnie parisienne d'éclairage et de chauffage par le gaz. Usine des goudrons de la Villette",
+     "auteur": "Augustin-Hippolyte Collard",
+     "dates_auteur": "1812-1893",
+     "date": "1873",
+     "institution": "Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/compagnie-parisienne-d-eclairage-et-de-chauffage-par-le-gaz-usine-des-1",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Augustin-Hippolyte Collard · Compagnie parisienne d'éclairage et de chauffage par le gaz. Usine des goudrons de la Villette · 1873 · Musée Carnavalet, Histoire de Paris, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "politique 62.9–69.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0057",
+     "titre": "Funérailles nationales de Victor Hugo. Translation du corps au Panthéon",
+     "auteur": "Pierre Lampué",
+     "dates_auteur": "1836-1924",
+     "date": "1er juin 1885",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/funerailles-nationales-de-victor-hugo-translation-du-corps-au-5",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Pierre Lampué · Funérailles nationales de Victor Hugo. Translation du corps au Panthéon · 1er juin 1885 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 6.2–9.7 s",
+      "pantheon 164.6–168.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0058",
+     "titre": "L'empereur Napoléon III",
+     "auteur": "Olympe Aguado",
+     "dates_auteur": "1827-1894",
+     "date": "mars 1860",
+     "institution": "The Metropolitan Museum of Art (2005.100.825), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/286697",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Olympe Aguado · L'empereur Napoléon III · mars 1860 · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "coup 86.0–91.9 s",
+      "coup 94.9–98.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0056",
+     "titre": "Victor Hugo",
+     "auteur": "Étienne Carjat",
+     "dates_auteur": "1828-1906",
+     "date": "1873-1874",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/victor-hugo-236",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Étienne Carjat · Victor Hugo · 1873-1874 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 9.7–10.9 s",
+      "pantheon 173.1–177.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0052",
+     "titre": "Victor Hugo dans le rocher des Proscrits (Jersey)",
+     "auteur": "Charles Hugo",
+     "dates_auteur": "1826-1871",
+     "date": "1853",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/victor-hugo-dans-le-rocher-des-proscrits-0",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Charles Hugo · Victor Hugo dans le rocher des Proscrits (Jersey) · 1853 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "coup 98.0–100.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0053",
+     "titre": "Victor Hugo sur le rocher des Proscrits (Jersey)",
+     "auteur": "Charles Hugo",
+     "dates_auteur": "1826-1871",
+     "date": "1853",
+     "institution": "Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/victor-hugo-sur-le-rocher-des-proscrits",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Charles Hugo · Victor Hugo sur le rocher des Proscrits (Jersey) · 1853 · Maison de Victor Hugo, Paris-Guernesey, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chatiments 112.1–114.6 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "La première d’Hernani. Avant la bataille (Albert Besnard, 1903)",
+     "auteur": "Œuvre postérieure (1903) évoquant la première d’Hernani en 1830."
+    },
+    {
+     "titre": "Rentrée à Paris de Victor Hugo (Slom, vers 1893)",
+     "auteur": "Évocation postérieure (vers 1893) du retour de septembre 1870."
+    },
+    {
+     "titre": "Les Représentants représentés : Victor Hugo (Honoré Daumier, 1849)",
+     "auteur": "Caricature publiée de son vivant."
+    },
+    {
+     "titre": "Affiche d’une nouvelle édition illustrée des Châtiments",
+     "auteur": "Réédition illustrée postérieure à la première édition (1853)."
+    },
+    {
+     "titre": "Le Pendu ; Souvenir d’un château des Vosges",
+     "auteur": "Dessins de Victor Hugo."
+    },
+    {
+     "titre": "Photographies d’époque (Carjat, Charles Hugo, Aguado, Collard, Lampué)",
+     "auteur": "Monochromes d’origine, présentées sans retouche de couleur."
+    }
+   ]
+  },
+  {
+   "titre": "Cartes",
+   "elements": [
+    {
+     "id": "MAP-0001",
+     "titre": "Natural Earth 1:10m — land10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Sources historiques",
+   "elements": [
+    {
+     "titre": "Victor Hugo, ancien sénateur de la Seine (notice biographique)",
+     "auteur": "Sénat",
+     "source": "https://www.senat.fr/senateur-3eme-republique/hugo_victor1354r3.html"
+    },
+    {
+     "titre": "Victor Hugo – Le parlementaire (dossier d’histoire, bicentenaire de la naissance)",
+     "auteur": "Sénat",
+     "source": "https://www.senat.fr/connaitre-le-senat/lhistoire-du-senat/dossiers-dhistoire/bicentenaire-de-la-naissance-de-victor-hugo/victor-hugo-le-parlementaire.html"
+    },
+    {
+     "titre": "Maisons de Victor Hugo Paris-Guernesey (site et notices des collections)",
+     "auteur": "Paris Musées",
+     "source": "https://www.maisonsvictorhugo.paris.fr/"
+    },
+    {
+     "titre": "Victor Hugo (présentation)",
+     "auteur": "Maison natale de Victor Hugo, Besançon",
+     "source": "https://maisonvictorhugo.besancon.fr/en/maison-victor-hugo-2/victor-hugo/"
+    },
+    {
+     "titre": "Dossier de presse Victor Hugo",
+     "auteur": "Ville de Besançon",
+     "source": "https://www.besancon.fr/wp-content/uploads/2019/08/Dossier_Presse_Victor_Hugo_Basse_def.pdf"
+    },
+    {
+     "titre": "Notice de collectivité « Maison natale de Victor Hugo (Besançon) »",
+     "auteur": "Bibliothèque nationale de France",
+     "source": "https://catalogue.bnf.fr/ark:/12148/cb16911425f"
+    }
+   ]
+  }
+ ]
+}

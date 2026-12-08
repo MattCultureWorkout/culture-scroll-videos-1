@@ -1,0 +1,248 @@
+{
+ "video": "victor-hugo",
+ "mode": "final",
+ "date": "2026-12-08T08:48:32",
+ "statut": "VALIDÉ",
+ "fichier_video": "victor_hugo_720p.mp4",
+ "sha256_video": "ed50263ee4cd9261082f45bdf7a84a72075246c0bbd83972c0eb5d43be44ae8a",
+ "nb_ressources": 37,
+ "nb_reutilisees": 6,
+ "nb_nouvelles": 31,
+ "ressources": [
+  "ART-0117",
+  "ART-0125",
+  "ART-0135",
+  "ART-0136",
+  "ART-0137",
+  "ART-0138",
+  "ART-0139",
+  "ART-0140",
+  "ART-0144",
+  "ART-0145",
+  "ART-0146",
+  "DOC-0008",
+  "DOC-0009",
+  "DOC-0010",
+  "FNT-0007",
+  "ILL-0037",
+  "ILL-0038",
+  "ILL-0039",
+  "ILL-0040",
+  "ILL-0041",
+  "ILL-0042",
+  "ILL-0043",
+  "ILL-0044",
+  "ILL-0047",
+  "ILL-0048",
+  "ILL-0049",
+  "ILL-0050",
+  "ILL-0051",
+  "MAP-0001",
+  "PHO-0051",
+  "PHO-0052",
+  "PHO-0053",
+  "PHO-0056",
+  "PHO-0057",
+  "PHO-0058",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "ART-0117",
+  "ART-0125",
+  "FNT-0007",
+  "MAP-0001",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0135",
+  "ART-0136",
+  "ART-0137",
+  "ART-0138",
+  "ART-0139",
+  "ART-0140",
+  "ART-0144",
+  "ART-0145",
+  "ART-0146",
+  "DOC-0008",
+  "DOC-0009",
+  "DOC-0010",
+  "ILL-0037",
+  "ILL-0038",
+  "ILL-0039",
+  "ILL-0040",
+  "ILL-0041",
+  "ILL-0042",
+  "ILL-0043",
+  "ILL-0044",
+  "ILL-0047",
+  "ILL-0048",
+  "ILL-0049",
+  "ILL-0050",
+  "ILL-0051",
+  "PHO-0051",
+  "PHO-0052",
+  "PHO-0053",
+  "PHO-0056",
+  "PHO-0057",
+  "PHO-0058"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "ART-0117 napoleon_da_bastille.jpg : le nom « Jean-Pierre Houël » n’apparaît dans aucun crédit à l’écran",
+  "ART-0125 napoleon_da_austerlitz.jpg : le nom « François Gérard » n’apparaît dans aucun crédit à l’écran",
+  "ART-0135 victor_hugo_funerailles_lachenal.jpg : le nom « Edmond Lachenal » n’apparaît dans aucun crédit à l’écran",
+  "ART-0136 victor_hugo_funerailles_yamamoto.jpg : le nom « Yamamoto Hōsui » n’apparaît dans aucun crédit à l’écran",
+  "ART-0137 victor_hugo_portrait_morot.jpg : le nom « Aimé Morot » n’apparaît dans aucun crédit à l’écran",
+  "ART-0138 victor_hugo_portrait_chatillon.jpg : le nom « Auguste de Châtillon » n’apparaît dans aucun crédit à l’écran",
+  "ART-0139 victor_hugo_portrait_heim.jpg : le nom « François-Joseph Heim » n’apparaît dans aucun crédit à l’écran",
+  "ART-0140 victor_hugo_hernani_besnard.jpg : le nom « Albert Besnard » n’apparaît dans aucun crédit à l’écran",
+  "ART-0144 victor_hugo_baudin_pichio.jpg : le nom « Ernest Pichio » n’apparaît dans aucun crédit à l’écran",
+  "ART-0145 victor_hugo_leopoldine_chatillon.jpg : le nom « Auguste de Châtillon » n’apparaît dans aucun crédit à l’écran",
+  "ART-0146 victor_hugo_wagon_daumier.jpg : le nom « Honoré Daumier » n’apparaît dans aucun crédit à l’écran",
+  "DOC-0008 victor_hugo_hernani_edition.jpg : le nom « Victor Hugo (texte) ; Mame et Delaunay-Vallée (éditeur, 1830) ; photograveur anonyme (1899) » n’apparaît dans aucun crédit à l’écran",
+  "DOC-0009 victor_hugo_chatiments_affiche.jpg : le nom « Fortuné Louis Méaulle (graveur) ; Émile Antoine Bayard (dessinateur) ; Albert Quantin (imprimeur) » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0037 victor_hugo_quasimodo_gautier.jpg : le nom « Théophile Gautier » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0039 victor_hugo_besancon_clerget.jpg : le nom « Hubert Clerget » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0040 victor_hugo_portrait_lafosse_1849.jpg : le nom « Jean-Baptiste Adolphe Lafosse » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0041 victor_hugo_hauteville_duez.jpg : le nom « Ernest-Ange Duez » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0042 victor_hugo_contemplations_boulanger.jpg : le nom « Louis Boulanger » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0043 victor_hugo_valjean_brion.jpg : le nom « Gustave Brion » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0044 victor_hugo_valjean_cosette_brion.jpg : le nom « Gustave Brion » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0049 victor_hugo_daumier_hugo.jpg : le nom « Honoré Daumier » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0050 victor_hugo_notredame_durand.jpg : le nom « André Durand (dessinateur-lithographe) ; Lemercier, Bénard et Cie (imprimeur) » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0051 victor_hugo_retour_slom.jpg : le nom « Slom (André Slomszynski, dit) » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0051 victor_hugo_usine_collard.jpg : le nom « Augustin-Hippolyte Collard » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0056 victor_hugo_portrait_carjat.jpg : le nom « Étienne Carjat » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0057 victor_hugo_pantheon_lampue.jpg : le nom « Pierre Lampué » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0058 victor_hugo_napoleon3_aguado.jpg : le nom « Olympe Aguado » n’apparaît dans aucun crédit à l’écran"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0001": [
+   "cartes animées"
+  ],
+  "ART-0117": [
+   "jeunesse 21.9–24.4 s"
+  ],
+  "ART-0125": [
+   "jeunesse 24.4–25.8 s"
+  ],
+  "ART-0135": [
+   "intro 3.8–6.2 s",
+   "pantheon 159.8–164.6 s"
+  ],
+  "ART-0136": [
+   "intro 0.0–3.8 s",
+   "miserables 147.5–150.4 s"
+  ],
+  "ART-0137": [
+   "intro 10.9–18.8 s",
+   "pantheon 168.3–173.1 s",
+   "intro 10.9–18.8 s",
+   "pantheon 168.3–173.1 s"
+  ],
+  "ART-0138": [
+   "jeunesse 27.0–29.6 s",
+   "jeunesse 29.6–36.1 s"
+  ],
+  "ART-0139": [
+   "jeunesse 25.8–27.0 s",
+   "politique 55.5–58.9 s"
+  ],
+  "ART-0140": [
+   "hernani 39.4–44.1 s"
+  ],
+  "ART-0144": [
+   "coup 91.9–94.9 s"
+  ],
+  "ART-0145": [
+   "contemplations 124.6–128.9 s"
+  ],
+  "ART-0146": [
+   "politique 69.0–72.4 s",
+   "depute 80.2–86.0 s"
+  ],
+  "DOC-0008": [
+   "hernani 36.1–39.4 s"
+  ],
+  "DOC-0009": [
+   "chatiments 114.6–120.0 s"
+  ],
+  "DOC-0010": [
+   "retour 156.8–159.8 s"
+  ],
+  "ILL-0037": [
+   "notredame 46.9–49.9 s"
+  ],
+  "ILL-0038": [
+   "notredame 44.1–46.9 s"
+  ],
+  "ILL-0039": [
+   "jeunesse 18.8–21.9 s"
+  ],
+  "ILL-0040": [
+   "politique 58.9–62.9 s"
+  ],
+  "ILL-0041": [
+   "exil 107.6–110.8 s"
+  ],
+  "ILL-0042": [
+   "contemplations 120.0–124.6 s"
+  ],
+  "ILL-0043": [
+   "miserables 134.4–141.8 s"
+  ],
+  "ILL-0044": [
+   "miserables 128.9–134.4 s",
+   "miserables 141.8–147.5 s"
+  ],
+  "ILL-0047": [
+   "depute 77.1–80.2 s"
+  ],
+  "ILL-0048": [
+   "exil 110.8–112.1 s"
+  ],
+  "ILL-0049": [
+   "depute 72.4–77.1 s"
+  ],
+  "ILL-0050": [
+   "notredame 49.9–55.5 s"
+  ],
+  "ILL-0051": [
+   "retour 150.4–156.8 s"
+  ],
+  "PHO-0051": [
+   "politique 62.9–69.0 s"
+  ],
+  "PHO-0052": [
+   "coup 98.0–100.3 s"
+  ],
+  "PHO-0053": [
+   "chatiments 112.1–114.6 s"
+  ],
+  "PHO-0056": [
+   "intro 9.7–10.9 s",
+   "pantheon 173.1–177.9 s"
+  ],
+  "PHO-0057": [
+   "intro 6.2–9.7 s",
+   "pantheon 164.6–168.3 s"
+  ],
+  "PHO-0058": [
+   "coup 86.0–91.9 s",
+   "coup 94.9–98.0 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [
+  "ILL-0038"
+ ],
+ "sha256_affiche": "4a0a4a417dcf66e70c238adb3fe3d62b4194b346c4f4012dbd6e23ecefe631f1"
+}

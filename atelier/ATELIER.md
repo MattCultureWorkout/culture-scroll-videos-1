@@ -11,6 +11,12 @@ cartes, fiche « Ce qu'il faut retenir » en frise ou en puces, caméra, rendu).
 Aucun logo ni nom de collection dans les vidéos. Iconographie en couleurs uniquement.
 
 Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) :
+- **victor-hugo** (07-08/12/2026) : **deuxième documentaire de référence** (validé définitivement et publié le
+  08/12/2026, `videos/victor-hugo.mp4`) : même statut que Napoléon (référence de qualité, pas un découpage à recopier) ;
+  **squelette de départ de toute nouvelle production** (règles du 07/12/2026 intégrées : titre adaptatif, fiche
+  `y_titre=130`, surimpressions ≥ 2 s, documents `doc()`, carte de l'exil, partition originale `score.py` à thème
+  récurrent, crédits complémentaires `credits_complements.json`). Voix : une requête puis deux synthèses partielles
+  (0,2885 €). Bilan : `productions/victor-hugo/BILAN_PRODUCTION.md` (dépôt privé).
 - **napoleon-da** (07/12/2026) : **documentaire de référence de la collection** (validé définitivement et publié le
   07/12/2026, `videos/napoleon-da.mp4`) : niveau d'exigence à atteindre, **pas un découpage à recopier**. Structure
   de code à réutiliser : `film.py` (outils de plan, documents `doc()`, cartes), `plans.py` (découpage calé sur les mots),
@@ -42,11 +48,12 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   écart nul vérifié le 07/12/2026). Toute modification d'une valeur exige l'accord écrit de l'éditeur et la mise à jour
   de `DIRECTION_ARTISTIQUE.md`.
 - **Démarrage d'une nouvelle production** (ordre impératif) : lire `SUIVI.md`, `PROJET.md`, `DROITS.md`, Guidelines
-  V1.12, `DIRECTION_ARTISTIQUE.md`, puis ce fichier ; **regarder le documentaire de référence** (Napoléon :
-  `productions/napoleon-da/livrables/napoleon_da_720p.mp4` et `direction_artistique/napoleon_reference/`, dépôt privé)
+  V1.13, `DIRECTION_ARTISTIQUE.md`, puis ce fichier ; **regarder les deux documentaires de référence** (Napoléon :
+  `productions/napoleon-da/livrables/napoleon_da_720p.mp4` et `direction_artistique/napoleon_reference/` ; Victor Hugo :
+  `productions/victor-hugo/livrables/victor_hugo_720p.mp4` et `direction_artistique/victor_hugo_reference/`, dépôt privé)
   pour fixer le niveau d'exigence ; écrire ensuite le récit, le découpage et l'iconographie propres au sujet, sans
-  recopier les plans, l'ordre, les cartes ou les surimpressions de Napoléon. Avant livraison, comparer la capsule à
-  Napoléon critère par critère (Guidelines § 14).
+  recopier les plans, l'ordre, les cartes ou les surimpressions des références. Avant livraison, comparer la capsule
+  aux deux références critère par critère (Guidelines § 14).
 - Démarrer un film : copier **`films/victor-hugo/`** (squelette le plus récent, conforme aux règles du 07/12/2026 :
   titre adaptatif, fiche dans ses zones de sécurité `y_titre=130`, surimpressions ≥ 2 s ; même structure que
   `films/napoleon-da/`, qui reste le documentaire étalon) (structure `film.py` / `plans.py` / `sous_titres.py` / `ressources.py`),
@@ -61,7 +68,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.12 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.12.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.13 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.13.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `DIRECTION_ARTISTIQUE.md` | `culture-scroll-bibliotheque` (privé), références visuelles dans `direction_artistique/` | charte audiovisuelle : paramètres exacts, usages, interdits, enseignements des itérations — **à lire avant toute production** |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
@@ -69,10 +76,10 @@ Principes de fonctionnement : production **intégralement dans le cloud** (sessi
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.12 et charte DIRECTION_ARTISTIQUE.md
+## Référence : Guidelines V1.13 et charte DIRECTION_ARTISTIQUE.md
 
-Les **Guidelines V1.12** (07/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.12.md`, export
-`.docx` ; V1.2 à V1.11 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.13** (08/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.13.md`, export
+`.docx` ; V1.2 à V1.12 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), production cloud, contrôle
