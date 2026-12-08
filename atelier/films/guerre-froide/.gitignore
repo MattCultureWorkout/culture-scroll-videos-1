@@ -1,0 +1,9 @@
+# Produits de travail, jamais dans ce dépôt public : fichiers de la bibliothèque (src/), rendus (out/), voix (vo/,
+# archivée dans le dépôt privé), sons intermédiaires, rapports de contrôle (publiés par publier.py dans rapports/ et credits/).
+src/
+out/
+vo/
+controle/
+*.wav
+music.mid
+music_meta.json
