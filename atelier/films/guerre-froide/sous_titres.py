@@ -11,9 +11,8 @@ CHUNKS = [
  ('intro', 'Cette crise est l’un|des épisodes les plus dangereux'),
  ('intro', 'de la guerre froide.'),
  # blocs
- ('blocs', 'En 1945, les États-Unis|et l’Union soviétique,'),
- ('blocs', 'aussi appelée URSS,|sortent vainqueurs'),
- ('blocs', 'de la Seconde Guerre mondiale.'),
+ ('blocs', 'En 1945, les États-Unis|et l’Union soviétique'),
+ ('blocs', 'sortent vainqueurs de la|Seconde Guerre mondiale.'),
  ('blocs', 'Alliés contre l’Allemagne nazie,'),
  ('blocs', 'ils deviennent|rapidement rivaux.'),
  ('blocs', 'Ils défendent deux modèles|de société opposés.'),

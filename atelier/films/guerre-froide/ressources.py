@@ -35,6 +35,8 @@ IMG = {
     'titan_silo': 'PHO-0092',                # Stephen Cobb, CC0, 2018 : objet de musée (Titan Missile Museum)
     'mur_1dec89': 'PHO-0093',                # Aad van der Drift, CC BY 2.0, 1er décembre 1989
     'mur_28dec89': 'PHO-0094',               # Aad van der Drift, CC BY 2.0, 28 décembre 1989
+    # V3 (retouches de l'éditeur du 08/12/2026, nuit)
+    'drapeau_us': 'PHO-0095',                # NASA (KSC-02pd0205), 2002, recadré sur le seul drapeau
     'terres': 'MAP-0001', 'pays': 'MAP-0003', 'blocs': 'MAP-0009',
 }
 # Bordures de film (négatifs, tirages) retirées en mémoire, sans modifier le fichier du registre (fractions de l'image)
@@ -45,5 +47,6 @@ RECADRAGE = {
     'exposition_moscou': (0.02, 0.03, 0.975, 0.94), 'blesses_vietnam': (0.0, 0.0, 1.0, 0.985),
     'manif_vietnam': (0.0, 0.0, 0.99, 0.985), 'mur_1990': (0.0, 0.0, 1.0, 1.0),
     'place_rouge': (0.0, 0.0, 1.0, 1.0),
+    'drapeau_us': (0.075, 0.0, 0.541, 0.52),   # 9:16 sur le drapeau ; la personne de la photo d'origine reste hors cadre
 }
 NOIR_ET_BLANC = {'brandebourg'}   # copie couleur à dominante violette d'un original noir et blanc : restitution

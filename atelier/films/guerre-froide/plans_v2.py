@@ -22,7 +22,7 @@ def construire(m):
     plan(0.0, i1, 'expose_cuba', (0.62, 0.45), 1.0, (0.70, 0.40), 1.22,
          sur=D('1962', 'En', 'intro', 'Octobre', 'octobre', t1=i1 + 0.15))
     wi = lambda x: wt('intro', x)
-    carte(i1, i2, lambda t: K.etat_cuba(rampe(t, wi('missiles') - 0.1, 0.7), rampe(t, wi('150') - 0.1, 0.6), 0, 0))
+    carte(i1, i2, lambda t: K.etat_cuba(rampe(t, wi('missiles') - 0.1, 0.7), 0, 0, 0))   # V3 : échelle « 150 km » retirée (distance dite et sous-titrée)
     b0 = cut('blocs', 'En', d=0.25)
     t_titre = wt('titre', 'La') - 0.08
     def titan(fr, t):
@@ -117,8 +117,9 @@ def construire(m):
          sur=ET('Pénurie', 'file d’attente, Estonie soviétique, 1990', f1, f2 + 0.25))
     doc(f2, f3, 'chaine_balte', box=(150, 1000), foyer=(0.5, 0.5),
         sur=ET('Chaîne balte', 'Tallinn, 1989', f2, f3 + 0.25))
-    plan(f3, f4, 'gorbatchev_tallinn', (0.50, 0.42), 1.0, (0.50, 0.40), 1.08,
-         sur=ET('Mikhaïl Gorbatchev', 'à Tallinn, en 1987', f3, f4 + 0.25))
+    # V3 : retour à la photographie de la V1 (PHO-0071, cadrage d'origine) ; sur celle de Tallinn, Gorbatchev est au bord droit
+    plan(f3, f4, 'gorbatchev_1990', (0.56, 0.42), 1.0, (0.56, 0.41), 1.08,
+         sur=ET('Mikhaïl Gorbatchev', 'à Washington, en 1990', f3, f4 + 0.25))
     t1 = wf('régimes')
     f5 = cut('fin', 'En', 3, d=0.55)
     carte(f4, f5, lambda t: K.etat_effondrement(sum(rampe(t, t1 + 0.42 * i, 0.4) for i in range(6))))
@@ -129,7 +130,8 @@ def construire(m):
     tdis = wf('Deux')
     carte(f6, f7, lambda t: K.etat_fin_urss(sl(t, tdis + 0.2, tdis + 2.4)))
     es0 = cut('essentiel', 'Ce', d=0.30)
-    carte(f7, es0, lambda t: K.etat_polaire(1, 1, fin=sl(t, f7 + 0.2, f7 + 1.8), mode='1991'), donnees=('terres', 'pays'))
+    # V3 : « seule superpuissance mondiale » : drapeau américain qui flotte, en plein cadre (carte polaire retirée)
+    plan(f7, es0, 'drapeau_us', (0.5, 0.5), 1.0, (0.5, 0.47), 1.07, grad=True)   # dégradé : sous-titres lisibles sur les rayures
 
     # ============================================================ 9. ce qu'il faut retenir (contenu fixé par l'éditeur)
     we_ = lambda x, occ=1: wt('essentiel', x, occ)

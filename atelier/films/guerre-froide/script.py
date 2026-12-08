@@ -2,6 +2,7 @@
 # Texte validé par l'éditeur (08/12/2026, copie exacte : script_valide_editeur.txt) : ne pas le modifier sans son accord.
 # V2 (08/12/2026, soir, demande de l'éditeur) : « C'est ce qu'on appelle le rideau de fer. » remplacé par la phrase sur Churchill.
 # Forme affichée (chiffres) ; la forme vocale est dérivée par voice_azure.py (nombres en toutes lettres, SPOKEN_AZURE).
+# V3 (08/12/2026, demande de l'éditeur) : « aussi appelée URSS, » retiré (coupe de l'enregistrement, sans synthèse).
 # Découpage en phrases : une phrase par unité de sens du texte validé (aucun mot ajouté, retiré ni déplacé).
 SCENES = [
  ("intro", [
@@ -14,7 +15,7 @@ SCENES = [
    "La guerre froide — Quarante ans au bord de l'affrontement.",
  ]),
  ("blocs", [
-   "En 1945, les États-Unis et l'Union soviétique, aussi appelée URSS, sortent vainqueurs de la Seconde Guerre mondiale.",
+   "En 1945, les États-Unis et l'Union soviétique sortent vainqueurs de la Seconde Guerre mondiale.",
    "Alliés contre l'Allemagne nazie, ils deviennent rapidement rivaux.",
    "Ils défendent deux modèles de société opposés.",
    "Les États-Unis défendent le capitalisme et la démocratie libérale.",
@@ -78,7 +79,7 @@ SPOKEN_AZURE = dict(SPOKEN)
 # Prononciations ANTICIPÉES (non encore validées à l'écoute : propres à ce film, rien n'est ajouté au dictionnaire
 # permanent avant l'écoute de l'éditeur). Texte affiché et sous-titres inchangés.
 LEXIQUE_AZURE = {
-    'URSS': 'y.ɛʁ.ɛs.ɛs',          # sigle épelé « U-R-S-S » (3 occurrences)
+    'URSS': 'y.ɛʁ.ɛs.ɛs',          # sigle épelé « U-R-S-S » (2 occurrences depuis la V3)
     'Neil': 'nil',                 # prénom anglais : « Nil », jamais « Neille »
     'Gorbatchev': 'ɡɔʁ.ba.tʃɛf',   # usage français : finale « -tchef »
 }
