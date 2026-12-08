@@ -306,6 +306,12 @@ export CW_FILM=/home/claude/films/<slug>
      lieu, institution, événement) ; une image d'ambiance n'illustre pas une évolution politique ou une idée
      abstraite quand une image directement liée existe (V1 de Victor Hugo : Johannot remplacé par Hugo représentant
      du peuple, Lafosse 1849, présenté en document) ;
+   - **contrôle plan par plan (règle permanente du 08/12/2026, La guerre froide V1)** : « Cette image aide-t-elle
+     réellement le spectateur à comprendre ce qui est dit à cet instant ? » ; sinon, revoir le choix. Photographies
+     d'archives d'abord ; cartes, schémas et caricatures jamais en remplissage ; aucune photographie réutilisée ;
+     ressource pertinente inaccessible → liste de fichiers à récupérer pour l'éditeur (DIRECTION_ARTISTIQUE.md § 12) ;
+   - **cartes animées** : planche de **tous les états d'animation** (intermédiaires compris), transitions continues
+     entre échelles, rien derrière les sous-titres, contraste des sous-titres sur chaque aplat ;
    - **bords** : aucun montage, passe-partout, cadre doré ni bord de toile visible au début ou à la fin d'un mouvement.
    - **Prononciation** : relire le texte vocal pour les noms propres et les liaisons ; toute correction va dans
      `prononciation.json` (phonèmes IPA en SSML, texte affiché inchangé) ; corriger une voix livrée par synthèse

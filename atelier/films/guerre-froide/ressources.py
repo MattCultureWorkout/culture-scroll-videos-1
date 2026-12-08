@@ -21,6 +21,18 @@ IMG = {
     'valtman_cuba': 'ILL-0052',              # caricature d'époque (1962)
     'valtman_gorbatchev': 'ILL-0053',        # caricature d'époque (1991)
     'valtman_jeux': 'ILL-0054',              # caricature d'époque (1980)
+    # V2 (retour de l'éditeur du 08/12/2026, soir)
+    'place_rouge': 'PHO-0080',               # Anefo (Nationaal Archief), CC0, vers 1960, non daté
+    'echecs_1964': 'PHO-0081',               # Broers / Anefo, CC0, Spassky (URSS) – Benkő (États-Unis), 1964
+    'churchill_1946': 'PHO-0082',            # Raucamp / Anefo, CC0, Amsterdam 10 mai 1946
+    'coree_position': 'PHO-0083',            # NIMH, CC0, guerre de Corée
+    'coree_patrouille': 'PHO-0084',          # NIMH, CC0, guerre de Corée
+    'gorbatchev_tallinn': 'PHO-0085',        # Järvamaa Muuseum, CC0, 1987
+    'file_attente_1990': 'PHO-0086',         # Enno Kapstas, Virumaa Muuseumid, CC BY 4.0, 1990
+    'kennedy_1962': 'PHO-0087',              # À VÉRIFIER (repronégatif Anefo) : arbitrage de l'éditeur
+    'khrouchtchev_1962': 'PHO-0088',         # À VÉRIFIER (repronégatif Anefo)
+    'soekarno_khrouchtchev': 'PHO-0089',     # À VÉRIFIER (repronégatif Anefo)
+    'chaine_balte': 'PHO-0090',              # Eesti Rahva Muuseum, CC BY 4.0, 23 août 1989
     'terres': 'MAP-0001', 'pays': 'MAP-0003', 'blocs': 'MAP-0009',
 }
 # Bordures de film (négatifs, tirages) retirées en mémoire, sans modifier le fichier du registre (fractions de l'image)
@@ -30,5 +42,7 @@ RECADRAGE = {
     'manifestants_1959': (0.02, 0.02, 0.985, 0.97), 'nixon_khrouchtchev': (0.01, 0.02, 0.99, 0.97),
     'exposition_moscou': (0.02, 0.03, 0.975, 0.94), 'blesses_vietnam': (0.0, 0.0, 1.0, 0.985),
     'manif_vietnam': (0.0, 0.0, 0.99, 0.985), 'mur_1990': (0.0, 0.0, 1.0, 1.0),
+    'kennedy_1962': (0.255, 0.255, 0.765, 0.765), 'khrouchtchev_1962': (0.255, 0.225, 0.765, 0.785),
+    'soekarno_khrouchtchev': (0.245, 0.315, 0.755, 0.775), 'place_rouge': (0.0, 0.0, 1.0, 1.0),
 }
 NOIR_ET_BLANC = {'brandebourg'}   # copie couleur à dominante violette d'un original noir et blanc : restitution

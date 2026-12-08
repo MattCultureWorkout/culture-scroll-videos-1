@@ -1,5 +1,6 @@
 # La guerre froide — Quarante ans au bord de l'affrontement.
 # Texte validé par l'éditeur (08/12/2026, copie exacte : script_valide_editeur.txt) : ne pas le modifier sans son accord.
+# V2 (08/12/2026, soir, demande de l'éditeur) : « C'est ce qu'on appelle le rideau de fer. » remplacé par la phrase sur Churchill.
 # Forme affichée (chiffres) ; la forme vocale est dérivée par voice_azure.py (nombres en toutes lettres, SPOKEN_AZURE).
 # Découpage en phrases : une phrase par unité de sens du texte validé (aucun mot ajouté, retiré ni déplacé).
 SCENES = [
@@ -24,7 +25,7 @@ SCENES = [
    "L'Europe se retrouve divisée en deux.",
    "À l'Ouest, les pays alliés des États-Unis.",
    "À l'Est, ceux placés sous domination soviétique.",
-   "C'est ce qu'on appelle le rideau de fer.",
+   "Dès 1946, Winston Churchill déclare qu'un rideau de fer est tombé sur l'Europe.",
  ]),
  ("allemagne", [
    "L'Allemagne elle-même est divisée en deux États.",

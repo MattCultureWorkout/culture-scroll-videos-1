@@ -13,7 +13,8 @@
   "BCE": "beseø",
   "Covid": "kɔvid",
   "Valjean": "valʒɑ̃",
-  "Quasimodo": "kazimɔdo"
+  "Quasimodo": "kazimɔdo",
+  "Churchill": "tʃœʁ.tʃil"
  },
  "journal": [
   {
@@ -157,6 +158,13 @@
    "regle": "« Napoléon trois » d'un seul tenant",
    "solution": "trait d'union dans le texte vocal de la phrase de la fiche : « Napoléon-trois » ; les deux autres occurrences du film (coup d'État, Châtiments) jugées correctes, inchangées ; synthèse partielle des seules phrases concernées (V3)",
    "statut": "testé et validé à l'écoute par l'éditeur (08/12/2026, version publiée)"
+  },
+  {
+   "date": "2026-12-08",
+   "capsule": "guerre-froide",
+   "mot": "Churchill",
+   "constat": "anticipé (aucune écoute) : risque de lecture « Chur-chil » avec ch = [ʃ]",
+   "solution": "phonème tʃœʁ.tʃil (usage français « Tcheur-tchil ») ; à confirmer à l'écoute"
   }
  ],
  "liaisons": {
