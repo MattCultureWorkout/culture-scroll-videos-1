@@ -57,15 +57,18 @@ def diptyque(titre=False):
         fr.alpha_composite(degrade_bas()); ouverture(fr, 10.0, 0.0, 'Charles Darwin', 'L’Origine des espèces')
     return fr
 
+PIGEONS = (('ILL-0060', (.10, .085, .95, .43), 110),     # boulant : tête, poitrail gonflé, aile
+           ('ILL-0061', (.12, .095, .86, .41), 690))     # paon blanc : queue en éventail entière, corps
 def pigeons():
-    """Boulant et pigeon paon blanc en regard (planches couleur de J. W. Ludlow, vers 1876) : chaque oiseau entier."""
+    """Boulant au-dessus, pigeon paon blanc en dessous (planches couleur de J. W. Ludlow, vers 1876), en grand dès le
+    début du plan (retouche de l'éditeur du 09/12/2026 : le côte à côte restait trop petit en vertical). Poitrail du
+    boulant et queue en éventail entièrement visibles ; tout reste au-dessus de la zone des sous-titres (y < 1300)."""
     fr = Image.new('RGBA', (W, H), FOND_DOC + (255,))
-    for i, box, x in (('ILL-0060', (.03, .06, .93, .90), 40), ('ILL-0061', (.22, .07, .75, .44), 560)):
+    for i, box, y in PIGEONS:
         im = Image.open(chemin(i)).convert('RGB'); w, h = im.size
         im = im.crop((int(w * box[0]), int(h * box[1]), int(w * box[2]), int(h * box[3])))
-        im.thumbnail((480, 900), Image.LANCZOS)                 # oiseau entier : jamais rogné
-        yy = 960 - im.height // 2; xx = x + (480 - im.width) // 2
-        fr.alpha_composite(Image.new('RGBA', im.size, (40, 32, 20, 60)), (xx + 6, yy + 12)); fr.paste(im, (xx, yy))
+        im = im.resize((1000, int(im.height * 1000 / im.width)), Image.LANCZOS)
+        fr.alpha_composite(Image.new('RGBA', im.size, (40, 32, 20, 60)), (46, y + 12)); fr.paste(im, (40, y))
     return fr
 
 def tetes():
@@ -139,7 +142,7 @@ PLANS = [
     ('Pour comprendre comment c’est possible, regarde ces deux pigeons. L’un a la poitrine gonflée, l’autre une queue en éventail. Les éleveurs ont obtenu ces formes en choisissant, génération après génération, quels oiseaux se reproduiraient.',
      pigeons, 'ILL-0060 + ILL-0061 · Ludlow, vers 1876, en regard : boulant, paon blanc', True),
     ('Mais sur une île, il n’y a pas d’éleveur. Alors qu’est-ce qui fait la différence ?',
-     lambda: photo('PHO-0103', (0.78, 0.5), 1.0, 1.06, lab='Floreana', sous='aujourd’hui', y0=330), 'PHO-0103 · A. Katsis, 2026, CC BY 4.0, recadrée (maison hors cadre)', True),
+     lambda: photo('PHO-0103', (0.78, 0.5), 1.0, 1.06, lab='Floreana, 2026', y0=330), 'PHO-0103 · A. Katsis, 2026, CC BY 4.0, recadrée (maison hors cadre)', True),
     ('Imagine une île où il reste surtout des graines dures. Parmi les oiseaux qui y vivent, certains ont déjà un bec plus robuste que les autres. Ils peuvent ouvrir davantage de graines.',
      lambda: doc('ILL-0059', box=(260, 1200), foyer=(0.25, 0.3)), 'ILL-0059 · têtes de pinsons, Journal of Researches, 1845', False),
     ('S’ils survivent mieux et ont plus de petits, et si leurs petits héritent de ce bec, les becs robustes peuvent devenir plus fréquents au fil des générations. C’est la sélection naturelle.',
