@@ -1,6 +1,6 @@
 """Découpage V4 (BROUILLON, en attente de validation de l'éditeur) : crise de Cuba en archives, une seule carte de Cuba
 (ouverture, situation de l'île par rapport à la Floride). Nouvelles archives : PHO-0096 à PHO-0100 (droits commerciaux
-vérifiés le 08/12/2026) ; ILL-0052 (caricature d'époque) proposé en repli pour le retrait soviétique.
+vérifiés le 08/12/2026) ; V4b (09/12/2026) : aucune caricature ; Salinger prolongé, Jupiter sur la Turquie.
 Le reste est identique au découpage V3 ci-dessous.
 
 Découpage V2 de « La guerre froide » (retour de l'éditeur du 08/12/2026, soir ; validation des orientations le même
@@ -86,7 +86,7 @@ def construire(m):
     wc = lambda x: wt('cuba', x)
     # V4 : archives à l'écran pendant toute la crise (aucune carte) ; une image par idée, calée sur les mots
     c1, c2, c3 = cut('cuba', 'Le', 2), cut('cuba', 'autour'), cut('cuba', 'tensions', d=0.25)
-    c4, c5 = cut('cuba', 'pour', 2), cut('cuba', 'les', 3, d=0.0)   # durées de lecture des légendes (≥ 2,5 s)
+    c5 = cut('cuba', "s'engagent")   # V4b : sans caricature ; Jupiter ≥ 3,15 s (lecture de sa légende)
     m0 = cut('monde', 'Mais', d=0.25)
     # « les Soviétiques installent des missiles » : le site de San Cristóbal (vue aérienne du 14/10/1962, exposé de 1963)
     plan(c0, c1, 'expose_cuba', (0.62, 0.45), 1.0, (0.70, 0.40), 1.22,
@@ -98,13 +98,11 @@ def construire(m):
     # McNamara annonce et commente la quarantaine (23/10/1962)
     plan(c2, c3, 'mcnamara_1962', (0.33, 0.45), 1.0, (0.34, 0.42), 1.07,
          sur=ET('Robert McNamara', 'secrétaire à la Défense, 23 octobre 1962', c2, c3 + 0.25))
-    # « tensions et de négociations… trouvent un compromis » : la Maison-Blanche face à la presse (25/10/1962)
-    plan(c3, c4, 'salinger_1962', (0.60, 0.48), 1.0, (0.58, 0.46), 1.07,
-         sur=ET('Pierre Salinger', 'porte-parole de Kennedy, 25 octobre 1962', c3, c4 + 0.25))
-    # « pour éviter la guerre. L'URSS retire ses missiles de Cuba » : LACUNE photographique ; repli : caricature d'époque (Valtman, 30/10/1962)
-    doc(c4, c5, 'valtman_cuba', box=(150, 1000), foyer=(0.55, 0.45),
-        sur=ET('Caricature d’époque', 'Edmund Valtman, 30 octobre 1962', c4, c5 + 0.25))
-    # « et les États-Unis s'engagent… à retirer leurs propres missiles de Turquie » : le missile Jupiter, type installé en Turquie (essai, 1957)
+    # « tensions et de négociations… compromis pour éviter la guerre. L'URSS retire ses missiles de Cuba et les États-Unis » :
+    # la Maison-Blanche face à la presse (25/10/1962) ; V4b : plan prolongé à la place de la caricature (consigne de l'éditeur)
+    plan(c3, c5, 'salinger_1962', (0.60, 0.48), 1.0, (0.52, 0.45), 1.14,
+         sur=ET('Pierre Salinger', 'porte-parole de Kennedy, 25 octobre 1962', c3, c3 + 3.7))
+    # « s'engagent à ne pas envahir l'île et à retirer leurs propres missiles de Turquie » : le missile Jupiter, type installé en Turquie (essai, 1957)
     plan(c5, m0, 'jupiter_1957', (0.58, 0.42), 1.0, (0.58, 0.38), 1.08,
          sur=ET('Missile Jupiter', 'le type installé en Turquie (essai, 1957)', c5, m0 + 0.25))
 
