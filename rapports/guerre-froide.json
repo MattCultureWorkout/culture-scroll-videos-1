@@ -1,0 +1,172 @@
+{
+ "video": "guerre-froide",
+ "mode": "final",
+ "date": "2026-12-09T09:06:27",
+ "statut": "VALIDÉ",
+ "fichier_video": "guerre_froide_720p.mp4",
+ "sha256_video": "ced091e39d10cc2e2107542dcffd32008c2275f62a8d38946affaf5012456867",
+ "nb_ressources": 30,
+ "nb_reutilisees": 5,
+ "nb_nouvelles": 25,
+ "ressources": [
+  "FNT-0007",
+  "MAP-0001",
+  "MAP-0003",
+  "MAP-0009",
+  "PHO-0061",
+  "PHO-0062",
+  "PHO-0070",
+  "PHO-0071",
+  "PHO-0073",
+  "PHO-0075",
+  "PHO-0076",
+  "PHO-0077",
+  "PHO-0079",
+  "PHO-0080",
+  "PHO-0081",
+  "PHO-0082",
+  "PHO-0083",
+  "PHO-0086",
+  "PHO-0090",
+  "PHO-0091",
+  "PHO-0092",
+  "PHO-0094",
+  "PHO-0095",
+  "PHO-0096",
+  "PHO-0097",
+  "PHO-0098",
+  "PHO-0099",
+  "PHO-0100",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "FNT-0007",
+  "MAP-0001",
+  "MAP-0003",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "MAP-0009",
+  "PHO-0061",
+  "PHO-0062",
+  "PHO-0070",
+  "PHO-0071",
+  "PHO-0073",
+  "PHO-0075",
+  "PHO-0076",
+  "PHO-0077",
+  "PHO-0079",
+  "PHO-0080",
+  "PHO-0081",
+  "PHO-0082",
+  "PHO-0083",
+  "PHO-0086",
+  "PHO-0090",
+  "PHO-0091",
+  "PHO-0092",
+  "PHO-0094",
+  "PHO-0095",
+  "PHO-0096",
+  "PHO-0097",
+  "PHO-0098",
+  "PHO-0099",
+  "PHO-0100"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0003": [
+   "cartes animées"
+  ],
+  "MAP-0001": [
+   "cartes animées"
+  ],
+  "MAP-0009": [
+   "cartes animées"
+  ],
+  "PHO-0061": [
+   "blocs 25.4–28.5 s"
+  ],
+  "PHO-0062": [
+   "allemagne 63.9–67.3 s"
+  ],
+  "PHO-0070": [
+   "fin 125.7–129.2 s"
+  ],
+  "PHO-0071": [
+   "fin 135.4–140.8 s"
+  ],
+  "PHO-0073": [
+   "cuba 80.7–86.9 s"
+  ],
+  "PHO-0075": [
+   "blocs 28.5–30.9 s"
+  ],
+  "PHO-0076": [
+   "blocs 30.9–34.5 s"
+  ],
+  "PHO-0077": [
+   "monde 109.3–112.4 s"
+  ],
+  "PHO-0079": [
+   "espace 121.8–125.7 s"
+  ],
+  "PHO-0080": [
+   "blocs 34.5–39.9 s"
+  ],
+  "PHO-0081": [
+   "espace 112.4–117.2 s"
+  ],
+  "PHO-0082": [
+   "europe 50.2–53.7 s"
+  ],
+  "PHO-0083": [
+   "monde 103.9–106.8 s"
+  ],
+  "PHO-0086": [
+   "fin 129.2–132.6 s"
+  ],
+  "PHO-0090": [
+   "fin 132.6–135.4 s"
+  ],
+  "PHO-0091": [
+   "espace 117.2–121.8 s"
+  ],
+  "PHO-0092": [
+   "intro 10.3–20.0 s",
+   "intro 10.3–20.0 s"
+  ],
+  "PHO-0094": [
+   "fin 144.0–147.3 s"
+  ],
+  "PHO-0095": [
+   "fin 150.2–154.9 s"
+  ],
+  "PHO-0096": [
+   "cuba 86.9–90.2 s"
+  ],
+  "PHO-0097": [
+   "cuba 90.2–93.5 s"
+  ],
+  "PHO-0098": [
+   "cuba 93.5–100.3 s"
+  ],
+  "PHO-0099": [
+   "intro 0.0–4.0 s"
+  ],
+  "PHO-0100": [
+   "cuba 100.3–103.9 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [],
+ "sha256_affiche": "765d934d3e146f8d154dbac144ebcece2bd0db7087c1c6782f3c3a8fd37dd555"
+}

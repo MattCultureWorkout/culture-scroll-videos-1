@@ -1,0 +1,627 @@
+{
+ "video": "guerre-froide",
+ "titre_video": "La guerre froide — Quarante ans au bord de l’affrontement",
+ "genere_le": "2026-12-09",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/guerre-froide.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "PHO-0071",
+     "titre": "Arrivée de Mikhaïl Gorbatchev, sommet soviéto-américain, Washington, 31 mai 1990",
+     "auteur": "R. Michael Jenkins (Congressional Quarterly)",
+     "dates_auteur": "",
+     "date": "1990-05-31",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2019646345/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, CQ Roll Call Photograph Collection · R. Michael Jenkins · 1990",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "fin 135.4–140.8 s"
+     ]
+    },
+    {
+     "id": "PHO-0095",
+     "titre": "Drapeau des États-Unis flottant au vent, Rocket Garden du Kennedy Space Center (Floride), 24 février 2002",
+     "auteur": "NASA",
+     "dates_auteur": "",
+     "date": "2002-02-24",
+     "institution": "NASA Image and Video Library",
+     "source": "https://images.nasa.gov/details/KSC-02pd0205",
+     "licence": "Domaine public",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "credit": "NASA · Drapeau des États-Unis, Kennedy Space Center, 2002",
+     "modification": "Image recadrée sur le drapeau au format vertical et animée (zoom avant lent), dégradé sombre en bas de l’image pour la lisibilité des sous-titres ; aucune autre retouche.",
+     "apparitions": [
+      "fin 150.2–154.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0061",
+     "titre": "Eisenhower accueille Khrouchtchev à Blair House, Washington, 1959",
+     "auteur": "Marion S. Trikosko (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1959-09",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2021792507/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Marion S. Trikosko · 1959",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "blocs 25.4–28.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0073",
+     "titre": "Exposé sur Cuba au département d’État : photographie aérienne « MRBM Field Launch Site San Cristobal #1, 14 October 1962 » projetée, Washington, 1963",
+     "auteur": "Warren K. Leffler (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1963",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2015647008/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Warren K. Leffler · 1963",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "cuba 80.7–86.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0062",
+     "titre": "Femme et enfant faisant signe près du mur de Berlin, Berlin-Ouest, octobre 1961",
+     "auteur": "Toni Frissell",
+     "dates_auteur": "",
+     "date": "1961-10",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2025160338/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, Toni Frissell Photograph Collection · Toni Frissell · Berlin-Ouest, 1961",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "allemagne 63.9–67.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0086",
+     "titre": "File d'attente devant une crémerie, rue Laia, Rakvere (Estonie soviétique), 1990",
+     "auteur": "Enno Kapstas",
+     "dates_auteur": "",
+     "date": "1990",
+     "institution": "Virumaa Muuseumid (Estonie), base MuIS",
+     "source": "https://www.muis.ee/museaalView/2127144",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Enno Kapstas, Virumaa Muuseumid (MuIS) · CC BY 4.0",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "fin 129.2–132.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0075",
+     "titre": "Khrouchtchev et Richard Nixon trinquent pendant le voyage de Nixon en URSS, juillet-août 1959",
+     "auteur": "Thomas J. O’Halloran (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1959-07",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2021644069/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Thomas J. O’Halloran · 1959",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "blocs 28.5–30.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0090",
+     "titre": "La chaîne balte à Tallinn (colline de Tõnismägi), 23 août 1989 : chaîne humaine pour l'indépendance des pays baltes",
+     "auteur": "Photographe inconnu (attribution supposée : Urve Rukki)",
+     "dates_auteur": "",
+     "date": "1989-08-23",
+     "institution": "Eesti Rahva Muuseum (Musée national estonien), base MuIS",
+     "source": "https://www.muis.ee/museaalView/3766649",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Urve Rukki (attribution supposée), Eesti Rahva Muuseum (MuIS) · CC BY 4.0",
+     "modification": "Photographie présentée entière (document), sur fond clair, avec un zoom très lent ; aucune autre retouche.",
+     "apparitions": [
+      "fin 132.6–135.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0080",
+     "titre": "La place Rouge à Moscou (Kremlin, mausolée de Lénine), photographie couleur, vers 1960",
+     "auteur": "Photographe inconnu / Anefo",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "Nationaal Archief, Fotocollectie Anefo",
+     "source": "http://hdl.handle.net/10648/ad8e50ca-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Anefo · CC0",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "blocs 34.5–39.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0096",
+     "titre": "Le président John F. Kennedy dans son fauteuil à bascule, réunion avec les chefs militaires à la Maison-Blanche, 24 octobre 1962 (« Top brass at White House – JFK in rocking chair »)",
+     "auteur": "Warren K. Leffler (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1962-10-24",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2016646461/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Warren K. Leffler · 1962",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "cuba 86.9–90.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0097",
+     "titre": "Le secrétaire à la Défense Robert McNamara en conférence de presse sur Cuba, Washington, 23 octobre 1962",
+     "auteur": "Marion S. Trikosko (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1962-10-23",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2016646457/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Marion S. Trikosko · 1962",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "cuba 90.2–93.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0099",
+     "titre": "Manifestation de Women Strike for Peace pendant la crise de Cuba, 47e Rue près du siège de l’ONU, New York, 1962 (« 800 women strikers for peace on 47 St near the UN Bldg »)",
+     "auteur": "Phil Stanziola (New York World-Telegram & Sun)",
+     "dates_auteur": "",
+     "date": "1962",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2001696167/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, New York World-Telegram & Sun Collection · Phil Stanziola · 1962",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; dégradé sombre en bas de l’image pour la lisibilité des sous-titres ; aucune autre retouche.",
+     "apparitions": [
+      "intro 0.0–4.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0077",
+     "titre": "Militaires blessés rapatriés du Vietnam à la base aérienne d’Andrews, 1968",
+     "auteur": "Warren K. Leffler (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1968",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2003673977/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Warren K. Leffler · 1968",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "monde 109.3–112.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0092",
+     "titre": "Missile Titan II conservé dans son silo, Titan Missile Museum (Arizona), photographie de 2018",
+     "auteur": "Stephen Cobb (Zcobb99)",
+     "dates_auteur": "",
+     "date": "2018-03-10",
+     "institution": "Wikimedia Commons (œuvre propre de l'auteur)",
+     "source": "https://commons.wikimedia.org/wiki/File:Titan_Nuclear_Missile_in_ICBM_Launch_Silo.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Stephen Cobb (Zcobb99), Wikimedia Commons · CC0",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "intro 10.3–20.0 s",
+      "intro 10.3–20.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0100",
+     "titre": "Missile balistique de portée intermédiaire Jupiter (type déployé en Turquie et en Italie) installé sur le banc d’essai ouest de l’ABMA, Huntsville (Alabama), 16 janvier 1957",
+     "auteur": "NASA / Army Ballistic Missile Agency",
+     "dates_auteur": "",
+     "date": "1957-01-16",
+     "institution": "NASA Image and Video Library (Marshall Space Flight Center)",
+     "source": "https://images.nasa.gov/details/5705666",
+     "licence": "Domaine public",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "credit": "NASA · Missile Jupiter, banc d’essai de l’ABMA, 1957",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "cuba 100.3–103.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0076",
+     "titre": "Moscou, 1959 : exposition (téléviseurs et visiteurs) — expositions américaine et soviétique de 1959",
+     "auteur": "Thomas J. O’Halloran (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1959",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2009632333/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Thomas J. O’Halloran · Moscou, 1959",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "blocs 30.9–34.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0098",
+     "titre": "Pierre Salinger, porte-parole de la Maison-Blanche, en conférence de presse sur Cuba, 25 octobre 1962",
+     "auteur": "Warren K. Leffler (U.S. News & World Report)",
+     "dates_auteur": "",
+     "date": "1962-10-25",
+     "institution": "Library of Congress, Prints & Photographs Division",
+     "source": "https://www.loc.gov/item/2016646464/",
+     "licence": "Domaine public",
+     "licence_url": "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
+     "credit": "Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection · Warren K. Leffler · 1962",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+     "apparitions": [
+      "cuba 93.5–100.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0070",
+     "titre": "Poignée de main dans l’espace : Thomas Stafford et Alexeï Leonov, Apollo-Soyouz, 17 juillet 1975",
+     "auteur": "NASA",
+     "dates_auteur": "",
+     "date": "1975",
+     "institution": "NASA Image and Video Library",
+     "source": "https://images.nasa.gov/details/s75-29432",
+     "licence": "Domaine public",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "credit": "NASA · Apollo-Soyouz, 1975",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "fin 125.7–129.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0079",
+     "titre": "Portrait officiel de Neil Armstrong pour Apollo 11, 1969",
+     "auteur": "NASA",
+     "dates_auteur": "",
+     "date": "1969-01-09",
+     "institution": "NASA Image and Video Library",
+     "source": "https://images.nasa.gov/details/9018112",
+     "licence": "Domaine public",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "credit": "NASA · Neil Armstrong, 1969",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "espace 121.8–125.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0083",
+     "titre": "Soldats néerlandais des Nations unies (NDVN) sur une position fortifiée en montagne, guerre de Corée (1950-1953)",
+     "auteur": "Photographe inconnu",
+     "dates_auteur": "",
+     "date": "1950-1953",
+     "institution": "Nederlands Instituut voor Militaire Historie (NIMH)",
+     "source": "https://www.europeana.eu/item/2021650/memorix_88dfef22_eb18_11df_a391_13966e870614",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nederlands Instituut voor Militaire Historie · CC0",
+     "modification": "Photographie présentée entière (document), sur fond clair, avec un zoom très lent ; aucune autre retouche.",
+     "apparitions": [
+      "monde 103.9–106.8 s"
+     ]
+    },
+    {
+     "id": "PHO-0081",
+     "titre": "Tournoi interzonal d'échecs, Amsterdam, 7 juin 1964 : Boris Spassky (URSS) contre Pál Benkő (États-Unis)",
+     "auteur": "F. N. Broers / Anefo",
+     "dates_auteur": "",
+     "date": "1964-06-07",
+     "institution": "Nationaal Archief, Fotocollectie Anefo",
+     "source": "http://hdl.handle.net/10648/aa6c203e-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Anefo, F. N. Broers · CC0",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "espace 112.4–117.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0082",
+     "titre": "Winston Churchill fait citoyen d'honneur d'Amsterdam, hôtel de ville, 10 mai 1946",
+     "auteur": "Koos Raucamp / Anefo",
+     "dates_auteur": "",
+     "date": "1946-05-10",
+     "institution": "Nationaal Archief, Fotocollectie Anefo",
+     "source": "http://hdl.handle.net/10648/a89e02ea-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Anefo, Koos Raucamp · CC0",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "europe 50.2–53.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0091",
+     "titre": "Youri Gagarine en conférence de presse à Helsinki, 30 juin 1961",
+     "auteur": "Photographe anonyme, Hufvudstadsbladet",
+     "dates_auteur": "",
+     "date": "1961-06-30",
+     "institution": "Museovirasto (Agence finlandaise du patrimoine), via Wikimedia Commons",
+     "source": "https://commons.wikimedia.org/wiki/File:Yuri-Gagarin-1961-Helsinki-b.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Hufvudstadsbladet / Museovirasto (Finlande) · CC BY 4.0",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "espace 117.2–121.8 s"
+     ]
+    },
+    {
+     "id": "PHO-0094",
+     "titre": "« Piverts du Mur » (Mauerspechte) détachant des fragments du mur de Berlin, 28 décembre 1989",
+     "auteur": "Aad van der Drift",
+     "dates_auteur": "",
+     "date": "1989-12-28",
+     "institution": "Flickr de l'auteur, via Wikimedia Commons (contrôle FlickreviewR)",
+     "source": "https://commons.wikimedia.org/wiki/File:0616_1989_Berlin_Mauer_(28_dec)_(14308683825).jpg",
+     "licence": "CC-BY-2.0",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+     "credit": "Aad van der Drift · CC BY 2.0",
+     "modification": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
+     "apparitions": [
+      "fin 144.0–147.3 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "Missile Titan II (photographie de Stephen Cobb, 2018)",
+     "auteur": "Objet historique conservé dans son silo d’origine, aujourd’hui le Titan Missile Museum (Arizona) ; missile en service de 1963 à 1987, présenté à l’écran comme objet de musée."
+    },
+    {
+     "titre": "Le mur de Berlin (photographie d’Aad van der Drift, 28 décembre 1989)",
+     "auteur": "Photographie du 28 décembre 1989, quelques semaines après l’ouverture du Mur, et non de la nuit du 9 novembre 1989 ; datée à l’écran."
+    },
+    {
+     "titre": "Winston Churchill (photographie de Koos Raucamp, Anefo, 10 mai 1946)",
+     "auteur": "Churchill fait citoyen d’honneur d’Amsterdam, deux mois après son discours de Fulton (5 mars 1946) sur le « rideau de fer » ; la photographie ne montre pas ce discours."
+    },
+    {
+     "titre": "Youri Gagarine (Hufvudstadsbladet, 30 juin 1961)",
+     "auteur": "Photographie prise à Helsinki lors d’une conférence de presse, deux mois et demi après le vol du 12 avril 1961."
+    },
+    {
+     "titre": "Exposé sur Cuba au département d’État (Warren K. Leffler, 1963)",
+     "auteur": "La vue aérienne projetée du site de San Cristóbal date du 14 octobre 1962 ; la photographie de l’exposé est de 1963."
+    },
+    {
+     "titre": "Manifestation de Women Strike for Peace (Phil Stanziola, New York, 1962)",
+     "auteur": "Manifestation près du siège de l’ONU pendant la crise de Cuba ; la notice de la Library of Congress date la photographie de 1962 sans préciser le jour."
+    },
+    {
+     "titre": "Robert McNamara (Marion S. Trikosko, 23 octobre 1962)",
+     "auteur": "Conférence de presse sur Cuba au lendemain de l’annonce de la quarantaine ; aucune photographie de navire du blocus n’a pu être retenue faute de droits d’usage commercial établis."
+    },
+    {
+     "titre": "Pierre Salinger (Warren K. Leffler, 25 octobre 1962)",
+     "auteur": "Le porte-parole de la Maison-Blanche face à la presse pendant les négociations ; la photographie ne montre pas le retrait des missiles soviétiques."
+    },
+    {
+     "titre": "Missile Jupiter (NASA / Army Ballistic Missile Agency, 16 janvier 1957)",
+     "auteur": "Missile du type installé en Turquie et en Italie, photographié lors d’un essai à Huntsville (Alabama) ; la photographie n’a pas été prise en Turquie."
+    },
+    {
+     "titre": "Mikhaïl Gorbatchev à Washington (31 mai 1990)",
+     "auteur": "Photographie postérieure à l’arrivée au pouvoir de 1985 (R. Michael Jenkins, Congressional Quarterly)."
+    },
+    {
+     "titre": "Photographies de la Library of Congress (U.S. News & World Report, New York World-Telegram & Sun, Frissell)",
+     "auteur": "Bords de négatif ou de tirage retirés à l’affichage ; aucune autre retouche."
+    },
+    {
+     "titre": "Cartes et schémas",
+     "auteur": "Créations de l’atelier sur fonds Natural Earth (domaine public). Carte mondiale centrée sur le pôle Nord (projection azimutale équidistante). Europe et alliances datées de 1955 ; Espagne alliée des États-Unis par les accords de Madrid (1953), hors OTAN jusqu’en 1982. Secteurs d’occupation de Berlin et tracé du Mur : géométries simplifiées reconstruites par l’atelier d’après la carte « Occupation zones and sectors » de German History in Documents and Images (précision de l’ordre du kilomètre). Distance Key West – Cuba ≈ 150 km (dite, non tracée). La carte de la dissuasion est un schéma de principe : elle ne représente ni des bases ni des trajectoires réelles."
+    },
+    {
+     "titre": "Drapeau des États-Unis (NASA, Kennedy Space Center, 2002)",
+     "auteur": "Photographie de 2002 utilisée comme illustration de la fin de la guerre froide, recadrée sur le seul drapeau ; elle ne date pas de 1991."
+    }
+   ]
+  },
+  {
+   "titre": "Cartes",
+   "elements": [
+    {
+     "id": "MAP-0009",
+     "titre": "Frontières de la guerre froide : blocs vers 1955, RFA et RDA, Berlin-Ouest, rideau de fer, républiques soviétiques (dérivées de Natural Earth)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs) ; regroupement, simplification et tracés de l’atelier",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Cartes : Natural Earth (domaine public), données regroupées et simplifiées ; tracé du mur de Berlin simplifié",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    },
+    {
+     "id": "MAP-0003",
+     "titre": "Natural Earth 1:10m — countries10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    },
+    {
+     "id": "MAP-0001",
+     "titre": "Natural Earth 1:10m — land10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Sources historiques et précisions éditoriales",
+   "elements": [
+    {
+     "titre": "« Blocus naval » : le terme officiel américain était « quarantaine » (annoncée le 22 octobre, effective le 24 octobre 1962), un blocus étant juridiquement un acte de guerre.",
+     "auteur": "Précision éditoriale",
+     "source": "https://education.nationalgeographic.org/resource/kennedy-quarantines-cuba"
+    },
+    {
+     "titre": "Le retrait des missiles américains Jupiter de Turquie a fait l’objet d’un accord secret (Robert Kennedy – Anatoli Dobrynine, 27 octobre 1962), non rendu public à l’époque ; retrait achevé en avril 1963.",
+     "auteur": "Précision éditoriale",
+     "source": "https://wilsoncenter.org/blog-post/jupiter-missiles-and-endgame-cuban-missile-crisis-matter-great-secrecy"
+    },
+    {
+     "titre": "1947 : date conventionnelle du début de la guerre froide (doctrine Truman, 12 mars 1947) ; 1991 : disparition de l’URSS (26 décembre 1991).",
+     "auteur": "Précision éditoriale",
+     "source": "https://www.larousse.fr/encyclopedie/divers/guerre_froide/122564"
+    },
+    {
+     "titre": "The Cuban Missile Crisis, October 1962 (Milestones)",
+     "auteur": "Office of the Historian, U.S. Department of State",
+     "source": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis"
+    },
+    {
+     "titre": "The Cuban Missile Crisis",
+     "auteur": "John F. Kennedy Presidential Library and Museum",
+     "source": "https://www.jfklibrary.org/JFK/JFK-in-History/Cuban-Missile-Crisis.aspx"
+    },
+    {
+     "titre": "The Cuban Missile Crisis: Fourteen Days in October (Prologue, 2002)",
+     "auteur": "National Archives",
+     "source": "https://www.archives.gov/publications/prologue/2002/fall/cuban-missiles.html"
+    },
+    {
+     "titre": "Jupiter Missiles and the Cuban Missile Crisis",
+     "auteur": "National Security Archive",
+     "source": "https://nsarchive.gwu.edu/briefing-book/cuban-missile-crisis-nuclear-vault/2023-04-20/jupiter-missiles-and-cuban-missile"
+    },
+    {
+     "titre": "Guerre froide (encyclopédie)",
+     "auteur": "Larousse",
+     "source": "https://www.larousse.fr/encyclopedie/divers/guerre_froide/122564"
+    },
+    {
+     "titre": "Chronology of crewed spaceflights (Gagarine 1961, Apollo 11 1969)",
+     "auteur": "Encyclopaedia Britannica",
+     "source": "https://www.britannica.com/science/space-exploration/Chronology-of-crewed-spaceflights"
+    }
+   ]
+  }
+ ]
+}
