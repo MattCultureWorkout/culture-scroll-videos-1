@@ -25,31 +25,21 @@ def ile(nom):
             if best is None or dd < best[0]: best = (dd, poly)
     return {'geometry': {'type': 'Polygon', 'coordinates': best[1]}}
 
-def carte_situation():
-    C = Carte(-84.6, -0.9, 60, yc=820)
-    fr = Image.fromarray(cached('gal_large', lambda: C.reduire(C.fond())).astype(np.uint8)).convert('RGBA')
-    im = C.aplat(C.fond(), [ile(n) for n in ILES], CORAIL)
+def carte_galapagos(etat):
+    """Seule carte du film : l'archipel, puis les deux îles d'où proviennent les spécimens de référence des deux moqueurs
+    (Mimus parvulus : Albemarle, aujourd'hui Isabela ; M. trifasciatus : Charles Island, aujourd'hui Floreana).
+    etat = 'date' (au mot « mille huit cent trente-cinq ») ou 'iles' (à « d'où viennent les spécimens »)."""
+    C = Carte(-90.55, -0.55, 420, yc=860)
+    base = cached('gal_zoom420', lambda: C.fond())
+    im = base if etat == 'date' else C.aplat(C.aplat(base, [ile('Isabela')], CORAIL), [ile('Floreana')], SAFRAN)
     fr = Image.fromarray(C.reduire(im).astype(np.uint8)).convert('RGBA')
-    x, y = C.P(-90.6, -0.7); carte_point(fr, x, y + 90, 'Îles Galápagos', 'dessous', a=0)
-    put(fr, text_layer('Îles Galápagos', F(36, 560), NOIR), x - 120, y + 70)
-    put(fr, text_layer('Équateur', F(36, 560), NOIR), C.P(-79.4, -1.6)[0] - 60, C.P(-79.4, -1.6)[1])
     carte_titre(fr, 5, 0, 'Les Galápagos')
-    date(fr, 5, 0, '1835', None, None, base=1290, sombre=True)
-    return fr
-
-def carte_iles(mode):
-    C = Carte(-90.55, -0.75, 300, yc=760)
-    base = cached('gal_zoom', lambda: C.fond())
-    if mode == 'moqueurs':
-        im = C.aplat(base, [ile('Isabela')], CORAIL); im = C.aplat(im, [ile('Floreana')], SAFRAN)
-    else:                                    # « chacun sur son île » : une couleur par île, cycle de la palette
-        im = base; cols = [CORAIL, SAFRAN, CANARD]
-        for i, n in enumerate(ILES): im = C.aplat(im, [ile(n)], cols[i % 3])
-    fr = Image.fromarray(C.reduire(im).astype(np.uint8)).convert('RGBA')
-    if mode == 'moqueurs':
-        for n, cote in (('Isabela', 'gauche'), ('Floreana', 'dessous')):
-            x, y = C.P(*ILES[n]); put(fr, text_layer(n, F(40, 560), NOIR), x - (230 if cote == 'gauche' else 70), y + (0 if cote == 'gauche' else 60))
-        carte_titre(fr, 5, 0, 'Les Galápagos')
+    put(fr, text_layer('océan Pacifique', F(36, 460), GRIS), 640, 1380)
+    if etat == 'date':
+        date(fr, 5, 0, '1835', None, None, base=1560, sombre=True)
+    else:                                    # libellés 48/600, hors des aplats, dans la zone libre de la carte
+        x, y = C.P(-91.0, -1.05); put(fr, text_layer('Isabela', F(52, 600), NOIR), x - 90, y + 40)
+        x, y = C.P(-90.43, -1.30); put(fr, text_layer('Floreana', F(52, 600), NOIR), x - 100, y + 50)
     return fr
 
 # ------------------------------------------------------------------ compositions
@@ -67,28 +57,43 @@ def diptyque(titre=False):
         fr.alpha_composite(degrade_bas()); ouverture(fr, 10.0, 0.0, 'Charles Darwin', 'L’Origine des espèces')
     return fr
 
+def pigeons():
+    """Boulant et pigeon paon blanc en regard (planches couleur de J. W. Ludlow, vers 1876) : chaque oiseau entier."""
+    fr = Image.new('RGBA', (W, H), FOND_DOC + (255,))
+    for i, box, x in (('ILL-0060', (.03, .06, .93, .90), 40), ('ILL-0061', (.22, .07, .75, .44), 560)):
+        im = Image.open(chemin(i)).convert('RGB'); w, h = im.size
+        im = im.crop((int(w * box[0]), int(h * box[1]), int(w * box[2]), int(h * box[3])))
+        im.thumbnail((480, 900), Image.LANCZOS)                 # oiseau entier : jamais rogné
+        yy = 960 - im.height // 2; xx = x + (480 - im.width) // 2
+        fr.alpha_composite(Image.new('RGBA', im.size, (40, 32, 20, 60)), (xx + 6, yy + 12)); fr.paste(im, (xx, yy))
+    return fr
+
 def tetes():
-    """Infographie : trois générations de dix oiseaux ; la part des becs robustes augmente (3, 5, 8 sur 10).
-    Têtes tirées de la gravure de 1845 (ILL-0059) : 1 = Geospiza magnirostris, 3 = G. parvula."""
+    """Schéma unique et sobre : trois générations de huit oiseaux, 2, puis 4, puis 6 becs robustes. EXEMPLE ILLUSTRATIF
+    (affiché comme tel), et non des observations de Darwin. Têtes de la gravure de 1845 (ILL-0059)."""
     src = Image.open(chemin('ILL-0059')).convert('L'); w, h = src.size
     def tete(box):
-        t = src.crop(box); t = t.point(lambda v: 255 if v > 200 else v)      # papier ramené au blanc
-        t.thumbnail((236, 176)); return t.convert('RGB')
+        t = src.crop(box); t = t.point(lambda v: 255 if v > 200 else v)
+        t.thumbnail((210, 156)); return t.convert('RGB')
     gros, fin = tete((0, int(h * .075), int(w * .455), int(h * .47))), tete((int(w * .02), int(h * .565), int(w * .455), int(h * .86)))
     fr = Image.new('RGBA', (W, H), BLANC + (255,))
     carte_titre(fr, 5, 0, 'Au fil des générations')
-    dd = ImageDraw.Draw(fr)
-    for r, n in enumerate((2, 4, 6)):                   # 2, puis 4, puis 6 becs robustes sur 8
-        y0 = 360 + r * 390
-        if r: dd.line([(70, y0 - 24), (1010, y0 - 24)], fill=(226, 226, 226), width=2)
+    put(fr, text_layer('Exemple illustratif', F(48, 500), GRIS), 72, 400)
+    for r, n in enumerate((2, 4, 6)):
+        y0 = 560 + r * 340
         for k in range(8):
-            im = gros if k < n else fin; x = 50 + (k % 4) * 248; y = y0 + (k // 4) * 180
+            im = gros if k < n else fin; x = 70 + (k % 4) * 240; y = y0 + (k // 4) * 160
             fr.paste(im, (x, y))
-    etiquette(fr, 5, 0, 99, 'La sélection naturelle', y0=1500)
+    dr = ImageDraw.Draw(fr)
+    for r, n in enumerate((2, 4, 6)):
+        for k in range(n):
+            x = 70 + (k % 4) * 240 + 105; y = 560 + r * 340 + (k // 4) * 160 + 150
+            dr.ellipse((x - 7, y - 7, x + 7, y + 7), fill=CORAIL)
     return fr
 
-def branches():
-    d = Document(chemin('DOC-0013'), box=(160, 1290), marge=40, z0=1.0, z1=1.0, foyer=(0.3, 0.8)); fr = d.frame(1.0)
+def branches(zoom=False):
+    d = Document(chemin('DOC-0013'), box=(160, 1290), marge=40, z0=1.0, z1=1.0, foyer=(0.302, 0.765)); fr = d.frame(1.0)
+    # zoom=True : plan suivant, même image tracée ; au montage, zoom très lent vers A, le tracé suit le document
     px, py, pw, ph = d.rect; dr = ImageDraw.Draw(fr)
     # tracé corail le long de deux lignées éloignées du diagramme (a10 et m10), suivies à l'envers jusqu'à A
     # (repères relevés sur le fichier, fractions de la largeur et de la hauteur de la planche)
@@ -101,9 +106,9 @@ def branches():
     pastille(fr, px + 0.302 * pw, py + 0.765 * ph, 12, CORAIL)
     return fr
 
-def photo(i, c, z0, z1, lab=None, dt=None):
+def photo(i, c, z0, z1, lab=None, dt=None, sous=None, y0=1040):
     fr = Photo(chemin(i), c, z0, c, z1).frame(1.0)
-    if lab: etiquette(fr, 5, 0, 99, lab)
+    if lab: etiquette(fr, 5, 0, 99, lab, sous, y0=y0)
     if dt: date(fr, 5, 0, dt)
     return fr
 
@@ -122,37 +127,33 @@ def fiche_finale():
 
 PLANS = [
     ('Ces deux oiseaux se ressemblent. Pourtant, ils ne vivent pas sur la même île.',
-     lambda: diptyque(True), 'ILL-0055 + ILL-0056 · planches de Gould, 1839, en regard ; écran titre'),
+     lambda: diptyque(True), 'ILL-0055 + ILL-0056 · planches de Gould, 1839, en regard ; écran titre', False),
     ('En mille huit cent trente-cinq, aux Galápagos, Charles Darwin remarque de petites différences entre les moqueurs qu’il observe d’une île à l’autre.',
-     carte_situation, 'carte (MAP-0001, Natural Earth) : situer l’archipel ; date 1835'),
+     lambda: carte_galapagos('date'), 'carte unique (MAP-0001, Natural Earth), état 1 : archipel, date 1835', True),
     ('Il note d’où viennent les spécimens qu’il rapporte.',
-     lambda: carte_iles('moqueurs'), 'carte : Isabela (M. parvulus), Floreana (M. trifasciatus)'),
-    ('De retour en Angleterre, il confie ses spécimens à John Gould, un spécialiste des oiseaux.',
-     lambda: photo('ILL-0057', (0.5, 0.36), 1.0, 1.06, lab='John Gould'), 'ILL-0057 · Maguire, lithographie, 1849'),
-    ('Gould distingue plusieurs espèces.',
-     lambda: doc('ILL-0056', box=(140, 1290), foyer=(0.5, 0.95)), 'ILL-0056 · planche entière : le nom d’espèce gravé (Mimus trifasciatus)'),
+     lambda: carte_galapagos('iles'), 'même carte, état 2 : Isabela (M. parvulus) et Floreana (M. trifasciatus), lieux de provenance des spécimens', True),
+    ('De retour en Angleterre, il confie ses spécimens à John Gould, un spécialiste des oiseaux. Gould distingue plusieurs espèces.',
+     lambda: photo('ILL-0057', (0.5, 0.36), 1.0, 1.06, lab='John Gould'), 'ILL-0057 · Maguire, 1849 ; un seul plan, Gould jusqu’à « plusieurs espèces »', True),
     ('Darwin se pose alors une question : et si ces oiseaux avaient tous un ancêtre commun et avaient changé, chacun sur son île ?',
-     lambda: carte_iles('toutes'), 'carte : une couleur par île (« chacun sur son île »)'),
-    ('Pour comprendre comment c’est possible, regarde ces deux pigeons. L’un a la poitrine gonflée,',
-     lambda: doc('DOC-0011', crop=(0, 0.17, 1, 0.80), box=(140, 1290), foyer=(0.5, 0.4)), 'DOC-0011 · boulant, Variation, 1868 (À VÉRIFIER)'),
-    ('l’autre une queue en éventail. Les éleveurs ont obtenu ces formes en choisissant, génération après génération, quels oiseaux se reproduiraient.',
-     lambda: doc('ILL-0058', crop=(0.12, 0.05, 0.86, 0.95), box=(300, 1200), foyer=(0.5, 0.5)), 'ILL-0058 · paon, Variation, 1868 (À VÉRIFIER)'),
+     lambda: photo('PHO-0101', (0.45, 0.33), 1.0, 1.07, lab='Charles Darwin', sous='photographié en 1868'), 'PHO-0101 · Cameron, 1868 (avancé ici, remplace la 2e carte)', True),
+    ('Pour comprendre comment c’est possible, regarde ces deux pigeons. L’un a la poitrine gonflée, l’autre une queue en éventail. Les éleveurs ont obtenu ces formes en choisissant, génération après génération, quels oiseaux se reproduiraient.',
+     pigeons, 'ILL-0060 + ILL-0061 · Ludlow, vers 1876, en regard : boulant, paon blanc', True),
     ('Mais sur une île, il n’y a pas d’éleveur. Alors qu’est-ce qui fait la différence ?',
-     lambda: photo('ILL-0055', (0.42, 0.42), 1.15, 1.25), 'ILL-0055 · moqueur d’Isabela, autre cadrage (oiseau d’une île, sans éleveur)'),
+     lambda: photo('PHO-0103', (0.78, 0.5), 1.0, 1.06, lab='Floreana', sous='aujourd’hui', y0=330), 'PHO-0103 · A. Katsis, 2026, CC BY 4.0, recadrée (maison hors cadre)', True),
     ('Imagine une île où il reste surtout des graines dures. Parmi les oiseaux qui y vivent, certains ont déjà un bec plus robuste que les autres. Ils peuvent ouvrir davantage de graines.',
-     lambda: doc('ILL-0059', box=(260, 1200), foyer=(0.25, 0.3)), 'ILL-0059 · têtes de pinsons, Journal of Researches, 1845'),
+     lambda: doc('ILL-0059', box=(260, 1200), foyer=(0.25, 0.3)), 'ILL-0059 · têtes de pinsons, Journal of Researches, 1845', False),
     ('S’ils survivent mieux et ont plus de petits, et si leurs petits héritent de ce bec, les becs robustes peuvent devenir plus fréquents au fil des générations. C’est la sélection naturelle.',
-     tetes, 'infographie originale (têtes de ILL-0059) : 2, puis 4, puis 6 becs robustes sur 8'),
+     tetes, 'schéma unique, « Exemple illustratif » : 2, 4, 6 becs robustes sur 8', True),
     ('En mille huit cent cinquante-huit, Darwin et un autre naturaliste, Alfred Russel Wallace, présentent leurs idées sur la sélection naturelle dans une même communication.',
-     lambda: photo('PHO-0102', (0.5, 0.34), 1.0, 1.06, lab='Alfred Russel Wallace', dt=None), 'PHO-0102 · Wallace, Sims, 1889 (À VÉRIFIER) ; étiquette au nom, puis date 1858'),
+     lambda: photo('PHO-0102', (0.5, 0.34), 1.0, 1.06, lab='Alfred Russel Wallace', sous='photographié en 1889'), 'PHO-0102 · Sims (1826–1910), 1889 ; date 1858 avant l’étiquette', True),
     ('L’année suivante, Darwin publie L’Origine des espèces.',
-     lambda: doc('DOC-0012', crop=(0, 0.04, 1, 1), box=(130, 1120), foyer=(0.5, 0.2), dt='1859'), 'DOC-0012 · page de titre, 1859'),
+     lambda: doc('DOC-0012', crop=(0, 0.04, 1, 1), box=(130, 1120), foyer=(0.5, 0.2), dt='1859'), 'DOC-0012 · page de titre, 1859', False),
     ('Dans son livre, il dessine des branches qui se séparent. Suis-les à l’envers. Deux branches éloignées peuvent rejoindre la même branche plus bas.',
-     branches, 'DOC-0013 · diagramme de 1859 entier ; lignées a et m suivies en corail jusqu’à A'),
+     branches, 'DOC-0013 · diagramme original de 1859 ; lignées a et m tracées en corail jusqu’à A', False),
     ('C’est ainsi que Darwin représente une idée qui change notre façon de voir le vivant : des espèces différentes peuvent descendre d’un même ancêtre.',
-     lambda: photo('PHO-0101', (0.45, 0.33), 1.0, 1.07, lab='Charles Darwin'), 'PHO-0101 · Darwin, J. M. Cameron, 1868'),
-    ('Ce qu’il faut retenir. Des différences entre individus : … La sélection naturelle : … Un ancêtre commun : …',
-     fiche_finale, 'fiche (puces corail, 3 idées, zones de sécurité)'),
+     lambda: branches(True), 'DOC-0013 · même diagramme, zoom très lent vers A (le portrait de Darwin passe au plan 5)', True),
+    ('Ce qu’il faut retenir. Les individus d’une même espèce présentent des différences. Si une différence se transmet et aide à laisser plus de descendants, elle peut devenir plus fréquente. Au fil des générations, des populations issues d’un même ancêtre peuvent donner des espèces différentes.',
+     fiche_finale, 'fiche : trois intitulés affichés ; voix : les trois phrases du script, lues directement', True),
 ]
 
 STAT = {'ILL-0055': 'VÉRIFIÉ', 'ILL-0056': 'VÉRIFIÉ', 'ILL-0057': 'VÉRIFIÉ', 'PHO-0101': 'VÉRIFIÉ', 'ILL-0059': 'VÉRIFIÉ',
@@ -160,18 +161,21 @@ STAT = {'ILL-0055': 'VÉRIFIÉ', 'ILL-0056': 'VÉRIFIÉ', 'ILL-0057': 'VÉRIFIÉ
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else 'planche_darwin.jpg'
-    FW, FH, CAPH, N = 360, 640, 300, 4
-    rows = (len(PLANS) + N - 1) // N
+    MODIFS = [i for i, p in enumerate(PLANS) if p[3]] if '--modifs' in sys.argv else None
+    FW, FH, CAPH, N = 360, 640, 400, 4
+    rows = ((len(MODIFS) if MODIFS else len(PLANS)) + N - 1) // N
     pl = Image.new('RGB', (N * (FW + 30) + 30, 120 + rows * (FH + CAPH)), BLANC); d = ImageDraw.Draw(pl)
-    d.text((30, 30), 'Charles Darwin — L’Origine des espèces · planche de validation (avant synthèse et montage) · 09/12/2026',
+    d.text((30, 30), 'Charles Darwin — L’Origine des espèces · planche V2' + (' · plans modifiés' if MODIFS else '') + ' · avant synthèse et montage · 09/12/2026',
            font=F(34, 620), fill=NOIR)
-    for k, (voix, fn, src) in enumerate(PLANS):
+    for k, (voix, fn, src, modif) in enumerate(PLANS):
+        if MODIFS and not modif: continue
+        num = k + 1; k = MODIFS.index(k) if MODIFS else k
         x, y = 30 + (k % N) * (FW + 30), 100 + (k // N) * (FH + CAPH)
         fr = fn().convert('RGB').resize((FW, FH), Image.LANCZOS)
         pl.paste(fr, (x, y)); d.rectangle((x, y, x + FW - 1, y + FH - 1), outline=(200, 200, 200))
-        d.text((x, y + FH + 8), f'{k + 1}', font=F(30, 700), fill=CORAIL)
+        d.text((x, y + FH + 8), f'{num}', font=F(30, 700), fill=CORAIL)
         ty = y + FH + 8
-        for ln in textwrap.wrap('« ' + voix + ' »', 40)[:7]:
+        for ln in textwrap.wrap('« ' + voix + ' »', 40)[:10]:
             d.text((x + 34, ty), ln, font=F(21, 500), fill=NOIR); ty += 26
         for ln in textwrap.wrap(src, 44)[:3]:
             col = (190, 40, 40) if 'À VÉRIFIER' in ln else (90, 90, 90)
