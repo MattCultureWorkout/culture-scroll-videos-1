@@ -1,4 +1,4 @@
-"""Découpage V4 (BROUILLON, en attente de validation de l'éditeur) : crise de Cuba en archives, une seule carte de Cuba
+"""Découpage V4b (validé par l’éditeur pour le rendu le 09/12/2026) : crise de Cuba en archives, une seule carte de Cuba
 (ouverture, situation de l'île par rapport à la Floride). Nouvelles archives : PHO-0096 à PHO-0100 (droits commerciaux
 vérifiés le 08/12/2026) ; V4b (09/12/2026) : aucune caricature ; Salinger prolongé, Jupiter sur la Turquie.
 Le reste est identique au découpage V3 ci-dessous.

@@ -23,16 +23,32 @@
    "auteur": "La vue aérienne projetée du site de San Cristóbal date du 14 octobre 1962 ; la photographie de l’exposé est de 1963."
   },
   {
+   "titre": "Manifestation de Women Strike for Peace (Phil Stanziola, New York, 1962)",
+   "auteur": "Manifestation près du siège de l’ONU pendant la crise de Cuba ; la notice de la Library of Congress date la photographie de 1962 sans préciser le jour."
+  },
+  {
+   "titre": "Robert McNamara (Marion S. Trikosko, 23 octobre 1962)",
+   "auteur": "Conférence de presse sur Cuba au lendemain de l’annonce de la quarantaine ; aucune photographie de navire du blocus n’a pu être retenue faute de droits d’usage commercial établis."
+  },
+  {
+   "titre": "Pierre Salinger (Warren K. Leffler, 25 octobre 1962)",
+   "auteur": "Le porte-parole de la Maison-Blanche face à la presse pendant les négociations ; la photographie ne montre pas le retrait des missiles soviétiques."
+  },
+  {
+   "titre": "Missile Jupiter (NASA / Army Ballistic Missile Agency, 16 janvier 1957)",
+   "auteur": "Missile du type installé en Turquie et en Italie, photographié lors d’un essai à Huntsville (Alabama) ; la photographie n’a pas été prise en Turquie."
+  },
+  {
    "titre": "Mikhaïl Gorbatchev à Washington (31 mai 1990)",
    "auteur": "Photographie postérieure à l’arrivée au pouvoir de 1985 (R. Michael Jenkins, Congressional Quarterly)."
   },
   {
-   "titre": "Photographies de la Library of Congress (U.S. News & World Report, Frissell)",
+   "titre": "Photographies de la Library of Congress (U.S. News & World Report, New York World-Telegram & Sun, Frissell)",
    "auteur": "Bords de négatif ou de tirage retirés à l’affichage ; aucune autre retouche."
   },
   {
    "titre": "Cartes et schémas",
-   "auteur": "Créations de l’atelier sur fonds Natural Earth (domaine public). Carte mondiale centrée sur le pôle Nord (projection azimutale équidistante). Europe et alliances datées de 1955 ; Espagne alliée des États-Unis par les accords de Madrid (1953), hors OTAN jusqu’en 1982. Secteurs d’occupation de Berlin et tracé du Mur : géométries simplifiées reconstruites par l’atelier d’après la carte « Occupation zones and sectors » de German History in Documents and Images (précision de l’ordre du kilomètre). Distance Key West – Cuba ≈ 150 km (dite, non tracée) ; portée des missiles R-12 ≈ 2 000 km. La carte de la dissuasion est un schéma de principe : elle ne représente ni des bases ni des trajectoires réelles."
+   "auteur": "Créations de l’atelier sur fonds Natural Earth (domaine public). Carte mondiale centrée sur le pôle Nord (projection azimutale équidistante). Europe et alliances datées de 1955 ; Espagne alliée des États-Unis par les accords de Madrid (1953), hors OTAN jusqu’en 1982. Secteurs d’occupation de Berlin et tracé du Mur : géométries simplifiées reconstruites par l’atelier d’après la carte « Occupation zones and sectors » de German History in Documents and Images (précision de l’ordre du kilomètre). Distance Key West – Cuba ≈ 150 km (dite, non tracée). La carte de la dissuasion est un schéma de principe : elle ne représente ni des bases ni des trajectoires réelles."
   },
   {
    "titre": "Drapeau des États-Unis (NASA, Kennedy Space Center, 2002)",
@@ -88,7 +104,6 @@
  ],
  "modifications": {
   "PHO-0061": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
-  "PHO-0065": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
   "PHO-0070": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
   "PHO-0079": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche.",
   "PHO-0062": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
@@ -106,6 +121,11 @@
   "PHO-0083": "Photographie présentée entière (document), sur fond clair, avec un zoom très lent ; aucune autre retouche.",
   "PHO-0090": "Photographie présentée entière (document), sur fond clair, avec un zoom très lent ; aucune autre retouche.",
   "PHO-0071": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
-  "PHO-0095": "Image recadrée sur le drapeau au format vertical et animée (zoom avant lent), dégradé sombre en bas de l’image pour la lisibilité des sous-titres ; aucune autre retouche."
+  "PHO-0095": "Image recadrée sur le drapeau au format vertical et animée (zoom avant lent), dégradé sombre en bas de l’image pour la lisibilité des sous-titres ; aucune autre retouche.",
+  "PHO-0096": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+  "PHO-0097": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+  "PHO-0098": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; aucune autre retouche.",
+  "PHO-0099": "Image animée (zoom avant ou panoramique) et recadrée au format vertical, bords du négatif ou du tirage retirés ; dégradé sombre en bas de l’image pour la lisibilité des sous-titres ; aucune autre retouche.",
+  "PHO-0100": "Image animée (zoom avant ou panoramique) et recadrée au format vertical pour la vidéo ; aucune autre retouche."
  }
 }

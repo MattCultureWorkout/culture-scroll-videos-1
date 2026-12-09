@@ -102,10 +102,10 @@ def carte(t0, t1, etat, donnees=('terres', 'pays', 'blocs'), zoom=0.025, cle=Non
 def rampe(t, t0, d=0.8): return ease((t - t0) / d)
 
 # ------------------------------------------------------------------ découpage
-if os.environ.get('GF_PLANS') == 'v4':
-    from plans_v4 import construire  # V4 : BROUILLON (crise de Cuba en archives), en attente de validation de l'éditeur
-else:
+if os.environ.get('GF_PLANS') == 'v2':
     from plans_v2 import construire  # V2/V3 (08/12/2026) ; découpage V1 : plans.py
+else:
+    from plans_v4 import construire  # V4b, validée par l'éditeur le 09/12/2026 (crise de Cuba en archives)
 construire(sys.modules[__name__])
 
 # ------------------------------------------------------------------ sous-titres

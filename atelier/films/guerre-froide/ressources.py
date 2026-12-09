@@ -37,7 +37,7 @@ IMG = {
     'mur_28dec89': 'PHO-0094',               # Aad van der Drift, CC BY 2.0, 28 décembre 1989
     # V3 (retouches de l'éditeur du 08/12/2026, nuit)
     'drapeau_us': 'PHO-0095',                # NASA (KSC-02pd0205), 2002, recadré sur le seul drapeau
-    # V4 (crise de Cuba en archives ; droits commerciaux vérifiés le 08/12/2026) — brouillon en attente de validation
+    # V4b (crise de Cuba en archives ; droits commerciaux vérifiés le 08/12/2026 ; validée le 09/12/2026)
     'kennedy_1962': 'PHO-0096',              # Leffler (U.S. News), Maison-Blanche, 24 octobre 1962
     'mcnamara_1962': 'PHO-0097',             # Trikosko (U.S. News), conférence de presse sur Cuba, 23 octobre 1962
     'salinger_1962': 'PHO-0098',             # Leffler (U.S. News), conférence de presse sur Cuba, 25 octobre 1962
