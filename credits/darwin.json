@@ -1,0 +1,471 @@
+{
+ "video": "darwin",
+ "titre_video": "Charles Darwin — L’Origine des espèces",
+ "genere_le": "2026-12-09",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/darwin.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "DOC-0013",
+     "titre": "Diagramme de la divergence des caractères, planche dépliante, On the Origin of Species",
+     "auteur": "Charles Darwin (conception) ; William West (lithographie)",
+     "dates_auteur": "1809-1882",
+     "date": "1859",
+     "institution": "Wellcome Collection (b1802922x)",
+     "source": "https://wellcomecollection.org/works/ytv5whr6",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Charles Darwin · diagramme de L'Origine des espèces · 1859 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "branches 113.8–120.9 s",
+      "branches 120.9–128.0 s",
+      "humain 150.9–154.2 s"
+     ]
+    },
+    {
+     "id": "DOC-0014",
+     "titre": "Natural Theology; or, Evidences of the Existence and Attributes of the Deity, page de titre (12e édition)",
+     "auteur": "William Paley",
+     "dates_auteur": "1743-1805",
+     "date": "1809",
+     "institution": "Wellcome Collection",
+     "source": "https://wellcomecollection.org/works/ydauf4r4",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "William Paley · Natural Theology · Londres, 1809 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "creation 128.0–133.9 s"
+     ]
+    },
+    {
+     "id": "DOC-0012",
+     "titre": "On the Origin of Species, page de titre de l'édition originale",
+     "auteur": "Charles Darwin",
+     "dates_auteur": "1809-1882",
+     "date": "1859",
+     "institution": "Wellcome Collection (b1802922x)",
+     "source": "https://wellcomecollection.org/works/ytv5whr6",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Charles Darwin · On the Origin of Species · Londres, John Murray, 1859 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "wallace 110.2–113.8 s"
+     ]
+    },
+    {
+     "id": "DOC-0015",
+     "titre": "The Descent of Man, and Selection in Relation to Sex, vol. 1, page de titre de l’édition originale",
+     "auteur": "Charles Darwin",
+     "dates_auteur": "1809-1882",
+     "date": "1871",
+     "institution": "Library of Congress, Rare Book and Special Collections Division (04033382)",
+     "source": "https://www.loc.gov/item/04033382/",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Charles Darwin · The Descent of Man · Londres, John Murray, 1871 · Library of Congress",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "humain 144.3–147.4 s"
+     ]
+    },
+    {
+     "id": "ILL-0061",
+     "titre": "English Fantails, Black, White, Blue (pigeons paons), planche couleur, The Illustrated Book of Pigeons (Robert Fulton), face p. 329",
+     "auteur": "J. W. Ludlow",
+     "dates_auteur": "1840-1916",
+     "date": "vers 1876",
+     "institution": "Biodiversity Heritage Library / Internet Archive (fichier fourni par l'éditeur)",
+     "source": "https://field.biodiversitylibrary.org/item/197649",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "J. W. Ludlow · English Fantails · vers 1876 · Robert Fulton, The Illustrated Book of Pigeons · Biodiversity Heritage Library / Internet Archive",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0057",
+     "titre": "John Gould, lithographie",
+     "auteur": "Thomas Herbert Maguire",
+     "dates_auteur": "1821-1895",
+     "date": "1849",
+     "institution": "Wellcome Collection (3725i)",
+     "source": "https://wellcomecollection.org/works/v7n77xu5",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Thomas Herbert Maguire · John Gould · 1849 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "gould 15.9–23.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0062",
+     "titre": "Les six étapes de la Création selon le premier chapitre de la Genèse (eau-forte)",
+     "auteur": "graveur non identifié",
+     "dates_auteur": "",
+     "date": "vers 1790",
+     "institution": "Wellcome Collection (15452i)",
+     "source": "https://wellcomecollection.org/works/k32gyb4c",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Les six jours de la Création · eau-forte, vers 1790 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "creation 133.9–138.7 s"
+     ]
+    },
+    {
+     "id": "ILL-0055",
+     "titre": "Mimus parvulus (moqueur des Galápagos), Birds pl. 18, The Zoology of the Voyage of H.M.S. Beagle, partie 3",
+     "auteur": "John Gould (dessin) ; Elizabeth Gould (lithographie)",
+     "dates_auteur": "1804-1881",
+     "date": "1839",
+     "institution": "Wikimedia Commons (fichier fourni par l'éditeur)",
+     "source": "https://commons.wikimedia.org/wiki/File:Mimus_parvulus.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "John et Elizabeth Gould · Mimus parvulus · 1839 · The Zoology of the Voyage of H.M.S. Beagle (Birds, pl. 18) · Wikimedia Commons",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0056",
+     "titre": "Mimus trifasciatus (moqueur de Floreana), Birds pl. 16, The Zoology of the Voyage of H.M.S. Beagle, partie 3",
+     "auteur": "John Gould (dessin) ; Elizabeth Gould (lithographie)",
+     "dates_auteur": "1804-1881",
+     "date": "1839",
+     "institution": "Wikimedia Commons (fichier fourni par l'éditeur)",
+     "source": "https://commons.wikimedia.org/wiki/File:Mimus_trifasciatus.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "John et Elizabeth Gould · Mimus trifasciatus · 1839 · The Zoology of the Voyage of H.M.S. Beagle (Birds, pl. 16) · Wikimedia Commons",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0060",
+     "titre": "Red-pied Pouter Cock (pigeon boulant), planche couleur, The Illustrated Book of Pigeons (Robert Fulton), face p. 113",
+     "auteur": "J. W. Ludlow",
+     "dates_auteur": "1840-1916",
+     "date": "vers 1876",
+     "institution": "Biodiversity Heritage Library / Internet Archive (fichier fourni par l'éditeur)",
+     "source": "https://field.biodiversitylibrary.org/item/197649",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "J. W. Ludlow · Red-pied Pouter Cock · vers 1876 · Robert Fulton, The Illustrated Book of Pigeons · Biodiversity Heritage Library / Internet Archive",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0063",
+     "titre": "Squelettes du gibbon, de l’orang-outan, du chimpanzé, du gorille et de l’homme, frontispice de Evidence as to Man’s Place in Nature",
+     "auteur": "Thomas Henry Huxley ; Benjamin Waterhouse Hawkins (dessin)",
+     "dates_auteur": "1825-1895 ; 1807-1894",
+     "date": "1863",
+     "institution": "Wellcome Collection",
+     "source": "https://wellcomecollection.org/works/k2kyarq2",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "T. H. Huxley et B. Waterhouse Hawkins · Squelettes de primates · 1863 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "humain 147.4–150.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0059",
+     "titre": "Têtes de quatre pinsons des Galápagos (Geospiza magnirostris, fortis, parvula ; Certhidea olivacea), Journal of Researches, 2e éd., p. 379",
+     "auteur": "dessinateur non identifié",
+     "dates_auteur": "",
+     "date": "1845",
+     "institution": "Wellcome Collection",
+     "source": "https://wellcomecollection.org/works/ugzzxy8m",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Têtes de pinsons des Galápagos · 1845 · Darwin, Journal of Researches · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "selection 46.7–57.8 s",
+      "selection 57.8–66.6 s"
+     ]
+    },
+    {
+     "id": "ART-0147",
+     "titre": "Charles Darwin, photogravure d’après le portrait peint par John Collier (1881)",
+     "auteur": "John Collier",
+     "dates_auteur": "1850-1934",
+     "date": "1881",
+     "institution": "Wellcome Collection",
+     "source": "https://wellcomecollection.org/works/dezy83hm",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "D’après John Collier · Charles Darwin · 1881 · photogravure · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "humain 138.7–144.3 s"
+     ]
+    },
+    {
+     "id": "ART-0148",
+     "titre": "Fac-similé de la peinture du sarcophage d’Achayt (Deir el-Bahari) : traite d’une vache",
+     "auteur": "Charles K. Wilkinson (fac-similé, Egyptian Expedition du Met) ; peintre égyptien anonyme (original)",
+     "dates_auteur": "",
+     "date": "original vers 2051-2030 av. J.-C. ; fac-similé XXe siècle",
+     "institution": "The Metropolitan Museum of Art (48.105.52), Open Access",
+     "source": "https://www.metmuseum.org/art/collection/search/544536",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Traite d’une vache, sarcophage d’Achayt, vers 2050 av. J.-C. · fac-similé de Charles K. Wilkinson · The Metropolitan Museum of Art",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "lactose 66.6–77.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0102",
+     "titre": "Alfred Russel Wallace, photographie, 1889",
+     "auteur": "Thomas Sims",
+     "dates_auteur": "1826-1910",
+     "date": "1889",
+     "institution": "Wellcome Collection (13710i)",
+     "source": "https://wellcomecollection.org/works/xachkf82",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Thomas Sims · Alfred Russel Wallace · 1889 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "wallace 102.3–110.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0101",
+     "titre": "Charles Darwin, photographie, 1868",
+     "auteur": "Julia Margaret Cameron",
+     "dates_auteur": "1815-1879",
+     "date": "1868",
+     "institution": "Wellcome Collection (12615i)",
+     "source": "https://wellcomecollection.org/works/mjj8xwmx",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Julia Margaret Cameron · Charles Darwin · 1868 · Wellcome Collection",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "gould 23.2–29.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0105",
+     "titre": "Femmes tibétaines en habits de fête, Lhassa",
+     "auteur": "Gombojab Tsybikov",
+     "dates_auteur": "1873-1930",
+     "date": "1900-1901",
+     "institution": "Library of Congress (World Digital Library, 2021670639)",
+     "source": "https://www.loc.gov/item/2021670639/",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "G. Ts. Tsybikov · Femmes tibétaines, Lhassa · 1900-1901 · Library of Congress",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "altitude 84.5–93.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0104",
+     "titre": "Pangboche (4 200 m), Khumbu, Népal : village et champs en terrasses",
+     "auteur": "Carole Reeves",
+     "dates_auteur": "",
+     "date": "1986",
+     "institution": "Wellcome Collection (N0022569)",
+     "source": "https://wellcomecollection.org/works/wevaf742",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Carole Reeves · Pangboche, Khumbu, Népal · 1986 · Wellcome Collection · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · recadrée",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "altitude 77.5–84.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0103",
+     "titre": "Vue de l'île Floreana depuis Asilo de la Paz, Galápagos",
+     "auteur": "Andrew Katsis",
+     "dates_auteur": "",
+     "date": "2026-03",
+     "institution": "Wikimedia Commons (fichier fourni par l'éditeur)",
+     "source": "https://commons.wikimedia.org/wiki/File:View_of_Floreana_Island_from_Asilo_de_la_Paz,_in_the_Galapagos_Islands.jpg",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Andrew Katsis · Vue de Floreana depuis Asilo de la Paz · 2026 · Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · recadrée",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ile 42.0–46.7 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "Vue de l’île Floreana depuis Asilo de la Paz (Andrew Katsis, 2026)",
+     "auteur": "Photographie d’Andrew Katsis, licence Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons ; image recadrée pour le format vertical. Photographie contemporaine, présentée comme telle (« Floreana, 2026 »)."
+    },
+    {
+     "titre": "Red-pied Pouter Cock ; English Fantails (J. W. Ludlow, vers 1876)",
+     "auteur": "Planches de Robert Fulton, The Illustrated Book of Pigeons ; recadrées. Illustrations d’éleveurs, et non des ouvrages de Darwin."
+    },
+    {
+     "titre": "Alfred Russel Wallace (Thomas Sims, 1826–1910)",
+     "auteur": "Photographié en 1889 ; dates du photographe d’après la notice du Natural History Museum (Londres)."
+    },
+    {
+     "titre": "Au fil des générations",
+     "auteur": "Schéma de l’atelier, exemple illustratif (2, 4 puis 6 becs robustes sur 8) : ces nombres ne sont pas des observations de Darwin. Têtes de pinsons tirées du Journal of Researches (1845)."
+    },
+    {
+     "titre": "Diagramme de L’Origine des espèces (1859)",
+     "auteur": "Deux lignées suivies à l’envers jusqu’à l’ancêtre commun A, tracé en corail ajouté par l’atelier."
+    },
+    {
+     "titre": "Pangboche, Khumbu, Népal (Carole Reeves, 1986)",
+     "auteur": "Photographie de Carole Reeves, Wellcome Collection, licence Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) ; image recadrée pour le format vertical. Village situé vers 4 200 m d’altitude, montré pour situer la haute altitude ; ce n’est pas le lieu de l’étude citée."
+    },
+    {
+     "titre": "Femmes tibétaines, Lhassa (G. Ts. Tsybikov, 1900–1901)",
+     "auteur": "Photographie de Gombojab Tsybikov (1873–1930), Library of Congress ; recadrée. Habitantes du plateau tibétain photographiées vers 1900, et non les femmes de l’étude menée au Népal."
+    },
+    {
+     "titre": "La traite, sarcophage d’Ashayt (Égypte, vers 2050 av. J.-C.)",
+     "auteur": "Fac-similé peint par Charles K. Wilkinson, Metropolitan Museum of Art, domaine public (CC0) ; détail recadré."
+    },
+    {
+     "titre": "Les six jours de la Création, Genèse, chapitre 1 (eau-forte, vers 1790)",
+     "auteur": "Graveur anonyme, Wellcome Collection, domaine public."
+    },
+    {
+     "titre": "Charles Darwin, d’après John Collier (1881)",
+     "auteur": "Photogravure d’après le portrait peint par John Collier (1850–1934), Wellcome Collection, domaine public."
+    },
+    {
+     "titre": "Squelettes du gibbon, de l’orang-outan, du chimpanzé, du gorille et de l’homme (1863)",
+     "auteur": "Frontispice de T. H. Huxley, Evidence as to Man’s Place in Nature (1863), dessins de B. Waterhouse Hawkins ; recadré. Illustration de Huxley, et non d’un ouvrage de Darwin."
+    },
+    {
+     "titre": "Népal et Tibet",
+     "auteur": "Carte de l’atelier, frontières Natural Earth ; « Plateau tibétain » indique la région, sans tracé de ses limites."
+    }
+   ]
+  },
+  {
+   "titre": "Cartes",
+   "elements": [
+    {
+     "id": "MAP-0003",
+     "titre": "Natural Earth 1:10m — countries10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "altitude 93.7–102.3 s"
+     ]
+    },
+    {
+     "id": "MAP-0001",
+     "titre": "Natural Earth 1:10m — land10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "intro 6.6–15.9 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  }
+ ]
+}

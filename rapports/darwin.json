@@ -1,0 +1,146 @@
+{
+ "video": "darwin",
+ "mode": "final",
+ "date": "2026-12-09T19:09:57",
+ "statut": "VALIDÉ",
+ "fichier_video": "darwin_720p.mp4",
+ "sha256_video": "7a2774e0a591f76ce849ecca09cdb4baed36bd28bae8940d16a913ceaaf9786a",
+ "nb_ressources": 24,
+ "nb_reutilisees": 5,
+ "nb_nouvelles": 19,
+ "ressources": [
+  "ART-0147",
+  "ART-0148",
+  "DOC-0012",
+  "DOC-0013",
+  "DOC-0014",
+  "DOC-0015",
+  "FNT-0007",
+  "ILL-0055",
+  "ILL-0056",
+  "ILL-0057",
+  "ILL-0059",
+  "ILL-0060",
+  "ILL-0061",
+  "ILL-0062",
+  "ILL-0063",
+  "MAP-0001",
+  "MAP-0003",
+  "PHO-0101",
+  "PHO-0102",
+  "PHO-0103",
+  "PHO-0104",
+  "PHO-0105",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "FNT-0007",
+  "MAP-0001",
+  "MAP-0003",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0147",
+  "ART-0148",
+  "DOC-0012",
+  "DOC-0013",
+  "DOC-0014",
+  "DOC-0015",
+  "ILL-0055",
+  "ILL-0056",
+  "ILL-0057",
+  "ILL-0059",
+  "ILL-0060",
+  "ILL-0061",
+  "ILL-0062",
+  "ILL-0063",
+  "PHO-0101",
+  "PHO-0102",
+  "PHO-0103",
+  "PHO-0104",
+  "PHO-0105"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "DOC-0013 darwin_origin_diagramme.jpg : le nom « Charles Darwin (conception) ; William West (lithographie) » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0055 darwin_moqueur_parvulus.jpg : le nom « John Gould (dessin) ; Elizabeth Gould (lithographie) » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0056 darwin_moqueur_trifasciatus.jpg : le nom « John Gould (dessin) ; Elizabeth Gould (lithographie) » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0057 darwin_gould_maguire.jpg : le nom « Thomas Herbert Maguire » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0060 darwin_ludlow_boulant.jpg : le nom « J. W. Ludlow » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0061 darwin_ludlow_paons.jpg : le nom « J. W. Ludlow » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0063 darwin_huxley_1863.jpg : le nom « Thomas Henry Huxley ; Benjamin Waterhouse Hawkins (dessin) » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0101 darwin_cameron_1868.jpg : le nom « Julia Margaret Cameron » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0102 darwin_wallace_sims.jpg : le nom « Thomas Sims » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0105 darwin_tibetaines_1900.jpg : le nom « Gombojab Tsybikov » n’apparaît dans aucun crédit à l’écran"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0003": [
+   "altitude 93.7–102.3 s"
+  ],
+  "MAP-0001": [
+   "intro 6.6–15.9 s"
+  ],
+  "ART-0147": [
+   "humain 138.7–144.3 s"
+  ],
+  "ART-0148": [
+   "lactose 66.6–77.5 s"
+  ],
+  "DOC-0012": [
+   "wallace 110.2–113.8 s"
+  ],
+  "DOC-0013": [
+   "branches 113.8–120.9 s",
+   "branches 120.9–128.0 s",
+   "humain 150.9–154.2 s"
+  ],
+  "DOC-0014": [
+   "creation 128.0–133.9 s"
+  ],
+  "DOC-0015": [
+   "humain 144.3–147.4 s"
+  ],
+  "ILL-0057": [
+   "gould 15.9–23.2 s"
+  ],
+  "ILL-0059": [
+   "selection 46.7–57.8 s",
+   "selection 57.8–66.6 s"
+  ],
+  "ILL-0062": [
+   "creation 133.9–138.7 s"
+  ],
+  "ILL-0063": [
+   "humain 147.4–150.9 s"
+  ],
+  "PHO-0101": [
+   "gould 23.2–29.6 s"
+  ],
+  "PHO-0102": [
+   "wallace 102.3–110.2 s"
+  ],
+  "PHO-0103": [
+   "ile 42.0–46.7 s"
+  ],
+  "PHO-0104": [
+   "altitude 77.5–84.5 s"
+  ],
+  "PHO-0105": [
+   "altitude 84.5–93.7 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [
+  "ILL-0059",
+  "ILL-0062"
+ ],
+ "sha256_affiche": "4c12f5e9ac18e1b3845760c0cf694bbdd3fc5799b1e5197a8e2a1524c8fff547"
+}
