@@ -164,9 +164,9 @@ PTS = ([(.07, .31), (.105, .355), (.135, .40), (.155, .445), (.16, .495), (.195,
         (.248, .68), (.275, .72), (.302, .765)],
        [(.46, .31), (.455, .355), (.445, .40), (.445, .445), (.42, .495), (.40, .545), (.385, .585), (.365, .63),
         (.35, .678), (.325, .72), (.302, .765)])
-def diagramme(t_trace, t_fin, z1=1.0):
+def diagramme(t_trace, t_fin, z1=1.0, z0=1.0):
     """Diagramme original de 1859 (DOC-0013), page entière ; deux lignées éloignées (a et m) tracées en corail à
-    l'envers, du haut jusqu'à l'ancêtre A (t_trace → t_fin) ; z1 > 1 : zoom lent vers A, tracé entier."""
+    l'envers, du haut jusqu'à l'ancêtre A (t_trace → t_fin) ; z0 → z1 : zoom lent centré sur A (avant ou recul), tracé entier."""
     def base():
         dc = Document(img('diagramme'), box=(160, 1290), marge=40, z0=1.0, z1=1.0, foyer=(0.302, 0.765))
         return dc.frame(1.0), dc.rect
@@ -181,9 +181,32 @@ def diagramme(t_trace, t_fin, z1=1.0):
                 f = min(1, reste / l); Q.append((P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f)); reste -= l
             if p > 0 and len(Q) > 1: d.line(Q, fill=CORAIL, width=6, joint='curve')
         if p >= 0.98: pastille(fr, px + 0.302 * pw, py + 0.765 * ph, 12, CORAIL, fade(t, t_fin - 0.1, 0.4))
-        if z1 > 1: fr = zoom(fr, 1 + (z1 - 1) * smooth((t - ts) / (te - ts)), px + 0.302 * pw, py + 0.765 * ph)
+        if max(z0, z1) > 1: fr = zoom(fr, z0 + (z1 - z0) * smooth((t - ts) / (te - ts)), px + 0.302 * pw, py + 0.765 * ph)
         return fr
     fn.cle = 'diagramme'; fn.agr = lambda: 1.0
+    return fn
+
+CT = Carte(85.6, 29.6, 80, yc=860)
+def tibet(t_nepal, t_plateau):
+    """Népal (aplat safran, sur « au Népal » déjà dit) et plateau tibétain (nom posé sur la région, sur « plateau
+    tibétain ») ; Lhassa (point), lieu de la photographie précédente. Frontières Natural Earth (MAP-0003)."""
+    def calques():
+        R(IMG['terres']); base = CT.fond()
+        nep = [f for f in json.load(open(img('pays')))['features'] if f['properties'].get('name') == 'Nepal']
+        return CT.reduire(base), CT.reduire(CT.aplat(base, nep, SAFRAN))
+    def fn(t, ts, te):
+        A, B = cached('tibet', calques); a = fade(t, t_nepal, 0.6)
+        fr = Image.fromarray((A * (1 - a) + B * a).astype(np.uint8)).convert('RGBA')
+        carte_titre(fr, t, ts + 0.1, 'Népal et Tibet')
+        b = fade(t, t_nepal + 0.2, 0.45)
+        x, y = CT.P(84.3, 28.35); put(fr, cached('lnep', lambda: text_layer('Népal', F(52, 600), NOIR)), x - 75, y - 30 + 10 * (1 - b), b)
+        c = fade(t, t_plateau, 0.5)
+        x, y = CT.P(88.0, 32.3); put(fr, cached('lpla', lambda: text_layer('Plateau tibétain', F(56, 600), NOIR)), x - 210, y - 30 + 10 * (1 - c), c)
+        for nom, lo, la in (('Inde', 82.5, 26.3), ('Chine', 88.5, 34.6)):
+            x, y = CT.P(lo, la); put(fr, cached(('lp', nom), lambda: text_layer(nom, F(40, 460), GRIS)), x - 50, y)
+        x, y = CT.P(91.13, 29.65); carte_point(fr, x, y, 'Lhassa', 'dessous', fade(t, ts + 0.4, 0.45))
+        return fr
+    fn.cle = 'pays'; fn.agr = lambda: 1.0
     return fn
 
 # ------------------------------------------------------------------ découpage
@@ -206,9 +229,19 @@ def construire():
     s0 = cut('selection', 'Imagine')
     plan(m0, s0, 'floreana', (0.78, 0.5), 1.0, (0.76, 0.5), 1.06, sur=ET('Floreana, 2026', None, m0 + 0.35, s0 + 0.1))
     # 5. l'exemple des becs, puis le schéma des générations
-    s1, w0 = cut('selection', "S'ils"), cut('wallace', 'En')
-    doc(s0, s1, 'pinsons', box=(260, 1200), foyer=(0.25, 0.3), z0=1.0, z1=1.06)
-    film.plan(s1, w0, generations((s1 + 0.25, wt('selection', 'héritent') - 0.1, wt('selection', 'fréquents') - 0.1)), fond_blanc=True)
+    s1, l0 = cut('selection', 'Si'), cut('lactose', 'Chez')
+    doc(s0, s1, 'pinsons', box=(260, 1200), foyer=(0.25, 0.3), z0=1.0, z1=1.08)
+    film.plan(s1, l0, generations((s1 + 0.25, wt('selection', 'transmettent') - 0.1, wt('selection', 'fréquents') - 0.1)), fond_blanc=True)
+    # 5 bis. chez l'être humain : la traite (Égypte ancienne), puis la haute altitude
+    a0 = cut('altitude', 'Autre')
+    doc(l0, a0, 'traite', crop=(0.40, 0.13, 0.615, 0.49), box=(300, 1000), marge=40, foyer=(0.51, 0.62), z0=1.0, z1=1.22,
+        sur=ET('La traite', 'Égypte, vers 2050 av. J.-C.', wt('lactose', 'Dans') - 0.1, a0 + 0.1))
+    a1, a2, w0 = cut('altitude', 'Des'), cut('altitude', 'Au', 2), cut('wallace', 'En')
+    plan(a0, a1, 'pangboche', (0.42, 0.5), 1.0, (0.42, 0.48), 1.07,
+         sur=ET('Pangboche, Népal', '4 200 mètres d’altitude', wt('altitude', 'À') - 0.1, a1 + 0.1))
+    plan(a1, a2, 'tibetaines', (0.50, 0.55), 1.0, (0.50, 0.55), 1.07,
+         sur=ET('Femmes tibétaines', 'Lhassa, vers 1900', a1 + 0.35, a2 + 0.1))
+    film.plan(a2, w0, tibet(a2 + 0.3, wt('altitude', 'plateau') - 0.1), fond_blanc=True)
     # 6. Wallace (date 1858, puis étiquette), puis la page de titre de 1859
     w1, w2, b0 = wt('wallace', 'Alfred') - 0.05, cut('wallace', "L'année"), cut('branches', 'Dans')
     plan(w0, w2, 'wallace', (0.5, 0.34), 1.0, (0.5, 0.33), 1.06,
@@ -216,9 +249,23 @@ def construire():
     doc(w2, b0, 'origine_titre', crop=(0, 0.04, 1, 1), box=(130, 1120), foyer=(0.5, 0.2),
         sur=lambda fr, t: date(fr, t, w2 + 0.3, '1859', base=1300, sombre=True))
     # 7. les branches du diagramme, suivies à l'envers jusqu'à l'ancêtre commun
-    b1, e0 = cut('branches', "C'est"), cut('essentiel', 'Ce', d=0.30)
+    b1, c0 = cut('branches', "C'est"), cut('creation', 'Dans')
     film.plan(b0, b1, diagramme(wt('branches', 'Suis-les'), wt('branches', 'bas.', end=True)), fond_blanc=True)
-    film.plan(b1, e0, diagramme(b0, b0 + 0.1, z1=1.18), fond_blanc=True)
+    film.plan(b1, c0, diagramme(b0, b0 + 0.1, z1=1.18), fond_blanc=True)
+    # 7 bis. l'idée admise (Paley, la Genèse), puis l'être humain (Collier, 1871, Huxley) et retour au diagramme
+    c1, h0 = cut('creation', 'Elle'), cut('humain', 'Darwin')
+    doc(c0, c1, 'paley', crop=(0.03, 0.02, 0.97, 0.98), box=(120, 1010), foyer=(0.5, 0.35),
+        sur=ET('Théologie naturelle', 'William Paley, édition de 1809', c0 + 0.4, c1 + 0.1))
+    doc(c1, h0, 'creation', box=(120, 1010), foyer=(0.5, 0.25), z1=1.05,
+        sur=ET('La Genèse, chapitre 1', 'gravure, vers 1790', c1 + 0.3, h0 + 0.1))
+    h1, h2, h3, e0 = cut('humain', 'En', d=0.3), cut('humain', 'nous', 2), cut('humain', "l'arbre", d=0.05), cut('essentiel', 'Ce', d=0.30)
+    plan(h0, h1, 'darwin_collier', (0.47, 0.33), 1.0, (0.47, 0.31), 1.07,
+         sur=ET('Charles Darwin', 'portrait par John Collier, 1881', h0 + 0.35, h1 + 0.1))
+    doc(h1, h2, 'descent', crop=(0.04, 0.10, 0.90, 0.97), box=(130, 1120), foyer=(0.5, 0.2),
+        sur=lambda fr, t: date(fr, t, h1 + 0.05, '1871', base=1300, sombre=True))
+    doc(h2, h3, 'huxley', crop=(0.0, 0.0, 1.0, 0.62), box=(420, 900), marge=30, foyer=(0.5, 0.5), z1=1.03,
+        sur=ET('Squelettes de primates', 'T. H. Huxley, 1863', h2 + 0.1, h3 + 0.1))
+    film.plan(h3, e0, diagramme(b0, b0 + 0.1, z0=1.18, z1=1.0), fond_blanc=True)
     # 8. ce qu'il faut retenir (intitulés de l'éditeur ; la voix lit les trois phrases du script)
     w = lambda x, occ=1: wt('essentiel', x, occ)
     items = [('Des différences entre individus', 'Dans une même espèce, aucun individu', 'n’est identique aux autres.', w('Les')),

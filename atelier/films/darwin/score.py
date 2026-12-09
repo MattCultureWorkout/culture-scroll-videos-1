@@ -22,14 +22,22 @@ section(S['pigeons'], S['ile'], ['D', 'G', 'A', 'D'], layers=('pad', 'pizz', 'ha
 # ---- 4. sur une île, pas d'éleveur : question en suspens
 section(S['ile'], S['selection'], ['Bm', 'Em'], bar=2.0, layers=('pad',), vel=0.52)
 # ---- 5. la sélection naturelle : pulsation qui s'affirme au fil des générations
-section(S['selection'], wt('selection', "S'ils"), ['Bm', 'G', 'D', 'A'], layers=('pad', 'low', 'harp'), vel=0.64)
-section(wt('selection', "S'ils"), S['wallace'], ['D', 'A', 'Bm', 'G'], layers=('pad', 'low', 'ost', 'horn'), vel=0.76)
-melody(wt('selection', "S'ils") + 1.0, THEME[:9], ch=11, vel=66)
+section(S['selection'], wt('selection', 'Si'), ['Bm', 'G', 'D', 'A'], layers=('pad', 'low', 'harp'), vel=0.64)
+section(wt('selection', 'Si'), S['lactose'], ['D', 'A', 'Bm', 'G'], layers=('pad', 'low', 'ost', 'horn'), vel=0.76)
+melody(wt('selection', 'Si') + 1.0, THEME[:9], ch=11, vel=66)
+# ---- 5 bis. chez l'être humain : la traite (pastoral), puis la haute altitude (souffle, harpe)
+section(S['lactose'], S['altitude'], ['G', 'D', 'Em', 'A'], layers=('pad', 'pizz', 'harp'), vel=0.6)
+section(S['altitude'], wt('altitude', 'Au', 2), ['Bm', 'G', 'Em', 'Gb'], bar=2.5, layers=('pad', 'trem', 'low'), vel=0.58)
+section(wt('altitude', 'Au', 2), S['wallace'], ['D', 'A', 'Bm', 'G'], layers=('pad', 'low', 'harp'), vel=0.66)
 # ---- 6. 1858–1859 : la communication, le livre
 section(S['wallace'], S['branches'], ['G', 'D', 'Em', 'A'], layers=('pad', 'low', 'horn', 'timp'), vel=0.72)
 # ---- 7. les branches : le grand thème
-section(S['branches'], S['essentiel'], ['D', 'A', 'Bm', 'G'], layers=('pad', 'low', 'horn', 'harp', 'choir'), vel=0.8)
+section(S['branches'], S['creation'], ['D', 'A', 'Bm', 'G'], layers=('pad', 'low', 'horn', 'harp', 'choir'), vel=0.8)
 melody(wt('branches', 'Suis-les'), THEME, ch=11, vel=72)
+# ---- 7 bis. l'idée admise (retenue, choeur), puis l'être humain : le thème revient, apaisé
+section(S['creation'], S['humain'], ['Em', 'Bm', 'G', 'A'], bar=2.5, layers=('pad', 'choir'), vel=0.56)
+section(S['humain'], S['essentiel'], ['D', 'Bm', 'G', 'A'], layers=('pad', 'low', 'harp', 'horn'), vel=0.7)
+melody(wt('humain', 'Dans'), THEME[:6], ch=11, vel=64)
 # ---- 8. ce qu'il faut retenir : pulsation légère, résolution en ré majeur
 section(S['essentiel'], END_CARD, ['D', 'Bm', 'G', 'A'], layers=('pad', 'pizz', 'low'), vel=0.58)
 for n in (50, 54, 57, 62, 66):

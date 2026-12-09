@@ -1,11 +1,54 @@
 {
  "titre_video": "Charles Darwin — L’Origine des espèces",
  "precisions": [
-  {"titre": "Vue de l’île Floreana depuis Asilo de la Paz (Andrew Katsis, 2026)", "auteur": "Photographie d’Andrew Katsis, licence Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons ; image recadrée pour le format vertical. Photographie contemporaine, présentée comme telle (« Floreana, 2026 »)."},
-  {"titre": "Red-pied Pouter Cock ; English Fantails (J. W. Ludlow, vers 1876)", "auteur": "Planches de Robert Fulton, The Illustrated Book of Pigeons ; recadrées. Illustrations d’éleveurs, et non des ouvrages de Darwin."},
-  {"titre": "Alfred Russel Wallace (Thomas Sims, 1826–1910)", "auteur": "Photographié en 1889 ; dates du photographe d’après la notice du Natural History Museum (Londres)."},
-  {"titre": "Au fil des générations", "auteur": "Schéma de l’atelier, exemple illustratif (2, 4 puis 6 becs robustes sur 8) : ces nombres ne sont pas des observations de Darwin. Têtes de pinsons tirées du Journal of Researches (1845)."},
-  {"titre": "Diagramme de L’Origine des espèces (1859)", "auteur": "Deux lignées suivies à l’envers jusqu’à l’ancêtre commun A, tracé en corail ajouté par l’atelier."}
+  {
+   "titre": "Vue de l’île Floreana depuis Asilo de la Paz (Andrew Katsis, 2026)",
+   "auteur": "Photographie d’Andrew Katsis, licence Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons ; image recadrée pour le format vertical. Photographie contemporaine, présentée comme telle (« Floreana, 2026 »)."
+  },
+  {
+   "titre": "Red-pied Pouter Cock ; English Fantails (J. W. Ludlow, vers 1876)",
+   "auteur": "Planches de Robert Fulton, The Illustrated Book of Pigeons ; recadrées. Illustrations d’éleveurs, et non des ouvrages de Darwin."
+  },
+  {
+   "titre": "Alfred Russel Wallace (Thomas Sims, 1826–1910)",
+   "auteur": "Photographié en 1889 ; dates du photographe d’après la notice du Natural History Museum (Londres)."
+  },
+  {
+   "titre": "Au fil des générations",
+   "auteur": "Schéma de l’atelier, exemple illustratif (2, 4 puis 6 becs robustes sur 8) : ces nombres ne sont pas des observations de Darwin. Têtes de pinsons tirées du Journal of Researches (1845)."
+  },
+  {
+   "titre": "Diagramme de L’Origine des espèces (1859)",
+   "auteur": "Deux lignées suivies à l’envers jusqu’à l’ancêtre commun A, tracé en corail ajouté par l’atelier."
+  },
+  {
+   "titre": "Pangboche, Khumbu, Népal (Carole Reeves, 1986)",
+   "auteur": "Photographie de Carole Reeves, Wellcome Collection, licence Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) ; image recadrée pour le format vertical. Village situé vers 4 200 m d’altitude, montré pour situer la haute altitude ; ce n’est pas le lieu de l’étude citée."
+  },
+  {
+   "titre": "Femmes tibétaines, Lhassa (G. Ts. Tsybikov, 1900–1901)",
+   "auteur": "Photographie de Gombojab Tsybikov (1873–1930), Library of Congress ; recadrée. Habitantes du plateau tibétain photographiées vers 1900, et non les femmes de l’étude menée au Népal."
+  },
+  {
+   "titre": "La traite, sarcophage d’Ashayt (Égypte, vers 2050 av. J.-C.)",
+   "auteur": "Fac-similé peint par Charles K. Wilkinson, Metropolitan Museum of Art, domaine public (CC0) ; détail recadré."
+  },
+  {
+   "titre": "Les six jours de la Création, Genèse, chapitre 1 (eau-forte, vers 1790)",
+   "auteur": "Graveur anonyme, Wellcome Collection, domaine public."
+  },
+  {
+   "titre": "Charles Darwin, d’après John Collier (1881)",
+   "auteur": "Photogravure d’après le portrait peint par John Collier (1850–1934), Wellcome Collection, domaine public."
+  },
+  {
+   "titre": "Squelettes du gibbon, de l’orang-outan, du chimpanzé, du gorille et de l’homme (1863)",
+   "auteur": "Frontispice de T. H. Huxley, Evidence as to Man’s Place in Nature (1863), dessins de B. Waterhouse Hawkins ; recadré. Illustration de Huxley, et non d’un ouvrage de Darwin."
+  },
+  {
+   "titre": "Népal et Tibet",
+   "auteur": "Carte de l’atelier, frontières Natural Earth ; « Plateau tibétain » indique la région, sans tracé de ses limites."
+  }
  ],
  "sources_historiques": []
 }
