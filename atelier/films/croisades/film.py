@@ -3,7 +3,9 @@
 Squelette de films/victor-hugo (par films/darwin) ; découpage de la planche V2 (retours de l'éditeur du 10/12/2026 sur
 la V1 : moins de miniatures successives, titre sur le plan d'ouverture, Saint-Sépulcre, Signol, monnaie de Saladin,
 une seule carte pour la quatrième croisade, Sainte-Sophie, Delacroix, Damiette et Tunis sur un même fond, Rouget,
-Papety). Voix Vivienne (une requête, 10/12/2026), minutage mot à mot minutage_vivienne.json (minutage.py) ; musique score.py.
+Papety). Passe de retouches du 10/12/2026 : légendes de sujet (artistes et dates des œuvres dans « Sources et crédits »),
+fol. 157r (deuxième croisade), Saladin trônant (fol. 251v), Richard et son écu (fol. 259r), siège seul de 1187 (fol. 249r)
+avec coupe franche. Voix Vivienne (une requête, 10/12/2026), minutage mot à mot minutage_vivienne.json (minutage.py) ; musique score.py.
 
   python3 film.py info | images t1 t2 ... | planche | srt | usage | vignette | video
 """
@@ -39,7 +41,22 @@ K.GEO = {f['properties']['cle']: f for f in json.load(open(img('frontieres')))['
 
 MIN = json.load(open(os.path.join(ICI, 'minutage_vivienne.json')))
 DUREE = json.load(open(os.path.join(ICI, 'audio_vivienne.json')))['duree']
-film = Film(MIN, DUREE)
+class FilmCoupes(Film):
+    """Film de la charte, avec des coupes franches (sans fondu) aux instants listés dans self.coupes."""
+    coupes = set()
+    def frame(self, t):
+        P = sorted(self.plans, key=lambda s: s[0])
+        k = max(i for i, s in enumerate(P) if s[0] <= t + 1e-6)
+        franc = lambda x: any(abs(x - c) < 1e-6 for c in self.coupes)
+        t0, t1, fn, blanc = P[k]
+        if (k + 1 < len(P) and t > t1 - DISS / 2 and franc(t1)) or (k > 0 and t < t0 + DISS / 2 and franc(t0)):
+            fr = fn(t, t0, t1)
+            for a0, a1, f in self.surs:
+                if a0 <= t <= a1: f(fr, t)
+            if self.st: self.st.draw(fr, t, fond_blanc=blanc)
+            return fr.convert('RGB')
+        return Film.frame(self, t)
+film = FilmCoupes(MIN, DUREE)
 wt, S, E = film.wt, film.debut, film.fin
 cut = lambda scene, word, occ=1, d=0.15: wt(scene, word, occ) - d
 
@@ -207,70 +224,80 @@ def carte_louis(t_jer, t_dam0, t_dam, t_gris, t_tun0, t_tun):
 
 # ------------------------------------------------------------------ découpage
 def construire():
-    # 1. le départ des croisés ; date ; le titre tombe après « sillage », sur le même plan (panoramique lent)
-    a0 = cut('appel', 'Tout'); t_tit = wt('intro', 'sillage.', end=True) + 0.15
+    # 1. le départ de Godefroy et de ses compagnons (fol. 13r : cavaliers et chevaux) ; 1096 ; puis le départ pour la
+    #    deuxième croisade (fol. 157r : chevaliers en mailles) sur « les expéditions suivantes » ; le titre tombe dessus
+    a00, a0 = cut('intro', 'Au'), cut('appel', 'Tout'); t_tit = wt('intro', 'sillage.', end=True) + 0.15
+    plan(0.0, a00, 'depart', (0.56, 0.52), 1.22, (0.46, 0.52), 1.22,
+         sur=lambda fr, t: date(fr, t, wt('intro', '1096,') - 0.1, '1096', t1=a00 + 0.2))
     def ouv(fr, t):
-        date(fr, t, wt('intro', '1096,') - 0.1, '1096', t1=wt('intro', 'Au') + 0.2)
+        etiquette(fr, t, a00 + 0.3, t_tit - 0.3, 'Deuxième croisade', 'Conrad III et ses chevaliers partent')
         g = fade(t, t_tit - 0.4, 0.6)
         if g > 0:
             d = degrade_bas().copy(); d.putalpha(d.getchannel('A').point(lambda v: int(v * g))); fr.alpha_composite(d)
             ouverture(fr, t, t_tit, 'Les croisades', 'De Jérusalem à Constantinople')
-    plan(0.0, a0, 'depart', (0.40, 0.50), 1.3, (0.56, 0.50), 1.3, sur=ouv)
-    # 2. Alexis Ier (étiquette : identifie l'empereur, date l'enluminure), puis la carte de 1095
+    plan(a00, a0, 'deuxieme', (0.42, 0.40), 1.45, (0.42, 0.40), 1.58, sur=ouv)
+    # 2. Alexis Ier (fol. 52v, registre haut : l'empereur reçoit des envoyés croisés), puis la carte de 1095
     a1, a2 = cut('appel', 'face'), cut('appel', 'pour')
-    plan(a0, a1, 'alexis', (0.70, 0.24), 2.2, (0.70, 0.24), 2.3, sur=ET('Alexis Ier Comnène', 'enluminure, vers 1300', wt('appel', 'byzantin,') - 0.1, a1 + 0.1))
+    plan(a0, a1, 'alexis', (0.70, 0.24), 2.2, (0.70, 0.24), 2.3,
+         sur=ET('Alexis Ier Comnène', 'reçoit des envoyés croisés', wt('appel', 'byzantin,') - 0.1, a1 + 0.1))
     film.plan(a1, a2, carte_1095(wt('appel', 'Turcs') - 0.1, wt('appel', 'Clermont,') - 0.1, wt('appel', 'Il') - 0.1,
                                   wt('appel', 'prendre') - 0.1), fond_blanc=True)
-    # 3. le Saint-Sépulcre : l'importance de Jérusalem, puis la pénitence (même plan)
+    # 3. le Saint-Sépulcre aujourd'hui : l'importance de Jérusalem, puis la pénitence (même plan)
     p0 = cut('prise', 'Les')
     plan(a2, p0, 'sepulcre', (0.50, 0.40), 1.0, (0.50, 0.40), 1.12,
-         sur=ET('Saint-Sépulcre, Jérusalem', 'photographie, 2008', a2 + 0.3, wt('appel', 'Urbain', 2) - 0.1))
-    # 4. la route et le siège (initiale entière, zoom avant vers le camp), puis Signol à la prise de la ville
+         sur=ET('Le Saint-Sépulcre', 'Jérusalem, aujourd’hui', a2 + 0.3, wt('appel', 'Urbain', 2) - 0.1))
+    # 4. la route et le siège (fol. 61v, registre haut : les croisés se préparent à assiéger Jérusalem), puis Signol
     p1, e0 = cut('prise', 'ils'), cut('etats', "s'installent")
     plan(p0, p1, 'siege', (0.40, 0.31), 1.8, (0.40, 0.31), 2.15,
          sur=lambda fr, t: date(fr, t, wt('prise', '1099,') - 0.1, '1099'))
-    plan(p1, e0, 'signol', (0.38, 0.50), 1.0, (0.44, 0.50), 1.0, sur=ET('Émile Signol, 1847', None, p1 + 0.3, e0 + 0.1))
-    # 5. Godefroy acclamé ; puis les quatre États latins, un seul plan progressif
+    plan(p1, e0, 'signol', (0.38, 0.50), 1.0, (0.44, 0.50), 1.0, sur=ET('La prise de Jérusalem', None, p1 + 0.3, e0 + 0.1))
+    # 5. Godefroy acclamé (fol. 69v, registre bas) ; puis les quatre États latins, un seul plan progressif
     e1, s0 = cut('etats', 'Quatre'), cut('saladin', 'Près')
-    plan(e0, e1, 'godefroy', (0.50, 0.64), 1.9, (0.50, 0.64), 2.05)
+    plan(e0, e1, 'godefroy', (0.50, 0.64), 1.9, (0.50, 0.64), 2.05,
+         sur=ET('Godefroy de Bouillon', 'acclamé souverain de Jérusalem', e0, e1 + 0.15, y0=150))
     film.plan(e1, s0, carte_etats(wt('etats', 'royaume') - 0.1, (wt('etats', 'Antioche,') - 0.1, wt('etats', 'Édesse') - 0.1,
                                                                   wt('etats', 'Tripoli.') - 0.1)), fond_blanc=True)
-    # 6. Saladin : la monnaie de son règne ; puis Jérusalem reprise (1187)
-    s1, r0 = cut('saladin', 'bat'), cut('richard', 'La')
+    # 6. Saladin : la monnaie de son règne ; Saladin trônant (fol. 251v, registre bas) à son nom ; puis le siège seul
+    #    (fol. 249r, registre haut, présenté entier, net et fixe) avec 1187, et coupe franche après le repère
+    s1, s2, r0 = cut('saladin', 'Saladin,'), cut('saladin', 'et', 2), cut('richard', 'La')
     doc(s0, s1, 'monnaie', crop=(0.0, 0.02, 0.5, 0.98), box=(250, 1150), marge=110, foyer=(0.5, 0.45), z1=1.04,
-        sur=ET('Monnaie de Saladin', 'Nisibe, 1182–1183', s0 + 0.4, s1 + 0.1, y0=1150))
-    plan(s1, r0, 'siege1187', (0.45, 0.45), 1.3, (0.45, 0.45), 1.42,
-         sur=lambda fr, t: (etiquette(fr, t, s1 + 0.2, r0 + 0.1, 'Saladin assiège Jérusalem', 'enluminure, vers 1340', y0=150),
-                            date(fr, t, wt('saladin', 'reprend') - 0.1, '1187')))
-    # 7. Richard (départ, Jaffa), puis la carte de l'accord
-    r1, r2, c0 = cut('richard', 'Richard', 2), cut('richard', 'mais'), cut('constantinople', 'Dix')
-    plan(r0, r1, 'richard', (0.33, 0.50), 1.35, (0.33, 0.50), 1.45,
-         sur=ET('Richard Cœur de Lion', 'enluminure, vers 1340', wt('richard', 'Parmi') - 0.1, r1 + 0.1))
-    plan(r1, r2, 'jaffa', (0.32, 0.50), 1.3, (0.40, 0.50), 1.3)
+        sur=ET('Monnaie de Saladin', None, s0 + 0.05, s1 + 0.1, y0=1150))
+    plan(s1, s2, 'trone', (0.48, 0.645), 2.45, (0.48, 0.645), 2.6, sur=ET('Saladin', 'sur son trône', s1 + 0.15, s2 + 0.1))
+    doc(s2, r0, 'siege1187', crop=(0.07, 0.09, 0.93, 0.465), box=(330, 900), marge=30, z0=1.0, z1=1.0, foyer=(0.5, 0.5),
+        sur=lambda fr, t: date(fr, t, s2 + 0.3, '1187', sombre=True))
+    film.coupes = {r0}
+    # 7. le départ (fol. 261v, navire) ; Richard et son écu aux léopards (fol. 259r) dès son nom, prolongé sur ses
+    #    victoires ; puis la carte de l'accord
+    r1, r2, c0 = cut('richard', 'Richard'), cut('richard', 'mais'), cut('constantinople', 'Dix')
+    plan(r0, r1, 'richard', (0.33, 0.50), 1.35, (0.33, 0.50), 1.45)
+    plan(r1, r2, 'jaffa', (0.31, 0.34), 2.3, (0.31, 0.34), 2.42,
+         sur=ET('Richard Cœur de Lion', 'à la reconquête de Jaffa', r1, r2 + 0.2))
     film.plan(r2, c0, carte_accord(wt('richard', 'pèlerins') - 0.1), fond_blanc=True)
     # 8. la quatrième croisade : une seule carte (route prévue, détour), Sainte-Sophie, Delacroix (1204)
     c1, c2, l0 = cut('constantinople', 'promet'), cut('constantinople', '1204,', d=0.35), cut('louis', 'À')
     film.plan(c0, c1, carte_1204(wt('constantinople', 'Cette'), wt('constantinople', "l'Égypte.", end=True),
                                   wt('constantinople', 'En') - 0.1, wt('constantinople', 'Constantinople', end=True)), fond_blanc=True)
     plan(c1, c2, 'sophie', (0.5, 0.33), 1.35, (0.5, 0.33), 1.45,
-         sur=ET('Sainte-Sophie, Istanbul', 'photographie, 2024', c1 + 0.3, c2 + 0.1))
+         sur=ET('Sainte-Sophie', 'Constantinople, aujourd’hui Istanbul', c1 + 0.3, c2 + 0.1))
     plan(c2, l0, 'delacroix', (0.52, 0.50), 1.0, (0.40, 0.50), 1.0,
          sur=lambda fr, t: (date(fr, t, c2 + 0.25, '1204', t1=wt('constantinople', 'La') + 0.3),
-                            etiquette(fr, t, wt('constantinople', 'La'), l0 + 0.1, 'Eugène Delacroix, 1840', None)))
+                            etiquette(fr, t, wt('constantinople', 'La'), l0 + 0.1, 'Les croisés entrent', 'dans Constantinople')))
     # 9. Louis IX : 1244, le départ, puis Damiette et Tunis sur un même fond ; Rouget sur « où il meurt »
     l1, l2, l3, f0 = cut('louis', 'reconquérir,'), cut('louis', 'Il'), cut('louis', 'où'), cut('fin', 'Pendant')
-    plan(l0, l1, 'raid1244', (0.45, 0.47), 1.5, (0.45, 0.47), 1.6, sur=lambda fr, t: date(fr, t, wt('louis', 'traité,') - 0.1, '1244'))
-    plan(l1, l2, 'navires', (0.45, 0.50), 1.2, (0.52, 0.50), 1.2, sur=ET('Louis IX', 'enluminure, vers 1340', l1 + 0.2, l2 + 0.1))
+    plan(l0, l1, 'raid1244', (0.45, 0.47), 1.5, (0.45, 0.47), 1.6,
+         sur=lambda fr, t: (etiquette(fr, t, l0 + 0.3, l1 + 0.1, 'Jérusalem attaquée', 'après le départ de Frédéric II', y0=150),
+                            date(fr, t, wt('louis', 'traité,') - 0.1, '1244')))
+    plan(l1, l2, 'navires', (0.45, 0.50), 1.2, (0.52, 0.50), 1.2, sur=ET('Louis IX', 'part pour la Terre sainte', l1 + 0.2, l2 + 0.1))
     film.plan(l2, l3, carte_louis(wt('louis', 'Jérusalem.', 2) - 0.1, wt('louis', 'Il', 2), wt('louis', 'Damiette,'),
                                    wt('louis', 'mais'), wt('louis', 'repart'), wt('louis', 'Tunis,')), fond_blanc=True)
     doc(l3, f0, 'rouget', box=(150, 1110), marge=40, foyer=(0.6, 0.5), z1=1.03,
-        sur=ET('Georges Rouget', 'XIXe siècle', l3 + 0.05, f0 + 0.1, y0=1150))
+        sur=ET('Louis IX meurt à Tunis', None, l3 + 0.05, f0 + 0.1, y0=1150))
     # 10. le recul des États (bref repère), puis la chute d'Acre (Papety, 1291)
     f1, q0 = cut('fin', 'En'), cut('essentiel', 'Ce', d=0.30)
     film.plan(f0, f1, carte_recul(wt('fin', 'réduisent.') - 0.3), fond_blanc=True)
     plan(f1, q0, 'acre', (0.45, 0.45), 1.0, (0.45, 0.45), 1.1,
          sur=lambda fr, t: (date(fr, t, f1 + 0.25, '1291', t1=wt('fin', 'Près') + 0.2),
-                            etiquette(fr, t, wt('fin', 'Près'), q0 + 0.1, 'Dominique Papety, 1845', None)))
+                            etiquette(fr, t, wt('fin', 'Près'), q0 + 0.1, 'Le siège', 'de Saint-Jean-d’Acre')))
     # 11. ce qu'il faut retenir
     w = lambda x, occ=1: wt('essentiel', x, occ)
     items = [('1099', 'Les premiers croisés prennent', 'Jérusalem et s’installent en Orient.', w('1099,')),
@@ -335,13 +362,13 @@ if __name__ == '__main__':
             for t in np.arange(0, DUREE, 0.25): film.frame(float(t))
             nom = 'usage.json'
         else:
-            fr = Photo(img('depart'), (0.48, 0.50), 1.3).frame(0.5); fr.alpha_composite(degrade_bas())
+            fr = Photo(img('deuxieme'), (0.42, 0.40), 1.45).frame(0.5); fr.alpha_composite(degrade_bas())
             ouverture(fr, 10.0, 0.0, 'Les croisades', 'De Jérusalem à Constantinople')
             fr.convert('RGB').save(f'{OUT}/vignette.jpg', quality=92)
             nom = 'vignette.usage.json'
         REGT = {r['sha256']: r for r in REG.values()}
         def kind(p, h): return 'carte' if REGT.get(h, {}).get('categorie', '') == 'carte' else 'visuel'
-        chemins = sorted(set(USED.values())) if cmd == 'usage' else [R(IMG['depart'])]
+        chemins = sorted(set(USED.values())) if cmd == 'usage' else [R(IMG['deuxieme'])]
         res = [dict(chemin=p, sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest()) for p in chemins]
         for x in res: x['type'] = kind(x['chemin'], x['sha256'])
         res.append(dict(chemin=POLICE, sha256=hashlib.sha256(open(POLICE, 'rb').read()).hexdigest(), type='police'))

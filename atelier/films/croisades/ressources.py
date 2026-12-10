@@ -4,7 +4,9 @@ IMG = {
     'alexis': 'ILL-0065',       # W.142 fol. 52v : l'empereur de Byzance reçoit des envoyés latins (vers 1300)
     'siege': 'ILL-0066',        # W.142 fol. 61v : les croisés en route ; le camp devant Jérusalem (vers 1300)
     'godefroy': 'ILL-0067',     # W.142 fol. 69v : Godefroy acclamé (vers 1300)
+    'deuxieme': 'ILL-0078',     # W.142 fol. 157r : départ pour la deuxième croisade (Conrad ; Louis VII) (vers 1300)
     'siege1187': 'ILL-0070',    # W.142 fol. 249r : Saladin assiège Jérusalem (vers 1340)
+    'trone': 'ILL-0071',        # W.142 fol. 251v : Saladin trônant répartit le butin (registre bas) (vers 1340)
     'jaffa': 'ILL-0072',        # W.142 fol. 259r : Richard reprend Jaffa (vers 1340)
     'richard': 'ILL-0073',      # W.142 fol. 261v : Richard s'embarque pour Acre (vers 1340)
     'raid1244': 'ILL-0075',     # W.142 fol. 293r : assaut contre Jérusalem (vers 1340)
@@ -19,5 +21,5 @@ IMG = {
     'frontieres': 'MAP-0010',   # Cliopatria (CC BY 4.0), dérivé : build_carte.py
     'terres': 'MAP-0001',       # Natural Earth land10
 }
-# Inscrites, non retenues après la planche V1 (retours de l'éditeur du 10/12/2026) : ILL-0068 (fol. 1r, usé),
-# ILL-0069 (fol. 247r), ILL-0071 (fol. 251v), ILL-0074 (fol. 276r), ILL-0077 (fol. 326r).
+# Inscrites, non retenues : ILL-0068 (fol. 1r, usé), ILL-0069 (fol. 247r), ILL-0074 (fol. 276r), ILL-0077 (fol. 326r).
+# ILL-0071 (fol. 251v) reprise et ILL-0078 (fol. 157r) ajoutée à la passe de retouches du 10/12/2026.
