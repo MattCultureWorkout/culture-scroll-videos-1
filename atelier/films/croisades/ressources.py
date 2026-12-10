@@ -17,9 +17,11 @@ IMG = {
     'sophie': 'PHO-0107',       # Sainte-Sophie, Julian Lupyan, 2024 (CC0)
     'delacroix': 'ART-0151',    # Delacroix, Entrée des croisés à Constantinople, 1840
     'rouget': 'ART-0152',       # Georges Rouget, Mort de saint Louis devant Tunis
-    'acre': 'ART-0153',         # Dominique Papety, Guillaume de Clermont défend Ptolémaïs, 1845
+    'acre': 'ART-0153',
+    'blondel': 'ART-0154',      # Merry-Joseph Blondel, Richard Ier Cœur de Lion, 1841 (Versailles)         # Dominique Papety, Guillaume de Clermont défend Ptolémaïs, 1845
     'frontieres': 'MAP-0010',   # Cliopatria (CC BY 4.0), dérivé : build_carte.py
     'terres': 'MAP-0001',       # Natural Earth land10
 }
 # Inscrites, non retenues : ILL-0068 (fol. 1r, usé), ILL-0069 (fol. 247r), ILL-0074 (fol. 276r), ILL-0077 (fol. 326r).
 # ILL-0071 (fol. 251v) reprise et ILL-0078 (fol. 157r) ajoutée à la passe de retouches du 10/12/2026.
+# Deuxième passe (10/12/2026) : monnaie (ART-0150) et fol. 259r (ILL-0072) retirés du montage ; ART-0154 (Blondel) ajouté.

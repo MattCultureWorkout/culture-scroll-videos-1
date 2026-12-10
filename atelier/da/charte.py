@@ -134,6 +134,10 @@ class Photo:
         vw, vh = W / (self.b * z), H / (self.b * z)
         x0 = min(max(0, cx * self.w0 - vw / 2), self.w0 - vw); y0 = min(max(0, cy * self.h0 - vh / 2), self.h0 - vh)
         return x0, y0, x0 + vw, y0 + vh
+    def ecran(self, u, v, p):
+        """Position à l'écran (px) du point (u, v) de l'image (fractions), à l'avancement p du mouvement."""
+        x0, y0, x1, y1 = self.box(p)
+        return (u * self.w0 - x0) / (x1 - x0) * W, (v * self.h0 - y0) / (y1 - y0) * H
     def frame(self, p):
         box = tuple(v * self.s for v in self.box(p))
         return self.im.transform((W, H), Image.EXTENT, box, Image.BICUBIC).convert('RGBA')
@@ -173,6 +177,10 @@ class Document:
         pgk.putalpha(alpha); big.alpha_composite(pgk, (px * k, py * k))
         self.big, self.k = big, k
         self.f = (px + foyer[0] * pw, py + foyer[1] * ph); self.z0, self.z1 = z0, z1
+    def ecran(self, u, v, p):
+        """Position à l'écran (px) du point (u, v) de la partie montrée (fractions), à l'avancement p."""
+        z = self.z0 + (self.z1 - self.z0) * smooth(p); fx, fy = self.f; px, py, pw, ph = self.rect
+        return (px + u * pw - (fx - fx / z)) * z, (py + v * ph - (fy - fy / z)) * z
     def frame(self, p):
         z = self.z0 + (self.z1 - self.z0) * smooth(p); fx, fy = self.f; k = self.k
         x0, y0 = fx - fx / z, fy - fy / z
@@ -239,6 +247,21 @@ def date(frame, t, t0, txt, legende=None, t_leg=None, x=150, base=1060, couleur=
         lab = cached(('datelab', legende, sombre), lambda: text_layer(legende, F(52, 460), tc, None if sombre else SH_LEGENDE))
         b = fade(t, (t_leg if t_leg is not None else t0 + 0.5) - 0.1, 0.45)
         put(frame, lab, x + 8, capt[3] + 34 + 10 * (1 - b), b * fo)
+
+def rect_date(txt, x=150, base=1060, legende=None, **_):
+    """Rectangle (x0, y0, x1, y1) occupé par une date (chiffre, quart d'anneau, légende) : contrôle des visages."""
+    fn = F(210, 600); top = base - fn.getmetrics()[0]; d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
+    c = d0.textbbox((x, top), txt, font=fn); r = [c[0] - 14 - 20, c[1] - 96 * 0.22 - 10, c[2] + 10, c[3] + 10]
+    if legende:
+        r[2] = max(r[2], x + 8 + d0.textlength(legende, font=F(52, 460))); r[3] = c[3] + 34 + 70
+    return tuple(r)
+
+def rect_etiquette(titre, sous=None, y0=1040, R=42, **_):
+    """Rectangle (x0, y0, x1, y1) du bandeau d'une étiquette (même calcul que etiquette) : contrôle des visages."""
+    ft, fs = F(74, 600), F(44, 400); d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
+    bb = d0.textbbox((72, y0 + 32 if sous else y0 + 58), titre, font=ft); larg = bb[2] + 14 + R
+    if sous: larg = max(larg, d0.textbbox((74, y0 + 128), sous, font=fs)[2])
+    return (0, y0, int(larg + 56), y0 + 190)
 
 def etiquette(frame, t, t0, t1, titre, sous=None, y0=1040, R=42, **_):
     """Étiquette (nom de personne, de lieu ou notion clé) : bandeau NOIR à 86 % calé à gauche, hauteur 190, dont la
@@ -315,6 +338,10 @@ class SousTitres:
             for rad, op in SH_SOUSTITRE: sh = np.maximum(sh, np.array(m.filter(ImageFilter.GaussianBlur(rad)), np.float32) * op * 1.6)
             lay.putalpha(Image.fromarray(np.clip(sh, 0, 255).astype(np.uint8)))
         return Image.alpha_composite(lay, col), pad, wid, lh
+    def boite(self, i):
+        """Rectangle (x0, y0, x1, y1) du sous-titre i : contrôle des visages."""
+        s = self.subs[i]; lay, pad, wid, lh = cached(('sub', id(self), i, False), lambda: self.layer(i, False))
+        return (int((W - wid) / 2 - 40), SUB_Y - 8, int((W + wid) / 2 + 40), SUB_Y + lh * len(s['lines']) + 2)
     def draw(self, frame, t, fond_blanc=False):
         for i, s in enumerate(self.subs):
             if not (s['t0'] - 0.01 <= t <= s['t1']): continue

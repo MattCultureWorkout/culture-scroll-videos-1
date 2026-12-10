@@ -32,7 +32,7 @@ CHUNKS = [
  ('etats', 'Ensemble, on les appelle|les États latins d’Orient.'),
  ('saladin', 'Près d’un siècle plus tard,|le rapport de force a changé.'),
  ('saladin', 'Saladin, qui règne|sur l’Égypte et la Syrie,'),
- ('saladin', 'bat l’armée des croisés|et reprend Jérusalem.'),
+ ('saladin', 'écrase l’armée des croisés|et reprend Jérusalem.'),
  ('saladin', 'Nous sommes alors en 1187.'),
  ('richard', 'La nouvelle provoque le départ|d’une troisième croisade.'),
  ('richard', 'Parmi ceux qui prennent la route :|le roi d’Angleterre,'),

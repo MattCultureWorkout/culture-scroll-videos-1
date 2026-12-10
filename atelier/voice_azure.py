@@ -295,6 +295,9 @@ def preparer(script):
     for name, sents in script.SCENES:
         for si, disp in enumerate(sents):
             v, spans = texte_vocal(disp, SPOKEN)
+            for x, y in getattr(script, 'RACCORDS_AZURE', {}).items():   # même longueur : minutage mot à mot conservé
+                if len(x) == len(y):
+                    v = v.replace(x, y)
             reste = chiffres_restants(v)
             if reste:
                 erreurs.append(f'{name} §{si} : {reste} dans « {v} » → compléter SPOKEN_AZURE')

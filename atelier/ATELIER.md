@@ -269,7 +269,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `mix.py` | Voix + musique (baisse automatique sous la voix) + souffles aux transitions et impacts sur les dates, normalisation −14 LUFS. |
 | `europe1812.geojson` | Frontières de 1812 (film Napoléon). Les autres films ont leurs propres fichiers de frontières. |
 | `caps.py` | Liste les illustrations d'un livre Gutenberg avec leur légende : `python3 caps.py livre/xxx-h/xxx-h.htm`. |
-| `outils/` | `lecture_surimpressions.py` (durée de lecture effective des surimpressions, ≥ 2 s), `test_budget.py` (24 tests du garde-budget Azure, réseau simulé, aucune requête payante), `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
+| `outils/` | `lecture_surimpressions.py` (durée de lecture effective des surimpressions, ≥ 2 s ; visages jamais masqués), `test_budget.py` (24 tests du garde-budget Azure, réseau simulé, aucune requête payante), `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
 
 ## Chaîne de production d'une capsule
 
@@ -300,6 +300,9 @@ export CW_FILM=/home/claude/films/<slug>
    - **lecture des surimpressions** : `python3 outils/lecture_surimpressions.py films/<slug>` → 0 surimpression sous
      2 s de lecture effective (entrée, sortie et fondus exclus ; ≥ 2,5 s au-delà de 25 caractères) ; sinon avancer
      l'apparition (début de phrase ou de plan) ou déplacer la coupe ; à défaut, supprimer la surimpression ;
+   - **visages (contrôle permanent du 10/12/2026, charte § 8.3)** : chaque plan d'image déclare le visage du personnage
+     identifié (`visage=(u0, v0, u1, v1)`, ou `visage=None`) ; le même outil vérifie toutes les 0,04 s, du début à la
+     fin du mouvement, qu'aucune étiquette, date ni sous-titre ne le recouvre (code 1 sinon) ;
    - **écran titre et vignette** sur image fixe : anneau entier ou presque (`echelle_titre()` le garantit) ;
    - **fiche finale dans son état final** (toutes les idées affichées) : contenu entre y ≈ 150 et y ≤ 1650 ;
    - **pertinence narrative** : pour chaque plan, se demander si l'image montre ce que dit la phrase (personnage,

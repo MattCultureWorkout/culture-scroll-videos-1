@@ -2,11 +2,14 @@
 # Texte validé par l'éditeur (10/12/2026), à l'identique ; ne pas le modifier sans son accord.
 # Forme affichée (chiffres) ; la forme vocale est dérivée par voice_azure.py (nombres en toutes lettres,
 # « Ier » → « premier », « II » → « deux », « IX » → « neuf »).
-# Titre à l'écran hors voix off : après « dans leur sillage », sur le plan d'ouverture (respiration SCENE_GAP['intro']).
+# Carton d'ouverture : après « dans leur sillage », la voix dit le titre (scène « titre », retours de l'éditeur du 10/12/2026).
 SCENES = [
  ("intro", [
    "En 1096, des milliers de chrétiens quittent l'Europe occidentale pour s'emparer de Jérusalem.",
    "Au cours des 175 années qui suivent, pas moins de sept autres expéditions partiront dans leur sillage.",
+ ]),
+ ("titre", [
+   "Les croisades. La lutte pour Jérusalem.",
  ]),
  ("appel", [
    "Tout commence l'année précédente.",
@@ -29,7 +32,7 @@ SCENES = [
  ]),
  ("saladin", [
    "Près d'un siècle plus tard, le rapport de force a changé.",
-   "Saladin, qui règne sur l'Égypte et la Syrie, bat l'armée des croisés et reprend Jérusalem.",
+   "Saladin, qui règne sur l'Égypte et la Syrie, écrase l'armée des croisés et reprend Jérusalem.",
    "Nous sommes alors en 1187.",
  ]),
  ("richard", [
@@ -72,10 +75,13 @@ SCENES = [
 START = 0.6              # la voix part sur le plan d'ouverture
 SPOKEN = {}
 SPOKEN_AZURE = {}
-LEXIQUE_AZURE = {}
+# Retours de l'éditeur du 10/12/2026 : « Urbain II » lu « Urbain-deux » d'un seul tenant, sans liaison en [z] devant
+# « appelle » ; raccord de même longueur (minutage mot à mot conservé) et contrôle phonétique de la synthèse.
+RACCORDS_AZURE = {'Urbain deux': 'Urbain-deux'}
+LEXIQUE_AZURE = {'Urbain-deux': 'yʁ.bɛ̃.dø'}
 PHRASES = ['richard cœur de lion', 'alexis ier comnène', 'urbain ii', 'louis ix', 'saint-jean-d\'acre', 'états latins d\'orient']
 CYAN_WORDS = []
 RED_WORDS = []
-SCENE_GAP = {'intro': 3.0, 'appel': 0.60, 'prise': 0.65, 'etats': 0.70, 'saladin': 0.55, 'richard': 0.70,
-             'constantinople': 0.75, 'louis': 2.60, 'fin': 0.95}   # intro : le titre tombe après « sillage » (hors voix)
+SCENE_GAP = {'intro': 0.9, 'titre': 2.4, 'appel': 0.60, 'prise': 0.65, 'etats': 0.70, 'saladin': 0.55, 'richard': 0.70,
+             'constantinople': 0.75, 'louis': 2.60, 'fin': 0.95}   # intro : le carton tombe après « sillage » ; titre : temps de voir les cavaliers
 BOOMS = []
