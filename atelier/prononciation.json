@@ -14,7 +14,9 @@
   "Covid": "kɔvid",
   "Valjean": "valʒɑ̃",
   "Quasimodo": "kazimɔdo",
-  "Churchill": "tʃœʁ.tʃil"
+  "Churchill": "tʃœʁ.tʃil",
+  "seldjoukides": "sɛl.dʒu.kid",
+  "Comnène": "kɔm.nɛn"
  },
  "journal": [
   {
@@ -165,6 +167,22 @@
    "mot": "Churchill",
    "constat": "anticipé (aucune écoute) : risque de lecture « Chur-chil » avec ch = [ʃ]",
    "solution": "phonème tʃœʁ.tʃil (usage français « Tcheur-tchil ») ; à confirmer à l'écoute"
+  },
+  {
+   "date": "2026-12-10",
+   "capsule": "croisades",
+   "mot": "seldjoukides",
+   "constat": "anticipé (aucune écoute) : nom rare",
+   "regle": "« sel-djou-kide » [sɛl.dʒu.kid], s final muet",
+   "solution": "phonème IPA sɛl.dʒu.kid (préventif) ; à confirmer à l'écoute"
+  },
+  {
+   "date": "2026-12-10",
+   "capsule": "croisades",
+   "mot": "Comnène",
+   "constat": "anticipé (aucune écoute) : nom rare",
+   "regle": "« Com-nène » [kɔm.nɛn], m prononcé",
+   "solution": "phonème IPA kɔm.nɛn (préventif) ; à confirmer à l'écoute"
   }
  ],
  "liaisons": {
