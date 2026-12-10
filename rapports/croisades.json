@@ -1,0 +1,156 @@
+{
+ "video": "croisades",
+ "mode": "final",
+ "date": "2026-12-10T14:05:35",
+ "statut": "VALIDÉ",
+ "fichier_video": "croisades_720p.mp4",
+ "sha256_video": "f4c013a3fd2e01952af72c6516f1f44a44827939fd59c08ac299002a72d18920",
+ "nb_ressources": 22,
+ "nb_reutilisees": 4,
+ "nb_nouvelles": 18,
+ "ressources": [
+  "ART-0149",
+  "ART-0151",
+  "ART-0152",
+  "ART-0153",
+  "ART-0154",
+  "FNT-0007",
+  "ILL-0064",
+  "ILL-0065",
+  "ILL-0066",
+  "ILL-0067",
+  "ILL-0070",
+  "ILL-0071",
+  "ILL-0073",
+  "ILL-0075",
+  "ILL-0076",
+  "ILL-0078",
+  "MAP-0001",
+  "MAP-0010",
+  "PHO-0106",
+  "PHO-0107",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "FNT-0007",
+  "MAP-0001",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0149",
+  "ART-0151",
+  "ART-0152",
+  "ART-0153",
+  "ART-0154",
+  "ILL-0064",
+  "ILL-0065",
+  "ILL-0066",
+  "ILL-0067",
+  "ILL-0070",
+  "ILL-0071",
+  "ILL-0073",
+  "ILL-0075",
+  "ILL-0076",
+  "ILL-0078",
+  "MAP-0010",
+  "PHO-0106",
+  "PHO-0107"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "ART-0149 08_Prise_de_Jerusalem_Signol.jpg : le nom « Émile Signol » n’apparaît dans aucun crédit à l’écran",
+  "ART-0151 21_Constantinople_Delacroix.jpg : le nom « Eugène Delacroix » n’apparaît dans aucun crédit à l’écran",
+  "ART-0152 27_Tunis_Rouget_option.jpg : le nom « Georges Rouget » n’apparaît dans aucun crédit à l’écran",
+  "ART-0153 29_Siege_d_Acre_Papety.jpg : le nom « Dominique Papety » n’apparaît dans aucun crédit à l’écran",
+  "ART-0154 Merry_Joseph_Blondel_-_Richard_I_the_Lionheart_(1157-1199)_King_of_England_1841.jpg : le nom « Merry-Joseph Blondel » n’apparaît dans aucun crédit à l’écran"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0001": [
+   "cartes animées"
+  ],
+  "ART-0149": [
+   "prise 48.5–52.6 s"
+  ],
+  "ART-0151": [
+   "constantinople 112.0–121.3 s"
+  ],
+  "ART-0152": [
+   "louis 142.8–146.0 s"
+  ],
+  "ART-0153": [
+   "fin 149.0–158.7 s"
+  ],
+  "ART-0154": [
+   "richard 84.3–87.6 s"
+  ],
+  "ILL-0064": [
+   "intro 0.0–5.5 s"
+  ],
+  "ILL-0065": [
+   "appel 16.2–22.0 s"
+  ],
+  "ILL-0066": [
+   "prise 42.6–48.5 s"
+  ],
+  "ILL-0067": [
+   "etats 52.6–56.0 s"
+  ],
+  "ILL-0070": [
+   "saladin 68.0–71.0 s",
+   "saladin 74.9–78.9 s"
+  ],
+  "ILL-0071": [
+   "saladin 71.0–74.9 s"
+  ],
+  "ILL-0073": [
+   "richard 78.9–84.3 s"
+  ],
+  "ILL-0075": [
+   "louis 125.9–129.8 s"
+  ],
+  "ILL-0076": [
+   "louis 129.8–132.8 s"
+  ],
+  "ILL-0078": [
+   "intro 5.5–16.2 s",
+   "intro 5.5–16.2 s"
+  ],
+  "MAP-0010": [
+   "appel 22.0–31.5 s",
+   "etats 56.0–68.0 s",
+   "richard 87.6–96.4 s",
+   "constantinople 96.4–104.7 s",
+   "louis 121.3–125.9 s",
+   "louis 132.8–142.8 s",
+   "fin 146.0–149.0 s"
+  ],
+  "PHO-0106": [
+   "appel 31.5–42.6 s"
+  ],
+  "PHO-0107": [
+   "constantinople 104.7–112.0 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [
+  "ILL-0064",
+  "ILL-0065",
+  "ILL-0066",
+  "ILL-0067",
+  "ILL-0070",
+  "ILL-0071",
+  "ILL-0073",
+  "ILL-0075",
+  "ILL-0076",
+  "ILL-0078"
+ ],
+ "sha256_affiche": "f0badf82361d2685ace3312868029b95a2bceedb0e7dc73bb9b07b20fe50b44a"
+}
