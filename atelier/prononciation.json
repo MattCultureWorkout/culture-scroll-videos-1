@@ -16,7 +16,12 @@
   "Quasimodo": "kazimɔdo",
   "Churchill": "tʃœʁ.tʃil",
   "seldjoukides": "sɛl.dʒu.kid",
-  "Comnène": "kɔm.nɛn"
+  "Comnène": "kɔm.nɛn",
+  "Giuseppe": "dʒu.zɛ.pe",
+  "Mazzini": "ma.dzi.ni",
+  "Risorgimento": "ʁi.sɔʁ.dʒi.mɛn.to",
+  "Teano": "te.a.no",
+  "Caprera": "ka.pʁɛ.ʁa"
  },
  "journal": [
   {
@@ -183,6 +188,46 @@
    "constat": "anticipé (aucune écoute) : nom rare",
    "regle": "« Com-nène » [kɔm.nɛn], m prononcé",
    "solution": "phonème IPA kɔm.nɛn (préventif) ; à confirmer à l'écoute"
+  },
+  {
+   "date": "2026-12-11",
+   "capsule": "garibaldi",
+   "mot": "Giuseppe",
+   "constat": "nom italien (risque de lecture à la française)",
+   "regle": "prononciation italienne /dʒu.zɛ.pe/",
+   "solution": "phonème IPA (SSML), à écouter dans le MP4 final"
+  },
+  {
+   "date": "2026-12-11",
+   "capsule": "garibaldi",
+   "mot": "Mazzini",
+   "constat": "nom italien (risque de lecture à la française)",
+   "regle": "prononciation italienne /ma.dzi.ni/",
+   "solution": "phonème IPA (SSML), à écouter dans le MP4 final"
+  },
+  {
+   "date": "2026-12-11",
+   "capsule": "garibaldi",
+   "mot": "Risorgimento",
+   "constat": "nom italien (risque de lecture à la française)",
+   "regle": "prononciation italienne /ʁi.sɔʁ.dʒi.mɛn.to/",
+   "solution": "phonème IPA (SSML), à écouter dans le MP4 final"
+  },
+  {
+   "date": "2026-12-11",
+   "capsule": "garibaldi",
+   "mot": "Teano",
+   "constat": "nom italien (risque de lecture à la française)",
+   "regle": "prononciation italienne /te.a.no/",
+   "solution": "phonème IPA (SSML), à écouter dans le MP4 final"
+  },
+  {
+   "date": "2026-12-11",
+   "capsule": "garibaldi",
+   "mot": "Caprera",
+   "constat": "nom italien (risque de lecture à la française)",
+   "regle": "prononciation italienne /ka.pʁɛ.ʁa/",
+   "solution": "phonème IPA (SSML), à écouter dans le MP4 final"
   }
  ],
  "liaisons": {
