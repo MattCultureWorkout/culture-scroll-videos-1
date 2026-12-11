@@ -13,5 +13,18 @@
  "met": "ART-0155",
  "05510": "PHO-0119",
  "05509": "PHO-0120",
- "05512": "PHO-0121"
+ "05512": "PHO-0121",
+ "v2_stuck": "ART-0156",
+ "v2_vase": "ART-0157",
+ "v2_nobel": "PHO-0122",
+ "v2_presse": "PHO-0123",
+ "v2_boulevard": "PHO-0124",
+ "v2_tipasa": "PHO-0125",
+ "v2_alger": "PHO-0126",
+ "v2_port": "PHO-0127",
+ "v2_aef2bf1e": "PHO-0128",
+ "v2_ae9dbea6": "PHO-0129",
+ "v2_aea6d950": "PHO-0130",
+ "v2_aeebe32e": "PHO-0131",
+ "v2_ac1a7e08": "PHO-0132"
 }
