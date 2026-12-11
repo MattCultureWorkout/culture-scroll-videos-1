@@ -318,6 +318,14 @@ def run(mode, film, video=None, out=None):
     voix = c.verifier_voix()
     c.verifier_musique()
     c.verifier_guidelines(usage['textes'], voix)
+    if mode == 'final' and usage.get('plans'):
+        # Guidelines V1.15 § 8.2 : une image, une séquence (rappel narratif déclaré dans rappels_narratifs.json)
+        r = subprocess.run([sys.executable, f'{CODE}/outils/reprises_images.py', film], capture_output=True, text=True)
+        for ligne in r.stdout.splitlines():
+            if 'REPRISE NON DÉCLARÉE' in ligne:
+                c.bloque('image reprise hors de sa séquence (Guidelines V1.15 § 8.2) : ' + ligne.split(':', 1)[1].strip())
+            elif 'même source' in ligne or 'rappel narratif' in ligne:
+                c.avert.append(ligne.strip())
     c.apparitions(usage)
     rep = c.rapport(mode, video)
     if rep['statut'] == 'VALIDÉ' and mode == 'final':

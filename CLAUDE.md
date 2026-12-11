@@ -3,10 +3,11 @@
 ## Reprise de session (mémoire du projet)
 
 Avant toute action, lire `SUIVI.md`, `PROJET.md` et `DROITS.md` (dépôt privé `culture-scroll-bibliotheque`, cloné à
-côté de ce dépôt), puis les Guidelines V1.14 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.14.md`), la charte graphique `DIRECTION_ARTISTIQUE.md` (même dépôt privé, références visuelles dans `direction_artistique/`) et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
+côté de ce dépôt), puis les Guidelines V1.15 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.15.md`), la charte graphique `DIRECTION_ARTISTIQUE.md` (même dépôt privé, références visuelles dans `direction_artistique/`) et `atelier/ATELIER.md` (dépôt `culture-scroll-videos-1`).
 **Documentaires de référence** : les versions finales de Napoléon (publiée le 07/12/2026) et de Victor Hugo (publiée le 08/12/2026) (vidéos dans le dépôt privé, `culture-scroll-bibliotheque/productions/napoleon-da/livrables/` et `productions/victor-hugo/livrables/`) fixent le niveau d'exigence de toute nouvelle production ; les regarder avant de commencer. Ce sont des références de qualité, **jamais un découpage ni une composition à reproduire**.
 **Contrôles avant tout rendu (règles du 07/12/2026)** : partir du squelette `atelier/films/victor-hugo/` ; `python3 atelier/outils/lecture_surimpressions.py atelier/films/<slug>` doit renvoyer le code 0 (surimpressions lisibles ≥ 2 s, fiche finale dans ses zones de sécurité) ; titre adaptatif automatique (`echelle_titre()` de `da/charte.py`) ; prononciations dans `atelier/prononciation.json` ; détail : `DIRECTION_ARTISTIQUE.md` § 6, 8.2, 11, 12 et `atelier/ATELIER.md` (chaîne de production, étape 5).
 **Pertinence narrative (règle permanente du 08/12/2026)** : conformité juridique, qualité technique et charte ne suffisent pas ; pour chaque plan, se demander « Cette image aide-t-elle réellement le spectateur à comprendre ce qui est dit à cet instant ? » ; sinon, revoir le choix (photographies d'archives d'abord ; cartes, schémas et caricatures jamais en remplissage ; détail : `DIRECTION_ARTISTIQUE.md` § 12).
+**Montage (règle permanente du 11/12/2026, Guidelines V1.15 § 8.2, § 10, § 14)** : une image, une séquence (plusieurs cadrages successifs admis ; aucune reprise après la séquence, sauf rappel narratif déclaré dans `atelier/films/<slug>/rappels_narratifs.json`) ; pour chaque coupe, relever les mots de la voix qui justifient l'image (lien compris dès la première seconde) ; à la mention d'un livre, couverture vérifiée ou carton éditorial original sans logo ni quart d'anneau ; aucun effet typographique ajouté sans décision éditoriale ; `python3 atelier/outils/reprises_images.py atelier/films/<slug>` doit renvoyer le code 0 (bloquant dans `controle.py final`).
 Mettre à jour `SUIVI.md` à l’issue de chaque étape importante. Ce dépôt est **public** : n’y écrire aucune information
 confidentielle ni aucun secret.
 
@@ -19,7 +20,7 @@ Hébergement des capsules vidéo de l'appli **Culture Scroll** (dépôt `MattCul
 `https://mattcultureworkout.github.io/culture-scroll-videos-1/videos/<slug>.mp4`.
 
 - `videos/` : vidéos en 720p (< 100 Mo chacune) et leur affiche `.jpg`.
-- `atelier/` : l'atelier qui fabrique les capsules. **Lire les Guidelines V1.14 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.14.md`, dépôt privé : règles éditoriales et de droits, communes à ChatGPT et Claude) puis `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
+- `atelier/` : l'atelier qui fabrique les capsules. **Lire les Guidelines V1.15 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.15.md`, dépôt privé : règles éditoriales et de droits, communes à ChatGPT et Claude) puis `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
 - Bibliothèque centrale des ressources : dépôts privés `MattCultureWorkout/culture-scroll-bibliotheque` (registre, preuves) et
   `culture-scroll-bibliotheque-fichiers-1` (fichiers exacts), clonés à côté de ce dépôt. Seules les ressources VÉRIFIÉ entrent
   dans une vidéo. Ce dépôt public ne contient aucun fichier de la bibliothèque : ne jamais en ajouter ici.

@@ -48,7 +48,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   écart nul vérifié le 07/12/2026). Toute modification d'une valeur exige l'accord écrit de l'éditeur et la mise à jour
   de `DIRECTION_ARTISTIQUE.md`.
 - **Démarrage d'une nouvelle production** (ordre impératif) : lire `SUIVI.md`, `PROJET.md`, `DROITS.md`, Guidelines
-  V1.14, `DIRECTION_ARTISTIQUE.md`, puis ce fichier ; **regarder les deux documentaires de référence** (Napoléon :
+  V1.15, `DIRECTION_ARTISTIQUE.md`, puis ce fichier ; **regarder les deux documentaires de référence** (Napoléon :
   `productions/napoleon-da/livrables/napoleon_da_720p.mp4` et `direction_artistique/napoleon_reference/` ; Victor Hugo :
   `productions/victor-hugo/livrables/victor_hugo_720p.mp4` et `direction_artistique/victor_hugo_reference/`, dépôt privé)
   pour fixer le niveau d'exigence ; écrire ensuite le récit, le découpage et l'iconographie propres au sujet, sans
@@ -59,7 +59,8 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   `films/napoleon-da/`, qui reste le documentaire étalon) (structure `film.py` / `plans.py` / `sous_titres.py` / `ressources.py`),
   minutage mot à mot de la voix (`timing.json` de `voice_azure.py`, ou alignement d'une bande existante : `aligner.py`),
   `python3 film.py planche` (planche contact début / milieu / fin de chaque plan) et
-  **`python3 outils/lecture_surimpressions.py films/<slug>` (code 0 exigé)** avant tout rendu, puis `film.py video`.
+  **`python3 outils/lecture_surimpressions.py films/<slug>` (code 0 exigé)** et, après `film.py usage`,
+  **`python3 outils/reprises_images.py films/<slug>` (code 0 exigé, V1.15)** avant tout rendu, puis `film.py video`.
 
 ## Documents de référence (mémoire du projet)
 
@@ -68,7 +69,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.14 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.14.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.15 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.15.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `DIRECTION_ARTISTIQUE.md` | `culture-scroll-bibliotheque` (privé), références visuelles dans `direction_artistique/` | charte audiovisuelle : paramètres exacts, usages, interdits, enseignements des itérations — **à lire avant toute production** |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
@@ -76,14 +77,31 @@ Principes de fonctionnement : production **intégralement dans le cloud** (sessi
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.14 et charte DIRECTION_ARTISTIQUE.md
+## Référence : Guidelines V1.15 et charte DIRECTION_ARTISTIQUE.md
 
-Les **Guidelines V1.14** (10/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.14.md`, export
-`.docx` ; V1.2 à V1.13 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.15** (11/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.15.md`, export
+`.docx` ; V1.2 à V1.14 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), méthode à planche unique et procédure de clôture (§ 13.1, § 13.2), production cloud, contrôle
 qualité (§ 14). Les lire avant toute production, avec la charte **`DIRECTION_ARTISTIQUE.md`** (même dépôt).
+
+**Nouveautés V1.15** (décisions de l'éditeur sur le montage, 11/12/2026, capsule « Albert Camus ») :
+- **Une image, une séquence** (§ 8.2) : plusieurs cadrages successifs d'une image dans une séquence continue ; aucune
+  reprise après la séquence, même recadrée, sauf **rappel narratif explicite** déclaré dans
+  `films/<slug>/rappels_narratifs.json` (`{"PHO-0108": "retour au portrait de l'ouverture"}`) et dans le découpage.
+- **Le bon plan au bon moment** (§ 8.2) : pour chaque plan, les mots de la voix qui justifient son apparition ; lien
+  compris dès la première seconde, sinon déplacer la coupe ; une phrase à plusieurs sujets est suivie dans l'ordre.
+- **Archive juste dans son cadrage final** (§ 8.2) : notice, personnes, lieu, époque ; aucun inconnu pris pour le
+  protagoniste ; détail motivant visible sur téléphone ; visages dégagés.
+- **Œuvres** (§ 10) : à la mention d'un livre, couverture vérifiée ou carton éditorial original (auteur, titre, genre,
+  année ; sans logo, nom d'application ni quart d'anneau), sous-titres dessous, pas de bandeau de titre ; lieux et
+  scènes du récit au passage où la voix les introduit ; aucun effet typographique sans décision éditoriale.
+- **Contrôle** (§ 14) : `python3 outils/reprises_images.py films/<slug>` (code 0 exigé ; bloquant dans `controle.py final`)
+  compare identifiants, fichiers sources (`fichier_original`, `url_fichier`, `derive_de`) et empreintes d'image (dHash)
+  pour repérer aussi les recadrages enregistrés sous des noms distincts, et écrit `controle/coupes.txt` (mots déjà
+  entendus ‖ mots de la première seconde de chaque plan) : relire chaque coupe avec la voix en s'arrêtant à l'apparition
+  du plan. Doublons et décalages se corrigent en interne avant livraison.
 
 **Nouveautés V1.14** (enseignements de « La guerre froide », « Charles Darwin » et « Les croisades », 09-10/12/2026) :
 - **Méthode à planche unique** (§ 13.1) : une seule planche utile avant production (images réelles, cadrage vertical 9:16,
@@ -288,7 +306,7 @@ export CW_FILM=/home/claude/films/<slug>
 
 ## Chaîne de production d'une capsule
 
-**Méthode (Guidelines V1.14 § 13.1)** : avant toute synthèse, une **seule planche** de validation
+**Méthode (Guidelines V1.15 § 13.1)** : avant toute synthèse, une **seule planche** de validation
 (`planche.py` du film : images réelles dans leur cadrage vertical, phrase de voix, notice, crédit, place des cartes) ;
 après sa validation, enchaîner les étapes 0 à 10 jusqu'au MP4 livré, sans validation intermédiaire, sauf blocage qui
 change le film (sujet d'une image, droits, dépense).
@@ -357,6 +375,11 @@ change le film (sujet d'une image, droits, dépense).
    - **Écoute du MP4 final (V1.14)** : noms propres, liaisons, jonctions entre phrases et raccords de synthèse partielle
      écoutés dans le MP4 assemblé ; à défaut d'écoute possible ici, analyse du signal aux jonctions et demande d'écoute
      explicite à l'éditeur dans la livraison.
+   - **Une image, une séquence ; le bon plan au bon moment (V1.15)** : après `film.py usage`,
+     `python3 outils/reprises_images.py $CW_FILM` (code 0 exigé ; rappels narratifs dans `rappels_narratifs.json`) ;
+     relire `controle/coupes.txt` coupe par coupe avec la voix (s'arrêter à l'apparition du plan : les mots déjà
+     entendus justifient-ils l'image ?) ; vérifier sur téléphone le détail motivant de chaque archive ; livres présentés
+     par couverture vérifiée ou carton original sans signature de la série. Corriger doublons et décalages en interne.
    Zones : sous-titres à y≈1340 ; étiquettes vers y≈1150 ; légendes de carte sous 1450 ; crédit en haut à gauche (y≈236).
 6. **Contrôle des droits avant rendu** : `python3 controle.py avant-rendu $CW_FILM` (≈ 1 min). Tant qu'il est BLOQUÉ,
    remplacer les ressources signalées (pistes proposées dans `controle/rapport.md`, sinon recherche externe documentée).
@@ -372,7 +395,7 @@ change le film (sujet d'une image, droits, dépense).
    l'éditeur avec le rappel de vérifier la facturation réelle (https://portal.azure.com/ → Gestion des coûts + facturation
    → AzureSignup → Analyse des coûts → filtrer sur la ressource culture-scroll-speech ; décalage de remontée possible).
 10. **Contrôle final + dépôt** : `python3 publier.py $CW_FILM --video <slug>.mp4 --affiche-t <t> --out $CW_FILM/out_v1`.
-   Refus automatique si une ressource n'est pas VÉRIFIÉ, si une attribution obligatoire manque à l'écran, si la voix
+   Refus automatique si une image revient hors de sa séquence sans rappel narratif déclaré (V1.15), si une ressource n'est pas VÉRIFIÉ, si une attribution obligatoire manque à l'écran, si la voix
    n'est pas Azure S0, ou si la vidéo est antérieure au dernier rendu ou mixage. Ne jamais copier une vidéo à la main dans `videos/`.
 11. **Appli** : ajouter l'entrée dans la liste `B` de `index.html` (dépôt `MattCultureWorkout/culture-scroll`) avec
    `mp4:`, `poster:` et `cred:'https://mattcultureworkout.github.io/culture-scroll-videos-1/credits/<slug>.json'` (bouton « Sources et crédits »),
@@ -380,7 +403,7 @@ change le film (sujet d'une image, droits, dépense).
    Envoyer sur GitHub seulement après validation de l'utilisateur.
    Fichiers < 100 Mo ; dépôt < 1 Go (≈ 20 vidéos) → ensuite créer `culture-scroll-videos-2` (l'utilisateur doit le créer et donner l'accès à l'appli Claude).
 
-12. **Clôture (procédure permanente, Guidelines V1.14 § 13.2)** — la publication d'un film validé comprend toujours :
+12. **Clôture (procédure permanente, Guidelines V1.15 § 13.2)** — la publication d'un film validé comprend toujours :
    1. publication (`publier.py`, étapes 10-11), fiche avec « À retenir » et quiz, **vérification en ligne** (Chromium,
       iPhone simulé : la fiche lance le bon MP4, « Sources et crédits » s'ouvre, aucune erreur console) ; si une
       préversion de l'appli existe sur une branche, y ajouter la capsule **sans** publier la préversion ;
@@ -391,7 +414,8 @@ change le film (sujet d'une image, droits, dépense).
       vérifiées, rien d'utile laissé en local ;
    3. `SUIVI.md` : version publiée, liens, commits, bilan Azure ;
    4. **règles** : enseignements du film intégrés aux documents de référence (nouvelle version des Guidelines,
-      `DIRECTION_ARTISTIQUE.md`, ce fichier, outils de contrôle) ;
+      `DIRECTION_ARTISTIQUE.md`, ce fichier, outils de contrôle) ; version précédente archivée, documents
+      synchronisés ; versions à jour vérifiées sur GitHub et dans le dossier de reprise (V1.15) ;
    5. **mémoire** : dossier de reprise actualisé dans un nouveau dossier daté `memoire_chatgpt/<date>/` du dépôt privé
       (synthèse générale, prompt de reprise, ZIP), fourni à l'éditeur ; jamais dans un dépôt public ;
    6. bilan Azure (étape 9) et rappel du chemin de la facture réelle.
