@@ -1,0 +1,591 @@
+{
+ "video": "camus",
+ "titre_video": "Albert Camus — Face à l’absurde",
+ "genere_le": "2026-12-11",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/camus.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "DOC-0016",
+     "titre": "Brassard de fabrication locale du Groupement Métro (?) des FFI du département de la Seine",
+     "auteur": "Anonyme",
+     "dates_auteur": "",
+     "date": "1944-1945",
+     "institution": "Musée de la Libération de Paris – musée du Général Leclerc – musée Jean Moulin, Paris Musées (2014.16.5)",
+     "source": "https://www.parismuseescollections.paris.fr/fr/musee-de-la-liberation-de-paris-musee-du-general-leclerc-musee-jean-moulin/oeuvres/brassard-de-fabrication-locale-du-groupement-metro-des-ffi-du-departement-de",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Brassard FFI du département de la Seine · 1944-1945 · Musée de la Libération de Paris, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "resistance 98.8–103.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0081",
+     "titre": "Carton éditorial original « La Peste » (Albert Camus, Roman, 1947)",
+     "auteur": "Éditeur Culture Workout (composition originale)",
+     "dates_auteur": "",
+     "date": "2026-12-11",
+     "institution": "Culture Workout",
+     "source": "",
+     "licence": "Création originale",
+     "licence_url": "",
+     "credit": "Carton éditorial original",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "peste 105.1–109.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0079",
+     "titre": "Carton éditorial original « Le Mythe de Sisyphe » (Albert Camus, Essai, 1942)",
+     "auteur": "Éditeur Culture Workout (composition originale)",
+     "dates_auteur": "",
+     "date": "2026-12-11",
+     "institution": "Culture Workout",
+     "source": "",
+     "licence": "Création originale",
+     "licence_url": "",
+     "credit": "Carton éditorial original",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "mythe 49.5–53.1 s"
+     ]
+    },
+    {
+     "id": "ILL-0080",
+     "titre": "Carton éditorial original « L’Étranger » (Albert Camus, Roman, 1942)",
+     "auteur": "Éditeur Culture Workout (composition originale)",
+     "dates_auteur": "",
+     "date": "2026-12-11",
+     "institution": "Culture Workout",
+     "source": "",
+     "licence": "Création originale",
+     "licence_url": "",
+     "credit": "Carton éditorial original",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "etranger 75.3–78.1 s"
+     ]
+    },
+    {
+     "id": "ART-0159",
+     "titre": "Paysage algérien (Algerian Landscape), pierre noire et fusain",
+     "auteur": "Albert-Charles Lebourg",
+     "dates_auteur": "1849-1928",
+     "date": "1873",
+     "institution": "The Art Institute of Chicago (1987.59)",
+     "source": "https://www.artic.edu/artworks/69009",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Albert Lebourg · Paysage algérien · 1873 · The Art Institute of Chicago (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "enfance 22.7–26.3 s",
+      "enfance 26.3–30.1 s"
+     ]
+    },
+    {
+     "id": "ART-0156",
+     "titre": "Sisyphe (peinture), 1920",
+     "auteur": "Franz von Stuck",
+     "dates_auteur": "1863-1928",
+     "date": "1920",
+     "institution": "Wikimedia Commons (fichier fourni par l’éditeur)",
+     "source": "https://commons.wikimedia.org/wiki/File:Franz_Von_Stuck_-_Sisyphus.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Franz von Stuck · Sisyphe · 1920 · Wikimedia Commons (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "sisyphe 0.0–5.5 s",
+      "sisyphe 5.5–10.4 s",
+      "sisyphe 10.4–13.7 s"
+     ]
+    },
+    {
+     "id": "ART-0155",
+     "titre": "Sisyphe et Tantale (dessin à la plume)",
+     "auteur": "Anonyme, Italie",
+     "dates_auteur": "",
+     "date": "XVIe siècle",
+     "institution": "The Metropolitan Museum of Art, New York",
+     "source": "https://www.metmuseum.org/art/collection/search/342147",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Anonyme italien · Sisyphe et Tantale · XVIe siècle · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "heureux 144.6–151.3 s",
+      "heureux 151.3–158.1 s"
+     ]
+    },
+    {
+     "id": "ART-0158",
+     "titre": "Vanité au crâne, verre brisé et horloge (Vanitasstilleven met schedel, gebroken glas en horloge)",
+     "auteur": "Pieter Claesz",
+     "dates_auteur": "1597/1598-1660",
+     "date": "1639",
+     "institution": "Collection particulière (reproduction Wikimedia Commons, source RKD images 575)",
+     "source": "https://commons.wikimedia.org/wiki/File%3APieter_Claesz_-_Vanitasstilleven_met_schedel%2C_gebroken_glas_en_horloge%2C_1639.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Pieter Claesz · Vanité au crâne, verre brisé et horloge · 1639 · collection particulière (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "question 44.7–49.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0122",
+     "titre": "Albert Camus au banquet du prix Nobel, hôtel de ville de Stockholm, en conversation avec deux jeunes femmes, 10/12/1957",
+     "auteur": "Jan Ehnemark (1930-2015)",
+     "dates_auteur": "1930-2015",
+     "date": "1957-12-10",
+     "institution": "Stadsmuseet i Stockholm (SvD 31308), via Stockholmskällan",
+     "source": "https://stockholmskallan.stockholm.se/post/16295/",
+     "licence": "CC BY (version non précisée)",
+     "licence_url": "https://se.creativecommons.net/om-cc/licenserna/",
+     "credit": "Jan Ehnemark / Stadsmuseet i Stockholm (SvD 31308) · CC BY",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "nobel 134.9–144.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0108",
+     "titre": "Albert Camus et le recteur de l’université d’Uppsala, Torgny Segerstedt, décembre 1957 (notice : janvier 1958)",
+     "auteur": "Photographe non identifié (archives Upsala Nya Tidning)",
+     "dates_auteur": "",
+     "date": "1957-1958",
+     "institution": "Upplands Museum (Uppsala), via DigitaltMuseum et Europeana",
+     "source": "[https://digitaltmuseum.se/011014027754]",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Upplands Museum (UB013589) · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "camus 18.5–22.7 s",
+      "camus 18.5–22.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0110",
+     "titre": "Albert Camus salué par le recteur Torgny Segerstedt sur l’estrade de l’université d’Uppsala, décembre 1957 (notice : janvier 1958)",
+     "auteur": "Photographe non identifié (archives Upsala Nya Tidning)",
+     "dates_auteur": "",
+     "date": "1957-1958",
+     "institution": "Upplands Museum (Uppsala), via DigitaltMuseum et Europeana",
+     "source": "[https://digitaltmuseum.se/011014027762]",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Upplands Museum (UB013597) · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "comment 95.2–98.8 s"
+     ]
+    },
+    {
+     "id": "PHO-0109",
+     "titre": "Albert Camus, prix Nobel de littérature, donne une conférence dans la grande salle de l’université d’Uppsala, décembre 1957 (notice : janvier 1958)",
+     "auteur": "Photographe non identifié (archives Upsala Nya Tidning)",
+     "dates_auteur": "",
+     "date": "1957-1958",
+     "institution": "Upplands Museum (Uppsala), via DigitaltMuseum et Europeana",
+     "source": "[https://digitaltmuseum.se/011014027763]",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Upplands Museum (UB013598) · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "question 42.6–44.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0131",
+     "titre": "Deux mains avec une cigarette, années 1930",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "années 1930",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/aeebe32e",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "etranger 87.4–90.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0111",
+     "titre": "Employés de bureau devant leurs machines à écrire, 1933",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "1933",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/ae9861e0",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "routine 57.4–61.2 s",
+      "aquoibon 61.2–67.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0115",
+     "titre": "Infirmières du navire-hôpital Oranje, 1945",
+     "auteur": "Fotograaf Onbekend / Anefo",
+     "dates_auteur": "",
+     "date": "1945",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/ac1b5166",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Fotograaf Onbekend / Anefo · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "peste 117.8–122.9 s",
+      "reponse 122.9–126.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0133",
+     "titre": "La Méditerranée à Sète (Mediterranean Sea - Sète), tirage albuminé d’après deux négatifs verre",
+     "auteur": "Gustave Le Gray",
+     "dates_auteur": "1820-1884",
+     "date": "1857",
+     "institution": "The Metropolitan Museum of Art, New York (2005.100.48)",
+     "source": "https://www.metmuseum.org/art/collection/search/283124",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Gustave Le Gray · La Méditerranée à Sète · 1857 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "absurde 67.3–75.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0135",
+     "titre": "Le public lors d’une séance du tribunal de Bois-le-Duc (’s-Hertogenbosch), 26 juillet 1945",
+     "auteur": "Blazer, Carel / Anefo",
+     "dates_auteur": "",
+     "date": "1945-07-26",
+     "institution": "Nationaal Archief (La Haye), Anefo 900-5600",
+     "source": "http://hdl.handle.net/10648/ac11556c-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Anefo, Carel Blazer · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "etranger 90.2–95.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0116",
+     "titre": "Opération chirurgicale à l’hôpital Borromeus de Bandung, 1946",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "1946",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/aeeb1638",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "reponse 126.5–134.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0124",
+     "titre": "Oran, l’hôtel Continental et le boulevard Séguin (carte postale ND Phot.), début du XXe siècle",
+     "auteur": "Neurdein frères (marque ND Phot.), attribuée à Étienne Neurdein",
+     "dates_auteur": "1832-1918",
+     "date": "début du XXe siècle (tramway électrique d’Oran, à partir de 1899)",
+     "institution": "Wikimedia Commons (fichier fourni par l’éditeur)",
+     "source": "https://commons.wikimedia.org/wiki/File:Oran_-_L%27H%C3%B4tel_Continental_and_le_Boulevard_S%C3%A9guin_-_ND_Photo_-_Alger_118.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Neurdein frères (ND Phot.) · Oran, boulevard Séguin · Wikimedia Commons (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "peste 109.0–112.1 s"
+     ]
+    },
+    {
+     "id": "PHO-0127",
+     "titre": "Panorama du port d’Alger, vue prise du phare de l’Amirauté (tirage albuminé), vers 1880-1900",
+     "auteur": "Étienne Neurdein (mention sur l’objet)",
+     "dates_auteur": "1832-1918",
+     "date": "vers 1880-1900",
+     "institution": "Rijksmuseum, Amsterdam (RP-F-F01088-A)",
+     "source": "https://www.rijksmuseum.nl/nl/collectie/object/RP-F-F01088-A",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Étienne Neurdein · Panorama du port d’Alger, vue prise du phare de l’Amirauté · vers 1880-1900 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "etranger 78.1–82.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0126",
+     "titre": "Panorama d’Alger, vue prise de la Casbah (tirage albuminé), vers 1880-1900",
+     "auteur": "Étienne Neurdein (mention sur l’objet)",
+     "dates_auteur": "1832-1918",
+     "date": "vers 1880-1900",
+     "institution": "Rijksmuseum, Amsterdam (RP-F-F01088-L)",
+     "source": "https://www.rijksmuseum.nl/nl/collectie/object/RP-F-F01088-L",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Étienne Neurdein · Panorama d’Alger, vue prise de la Casbah · vers 1880-1900 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "enfance 30.1–35.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0114",
+     "titre": "Presse rotative d’imprimerie, 1949",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "1949",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/aea6a46c",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "resistance 103.0–105.1 s"
+     ]
+    },
+    {
+     "id": "PHO-0123",
+     "titre": "Réception de presse pour Albert Camus à l’ambassade de France, Stockholm, 09/12/1957",
+     "auteur": "Jan Ehnemark (1930-2015)",
+     "dates_auteur": "1930-2015",
+     "date": "1957-12-09",
+     "institution": "Stadsmuseet i Stockholm (SvD 31287), via Stockholmskällan",
+     "source": "https://stockholmskallan.stockholm.se/post/27408/",
+     "licence": "CC BY (version non précisée)",
+     "licence_url": "https://se.creativecommons.net/om-cc/licenserna/",
+     "credit": "Jan Ehnemark / Stadsmuseet i Stockholm (SvD 31287) · CC BY",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "camus 13.7–18.5 s"
+     ]
+    },
+    {
+     "id": "PHO-0128",
+     "titre": "Salle de classe, années 1940-1950",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "années 1940-1950",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/aef2bf1e",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ecole 35.6–40.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0129",
+     "titre": "Salle de lecture de la Bibliothèque nationale, Reykjavik, 1934",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "1934",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/ae9dbea6",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ecole 40.7–42.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0134",
+     "titre": "Salle d’audience du tribunal de Bois-le-Duc (’s-Hertogenbosch) pendant une séance, 26 juillet 1945",
+     "auteur": "Blazer, Carel / Anefo",
+     "dates_auteur": "",
+     "date": "1945-07-26",
+     "institution": "Nationaal Archief (La Haye), Anefo 900-5586",
+     "source": "http://hdl.handle.net/10648/ac114680-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Anefo, Carel Blazer · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "etranger 82.0–85.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0112",
+     "titre": "Tramway sous la pluie, place Roelof Hart à Amsterdam, 1932",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "1932",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/ae9c8144",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "routine 53.1–55.6 s",
+      "routine 55.6–57.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0130",
+     "titre": "Une tasse de café et des tartines sur un journal, 1932",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "1932",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/aea6d950",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "etranger 85.4–87.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0113",
+     "titre": "Voyageurs sur le quai de la gare de Waverley, Édimbourg, 1934",
+     "auteur": "Poll, Willem van de",
+     "dates_auteur": "",
+     "date": "1934",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/aecd71be",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Poll, Willem van de · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "peste 112.1–117.8 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "Albert Camus au banquet du prix Nobel, hôtel de ville de Stockholm, 10 décembre 1957 ; Réception de presse pour Albert Camus à l’ambassade de France, Stockholm, 9 décembre 1957",
+     "auteur": "Photographies de Jan Ehnemark (1930-2015), Svenska Dagbladet, conservées par le Stadsmuseet i Stockholm (SvD 31308 et SvD 31287), diffusées par le musée sous licence Creative Commons Attribution (CC BY) ; notices : https://stockholmskallan.stockholm.se/post/16295/ et https://stockholmskallan.stockholm.se/post/27408/ ; licence : https://se.creativecommons.net/om-cc/licenserna/. Images recadrées et étalonnées par Culture Workout ; ni l’auteur ni le musée n’approuvent cette vidéo."
+    },
+    {
+     "titre": "Albert Camus à l’université d’Uppsala, décembre 1957",
+     "auteur": "Photographies des archives Upsala Nya Tidning, Upplands Museum (UB013589, UB013597 et UB013598), CC0 ; recadrées."
+    },
+    {
+     "titre": "Sisyphe (Franz von Stuck, 1920) ; Sisyphe et Tantale (dessin anonyme italien, XVIe siècle, The Metropolitan Museum of Art, CC0) ; Vanité au crâne, verre brisé et horloge (Pieter Claesz, 1639, collection particulière)",
+     "auteur": "Œuvres du domaine public ; recadrées, la vanité montrée entière. Représentations du mythe de Sisyphe et de la mort, sans lien direct avec Camus."
+    },
+    {
+     "titre": "Paysage algérien (Albert Lebourg, 1873, The Art Institute of Chicago) ; panoramas d’Alger et de son port (Étienne Neurdein, vers 1880-1900, Rijksmuseum, Amsterdam) ; Oran, boulevard Séguin (carte postale ND Phot., début du XXe siècle)",
+     "auteur": "Œuvres et photographies du domaine public, recadrées. Vues de l’Algérie antérieures à la naissance de Camus (1913, à Mondovi, près de Bône) ; le dessin de Lebourg n’est pas une vue de Mondovi ; le rivage du port d’Alger évoque la plage de L’Étranger."
+    },
+    {
+     "titre": "Scènes de la vie quotidienne, années 1930-1940 ; tribunal de Bois-le-Duc, 1945 (Willem van de Poll, Carel Blazer et Anefo, Nationaal Archief, Pays-Bas)",
+     "auteur": "Photographies sous CC0 (salle de classe, salle de lecture, tramway, gare, bureau, café, cigarette, salle d’audience et public, rotative, infirmières, chirurgie) ; recadrées. Images d’évocation, prises hors d’Algérie, qui n’illustrent ni Camus ni ses personnages ; la salle d’audience n’est pas celle d’un procès lié à Camus."
+    },
+    {
+     "titre": "La Méditerranée à Sète (Gustave Le Gray, 1857, The Metropolitan Museum of Art, CC0)",
+     "auteur": "Photographie du domaine public, recadrée ; image d’évocation du silence du monde."
+    },
+    {
+     "titre": "Brassard FFI du département de la Seine, 1944-1945",
+     "auteur": "Musée de la Libération de Paris – musée du Général Leclerc – musée Jean Moulin, Paris Musées (CC0) ; recadré. Objet de la Résistance, sans lien direct avec Camus."
+    },
+    {
+     "titre": "Cartons « Le Mythe de Sisyphe », « L’Étranger », « La Peste »",
+     "auteur": "Compositions éditoriales originales de Culture Workout ; elles ne reproduisent pas les couvertures des éditions originales."
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  }
+ ]
+}

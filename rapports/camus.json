@@ -1,0 +1,195 @@
+{
+ "video": "camus",
+ "mode": "final",
+ "date": "2026-12-11T17:05:02",
+ "statut": "VALIDÉ",
+ "fichier_video": "camus_720p.mp4",
+ "sha256_video": "f7fb02d6c9f935628bb9a21d365a6a5df61edeb0c63d881e78d742e1689d036b",
+ "nb_ressources": 32,
+ "nb_reutilisees": 3,
+ "nb_nouvelles": 29,
+ "ressources": [
+  "ART-0155",
+  "ART-0156",
+  "ART-0158",
+  "ART-0159",
+  "DOC-0016",
+  "FNT-0007",
+  "ILL-0079",
+  "ILL-0080",
+  "ILL-0081",
+  "PHO-0108",
+  "PHO-0109",
+  "PHO-0110",
+  "PHO-0111",
+  "PHO-0112",
+  "PHO-0113",
+  "PHO-0114",
+  "PHO-0115",
+  "PHO-0116",
+  "PHO-0122",
+  "PHO-0123",
+  "PHO-0124",
+  "PHO-0126",
+  "PHO-0127",
+  "PHO-0128",
+  "PHO-0129",
+  "PHO-0130",
+  "PHO-0131",
+  "PHO-0133",
+  "PHO-0134",
+  "PHO-0135",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "FNT-0007",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0155",
+  "ART-0156",
+  "ART-0158",
+  "ART-0159",
+  "DOC-0016",
+  "ILL-0079",
+  "ILL-0080",
+  "ILL-0081",
+  "PHO-0108",
+  "PHO-0109",
+  "PHO-0110",
+  "PHO-0111",
+  "PHO-0112",
+  "PHO-0113",
+  "PHO-0114",
+  "PHO-0115",
+  "PHO-0116",
+  "PHO-0122",
+  "PHO-0123",
+  "PHO-0124",
+  "PHO-0126",
+  "PHO-0127",
+  "PHO-0128",
+  "PHO-0129",
+  "PHO-0130",
+  "PHO-0131",
+  "PHO-0133",
+  "PHO-0134",
+  "PHO-0135"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "ART-0156 stuck_sisyphus.jpg : le nom « Franz von Stuck » n’apparaît dans aucun crédit à l’écran",
+  "ART-0158 commons_claesz_vanitas_1639.jpg : le nom « Pieter Claesz » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0124 oran_boulevard_seguin_nd.jpg : le nom « Neurdein frères (marque ND Phot.), attribuée à Étienne Neurdein » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0126 rijks_RP-F-F01088-L.jpg : le nom « Étienne Neurdein (mention sur l’objet) » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0127 rijks_RP-F-F01088-A.jpg : le nom « Étienne Neurdein (mention sur l’objet) » n’apparaît dans aucun crédit à l’écran"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "ART-0155": [
+   "heureux 144.6–151.3 s",
+   "heureux 151.3–158.1 s"
+  ],
+  "ART-0156": [
+   "sisyphe 0.0–5.5 s",
+   "sisyphe 5.5–10.4 s",
+   "sisyphe 10.4–13.7 s"
+  ],
+  "ART-0158": [
+   "question 44.7–49.5 s"
+  ],
+  "ART-0159": [
+   "enfance 22.7–26.3 s",
+   "enfance 26.3–30.1 s"
+  ],
+  "DOC-0016": [
+   "resistance 98.8–103.0 s"
+  ],
+  "ILL-0079": [
+   "mythe 49.5–53.1 s"
+  ],
+  "ILL-0080": [
+   "etranger 75.3–78.1 s"
+  ],
+  "ILL-0081": [
+   "peste 105.1–109.0 s"
+  ],
+  "PHO-0108": [
+   "camus 18.5–22.7 s",
+   "camus 18.5–22.7 s"
+  ],
+  "PHO-0109": [
+   "question 42.6–44.7 s"
+  ],
+  "PHO-0110": [
+   "comment 95.2–98.8 s"
+  ],
+  "PHO-0111": [
+   "routine 57.4–61.2 s",
+   "aquoibon 61.2–67.3 s"
+  ],
+  "PHO-0112": [
+   "routine 53.1–55.6 s",
+   "routine 55.6–57.4 s"
+  ],
+  "PHO-0113": [
+   "peste 112.1–117.8 s"
+  ],
+  "PHO-0114": [
+   "resistance 103.0–105.1 s"
+  ],
+  "PHO-0115": [
+   "peste 117.8–122.9 s",
+   "reponse 122.9–126.5 s"
+  ],
+  "PHO-0116": [
+   "reponse 126.5–134.9 s"
+  ],
+  "PHO-0122": [
+   "nobel 134.9–144.6 s"
+  ],
+  "PHO-0123": [
+   "camus 13.7–18.5 s"
+  ],
+  "PHO-0124": [
+   "peste 109.0–112.1 s"
+  ],
+  "PHO-0126": [
+   "enfance 30.1–35.6 s"
+  ],
+  "PHO-0127": [
+   "etranger 78.1–82.0 s"
+  ],
+  "PHO-0128": [
+   "ecole 35.6–40.7 s"
+  ],
+  "PHO-0129": [
+   "ecole 40.7–42.6 s"
+  ],
+  "PHO-0130": [
+   "etranger 85.4–87.4 s"
+  ],
+  "PHO-0131": [
+   "etranger 87.4–90.2 s"
+  ],
+  "PHO-0133": [
+   "absurde 67.3–75.3 s"
+  ],
+  "PHO-0134": [
+   "etranger 82.0–85.4 s"
+  ],
+  "PHO-0135": [
+   "etranger 90.2–95.2 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [],
+ "sha256_affiche": "f14c5c64848ab213a9185426b14e3b3e6adad51282ae4d8ad993b53ade279eab"
+}
