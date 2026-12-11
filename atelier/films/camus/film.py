@@ -1,4 +1,4 @@
-"""Albert Camus — Face à l'absurde (charte DIRECTION_ARTISTIQUE.md, Guidelines V1.14).
+"""Albert Camus — Face à l'absurde (charte DIRECTION_ARTISTIQUE.md, Guidelines V1.15).
 
 Squelette de films/victor-hugo (par films/darwin et films/croisades) ; découpage de la planche V2 validée par l'éditeur
 le 11/12/2026, avec ses corrections : Camus né à Mondovi et élevé à Alger (aucune image ni légende ne situe sa naissance
@@ -6,6 +6,10 @@ le 11/12/2026, avec ses corrections : Camus né à Mondovi et élevé à Alger (
 procès de Meursault par les seuls détails de la cigarette et du café (dactylographe retirée). Amphore et Tipasa : seulement
 une fois VÉRIFIÉ, sinon remplacements automatiques (REMPLACE). Voix Vivienne (une requête, 11/12/2026), minutage mot à
 mot minutage_vivienne.json (minutage.py) ; musique score.py.
+V3 (reprises de l'éditeur du 11/12/2026, Camus.md) : une image, une séquence ; cartons éditoriaux originaux à l'annonce
+des trois livres ; vanité de Claesz (la mort) ; horizon marin de Le Gray (le silence du monde) ; plage, procès, café et
+cigarette sur leurs mots ; guerre, Résistance (brassard FFI), journal (rotatives : aucune une de Combat aux droits établis).
+Voix et mixage de la V2 conservés (aucune nouvelle synthèse).
 
   python3 film.py info | images t1 t2 ... | planche | srt | usage | vignette | video
 """
@@ -116,13 +120,45 @@ def noir(t_a, t_b, maxi=0.92):
         if a > 0: fr.alpha_composite(Image.new('RGBA', fr.size, (0, 0, 0, int(255 * a))))
     return f
 
+FOND_SOMBRE = (20, 19, 17)
+def doc_sombre(t0, t1, key, box=(260, 1240), marge=60, z0=1.0, z1=1.03, foyer=(0.5, 0.45), visage=None):
+    """Œuvre montrée entière sur fond sombre (vanité, Camus.md du 11/12/2026) : même mise en page que Document,
+    fond foncé, sans ombre portée ; sous-titres blancs (plan non déclaré fond_blanc)."""
+    def mk():
+        d = Document(img(key), box=box, marge=marge, z0=z0, z1=z1, foyer=foyer)
+        px, py, pw, ph = d.rect; k = d.k
+        big = Image.new('RGBA', (W * k, H * k), FOND_SOMBRE + (255,))
+        pg = Image.open(img(key)).convert('RGBA').resize((pw * k, ph * k), Image.LANCZOS)
+        big.alpha_composite(pg, (px * k, py * k)); d.big = big
+        return d
+    dc = cached(('docsombre', key, box, marge, z0, z1, foyer), mk)
+    avance = lambda t, ts, te: clamp((t - ts) / (te - ts))
+    def fn(t, ts, te): return dc.frame(avance(t, ts, te))
+    fn.cle = key; fn.agr = lambda: 1.0
+    _visages(fn, visage, dc.ecran, avance)
+    film.plan(t0, t1, fn)
+
+def carton(t0, t1, key):
+    """Carton éditorial original (1080 × 1920, sans quart d'anneau ni signe ajouté) ; zoom très lent vers la carte,
+    qui reste au-dessus de la zone des sous-titres ; sous-titres noirs sur le fond clair."""
+    ph = cached(('carton', key), lambda: Photo(img(key), (0.5, 0.36), 1.0, (0.5, 0.36), 1.025))
+    avance = lambda t, ts, te: smooth(clamp((t - ts) / (te - ts)))
+    def fn(t, ts, te): return ph.frame(avance(t, ts, te))
+    fn.cle = key; fn.agr = lambda: 1.0
+    _visages(fn, None, ph.ecran, avance)
+    film.plan(t0, t1, fn, fond_blanc=True)
+
+V_RECTEUR = [(0.40, 0.21, 0.50, 0.34), (0.64, 0.24, 0.74, 0.36)]   # PHO-0110 : Camus (profil), le recteur
+
 def construire():
-    # 1. Sisyphe (von Stuck) : le dos sous le rocher, les jambes qui poussent, le tableau entier et son nom
+    """Découpage V3 (Camus.md de l'éditeur, 11/12/2026 ; Guidelines V1.15 § 8.2 et § 10) : une image, une séquence ;
+    chaque coupe sur les mots qui justifient l'image (relevé : controle/coupes.txt)."""
+    # 1. Sisyphe (von Stuck), réservé à l'ouverture : trois cadrages d'une même séquence
     a1, a2, a3 = cut('sisyphe', 'Chaque'), cut('sisyphe', 'Pour'), cut('camus', 'Et')
     plan(0.0, a1, 'stuck', (0.45, 0.28), 1.2, (0.45, 0.28), 1.28, visage=None)
     plan(a1, a2, 'stuck', (0.40, 0.62), 1.1, (0.55, 0.62), 1.1, visage=None)
     plan(a2, a3, 'stuck', (0.50, 0.50), 1.0, sur=ET('Sisyphe', 'peinture, 1920', a2 + 0.2, a3 + 0.1, y0=1500), visage=None)
-    # 2. l'écrivain (Stockholm, presse, entière sur fond clair), puis le titre dit par la voix sur Camus à Uppsala
+    # 2. l'écrivain (Stockholm, presse), puis le titre sur Camus à Uppsala (seule apparition de PHO-0108)
     t_tit = S('titre') - 0.15; t_fin_tit = wt('titre', "l'absurde.", end=True) + 0.35; e0 = cut('enfance', 'Albert')
     doc(a3, t_tit - 0.35, 'presse', box=(230, 1250), marge=40, z0=1.0, z1=1.03, foyer=(0.35, 0.3), visage=V_PRESSE)
     def ouv(fr, t):
@@ -133,70 +169,74 @@ def construire():
             if g < 1: tmp.putalpha(tmp.getchannel('A').point(lambda v: int(v * g)))
             fr.alpha_composite(tmp)
     plan(t_tit - 0.35, e0, 'camus', (0.68, 0.40), 1.12, (0.68, 0.40), 1.12, sur=ouv, visage=V_CAMUS)
-    # 3. l'Algérie (naissance : pas de lieu précis à l'écran), puis Alger quand la voix le nomme
+    # 3. naissance en Algérie : un paysage algérien (Lebourg), aucun lieu précis ; Alger quand la voix le nomme
     e1, e2, c0 = cut('enfance', 'Son'), cut('enfance', 'Il'), cut('ecole', 'Grâce')
-    plan(e0, e1, 'port', (0.30, 0.50), 1.0, (0.52, 0.50), 1.0, sur=ET('Algérie', 'vers 1890', e0 + 0.3, e1 + 0.1), visage=None)
-    plan(e1, e2, 'alger', (0.40, 0.78), 1.5, (0.40, 0.78), 1.58, visage=None)
+    plan(e0, e1, 'algerie', (0.40, 0.45), 1.0, (0.52, 0.45), 1.0, sur=ET('Algérie', 'Albert Lebourg, 1873', e0 + 0.3, e1 + 0.1), visage=None)
+    plan(e1, e2, 'algerie', (0.30, 0.62), 1.3, (0.30, 0.62), 1.38, visage=None)
     plan(e2, c0, 'alger', (0.30, 0.55), 1.0, (0.55, 0.55), 1.0,
          sur=ET('Alger', 'vers 1890', e2 + 0.2, wt('enfance', 'et') + 0.4), visage=None)
-    # 4. l'école et la philosophie
+    # 4. l'école et la philosophie (la salle de lecture n'apparaît qu'ici)
     c1, q0 = cut('ecole', 'puis'), cut('question', 'Une')
     plan(c0, c1, 'classe', (0.36, 0.50), 1.0, (0.36, 0.50), 1.08, visage=None)
     plan(c1, q0, 'lecture', (0.58, 0.50), 1.0, (0.58, 0.50), 1.04, visage=None)
-    # 5. la question ; Le Mythe de Sisyphe
+    # 5. la question (Camus au pupitre), la mort (vanité de Claesz, entière sur fond sombre), le livre (carton)
     q1, m0, r0 = cut('question', 'Quel'), cut('mythe', 'En'), cut('routine', 'Se')
     plan(q0, q1, 'pupitre', (0.66, 0.35), 1.1, visage=V_PUPITRE)
-    if TIPASA: plan(q1, m0, 'tipasa', (0.50, 0.58), 1.0, (0.62, 0.58), 1.0, visage=None)
-    else: plan(q1, m0, 'port', (0.58, 0.24), 1.3, (0.66, 0.24), 1.3, visage=None)
-    mt = ET('Le Mythe de Sisyphe', '1942', m0 + 0.1, r0 + 0.15, y0=1480)
-    if AMPHORE: plan(m0, r0, 'vase', (0.60, 0.42), 1.0, (0.60, 0.42), 1.05, sur=mt, visage=None)
-    else: plan(m0, r0, 'met', (0.72, 0.32), 1.25, (0.72, 0.32), 1.32, sur=mt, visage=None)
-    # 6. la routine, la rupture (validées)
-    r1, r2, b0, s0 = cut('routine', 'rentrer'), cut('routine', 'Recommencer'), cut('aquoibon', "Jusqu'au"), cut('absurde', "L'être")
+    doc_sombre(q1, m0, 'vanite', box=(260, 1240), marge=60, z0=1.0, z1=1.04, foyer=(0.42, 0.40))
+    carton(m0, r0, 'c_sisyphe')
+    # 6. la routine ; « À quoi bon ? » : le regard de l'employé tenu jusqu'à « Le monde »
+    r2, b0, s1 = cut('routine', 'Recommencer'), cut('aquoibon', "Jusqu'au"), cut('absurde', 'Le')
+    r1 = cut('routine', 'rentrer')
     plan(r0, r1, 'tram', (0.45, 0.45), 1.05, (0.45, 0.45), 1.1, visage=None)
-    plan(r1, r2, 'gare', (0.45, 0.60), 1.1, visage=None)
+    plan(r1, r2, 'tram', (0.62, 0.55), 1.25, (0.62, 0.55), 1.3, visage=None)
     plan(r2, b0, 'bureau', (0.40, 0.50), 1.0, (0.62, 0.50), 1.0, visage=None)
-    plan(b0, s0, 'bureau', (0.84, 0.38), 1.8, visage=None)
+    plan(b0, s1, 'bureau', (0.84, 0.38), 1.8, (0.84, 0.38), 1.9, visage=None)
     film.coupes = {b0}
-    # 7. l'absurde
-    s1, s2, x0 = cut('absurde', 'Le'), cut('absurde', "C'est"), cut('etranger', 'La')
-    plan(s0, s1, 'lecture', (0.64, 0.62), 1.55, visage=None)
-    plan(s1, s2, 'alger', (0.62, 0.24), 1.35, (0.62, 0.24), 1.42, visage=None)
-    ab = ET('L’absurde', None, wt('absurde', 'entre') - 0.1, x0 + 0.15, y0=1040)
-    if TIPASA: plan(s2, x0, 'tipasa', (0.86, 0.62), 1.45, sur=ab, visage=None)
-    else: plan(s2, x0, 'stuck', (0.36, 0.32), 1.18, (0.36, 0.32), 1.25, sur=ab, visage=None)
-    # 8. L'Étranger : le rivage, puis les seuls détails de la cigarette et du café
-    x1, x2, x3, x4, k0 = cut('etranger', 'Au'), cut('etranger', 'On'), cut('etranger', 'fumé'), cut('etranger', 'Meursault', 2), cut('comment', 'Mais')
-    plan(x0, x1, 'port', (0.20, 0.72), 1.35, (0.28, 0.72), 1.35, sur=ET('L’Étranger', '1942', x0 + 0.2, wt('etranger', 'Sur') + 1.6, y0=1480), visage=None)
-    plan(x1, x2, 'cigarette', (0.32, 0.55), 1.0, (0.32, 0.55), 1.06, visage=None)
-    plan(x2, x3, 'cafe', (0.55, 0.55), 1.25, (0.55, 0.55), 1.38, visage=None)
-    plan(x3, x4, 'cigarette', (0.22, 0.66), 1.45, (0.22, 0.66), 1.52, visage=None)
-    plan(x4, k0, 'cafe', (0.45, 0.50), 1.0, (0.52, 0.50), 1.0, visage=None)
-    # 9. comment vivre ; la Résistance et Combat
-    k1, p0 = cut('resistance', 'Pendant'), cut('peste', 'En')
-    plan(k0, k1, 'camus', (0.67, 0.40), 1.1, visage=V_CAMUS)
-    plan(k1, p0, 'rotative', (0.55, 0.45), 1.0, (0.55, 0.45), 1.1, visage=None)
-    # 10. La Peste : Oran (vue du début du XXe siècle, datée à l'écran), le départ impossible, les soignants
-    p1, p2, p3, g0 = cut('peste', 'Les'), cut('peste', 'Un'), cut('peste', 'Le'), cut('reponse', 'À')
-    p1 = cut('peste', 'frappe')
-    plan(p0, p1, 'oran', (0.62, 0.42), 1.1, (0.62, 0.42), 1.16, sur=ET('La Peste', '1947', p0 + 0.15, p1 + 0.15, y0=1480), visage=None)
-    plan(p1, p2, 'oran', (0.30, 0.52), 1.3, (0.42, 0.52), 1.3, sur=ET('Oran', 'début du XXe siècle', p1 + 0.15, p2 + 0.15, y0=150), visage=None)
+    # 7. « Le monde, lui, reste silencieux » : horizon marin désert (Le Gray), tenu sur « C'est cette confrontation… »
+    x0 = cut('etranger', 'La')
+    plan(s1, x0, 'mer', (0.30, 0.50), 1.0, (0.50, 0.50), 1.0, visage=None)
+    # 8. L'Étranger : carton, plage, procès ; café et cigarette une seule fois, sur leurs mots
+    xs, x1, xc, xf, xm, k0 = (cut('etranger', 'Sur'), cut('etranger', 'Au'), cut('etranger', 'On'), cut('etranger', 'fumé'),
+                              cut('etranger', 'Meursault', 2), cut('comment', 'Mais'))
+    carton(x0, xs, 'c_etranger')
+    plan(xs, x1, 'port', (0.09, 0.88), 1.9, (0.15, 0.88), 1.9, visage=None)   # rivage d'Alger, barques tirées sur le sable
+    plan(x1, xc, 'audience', (0.50, 0.58), 1.55, (0.50, 0.58), 1.65, visage=None)
+    plan(xc, xf, 'cafe', (0.55, 0.55), 1.25, (0.55, 0.55), 1.36, visage=None)
+    plan(xf, xm, 'cigarette', (0.22, 0.62), 1.35, (0.22, 0.62), 1.42, visage=None)
+    plan(xm, k0, 'public', (0.62, 0.45), 1.15, (0.48, 0.45), 1.15, visage=None)
+    # 9. comment vivre (visage de Camus inédit) ; la guerre, la Résistance, le journal
+    k1, kr, kj, p0 = cut('resistance', 'Pendant'), cut('resistance', 'Résistance'), cut('resistance', 'journal'), cut('peste', 'En')
+    plan(k0, k1, 'recteur', (0.45, 0.45), 1.0, (0.45, 0.45), 1.05, visage=V_RECTEUR)
+    if 'occupation' in IMG:
+        plan(k1, kr, 'occupation', *OCCUPATION_CADRE, visage=None)
+        plan(kr, kj, 'brassard', (0.40, 0.45), 1.0, (0.56, 0.45), 1.0, visage=None)
+    else:
+        plan(k1, kj, 'brassard', (0.36, 0.45), 1.0, (0.60, 0.45), 1.0, visage=None)
+    plan(kj, p0, 'rotative', (0.55, 0.45), 1.0, (0.55, 0.45), 1.1, visage=None)
+    # 10. La Peste : carton à l'annonce, Oran à la mention de la ville, Rambert, les soignants
+    pv, p2, p3, g1 = cut('peste', 'ville'), cut('peste', 'Un'), cut('peste', 'Le'), cut('reponse', 'Même')
+    carton(p0, pv, 'c_peste')
+    plan(pv, p2, 'oran', (0.30, 0.52), 1.3, (0.42, 0.52), 1.3, sur=ET('Oran', 'début du XXe siècle', pv + 0.15, p2 + 0.15, y0=150), visage=None)
     plan(p2, p3, 'gare', (0.30, 0.55), 1.1, (0.50, 0.55), 1.1, visage=None)
-    plan(p3, g0, 'infirmieres', (0.50, 0.55), 1.0, (0.50, 0.55), 1.06, visage=None)
-    # 11. la réponse
-    g1, n0 = cut('reponse', 'Même'), cut('nobel', 'En')
-    plan(g0, g1, 'pupitre', (0.62, 0.45), 1.0, (0.62, 0.45), 1.05, visage=V_PUPITRE)
+    gi = cut('reponse', 'À')
+    plan(p3, gi, 'infirmieres', (0.50, 0.55), 1.0, (0.50, 0.55), 1.06, visage=None)
+    plan(gi, g1, 'infirmieres', (0.38, 0.50), 1.3, (0.50, 0.50), 1.3, visage=None)
+    # 11. soulager la souffrance des autres
+    n0 = cut('nobel', 'En')
     plan(g1, n0, 'chirurgie', (0.55, 0.50), 1.0, (0.55, 0.50), 1.1, visage=None)
-    # 12. le Nobel (banquet, Stockholm, entier sur fond clair) ; 44 ans ; fondu lent au noir
+    # 12. le Nobel (banquet, entier sur fond clair) tenu jusqu'à la mort ; fondu lent au noir
     n1, h0 = cut('nobel', 'Il'), cut('heureux', 'Quant')
-    doc(n0, n1, 'nobel', box=(230, 1250), marge=40, z0=1.0, z1=1.03, foyer=(0.5, 0.45),
-        sur=ET('Albert Camus', 'prix Nobel de littérature', n0 + 0.15, n1 + 0.15, y0=30), visage=V_NOBEL)
-    plan(n1, h0, 'pupitre', (0.68, 0.30), 1.1, sur=noir(wt('nobel', 'Un') - 0.2, h0), visage=V_PUPITRE)
-    # 13. Sisyphe heureux : retour au mythe, fin sur le portrait de Camus
+    doc(n0, h0, 'nobel', box=(230, 1250), marge=40, z0=1.0, z1=1.06, foyer=(0.5, 0.45),
+        sur=lambda fr, t: (etiquette(fr, t, n0 + 0.15, n1 + 0.15, 'Albert Camus', 'prix Nobel de littérature', y0=30),
+                           noir(wt('nobel', 'Un') - 0.2, h0)(fr, t)), visage=V_NOBEL)
+    # 13. Sisyphe heureux : retour au mythe (dessin du Met, l'amphore n'étant pas VÉRIFIÉ), deux cadrages
     h1, q9 = cut('heureux', 'Pourtant'), cut('essentiel', 'Ce', d=0.30)
-    if AMPHORE: plan(h0, h1, 'vase', (0.32, 0.48), 1.0, (0.58, 0.48), 1.0, visage=None)
-    else: plan(h0, h1, 'met', (0.84, 0.34), 1.4, (0.78, 0.34), 1.4, visage=None)
-    plan(h1, q9, 'camus', (0.67, 0.42), 1.0, (0.67, 0.42), 1.12, visage=V_CAMUS)
+    if AMPHORE:
+        plan(h0, h1, 'vase', (0.32, 0.48), 1.0, (0.58, 0.48), 1.0, visage=None)
+        plan(h1, q9, 'vase', (0.60, 0.42), 1.15, (0.60, 0.42), 1.25, visage=None)
+    else:
+        plan(h0, h1, 'met', (0.84, 0.34), 1.4, (0.78, 0.34), 1.4, visage=None)
+        plan(h1, q9, 'met', (0.60, 0.50), 1.0, (0.60, 0.50), 1.08, visage=None)
     # 14. ce qu'il faut retenir (intitulés à l'écran, la voix dit les phrases)
     w = lambda x, occ=1: wt('essentiel', x, occ)
     items = [('L’ABSURDE', 'Chercher un sens dans un monde', 'qui ne répond pas.', w("L'être")),

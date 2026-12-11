@@ -16,6 +16,14 @@ IMG = {
     'tram': 'PHO-0112', 'gare': 'PHO-0113', 'bureau': 'PHO-0111', 'rotative': 'PHO-0114',
     'infirmieres': 'PHO-0115', 'chirurgie': 'PHO-0116',
     'oran': 'PHO-0124',       # Oran, boulevard Séguin, carte ND Phot., début du XXe s.
+    # V3 (reprises de l'éditeur du 11/12/2026, Guidelines V1.15)
+    'recteur': 'PHO-0110',    # Camus salué par le recteur, Uppsala (CC0) — visage de Camus inédit dans le film
+    'vanite': 'ART-0158',     # Pieter Claesz, Vanité, 1639 (domaine public), entière sur fond sombre
+    'c_sisyphe': 'ILL-0079', 'c_etranger': 'ILL-0080', 'c_peste': 'ILL-0081',   # cartons éditoriaux originaux
+    'algerie': 'ART-0159',    # Albert Lebourg, Paysage algérien, 1873 (AIC, domaine public)
+    'mer': 'PHO-0133',        # Gustave Le Gray, La Méditerranée à Sète, 1857 (Met, CC0)
+    'audience': 'PHO-0134', 'public': 'PHO-0135',   # tribunal de Bois-le-Duc, 1945 (Nationaal Archief, CC0) : évocation
+    'brassard': 'DOC-0016',   # brassard FFI, 1944-1945 (Musée de la Libération de Paris, Paris Musées, CC0)
 }
-# Non retenues au montage : PHO-0110 (poignée de main), PHO-0117 (Marseille, supprimé), PHO-0132 (dactylographe,
+# V3 : une image, une séquence (Guidelines V1.15 § 8.2) ; non retenues : PHO-0117 (Marseille, supprimé), PHO-0132 (dactylographe,
 # retirée par l'éditeur le 11/12/2026) ; EXCLU : PHO-0118 à PHO-0121.
