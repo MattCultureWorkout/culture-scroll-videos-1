@@ -74,6 +74,9 @@ LICENCES_OK = {
     'OFL-1.1', 'MIT', 'ISC', 'Création originale', 'Contrat commercial',
 }
 SA_VALIDE = 'BY-SA validé par l’utilisateur'
+# Dérogation écrite de l'éditeur (11/12/2026, DROITS.md § 2 bis) : mention « CC-BY » explicite du musée sans numéro de
+# version, admise pour ces deux seules ressources (Jan Ehnemark / Stadsmuseet i Stockholm). Ne jamais étendre.
+DEROGATIONS_LICENCE = {'PHO-0122': 'CC BY (version non précisée)', 'PHO-0123': 'CC BY (version non précisée)'}
 STATUTS = ('VÉRIFIÉ', 'À VÉRIFIER', 'EXCLU')
 
 # Magasins de fichiers : le registre et les preuves restent dans un dépôt léger ; les fichiers lourds peuvent être
@@ -233,7 +236,7 @@ def problemes(r, an=None):
         p.append('licence sans modification (ND) exclue')
     if 'SA' in toks and not sa_ok:
         p.append('licence BY-SA exclue sauf validation explicite de l’utilisateur')
-    if lic and lic not in LICENCES_OK and not toks & {'NC', 'ND', 'SA', 'NONCOMMERCIAL', 'NODERIVS'}:
+    if lic and lic not in LICENCES_OK and DEROGATIONS_LICENCE.get(r['id']) != lic and not toks & {'NC', 'ND', 'SA', 'NONCOMMERCIAL', 'NODERIVS'}:
         p.append(f'licence non admise « {lic} »')
     st = norm(r['statut_oeuvre'])
     if re.search(r'\b(usa|etats-unis|united states)\b', st) and not re.search(r'\b(ue|france|europe|eu)\b', st):
