@@ -177,6 +177,11 @@ def etat(cfg, rows, capsule):
                            and r['id_requete'] not in cfg.get('incertains_acquittes', [])]}
 
 
+def max_caracteres_capsule(cfg, capsule):
+    """Limite de caractères d'une capsule : la règle générale, sauf autorisation écrite de l'éditeur pour cette capsule."""
+    return cfg.get('autorisations_caracteres_capsule', {}).get(capsule, cfg['max_caracteres_capsule'])
+
+
 def reserver(capsule, ssml_list, rid):
     """Contrôle et réserve le coût d'une requête PUT ; renvoie le jeton à passer à confirmer() / incertain()."""
     d = synchroniser()
@@ -196,8 +201,9 @@ def reserver(capsule, ssml_list, rid):
         raise Refus('requête vide')
     if car > cfg['max_caracteres_requete']:
         raise Refus(f'{car} caractères dans une requête (maximum {cfg["max_caracteres_requete"]})')
-    if e['caracteres'] + car > cfg['max_caracteres_capsule']:
-        raise Refus(f'capsule « {capsule} » : {e["caracteres"] + car} caractères (maximum {cfg["max_caracteres_capsule"]})')
+    max_car_cap = max_caracteres_capsule(cfg, capsule)
+    if e['caracteres'] + car > max_car_cap:
+        raise Refus(f'capsule « {capsule} » : {e["caracteres"] + car} caractères (maximum {max_car_cap})')
     if e['requetes'] + 1 > cfg['max_requetes_capsule']:
         raise Refus(f'capsule « {capsule} » : {e["requetes"] + 1}e requête (maximum {cfg["max_requetes_capsule"]}) — '
                     'aucune régénération supplémentaire sans l\'accord de l\'éditeur')

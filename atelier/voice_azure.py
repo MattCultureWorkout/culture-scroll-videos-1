@@ -338,6 +338,48 @@ def echantillon(chemin, texte):
     print(f'{chemin} : {len(a) / SR:.2f} s, {len(b)} mots minutés')
 
 
+def synthese_repartie(ep, lots, lexique):
+    """Une seule requête si possible ; sinon répartition par scènes entières en requêtes ≤ max_caracteres_requete.
+    Tout le lot est contrôlé avant la première requête (caractères, nombre de requêtes, plafond de la capsule,
+    blocage) : aucune synthèse partielle ne part si l'ensemble ne peut pas aboutir dans le cadre du garde-budget."""
+    import garde_budget as GB
+    capsule = os.path.basename(os.environ['CW_FILM'].rstrip('/')) if os.environ.get('CW_FILM') else 'essais-hors-capsule'
+    d = GB.synchroniser(); cfg, rows = GB.charger(d)
+    lim = cfg['max_caracteres_requete']
+    car = lambda g: GB.caracteres_factures([ssml(l[3], lexique) for l in g])
+    blocs = []
+    for l in lots:                                   # scènes entières, dans l'ordre
+        if blocs and blocs[-1][0][0] == l[0]:
+            blocs[-1].append(l)
+        else:
+            blocs.append([l])
+    groupes, cur = [], []
+    for b in blocs:
+        if cur and car(cur + b) > lim:
+            groupes.append(cur); cur = []
+        cur = cur + b
+    groupes.append(cur)
+    e = GB.etat(cfg, rows, capsule)
+    total = sum(car(g) for g in groupes); est = sum(GB.cout(cfg, car(g)) for g in groupes)
+    plafond_cap = cfg.get('autorisations_capsule', {}).get(capsule, cfg['plafond_capsule_eur_ttc'])
+    pb = [f'requête de {car(g)} caractères > {lim}' for g in groupes if car(g) > lim]
+    if e['caracteres'] + total > GB.max_caracteres_capsule(cfg, capsule):
+        pb.append(f'{e["caracteres"] + total} caractères pour la capsule > {GB.max_caracteres_capsule(cfg, capsule)}')
+    if e['requetes'] + len(groupes) > cfg['max_requetes_capsule']:
+        pb.append(f'{e["requetes"] + len(groupes)} requêtes pour la capsule > {cfg["max_requetes_capsule"]}')
+    if e['capsule_eur'] + est > plafond_cap + 1e-9:
+        pb.append(f'{e["capsule_eur"] + est:.4f} € estimés > plafond {plafond_cap:.2f} € TTC')
+    if e['cumul'] + est > cfg['blocage_eur_ttc'] + 1e-9:
+        pb.append(f'cumul estimé {e["cumul"] + est:.4f} € > blocage {cfg["blocage_eur_ttc"]:.2f} €')
+    if pb:
+        raise SystemExit('Synthèse refusée avant tout appel : ' + ' ; '.join(pb))
+    print(f'Synthèse en {len(groupes)} requête(s) : ' + ', '.join(f'{car(g)} car.' for g in groupes) + f' — {est:.4f} € estimés')
+    res = []
+    for g in groupes:
+        res += synthese_lot(ep, [l[3] for l in g], lexique)
+    return res
+
+
 def main():
     if '--echantillon' in sys.argv:
         i = sys.argv.index('--echantillon')
@@ -362,7 +404,7 @@ def main():
         return partiel(script, lots, estimer='--partiel-estimer' in sys.argv)
     ep = config()
     LEX = {**LEXIQUE_COMMUN, **getattr(script, 'LEXIQUE_AZURE', {})}
-    res = synthese_lot(ep, [l[3] for l in lots], LEX)
+    res = synthese_repartie(ep, lots, LEX)
     os.makedirs(f'{WORK}/vo', exist_ok=True)
     out, vocal_txt = {}, {}
     for name, sents in script.SCENES:
