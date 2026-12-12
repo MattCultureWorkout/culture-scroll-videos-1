@@ -1,0 +1,999 @@
+{
+ "video": "revolution",
+ "titre_video": "La Révolution française — Dix ans qui ont changé le monde",
+ "genere_le": "2026-12-12",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/revolution.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "DOC-0003",
+     "titre": "Arrêté du Comité de salut public",
+     "auteur": "Comité de salut public",
+     "dates_auteur": "écriture de Cambon",
+     "date": "1793",
+     "institution": "reproduction publiée dans H. Belloc, Marie Antoinette (1909)",
+     "source": "https://www.gutenberg.org/ebooks/69542",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Arrêté du Comité de salut public · 1793 · publié dans H. Belloc, Marie Antoinette, 1909",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "terreur 176.0–180.6 s"
+     ]
+    },
+    {
+     "id": "DOC-0018",
+     "titre": "Assignat de 5 livres (6 mai 1791)",
+     "auteur": "Nicolas Marie Gatteaux (graveur) ; Domaines nationaux (émetteur)",
+     "dates_auteur": "1751-1832",
+     "date": "1791-05-06",
+     "institution": "Rijksmuseum, Amsterdam (NG-33-F)",
+     "source": "https://id.rijksmuseum.nl/200319059",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "N. M. Gatteaux · Assignat de 5 livres · 1791 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "menaces 173.8–176.0 s"
+     ]
+    },
+    {
+     "id": "DOC-0019",
+     "titre": "Feuille d’éventail aux assignats de la Première République",
+     "auteur": "anonyme, France",
+     "dates_auteur": "",
+     "date": "vers 1794",
+     "institution": "The Metropolitan Museum of Art, New York (38.91.55)",
+     "source": "https://www.metmuseum.org/art/collection/search/915794",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Anonyme · Éventail aux assignats · vers 1794 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "directoire 218.7–222.4 s"
+     ]
+    },
+    {
+     "id": "DOC-0005",
+     "titre": "France en départements, 1790 (carte)",
+     "auteur": "Edward Weller, graveur",
+     "dates_auteur": "1819-1884",
+     "date": "vers 1883",
+     "institution": "reproduction publiée dans B. M. Gardiner, The French Revolution 1789-1795 (1883)",
+     "source": "https://www.gutenberg.org/ebooks/71688",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Edward Weller · Carte des départements de la France en 1790 · vers 1883",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "heritage 235.0–240.5 s"
+     ]
+    },
+    {
+     "id": "DOC-0001",
+     "titre": "Rapport sur l’inhumation de « Louis Capet »",
+     "auteur": "commissaires de la Commune de Paris",
+     "dates_auteur": "",
+     "date": "1793",
+     "institution": "reproduction publiée dans H. Belloc, Marie Antoinette (1909)",
+     "source": "https://www.gutenberg.org/ebooks/69542",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Rapport sur l’inhumation de « Louis Capet » · 1793 · publié dans H. Belloc, Marie Antoinette, 1909",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 3.6–7.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0107",
+     "titre": "Alerte de la nuit du 14 au 15 juillet 1789 (Tableaux historiques de la Révolution)",
+     "auteur": "Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur",
+     "dates_auteur": "1737/1748-1819 ; 1732/1759-1795",
+     "date": "1789-1819 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1934-72)",
+     "source": "https://id.rijksmuseum.nl/200158677",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "P. G. Berthault d’après J.-L. Prieur · Les gardes-françaises et le peuple, juillet 1789 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "bastille 87.3–90.5 s"
+     ]
+    },
+    {
+     "id": "ILL-0109",
+     "titre": "Arrestation de Louis Capet à Varennes, juin 1791 (Tableaux historiques de la Révolution)",
+     "auteur": "Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur",
+     "dates_auteur": "1737/1748-1819 ; 1732/1759-1795",
+     "date": "1791-1798",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1998-729)",
+     "source": "https://id.rijksmuseum.nl/200411930",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "P. G. Berthault d’après J.-L. Prieur · Arrestation du roi à Varennes, juin 1791 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "varennes 123.5–132.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0117",
+     "titre": "Arrestation de Robespierre (estampe, Histoire de la Révolution française)",
+     "auteur": "François Louis Couché (graveur), d’après Pierre Gabriel Berthault",
+     "dates_auteur": "1782-1849 ; 1737/1748-1819",
+     "date": "1792-1849 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-42.937)",
+     "source": "https://id.rijksmuseum.nl/200177503",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "F. L. Couché d’après P. G. Berthault · Arrestation de Robespierre · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "thermidor 202.7–205.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0102",
+     "titre": "Assemblée nationale : abandon de tous les privilèges, séance de la nuit du 4 au 5 août 1789 (estampe)",
+     "auteur": "Isidore Stanislas Henri Helman (graveur, 1743 – 1806/1809), d’après Charles Monnet (né le 10/01/1732, mort après 1808)",
+     "dates_auteur": "1743-1809 ; 1732-après 1808",
+     "date": "1793-1806",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-63.132)",
+     "source": "https://id.rijksmuseum.nl/200201992",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "I. S. H. Helman d’après Ch. Monnet · Nuit du 4 août 1789 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "aout 105.2–108.4 s"
+     ]
+    },
+    {
+     "id": "ILL-0122",
+     "titre": "Bonaparte, Premier consul (lithographie)",
+     "auteur": "Zéphirin Félix Jean Marius Belliard, éditeur veuve Delpech",
+     "dates_auteur": "1798-1861",
+     "date": "1829",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1957-189)",
+     "source": "https://id.rijksmuseum.nl/200156075",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Zéphirin Belliard · Bonaparte, Premier consul · 1829 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "limites 259.3–261.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0094",
+     "titre": "Château de Versailles (estampe, vues de Paris)",
+     "auteur": "François Louis Couché",
+     "dates_auteur": "1782-1849",
+     "date": "1800-1829 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1908-3502)",
+     "source": "https://id.rijksmuseum.nl/200177563",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "François Louis Couché · Le château de Versailles · début du XIXe siècle · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 0.0–3.6 s"
+     ]
+    },
+    {
+     "id": "ILL-0131",
+     "titre": "Costumes de membres du Conseil des Anciens et du Conseil des Cinq-Cents (dessin aquarellé)",
+     "auteur": "Pierre-Étienne Lesueur",
+     "dates_auteur": "",
+     "date": "an IV (1795-1796), selon l’inscription du dessinateur",
+     "institution": "Musée Carnavalet – Histoire de Paris, Paris Musées (D.3235) ; fichier Wikimedia Commons fourni par l’éditeur",
+     "source": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/costumes-de-membres-du-conseil-des-anciens-et-du-conseil-des-cinq-cents",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Pierre-Étienne Lesueur · Costumes des membres du Conseil des Anciens et du Conseil des Cinq-Cents · 1795 · Musée Carnavalet, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "directoire 216.4–218.7 s"
+     ]
+    },
+    {
+     "id": "ILL-0116",
+     "titre": "De Rechten van den Mensch en van den Burger, 1795 : les droits de l’homme proclamés à La Haye (estampe)",
+     "auteur": "Lambertus Antonius Claessens (graveur) ; Pieter Johannes Uylenbroek ; dessinateur né en 1754",
+     "dates_auteur": "1763-1834 ; 1748-1808 ; 1754-après 1800",
+     "date": "1795-1881 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-BI-5890B)",
+     "source": "https://id.rijksmuseum.nl/200467542",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "L. A. Claessens · Les droits de l’homme proclamés à La Haye · 1795 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "diffusion 261.8–269.4 s"
+     ]
+    },
+    {
+     "id": "ILL-0106",
+     "titre": "Fédération générale des Français au Champ-de-Mars, 14 juillet 1790 (estampe)",
+     "auteur": "Isidore Stanislas Henri Helman (graveur, 1743 – 1806/1809), d’après Charles Monnet (né le 10/01/1732, mort après 1808) ; Nicolas Ponce (1746-1831)",
+     "dates_auteur": "1743-1809 ; 1732-après 1808",
+     "date": "1793",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-63.133)",
+     "source": "https://id.rijksmuseum.nl/200201993",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "I. S. H. Helman d’après Ch. Monnet · Fête de la Fédération, 14 juillet 1790 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "heritage 240.5–244.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0129",
+     "titre": "Insurrection paysanne, émigration des princes et des courtisans de leurs châteaux brûlés en août 1789 (estampe)",
+     "auteur": "Philippe-Joseph Maillart",
+     "dates_auteur": "1764-1856",
+     "date": "1795-1799",
+     "institution": "Musée Carnavalet – Histoire de Paris, Paris Musées (G.27914) ; fichier Wikimedia Commons fourni par l’éditeur",
+     "source": "https://commons.wikimedia.org/wiki/File:Insurrection_paysanne%2C_%C3%A9migration_des_Princes_et_des_Courtisans_de_leurs_Ch%C3%A2teaux_de_Campagne_brul%C3%A9s_en_ao%C3%BBt_1789._30%C3%A8me%2C_G.27914.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Philippe-Joseph Maillart · Insurrection paysanne, août 1789 · 1795-1799 · Musée Carnavalet, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "bastille 102.0–105.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0105",
+     "titre": "Journée de Saint-Cloud, le 18 brumaire an VIII (9 novembre 1799) (estampe)",
+     "auteur": "Isidore Stanislas Henri Helman (graveur, 1743 – 1806/1809), d’après Charles Monnet (né le 10/01/1732, mort après 1808) ; Jacques-Louis Bance, éditeur (1761-1847)",
+     "dates_auteur": "1743-1809 ; 1732-après 1808",
+     "date": "1800",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-63.142)",
+     "source": "https://id.rijksmuseum.nl/200387445",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "I. S. H. Helman d’après Ch. Monnet · Journée du 18 brumaire an VIII à Saint-Cloud · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "brumaire 226.1–232.3 s",
+      "brumaire 232.3–235.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0095",
+     "titre": "Journée du 20 juin 1792 (estampe, Histoire de la Révolution française)",
+     "auteur": "François Louis Couché (graveur), d’après Pierre Gabriel Berthault",
+     "dates_auteur": "1782-1849 ; 1737/1748-1819",
+     "date": "1792-1849 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-42.947)",
+     "source": "https://id.rijksmuseum.nl/200177513",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "F. L. Couché d’après P. G. Berthault · Journée du 20 juin 1792 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 10.4–15.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0103",
+     "titre": "Journée du 21 janvier 1793 : la mort de Louis Capet sur la place de la Révolution (estampe)",
+     "auteur": "Isidore Stanislas Henri Helman (graveur, 1743 – 1806/1809), d’après Charles Monnet (né le 10/01/1732, mort après 1808)",
+     "dates_auteur": "1743-1809 ; 1732-après 1808",
+     "date": "an II (1793-1794)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-2019-2247)",
+     "source": "https://id.rijksmuseum.nl/200201996",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "I. S. H. Helman d’après Ch. Monnet · Mort de Louis XVI, 21 janvier 1793 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "execution 157.8–163.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0125",
+     "titre": "La Bravoure des femmes parisiennes, 5 octobre 1789 (estampe)",
+     "auteur": "Jacques-Philippe Caresme",
+     "dates_auteur": "1734-1796",
+     "date": "vers 1789",
+     "institution": "The Metropolitan Museum of Art, New York (62.520.93)",
+     "source": "https://www.metmuseum.org/art/collection/search/853159",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Jacques-Philippe Caresme · La Bravoure des femmes parisiennes · 1789 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "octobre 116.0–119.4 s"
+     ]
+    },
+    {
+     "id": "ILL-0124",
+     "titre": "La Déclaration d’indépendance des États-Unis (gravure)",
+     "auteur": "Asher Brown Durand (graveur), d’après John Trumbull",
+     "dates_auteur": "1796-1886 ; 1756-1843",
+     "date": "1823",
+     "institution": "The Metropolitan Museum of Art, New York (24.90.1514)",
+     "source": "https://www.metmuseum.org/art/collection/search/390116",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Asher B. Durand d’après John Trumbull · La Déclaration d’indépendance · 1823 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "lumieres 59.3–64.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0126",
+     "titre": "La Liberté (estampe)",
+     "auteur": "Citoyenne de Monchy",
+     "dates_auteur": "",
+     "date": "vers 1794",
+     "institution": "The Metropolitan Museum of Art, New York (50.512.71)",
+     "source": "https://www.metmuseum.org/art/collection/search/821181",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Citoyenne de Monchy · La Liberté · vers 1794 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "republique 151.3–157.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0104",
+     "titre": "Le IX thermidor an II : l’Hôtel de Ville de Paris entouré par les troupes (estampe)",
+     "auteur": "Isidore Stanislas Henri Helman (graveur, 1743 – 1806/1809), d’après Charles Monnet (né le 10/01/1732, mort après 1808)",
+     "dates_auteur": "1743-1809 ; 1732-après 1808",
+     "date": "an VIII (1799-1800)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-63.138)",
+     "source": "https://id.rijksmuseum.nl/200201999",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "I. S. H. Helman d’après Ch. Monnet · Journée du 9 thermidor an II · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "thermidor 205.2–207.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0123",
+     "titre": "Le galant Boulanger (estampe)",
+     "auteur": "Louis Michel Halbou (graveur), d’après Coquelet ; éditeur veuve François Chéreau",
+     "dates_auteur": "1730-1809 ; Coquelet : non établies",
+     "date": "1755-1782",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-43.569)",
+     "source": "https://id.rijksmuseum.nl/200200822",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "L. M. Halbou d’après Coquelet · Le galant Boulanger · vers 1770 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "crise 43.7–49.1 s"
+     ]
+    },
+    {
+     "id": "ILL-0112",
+     "titre": "Le maréchal-ferrant de la Vendée (portrait gravé d’un insurgé vendéen)",
+     "auteur": "Ludwig Gottlieb Portman",
+     "dates_auteur": "1772-après 1828",
+     "date": "1805",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-103.390)",
+     "source": "https://id.rijksmuseum.nl/200542813",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Ludwig Gottlieb Portman · Le maréchal-ferrant de la Vendée · 1805 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "menaces 171.3–173.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0111",
+     "titre": "Le roi acceptant la Constitution, le 14 septembre 1791 (estampe)",
+     "auteur": "François Louis Couché (graveur), d’après Jean-Michel Moreau le Jeune",
+     "dates_auteur": "1782-1849 ; 1741-1814",
+     "date": "1792-1849 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-42.945)",
+     "source": "https://id.rijksmuseum.nl/200177511",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "F. L. Couché d’après Moreau le Jeune · Acceptation de la Constitution, 1791 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "constitution 134.9–142.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0108",
+     "titre": "Le roi arrivant à Paris avec sa famille, le 6 octobre 1789 (Tableaux historiques de la Révolution)",
+     "auteur": "Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur",
+     "dates_auteur": "1737/1748-1819 ; 1732/1759-1795",
+     "date": "1791-1798",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1998-731)",
+     "source": "https://id.rijksmuseum.nl/200411932",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "P. G. Berthault d’après J.-L. Prieur · Arrivée du roi à Paris, 6 octobre 1789 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "octobre 119.4–121.5 s"
+     ]
+    },
+    {
+     "id": "ILL-0100",
+     "titre": "Ouverture des États généraux à Versailles, le 5 mai 1789 (estampe)",
+     "auteur": "Isidore Stanislas Henri Helman (graveur, 1743 – 1806/1809), d’après Charles Monnet (né le 10/01/1732, mort après 1808) ; Nicolas Ponce (1746-1831)",
+     "dates_auteur": "1743-1809 ; 1732-après 1808",
+     "date": "1793",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-63.129)",
+     "source": "https://id.rijksmuseum.nl/200201989",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "I. S. H. Helman d’après Ch. Monnet · Ouverture des États généraux à Versailles, 5 mai 1789 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "etats 64.9–70.3 s",
+      "etats 70.3–78.5 s"
+     ]
+    },
+    {
+     "id": "ILL-0096",
+     "titre": "Portrait de George Washington (eau-forte)",
+     "auteur": "Noël Le Mire (graveur), d’après Jean-Baptiste Le Paon",
+     "dates_auteur": "1724-1801 ; 1738-1785",
+     "date": "1780-1781",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-69.252)",
+     "source": "https://id.rijksmuseum.nl/200219076",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Noël Le Mire d’après J.-B. Le Paon · George Washington · 1780 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "crise 38.2–43.7 s"
+     ]
+    },
+    {
+     "id": "ILL-0114",
+     "titre": "Portrait de Georges Jacques Danton (eau-forte)",
+     "auteur": "Lambertus Antonius Claessens",
+     "dates_auteur": "1763-1834",
+     "date": "1792-1808",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1920-1721)",
+     "source": "https://id.rijksmuseum.nl/200173983",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "L. A. Claessens · Danton · vers 1795 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "thermidor 191.9–202.7 s"
+     ]
+    },
+    {
+     "id": "ILL-0115",
+     "titre": "Portrait de Jean-François Reubell (eau-forte)",
+     "auteur": "Lambertus Antonius Claessens",
+     "dates_auteur": "1763-1834",
+     "date": "1792-1808",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-BI-5859)",
+     "source": "https://id.rijksmuseum.nl/200174052",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "L. A. Claessens · Reubell · vers 1796 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0099",
+     "titre": "Portrait de Jean-Jacques Rousseau (estampe en couleurs)",
+     "auteur": "Pierre Michel Alix (graveur), d’après Jean François Garnerey",
+     "dates_auteur": "1762-1817 ; 1755-1837",
+     "date": "1791-1795",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1974-51)",
+     "source": "https://id.rijksmuseum.nl/200130418",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "P. M. Alix d’après J. F. Garnerey · Jean-Jacques Rousseau · vers 1793 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "lumieres 57.0–59.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0119",
+     "titre": "Portrait de Lazare Carnot (lithographie)",
+     "auteur": "anonyme (éditeurs F. Delpech, puis veuve Delpech)",
+     "dates_auteur": "",
+     "date": "1818-1842 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-2020-1978)",
+     "source": "https://id.rijksmuseum.nl/200769774",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Anonyme (éd. Delpech) · Lazare Carnot · vers 1825 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0120",
+     "titre": "Portrait de Louis-Marie de La Révellière-Lépeaux (lithographie)",
+     "auteur": "Nicolas Maurin (lithographe), éditeur veuve Delpech",
+     "dates_auteur": "1799-1850",
+     "date": "1825-1842",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1911-2445)",
+     "source": "https://id.rijksmuseum.nl/200231231",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Nicolas Maurin · La Révellière-Lépeaux · vers 1830 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0113",
+     "titre": "Portrait de Maximilien de Robespierre (gravure)",
+     "auteur": "Ludwig Gottlieb Portman",
+     "dates_auteur": "1772-après 1828",
+     "date": "1805",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-65.661)",
+     "source": "https://id.rijksmuseum.nl/200306443",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Ludwig Gottlieb Portman · Robespierre · 1805 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "terreur 183.3–186.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0097",
+     "titre": "Portrait de Montesquieu (estampe en couleurs)",
+     "auteur": "Pierre Michel Alix (graveur), d’après Jean François Garnerey",
+     "dates_auteur": "1762-1817 ; 1755-1837",
+     "date": "1793-1795",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1967-931)",
+     "source": "https://id.rijksmuseum.nl/200130416",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "P. M. Alix d’après J. F. Garnerey · Montesquieu · vers 1794 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "lumieres 49.1–55.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0118",
+     "titre": "Portrait de Paul Barras (lithographie)",
+     "auteur": "Antoine Maurin (lithographe), éditeur veuve Delpech",
+     "dates_auteur": "1793-1860",
+     "date": "1826",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1911-2355)",
+     "source": "https://id.rijksmuseum.nl/200231087",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Antoine Maurin · Barras · 1826 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0098",
+     "titre": "Portrait de Voltaire (gravure)",
+     "auteur": "Jacob Folkema",
+     "dates_auteur": "1692-1767",
+     "date": "1712-1767 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1937-1220)",
+     "source": "https://id.rijksmuseum.nl/200191717",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacob Folkema · Voltaire · XVIIIe siècle · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "lumieres 55.0–57.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0130",
+     "titre": "Portrait d’Étienne-François Letourneur (gravure, Histoire de la Révolution de Thiers)",
+     "auteur": "Yan’ Dargent (dessin) ; Edmond Yon et Georges Perrichon (gravure) ; scan Jebulon",
+     "dates_auteur": "1824-1899 ; 1841-1897 ; 1830-1907",
+     "date": "1866",
+     "institution": "Wikimedia Commons (fichier fourni par l’éditeur)",
+     "source": "https://commons.wikimedia.org/wiki/File:Etienne-Fran%C3%A7ois_Letourneur_Directeur.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Yan’ Dargent, gravé par Yon et Perrichon · Letourneur · 1866 (scan Jebulon, Wikimedia Commons)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": []
+    },
+    {
+     "id": "ILL-0110",
+     "titre": "Retour de Varennes : arrivée de Louis Capet à Paris, le 25 juin 1791 (Tableaux historiques de la Révolution)",
+     "auteur": "Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur",
+     "dates_auteur": "1737/1748-1819 ; 1732/1759-1795",
+     "date": "1791-1798",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1998-730)",
+     "source": "https://id.rijksmuseum.nl/200411931",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "P. G. Berthault d’après J.-L. Prieur · Retour du roi à Paris après Varennes, juin 1791 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "varennes 132.0–134.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0101",
+     "titre": "Serment du Jeu de paume (estampe, avec figures allégoriques)",
+     "auteur": "Isidore Stanislas Henri Helman (graveur, 1743 – 1806/1809), d’après Charles Monnet (né le 10/01/1732, mort après 1808) ; Nicolas Ponce (1746-1831)",
+     "dates_auteur": "1743-1809 ; 1732-après 1808",
+     "date": "1792",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-63.130)",
+     "source": "https://id.rijksmuseum.nl/200201990",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "I. S. H. Helman d’après Ch. Monnet · Serment du Jeu de paume, 20 juin 1789 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "assemblee 78.5–83.0 s",
+      "assemblee 83.0–87.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0127",
+     "titre": "Toussaint Louverture à cheval (estampe)",
+     "auteur": "Claude Louis Desrais",
+     "dates_auteur": "1746-1816",
+     "date": "vers 1802",
+     "institution": "The Metropolitan Museum of Art, New York (2022.419)",
+     "source": "https://www.metmuseum.org/art/collection/search/892401",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Claude Louis Desrais · Toussaint Louverture · vers 1802 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "limites 254.1–259.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0128",
+     "titre": "« Il faut espérer que le jeu se finira bientôt » : le tiers état portant le clergé et la noblesse (estampe)",
+     "auteur": "anonyme",
+     "dates_auteur": "",
+     "date": "1789",
+     "institution": "Musée Carnavalet – Histoire de Paris, Paris Musées (G.23828) ; fichier Wikimedia Commons fourni par l’éditeur",
+     "source": "https://commons.wikimedia.org/wiki/File:Il_faut_esperer_que_le_jeu_se_finira_bientot._G.23828.jpg",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Anonyme · Il faut espérer que le jeu se finira bientôt · 1789 · Musée Carnavalet, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ordres 25.8–30.9 s",
+      "ordres 30.9–38.2 s"
+     ]
+    },
+    {
+     "id": "ART-0028",
+     "titre": "Bonaparte (inachevé)",
+     "auteur": "Jacques-Louis David",
+     "dates_auteur": "1748-1825",
+     "date": "1797-1798",
+     "institution": "reproduction publiée dans W. R. Valentiner, Jacques Louis David and the French Revolution (1929)",
+     "source": "https://www.gutenberg.org/ebooks/75887",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacques-Louis David · Bonaparte (inachevé) · 1797-1798",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 7.2–10.4 s"
+     ]
+    },
+    {
+     "id": "ART-0001",
+     "titre": "Bonaparte au pont d’Arcole",
+     "auteur": "Antoine-Jean Gros",
+     "dates_auteur": "1771-1835",
+     "date": "1796",
+     "institution": "reproduction publiée dans The Mentor, n° 38 « Napoleon Bonaparte » (1915)",
+     "source": "https://www.gutenberg.org/ebooks/49810",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Antoine-Jean Gros · Bonaparte au pont d’Arcole · 1796",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "brumaire 222.4–226.1 s"
+     ]
+    },
+    {
+     "id": "ART-0166",
+     "titre": "Déclaration des droits de l’homme et du citoyen (huile sur bois)",
+     "auteur": "Jean-Jacques-François Le Barbier (attribué à)",
+     "dates_auteur": "1738-1826",
+     "date": "vers 1789",
+     "institution": "Musée Carnavalet – Histoire de Paris, Paris Musées (P809) ; fichier Wikimedia Commons fourni par l’éditeur",
+     "source": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/declaration-des-droits-de-l-homme-et-du-citoyen-5",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Jean-Jacques-François Le Barbier (attribué à) · Déclaration des droits de l’homme et du citoyen · vers 1789 · Musée Carnavalet, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "aout 108.4–116.0 s",
+      "terreur 186.8–191.9 s"
+     ]
+    },
+    {
+     "id": "ART-0118",
+     "titre": "La Journée du 10 août 1792 (prise des Tuileries)",
+     "auteur": "Jacques Bertaux",
+     "dates_auteur": "1745-1818",
+     "date": "1793",
+     "institution": "Château de Versailles",
+     "source": "https://commons.wikimedia.org/wiki/File:Jacques_Bertaux_-_La_Journée_du_10_août_(1792).jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jacques Bertaux · La Journée du 10 août 1792 (prise des Tuileries) · 1793 · Château de Versailles",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "guerre 146.7–151.3 s"
+     ]
+    },
+    {
+     "id": "ART-0164",
+     "titre": "La Prise de la Bastille, 14 juillet 1789 (huile sur toile)",
+     "auteur": "Charles Thévenin",
+     "dates_auteur": "1764-1838",
+     "date": "1790",
+     "institution": "The Metropolitan Museum of Art, New York (2008.592)",
+     "source": "https://www.metmuseum.org/art/collection/search/384288",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Charles Thévenin · La Prise de la Bastille · 1790 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 15.2–19.8 s",
+      "intro 15.2–19.8 s"
+     ]
+    },
+    {
+     "id": "ART-0116",
+     "titre": "Louis XVI, roi de France et de Navarre, revêtu du grand costume royal",
+     "auteur": "Antoine-François Callet",
+     "dates_auteur": "1741-1823",
+     "date": "1778-1779",
+     "institution": "Château de Versailles (Google Art Project)",
+     "source": "https://commons.wikimedia.org/wiki/File:Antoine-François_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_revêtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Antoine-François Callet · Louis XVI, roi de France et de Navarre, revêtu du grand costume royal · 1778-1779 · Château de Versailles (Google Art Project)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "monarchie 19.8–23.9 s",
+      "monarchie 23.9–25.8 s"
+     ]
+    },
+    {
+     "id": "ART-0026",
+     "titre": "Marie-Antoinette au Temple",
+     "auteur": "Alexandre Kucharski",
+     "dates_auteur": "1741-1819",
+     "date": "1793",
+     "institution": "reproduction publiée dans H. Belloc, Marie Antoinette (1909)",
+     "source": "https://www.gutenberg.org/ebooks/69542",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Alexandre Kucharski · Marie-Antoinette au Temple · 1793",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "execution 163.9–166.8 s"
+     ]
+    },
+    {
+     "id": "ART-0163",
+     "titre": "Portrait de Louis XVI, roi de France (huile sur toile)",
+     "auteur": "Atelier de Joseph Siffred Duplessis",
+     "dates_auteur": "1725-1802",
+     "date": "vers 1777-1789",
+     "institution": "Rijksmuseum, Amsterdam (SK-A-3278)",
+     "source": "https://id.rijksmuseum.nl/200109272",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Atelier de Joseph Siffred Duplessis · Louis XVI · vers 1777-1789 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "octobre 121.5–123.5 s"
+     ]
+    },
+    {
+     "id": "ART-0167",
+     "titre": "Portrait d’Olympe de Gouges (pastel)",
+     "auteur": "Alexandre Kucharski (attribué à) ; photo Bonarov",
+     "dates_auteur": "1741-1819",
+     "date": "fin du XVIIIe siècle",
+     "institution": "Collection particulière (photo Wikimedia Commons, fichier fourni par l’éditeur)",
+     "source": "https://commons.wikimedia.org/wiki/File:Olympe_de_Gouges.png",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Alexandre Kucharski (attribué à) · Olympe de Gouges · fin du XVIIIe siècle · collection particulière (photo Bonarov, Wikimedia Commons)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "limites 244.3–254.1 s"
+     ]
+    },
+    {
+     "id": "ART-0117",
+     "titre": "Prise de la Bastille le 14 juillet 1789",
+     "auteur": "Jean-Pierre Houël",
+     "dates_auteur": "1735-1813",
+     "date": "1789",
+     "institution": "Musée Carnavalet, Paris Musées (CC0)",
+     "source": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille_le_14_juillet_1789._Vue_du_côté_de_la_porte_au_double_pont-levis,_entre_la_tour_de_la_Bazinières_et,_D.1544.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Pierre Houël · Prise de la Bastille le 14 juillet 1789 · 1789 · Musée Carnavalet, Paris Musées (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "bastille 90.5–94.9 s",
+      "bastille 94.9–102.0 s"
+     ]
+    },
+    {
+     "id": "ART-0165",
+     "titre": "Visiteurs quittant une prison (dessin)",
+     "auteur": "Hubert Robert",
+     "dates_auteur": "1733-1808",
+     "date": "1794-1795",
+     "institution": "The Metropolitan Museum of Art, New York (23.280.6)",
+     "source": "https://www.metmuseum.org/art/collection/search/339691",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Hubert Robert · Visiteurs quittant une prison · 1794-1795 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "terreur 180.6–183.3 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "Estampes de la Révolution (Helman d’après Monnet, Berthault d’après Prieur, Couché, Claessens, Portman, Maurin, Belliard ; Rijksmuseum, Amsterdam)",
+     "auteur": "Œuvres du domaine public, recadrées. Les portraits gravés et lithographiés des directeurs, de Danton et de Robespierre datent de la Révolution ou du début du XIXe siècle."
+    },
+    {
+     "titre": "Le galant Boulanger (Louis Michel Halbou d’après Coquelet, vers 1770, Rijksmuseum)",
+     "auteur": "Image de contexte pour le prix du pain : estampe antérieure aux faits, sans rapport avec une émeute de 1788."
+    },
+    {
+     "titre": "« Il faut espérer que le jeu se finira bientôt » (anonyme, 1789) ; Philippe-Joseph Maillart, Insurrection paysanne, août 1789 ; Jean-Jacques-François Le Barbier (attribué à), Déclaration des droits de l’homme et du citoyen ; Pierre-Étienne Lesueur, Costumes des membres du Conseil des Anciens et du Conseil des Cinq-Cents (an IV, 1795)",
+     "auteur": "Musée Carnavalet – Histoire de Paris, Paris Musées, CC0 ; recadrés."
+    },
+    {
+     "titre": "Portrait d’Olympe de Gouges (pastel attribué à Alexandre Kucharski, fin du XVIIIe siècle, collection particulière)",
+     "auteur": "Œuvre du domaine public ; reproduction photographique de Bonarov (Wikimedia Commons)."
+    },
+    {
+     "titre": "Portrait d’Étienne-François Letourneur (dessin de Yan’ Dargent, gravé par Yon et Perrichon, Histoire de la Révolution d’Adolphe Thiers, 1866)",
+     "auteur": "Œuvre du domaine public ; numérisation Jebulon (Wikimedia Commons)."
+    },
+    {
+     "titre": "Charles Thévenin, La Prise de la Bastille (1790) ; Caresme, La Bravoure des femmes parisiennes (1789) ; Hubert Robert, Visiteurs quittant une prison (1794-1795) ; Citoyenne de Monchy, La Liberté ; Desrais, Toussaint Louverture ; éventail aux assignats ; Durand d’après Trumbull, la Déclaration d’indépendance",
+     "auteur": "The Metropolitan Museum of Art, CC0 ; recadrés."
+    },
+    {
+     "titre": "Cartes de l’Europe en 1792 et 1793",
+     "auteur": "Cartes originales de Culture Workout : frontières d’après Cliopatria (Seshat, CC BY 4.0), littoraux Natural Earth (domaine public) ; États en guerre contre la France en 1793 simplifiés."
+    }
+   ]
+  },
+  {
+   "titre": "Cartes",
+   "elements": [
+    {
+     "id": "MAP-0006",
+     "titre": "Frontières historiques : Europe en 1792 (dérivées de Cliopatria)",
+     "auteur": "Seshat Global History Databank — jeu de données Cliopatria",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Frontières historiques : Cliopatria, Seshat Global History Databank (CC BY 4.0), données simplifiées et redessinées",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "guerre 142.0–146.7 s",
+      "menaces 166.8–171.3 s"
+     ]
+    },
+    {
+     "id": "MAP-0001",
+     "titre": "Natural Earth 1:10m — land10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "video": "revolution",
+ "mode": "final",
+ "date": "2026-12-12T15:28:03",
+ "statut": "VALIDÉ",
+ "fichier_video": "revolution.mp4",
+ "sha256_video": "888e9e8903c6c4ba625e716c0984ac221bd9a491af0e5af04ecfbe1f69055093",
+ "nb_ressources": 58,
+ "nb_reutilisees": 8,
+ "nb_nouvelles": 50,
+ "ressources": [
+  "ART-0001",
+  "ART-0026",
+  "ART-0028",
+  "ART-0116",
+  "ART-0117",
+  "ART-0118",
+  "ART-0163",
+  "ART-0164",
+  "ART-0165",
+  "ART-0166",
+  "ART-0167",
+  "DOC-0001",
+  "DOC-0003",
+  "DOC-0005",
+  "DOC-0018",
+  "DOC-0019",
+  "FNT-0007",
+  "ILL-0094",
+  "ILL-0095",
+  "ILL-0096",
+  "ILL-0097",
+  "ILL-0098",
+  "ILL-0099",
+  "ILL-0100",
+  "ILL-0101",
+  "ILL-0102",
+  "ILL-0103",
+  "ILL-0104",
+  "ILL-0105",
+  "ILL-0106",
+  "ILL-0107",
+  "ILL-0108",
+  "ILL-0109",
+  "ILL-0110",
+  "ILL-0111",
+  "ILL-0112",
+  "ILL-0113",
+  "ILL-0114",
+  "ILL-0115",
+  "ILL-0116",
+  "ILL-0117",
+  "ILL-0118",
+  "ILL-0119",
+  "ILL-0120",
+  "ILL-0122",
+  "ILL-0123",
+  "ILL-0124",
+  "ILL-0125",
+  "ILL-0126",
+  "ILL-0127",
+  "ILL-0128",
+  "ILL-0129",
+  "ILL-0130",
+  "ILL-0131",
+  "MAP-0001",
+  "MAP-0006",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "ART-0001",
+  "ART-0116",
+  "ART-0117",
+  "ART-0118",
+  "FNT-0007",
+  "MAP-0001",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0026",
+  "ART-0028",
+  "ART-0163",
+  "ART-0164",
+  "ART-0165",
+  "ART-0166",
+  "ART-0167",
+  "DOC-0001",
+  "DOC-0003",
+  "DOC-0005",
+  "DOC-0018",
+  "DOC-0019",
+  "ILL-0094",
+  "ILL-0095",
+  "ILL-0096",
+  "ILL-0097",
+  "ILL-0098",
+  "ILL-0099",
+  "ILL-0100",
+  "ILL-0101",
+  "ILL-0102",
+  "ILL-0103",
+  "ILL-0104",
+  "ILL-0105",
+  "ILL-0106",
+  "ILL-0107",
+  "ILL-0108",
+  "ILL-0109",
+  "ILL-0110",
+  "ILL-0111",
+  "ILL-0112",
+  "ILL-0113",
+  "ILL-0114",
+  "ILL-0115",
+  "ILL-0116",
+  "ILL-0117",
+  "ILL-0118",
+  "ILL-0119",
+  "ILL-0120",
+  "ILL-0122",
+  "ILL-0123",
+  "ILL-0124",
+  "ILL-0125",
+  "ILL-0126",
+  "ILL-0127",
+  "ILL-0128",
+  "ILL-0129",
+  "ILL-0130",
+  "ILL-0131",
+  "MAP-0006"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "ART-0001 gros_arcole.jpg : le nom « Antoine-Jean Gros » n’apparaît dans aucun crédit à l’écran",
+  "ART-0026 ma_kucharski.jpg : le nom « Alexandre Kucharski » n’apparaît dans aucun crédit à l’écran",
+  "ART-0028 david_bonaparte.jpg : le nom « Jacques-Louis David » n’apparaît dans aucun crédit à l’écran",
+  "ART-0116 napoleon_da_callet.jpg : le nom « Antoine-François Callet » n’apparaît dans aucun crédit à l’écran",
+  "ART-0117 napoleon_da_bastille.jpg : le nom « Jean-Pierre Houël » n’apparaît dans aucun crédit à l’écran",
+  "ART-0118 napoleon_da_tuileries.jpg : le nom « Jacques Bertaux » n’apparaît dans aucun crédit à l’écran",
+  "ART-0163 louis16.jpg : le nom « Atelier de Joseph Siffred Duplessis » n’apparaît dans aucun crédit à l’écran",
+  "ART-0167 Olympe_Kucharski.jpg : le nom « Alexandre Kucharski (attribué à) ; photo Bonarov » n’apparaît dans aucun crédit à l’écran",
+  "DOC-0005 carte_departements_1790.jpg : le nom « Edward Weller, graveur » n’apparaît dans aucun crédit à l’écran",
+  "DOC-0018 assignat.jpg : le nom « Nicolas Marie Gatteaux (graveur) ; Domaines nationaux (émetteur) » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0094 versailles.jpg : le nom « François Louis Couché » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0095 juin92.jpg : le nom « François Louis Couché (graveur), d’après Pierre Gabriel Berthault » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0096 washington.jpg : le nom « Noël Le Mire (graveur), d’après Jean-Baptiste Le Paon » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0097 montesquieu.jpg : le nom « Pierre Michel Alix (graveur), d’après Jean François Garnerey » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0098 voltaire.jpg : le nom « Jacob Folkema » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0099 rousseau.jpg : le nom « Pierre Michel Alix (graveur), d’après Jean François Garnerey » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0107 alerte.jpg : le nom « Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0108 roiparis.jpg : le nom « Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0109 varennes.jpg : le nom « Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0110 retour.jpg : le nom « Pierre Gabriel Berthault (graveur), d’après Jean-Louis Prieur » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0114 danton.jpg : le nom « Lambertus Antonius Claessens » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0115 reubell.jpg : le nom « Lambertus Antonius Claessens » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0117 arrestrob.jpg : le nom « François Louis Couché (graveur), d’après Pierre Gabriel Berthault » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0118 barras.jpg : le nom « Antoine Maurin (lithographe), éditeur veuve Delpech » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0120 revelliere.jpg : le nom « Nicolas Maurin (lithographe), éditeur veuve Delpech » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0122 consul.jpg : le nom « Zéphirin Félix Jean Marius Belliard, éditeur veuve Delpech » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0130 Letourneur.jpg : le nom « Yan’ Dargent (dessin) ; Edmond Yon et Georges Perrichon (gravure) ; scan Jebulon » n’apparaît dans aucun crédit à l’écran",
+  "rappel narratif déclaré : MAP-0006 (142.0–146.7 s puis 166.8–171.3 s) — même carte de l'Europe en 1792, deux états différents : la guerre contre l'Autriche et la Prusse (1792), puis la République menacée par les monarchies européennes (1793) ; même cadrage pour la continuité géographique (charte § 9)",
+  "rappel narratif déclaré : ART-0166 (108.4–116.0 s puis 186.8–191.9 s) — rappel narratif de la Déclaration des droits de l'homme et du citoyen (août 1789) sur « les libertés qu'elle avait elle-même proclamées sont restreintes » (Terreur) : le spectateur revoit le texte dont les principes sont suspendus"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0001": [
+   "cartes animées"
+  ],
+  "ART-0001": [
+   "brumaire 222.4–226.1 s"
+  ],
+  "ART-0026": [
+   "execution 163.9–166.8 s"
+  ],
+  "ART-0028": [
+   "intro 7.2–10.4 s"
+  ],
+  "ART-0116": [
+   "monarchie 19.8–23.9 s",
+   "monarchie 23.9–25.8 s"
+  ],
+  "ART-0117": [
+   "bastille 90.5–94.9 s",
+   "bastille 94.9–102.0 s"
+  ],
+  "ART-0118": [
+   "guerre 146.7–151.3 s"
+  ],
+  "ART-0163": [
+   "octobre 121.5–123.5 s"
+  ],
+  "ART-0164": [
+   "intro 15.2–19.8 s",
+   "intro 15.2–19.8 s"
+  ],
+  "ART-0165": [
+   "terreur 180.6–183.3 s"
+  ],
+  "ART-0166": [
+   "aout 108.4–116.0 s",
+   "terreur 186.8–191.9 s"
+  ],
+  "ART-0167": [
+   "limites 244.3–254.1 s"
+  ],
+  "DOC-0001": [
+   "intro 3.6–7.2 s"
+  ],
+  "DOC-0003": [
+   "terreur 176.0–180.6 s"
+  ],
+  "DOC-0005": [
+   "heritage 235.0–240.5 s"
+  ],
+  "DOC-0018": [
+   "menaces 173.8–176.0 s"
+  ],
+  "DOC-0019": [
+   "directoire 218.7–222.4 s"
+  ],
+  "ILL-0094": [
+   "intro 0.0–3.6 s"
+  ],
+  "ILL-0095": [
+   "intro 10.4–15.2 s"
+  ],
+  "ILL-0096": [
+   "crise 38.2–43.7 s"
+  ],
+  "ILL-0097": [
+   "lumieres 49.1–55.0 s"
+  ],
+  "ILL-0098": [
+   "lumieres 55.0–57.0 s"
+  ],
+  "ILL-0099": [
+   "lumieres 57.0–59.3 s"
+  ],
+  "ILL-0100": [
+   "etats 64.9–70.3 s",
+   "etats 70.3–78.5 s"
+  ],
+  "ILL-0101": [
+   "assemblee 78.5–83.0 s",
+   "assemblee 83.0–87.3 s"
+  ],
+  "ILL-0102": [
+   "aout 105.2–108.4 s"
+  ],
+  "ILL-0103": [
+   "execution 157.8–163.9 s"
+  ],
+  "ILL-0104": [
+   "thermidor 205.2–207.3 s"
+  ],
+  "ILL-0105": [
+   "brumaire 226.1–232.3 s",
+   "brumaire 232.3–235.0 s"
+  ],
+  "ILL-0106": [
+   "heritage 240.5–244.3 s"
+  ],
+  "ILL-0107": [
+   "bastille 87.3–90.5 s"
+  ],
+  "ILL-0108": [
+   "octobre 119.4–121.5 s"
+  ],
+  "ILL-0109": [
+   "varennes 123.5–132.0 s"
+  ],
+  "ILL-0110": [
+   "varennes 132.0–134.9 s"
+  ],
+  "ILL-0111": [
+   "constitution 134.9–142.0 s"
+  ],
+  "ILL-0112": [
+   "menaces 171.3–173.8 s"
+  ],
+  "ILL-0113": [
+   "terreur 183.3–186.8 s"
+  ],
+  "ILL-0114": [
+   "thermidor 191.9–202.7 s"
+  ],
+  "ILL-0116": [
+   "diffusion 261.8–269.4 s"
+  ],
+  "ILL-0117": [
+   "thermidor 202.7–205.2 s"
+  ],
+  "ILL-0122": [
+   "limites 259.3–261.8 s"
+  ],
+  "ILL-0123": [
+   "crise 43.7–49.1 s"
+  ],
+  "ILL-0124": [
+   "lumieres 59.3–64.9 s"
+  ],
+  "ILL-0125": [
+   "octobre 116.0–119.4 s"
+  ],
+  "ILL-0126": [
+   "republique 151.3–157.8 s"
+  ],
+  "ILL-0127": [
+   "limites 254.1–259.3 s"
+  ],
+  "ILL-0128": [
+   "ordres 25.8–30.9 s",
+   "ordres 30.9–38.2 s"
+  ],
+  "ILL-0129": [
+   "bastille 102.0–105.2 s"
+  ],
+  "ILL-0131": [
+   "directoire 216.4–218.7 s"
+  ],
+  "MAP-0006": [
+   "guerre 142.0–146.7 s",
+   "menaces 166.8–171.3 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [
+  "ILL-0100",
+  "ILL-0101",
+  "ILL-0102",
+  "ILL-0103",
+  "ILL-0104",
+  "ILL-0105",
+  "ILL-0106",
+  "ILL-0112",
+  "ILL-0113",
+  "ILL-0116",
+  "ILL-0119",
+  "ILL-0123"
+ ],
+ "sha256_affiche": "e83c705f9c8156d948bcfb3d146331e822707552be3d8f464bb0aa95d9854575"
+}

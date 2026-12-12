@@ -11,7 +11,9 @@ l'intérieur de l'image, ou une bande claire uniforme (papier).
 Relève aussi chaque mouvement : zoom (centre fixe), panoramique latéral, plan fixe. Un panoramique latéral n'est
 admis que s'il est déclaré utile à la compréhension ou à la découverte de l'image : `travellings.json` du film,
 { "<clé ou id de ressource>": "raison" }. Un panoramique non déclaré est un défaut.
-Les documents (charte.Document) sont présentés entiers sur fond uni : non concernés.
+Vérifie aussi que chaque zoom est un zoom AVANT et LENT (charte § 10) : au plus +3,5 % par seconde et +15 % sur le plan,
+pour les images plein écran comme pour les documents (charte.Document, zoom ≤ 1,05).
+Les documents (charte.Document) sont présentés entiers sur fond uni : leurs marges ne sont pas des défauts.
 Planche de contrôle : <film>/controle/cadrages.jpg (début / milieu / fin de chaque plan, défauts encadrés en rouge).
 """
 import importlib.util, json, os, sys
@@ -30,15 +32,25 @@ spec.loader.exec_module(film)
 trav_path = os.path.join(film_dir, 'travellings.json')
 TRAV = json.load(open(trav_path)) if os.path.exists(trav_path) else {}
 
-def photos(fn, prof=0):
-    """Instances de charte.Photo tenues par la fonction de plan (fermetures, sur deux niveaux)."""
-    out = []
+def photos(fn, prof=0, cls=None):
+    """Instances de charte.Photo (ou cls) tenues par la fonction de plan (fermetures, sur deux niveaux)."""
+    cls = cls or charte.Photo; out = []
     for c in (getattr(fn, '__closure__', None) or ()):
         try: v = c.cell_contents
         except ValueError: continue
-        if isinstance(v, charte.Photo): out.append(v)
-        elif callable(v) and prof < 2: out += photos(v, prof + 1)
+        if isinstance(v, cls): out.append(v)
+        elif callable(v) and prof < 2: out += photos(v, prof + 1, cls)
     return out
+
+VMAX, ZMAX = 0.035, 1.15     # zoom lent : +3,5 % par seconde au plus, +15 % au plus sur un plan
+def vitesse(t0, t1, z0, z1, cle, rid, quoi):
+    d = []
+    if z1 < z0 - 1e-6: d.append(f'{t0:7.2f}  {cle} ({rid}) : zoom arrière ({quoi} {z0} → {z1}) : seul le zoom avant est admis')
+    r = max(z0, z1) / min(z0, z1)
+    if (r - 1) / max(t1 - t0, 0.1) > VMAX + 1e-9 or r > ZMAX + 1e-9:
+        d.append(f'{t0:7.2f}  {cle} ({rid}) : zoom trop rapide ({quoi} {z0} → {z1} en {t1 - t0:.1f} s ; '
+                 f'au plus +{VMAX:.1%} par seconde et +{ZMAX - 1:.0%} par plan)')
+    return d
 
 BANDE, INT = 6, (14, 44)
 def bords(fr):
@@ -61,9 +73,13 @@ def nom(fn):
 plans = sorted(film.film.plans, key=lambda s: s[0])
 defauts, pans, lignes, vignettes = [], [], [], []
 for t0, t1, fn, _ in plans:
+    dcs = photos(fn, cls=charte.Document)
+    if dcs:
+        cle, rid = nom(fn); defauts += vitesse(t0, t1, dcs[0].z0, dcs[0].z1, cle, rid, 'document')
     ph = photos(fn)
     if not ph: continue
     ph = ph[0]; cle, rid = nom(fn)
+    defauts += vitesse(t0, t1, ph.z0, ph.z1, cle, rid, 'plein écran')
     pan = abs(ph.c0[0] - ph.c1[0]) > 1e-6; vert = abs(ph.c0[1] - ph.c1[1]) > 1e-6
     zoom = abs(ph.z0 - ph.z1) > 1e-6
     mvt = ('panoramique latéral' if pan else 'zoom' if zoom else 'fixe') + (' + glissement vertical' if vert else '')
@@ -96,4 +112,7 @@ for i, (t0, cle, ims) in enumerate(vignettes):
 pl.save(os.path.join(film_dir, 'controle', 'cadrages.jpg'), quality=85)
 if defauts:
     print(f'\n{len(defauts)} défaut(s) de cadrage :'); print('\n'.join(defauts)); print('NON CONFORME'); sys.exit(1)
-print('\nCadrages : limites des documents hors champ du début à la fin de chaque mouvement — CONFORME')
+print('\nCadrages : limites des documents hors champ du début à la fin de chaque mouvement, zooms avant lents, '
+      'panoramiques justifiés — CONFORME')
+print(f'Contrôle visuel à faire : {os.path.join(film_dir, "controle", "cadrages.jpg")} (début / milieu / fin de chaque plan : '
+      'visages, sujet principal identifiable, marges des documents)')

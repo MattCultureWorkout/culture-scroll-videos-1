@@ -1,16 +1,5 @@
 {
  "note": "Vidéos publiées avant la mise en place du contrôle des droits (29/11/2026). Elles ne sont PAS validées : elles restent en ligne, sans modification, jusqu’à leur version corrigée, sur décision de l’éditeur. Seuls ces fichiers exacts (empreinte SHA-256) sont tolérés ; toute autre vidéo doit avoir un rapport VALIDÉ. Retirer chaque ligne dès que la version corrigée est publiée.",
  "date": "2026-11-29",
- "videos": [
-  {
-   "depot": "culture-scroll-videos-1",
-   "fichier": "videos/revolution.mp4",
-   "sha256": "9474173486d9f0be394c154601dbf09fbc828cd30b83914f09dd2e61ee8c7206"
-  },
-  {
-   "depot": "culture-scroll-videos-1",
-   "fichier": "videos/revolution.jpg",
-   "sha256": "a0957e64d125447648bce1d1772c8939bf89a06a2c57871e462e4ad0ebad04cf"
-  }
- ]
+ "videos": []
 }
