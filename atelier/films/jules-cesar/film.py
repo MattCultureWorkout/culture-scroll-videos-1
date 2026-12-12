@@ -272,11 +272,11 @@ def construire():
     g2, l1, l2, l3, b0 = cut('gaule', 'derrière'), cut('alesia', 'remporte'), cut('alesia', 'lui'), cut('alesia', 'Pour'), cut('rubicon', 'À')
     plan(g1, g2, 'gaulois', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None,
          sur=DT(w('gaule', 'résister.') - 0.05, '52', 'av. J.-C.', t1=g2 + 0.3))
-    plan(g2, l1, 'royer', (0.27, 0.36), 1.25, (0.27, 0.33), 1.32, visage=V_VERCI,
+    plan(g2, l1, 'royer', (0.27, 0.30), 1.25, (0.27, 0.30), 1.31, visage=V_VERCI,
          sur=ET('Vercingétorix', None, g2 + 0.1, l1 + 0.1, y0=1100))
     plan(l1, l2, 'royer', (0.56, 0.42), 1.25, (0.56, 0.40), 1.31, visage=V_CESAR_ROYER,
          sur=ET('Alésia', '52 av. J.-C.', l1 + 0.1, l2 + 0.1, y0=1100))
-    plan(l2, l3, 'trophees', (0.62, 0.72), 1.12, (0.62, 0.72), 1.17, visage=None)
+    plan(l2, l3, 'trophees', (0.62, 0.62), 1.0, (0.62, 0.62), 1.05, visage=None)
     plan(l3, b0, 'captifs', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None)
     # 5. le Rubicon : Rome ; Pompée ; le Sénat ; le passage du Rubicon (Boulanger, trois cadrages) ; la guerre civile
     b1, b2, b3, b4, b5, b6, x0 = (cut('rubicon', 'Pompée'), cut('rubicon', 'Le', 2), cut('rubicon', 'En'), cut('rubicon', 'Il'),
@@ -303,7 +303,7 @@ def construire():
         visage=((0.50 - 0.30) / 0.5, (0.21 - 0.04) / 0.92, (0.56 - 0.30) / 0.5, (0.33 - 0.04) / 0.92))
     plan(p1, p2, 'legion', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None,
          sur=DT(w('pouvoir', 'nouveau') - 0.05, '46', 'av. J.-C. · calendrier julien', t1=p2 + 0.1))
-    plan(p2, p3, 'bolswert', (0.40, 0.33), 1.0, (0.40, 0.33), 1.06, visage=V_BOLS)
+    plan(p2, p3, 'bolswert', (0.42, 0.30), 1.12, (0.42, 0.30), 1.17, visage=V_BOLS)
     doc(p3, p4, 'denier', crop=(0.02, 0.10, 0.50, 0.92), box=(470, 1290), marge=130, z0=1.0, z1=1.05, foyer=(0.5, 0.5),
         visage=((0.12 - 0.02) / 0.48, (0.25 - 0.10) / 0.82, (0.36 - 0.02) / 0.48, (0.75 - 0.10) / 0.82),
         sur=DT(w('pouvoir', '44') - 0.05, '44', 'av. J.-C. · dictateur à vie', t1=w('pouvoir', 'temporaire.', end=True), base=330, sombre=True))
