@@ -1,4 +1,4 @@
-"""Contrôle des cadrages plein écran et des mouvements de caméra (règle du 12/12/2026, Guidelines § 8.2, charte § 8.4).
+"""Contrôle des cadrages plein écran et des mouvements de caméra (règle du 12/12/2026, Guidelines V1.16 § 8.2, § 9.1, § 10, § 14 ; charte § 10).
 
 Usage : python3 atelier/outils/cadrages.py atelier/films/<slug>     (code 0 = conforme, 1 = défaut à corriger)
 

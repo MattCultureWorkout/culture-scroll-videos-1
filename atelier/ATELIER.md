@@ -49,7 +49,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   écart nul vérifié le 07/12/2026). Toute modification d'une valeur exige l'accord écrit de l'éditeur et la mise à jour
   de `DIRECTION_ARTISTIQUE.md`.
 - **Démarrage d'une nouvelle production** (ordre impératif) : lire `SUIVI.md`, `PROJET.md`, `DROITS.md`, Guidelines
-  V1.15, `DIRECTION_ARTISTIQUE.md`, puis ce fichier ; **regarder les deux documentaires de référence** (Napoléon :
+  V1.16, `DIRECTION_ARTISTIQUE.md`, puis ce fichier ; **regarder les deux documentaires de référence** (Napoléon :
   `productions/napoleon-da/livrables/napoleon_da_720p.mp4` et `direction_artistique/napoleon_reference/` ; Victor Hugo :
   `productions/victor-hugo/livrables/victor_hugo_720p.mp4` et `direction_artistique/victor_hugo_reference/`, dépôt privé)
   pour fixer le niveau d'exigence ; écrire ensuite le récit, le découpage et l'iconographie propres au sujet, sans
@@ -71,7 +71,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.15 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.15.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.16 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.16.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `DIRECTION_ARTISTIQUE.md` | `culture-scroll-bibliotheque` (privé), références visuelles dans `direction_artistique/` | charte audiovisuelle : paramètres exacts, usages, interdits, enseignements des itérations — **à lire avant toute production** |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
@@ -79,14 +79,27 @@ Principes de fonctionnement : production **intégralement dans le cloud** (sessi
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.15 et charte DIRECTION_ARTISTIQUE.md
+## Référence : Guidelines V1.16 et charte DIRECTION_ARTISTIQUE.md
 
-Les **Guidelines V1.15** (11/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.15.md`, export
-`.docx` ; V1.2 à V1.14 archivées) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.16** (12/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.16.md`, export
+`.docx` ; V1.2 à V1.15 archivées, avec les versions précédentes de la charte et de ce fichier) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), méthode à planche unique et procédure de clôture (§ 13.1, § 13.2), production cloud, contrôle
 qualité (§ 14). Les lire avant toute production, avec la charte **`DIRECTION_ARTISTIQUE.md`** (même dépôt).
+
+**Nouveautés V1.16** (décisions de l'éditeur sur le cadrage et le mouvement, 12/12/2026, capsule « La Révolution française ») :
+- **Plein écran sans marge parasite** (§ 10) : aucune marge du document original (bande blanche, marge de papier ou de
+  numérisation, cadre, filet, légende gravée) au début, au milieu ni à la fin du plan ; `Photo(…, zone=…)` ; sinon
+  l'image entière en document.
+- **Chaque mouvement justifié éditorialement** (§ 9.1, § 10) : zooms lents (3 à 6 % sur le plan ; ≤ 3,5 %/s et ≤ 15 %
+  par plan) et cadrages maîtrisés, centrés sur un sujet identifiable ; panoramique latéral seulement s'il sert la
+  compréhension ou la découverte, justifié dans `films/<slug>/travellings.json`.
+- **Contrôle visuel** (§ 9.1, § 14) : cadrage de chaque plan animé vérifié à son début, à son milieu et à sa fin
+  (`python3 outils/cadrages.py films/<slug>`, code 0 exigé, bloquant dans `controle.py final` ; planche
+  `controle/cadrages.jpg` regardée), puis à la lecture du MP4 sur téléphone.
+- **Pertinence iconographique** (§ 8.2) : le sujet qui justifie le choix d'une archive est immédiatement identifiable
+  dans son cadrage final, jusqu'à la dernière image du plan ; sinon recadrer, montrer l'image entière ou en changer.
 
 **Nouveautés V1.15** (décisions de l'éditeur sur le montage, 11/12/2026, capsule « Albert Camus ») :
 - **Une image, une séquence** (§ 8.2) : plusieurs cadrages successifs d'une image dans une séquence continue ; aucune
@@ -318,7 +331,7 @@ export CW_FILM=/home/claude/films/<slug>
 
 ## Chaîne de production d'une capsule
 
-**Méthode (Guidelines V1.15 § 13.1)** : avant toute synthèse, une **seule planche** de validation
+**Méthode (Guidelines V1.16 § 13.1)** : avant toute synthèse, une **seule planche** de validation
 (`planche.py` du film : images réelles dans leur cadrage vertical, phrase de voix, notice, crédit, place des cartes) ;
 après sa validation, enchaîner les étapes 0 à 10 jusqu'au MP4 livré, sans validation intermédiaire, sauf blocage qui
 change le film (sujet d'une image, droits, dépense).
@@ -422,7 +435,7 @@ change le film (sujet d'une image, droits, dépense).
    Envoyer sur GitHub seulement après validation de l'utilisateur.
    Fichiers < 100 Mo ; dépôt < 1 Go (≈ 20 vidéos) → ensuite créer `culture-scroll-videos-2` (l'utilisateur doit le créer et donner l'accès à l'appli Claude).
 
-12. **Clôture (procédure permanente, Guidelines V1.15 § 13.2)** — la publication d'un film validé comprend toujours :
+12. **Clôture (procédure permanente, Guidelines V1.16 § 13.2)** — la publication d'un film validé comprend toujours :
    1. publication (`publier.py`, étapes 10-11), fiche avec « À retenir » et quiz, **vérification en ligne** (Chromium,
       iPhone simulé : la fiche lance le bon MP4, « Sources et crédits » s'ouvre, aucune erreur console) ; si une
       préversion de l'appli existe sur une branche, y ajouter la capsule **sans** publier la préversion ;
