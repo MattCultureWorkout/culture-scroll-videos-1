@@ -3,3 +3,6 @@ __pycache__/
 
 # bibliothèque : dépôts privés culture-scroll-bibliotheque(-fichiers-N), jamais dans ce dépôt public
 /bibliotheque/
+
+# planches de contrôle (contiennent des images de la bibliothèque privée) : jamais dans ce dépôt public
+atelier/films/*/controle/
