@@ -1,750 +1,407 @@
-"""Jules César — Le conquérant qui a fait basculer Rome (V3 : retours de l'éditeur sur la V2, Guidelines V1.5 ;
-V2 : retours sur la V1, Guidelines V1.4) :
-plans, cartes et surimpressions calés sur la voix off (voix, script, musique, générique et rythme de la V1 conservés).
-V2 : illustrations historiquement plus justes, grammaire de caméra simplifiée (zoom avant, panoramique latéral, plan fixe),
-portraits cadrés au-dessus des sous-titres, surimpressions épurées, précisions courtes et lisibles au lieu des crédits
-systématiques (crédits complets dans « Sources et crédits »), fiche finale « Ce qu’il faut retenir. »."""
-import json, math, os, sys
-sys.path.insert(0, os.environ.get('CW_CODE', '/home/claude/atelier'))
+"""Jules César — Le conquérant qui a fait basculer Rome : refonte au format DA Poulitos (12/12/2026, Guidelines V1.16).
+
+Squelette de films/revolution (lui-même issu de films/garibaldi, films/camus et films/victor-hugo). Texte validé par
+l'éditeur (script.py, V3 du 30/11/2026, inchangé) ; voix Vivienne existante (productions/jules-cesar/vo_v3, aucune
+nouvelle synthèse), minutage mot à mot minutage_vivienne.json ; bande-son reconstituée à l'identique (music.py et mix.py
+sur score.py, voix placée par engine.py) ; archives déjà vérifiées (ressources.py) ; carte MAP-0007 (Cliopatria,
+mention à l'écran). Fichiers des ressources : magasin indiqué au registre (f1, f2…), d'après magasins.json.
+
+  python3 film.py info | images t1 t2 ... | planche | srt | usage | vignette | video
+"""
+import csv, json, math, os, sys
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, '..', '..', 'da')); sys.path.insert(0, '/home/claude/atelier/da'); sys.path.insert(0, ICI)
+from charte import *
+from PIL import Image, ImageDraw
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
-from lib import *
-from engine import *
-from kit import *
-from maps import AnimMap, view_bbox, radial_mask, draw_route, marker, map_label
+ICI = os.path.dirname(os.path.abspath(__file__))
 
-S, E = sstart, send
-shots, ovs = [], []
-TAG_Y = 1150
-NOSUB = []
+BIB = os.environ.get('CW_BIB', '/home/user/culture-scroll-bibliotheque')
+OUT = os.environ.get('VH_OUT', '/home/claude/films/jules-cesar-da/out')
+AUDIO = os.environ.get('VH_AUDIO', '/home/claude/films/jules-cesar-da/mix.wav')
+os.makedirs(OUT, exist_ok=True)
 
-def have(name):
-    return os.path.exists(f'{SRC}/{name}')
-def fn(t0, t1, f, cap=None, xf=XF):
-    shots.append(FuncShot(t0, t1, f, credit=None, xf=xf))
-    if cap:
-        caption(t0, t1 + xf * 0.5, cap)
-def ov(t0, t1, f):
-    ovs.append(Overlay(t0, t1, f))
-def stamp(word_scene, word, year, label, color='gold', y=430, dur=2.6, occ=1, size=190):
-    t = wt(word_scene, word, occ)
-    ov(t - 0.05, t + dur, date_stamp(year, label, y=y, color=color, size=size)); LECTURES.append((t - 0.05, t + dur, f'{year} {label}'))
+# ------------------------------------------------------------------ ressources (registre, statut VÉRIFIÉ exigé)
+REG = {r['id']: r for r in csv.DictReader(open(os.path.join(BIB, 'registre.csv'), encoding='utf-8'))}
+MAGASINS = json.load(open(os.path.join(BIB, 'magasins.json'), encoding='utf-8'))
+USED = {}
+def R(rid):
+    """Chemin du fichier exact : « f2:fichiers/ID.ext » → clone du magasin f2 (magasins.json), quel que soit le magasin."""
+    r = REG[rid]
+    if r['statut'] != 'VÉRIFIÉ': raise SystemExit(f'{rid} n’est pas VÉRIFIÉ ({r["statut"]})')
+    if r['fichier']:
+        m, rel = r['fichier'].split(':', 1)
+        p = os.path.normpath(os.path.join(BIB, MAGASINS[m]['local'], rel))
+        if not os.path.exists(p): raise SystemExit(f'{rid} : fichier absent ({p}) — cloner le magasin {m} ({MAGASINS[m]["depot"]})')
+    else: p = os.path.join('/home/claude', r['fichier_original'])   # fonds Natural Earth régénérés par setup.sh
+    USED[rid] = p
+    return p
+from ressources import IMG, ZONES, OVALES
+def img(k): return R(IMG[k])
 
-# ------------------------------------------------------------------ précisions à l'écran (V1.4 § 11.3) : courtes et lisibles
-def caption_fn(text):
-    def f(fr, t, dur):
-        a = min(ease_out((t - 0.3) / 0.5), 1 - ease_io((t - (dur - 0.35)) / 0.35))
-        if a <= 0:
-            return
-        im = cached(('cap', text), lambda: draw_text_rgba(text, font('corm_i', 44), fill=(246, 236, 214), shadow=10, shadow_alpha=230,
-                                                         stroke=2, stroke_fill=(8, 6, 4), pad=24))
-        if im.width > W - 60:
-            im = cached(('cap2', text), lambda: im.resize((W - 60, int(im.height * (W - 60) / im.width)), Image.LANCZOS))
-        paste_rgba(fr, im, 44 + im.width / 2 - 24, 205, a)
-    return f
-def caption(t0, t1, text):
-    ov(t0, t1, caption_fn(text)); LECTURES.append((t0, t1, text))
+MIN = json.load(open(os.path.join(ICI, 'minutage_vivienne.json')))
+DUREE = json.load(open(os.path.join(ICI, 'audio_vivienne.json')))['duree']
+TOTAL = DUREE  # attendu par render.py (relevé du contrôle avant rendu)
+film = Film(MIN, DUREE)
+wt, S, E = film.wt, film.debut, film.fin
+cut = lambda scene, word, occ=1, d=0.15: wt(scene, word, occ) - d
 
-# précision utile par ressource : date d'une représentation postérieure, nature d'un objet, identification incertaine
-CAP = {}   # V1.7 : aucune légende documentaire en haut de l'écran par défaut (sources et crédits : fiche dédiée)
-MAPCAP = None   # V1.7 : attribution Cliopatria (CC BY 4.0) dans la fiche « Sources et crédits »
+# ------------------------------------------------------------------ outils de plan (repris de films/revolution)
+NON_DECLARE = object()
+def _visages(fn, visage, ecran, avance):
+    if visage is NON_DECLARE: return
+    vs = [] if visage is None else ([visage] if isinstance(visage[0], (int, float)) else list(visage))
+    fn.visages = vs
+    def vis(t, ts, te):
+        p = avance(t, ts, te); out = []
+        for u0, v0, u1, v1 in vs:
+            (xa, ya), (xb, yb) = ecran(u0, v0, p), ecran(u1, v1, p); out.append((xa, ya, xb, yb))
+        return out
+    fn.visage_ecran = vis
 
-# ------------------------------------------------------------------ caméra (V1.4 § 9.1) : zoom avant, panoramique latéral, plan fixe
-def dims(name, crop=None):
-    w, h = Image.open(f'{SRC}/{name}').size
-    if crop:
-        w, h = w * (crop[2] - crop[0]), h * (crop[3] - crop[1])
-    return w, h
-def cpos(name, crop, fx, fy, sx, sy, z):
-    """Centre caméra (normalisé) qui place le point (fx, fy) de l'image au point (sx, sy) de l'écran, au zoom z."""
-    iw, ih = dims(name, crop)
-    s = max(W / iw, H / ih) * z
-    return ((fx * iw - (sx - 0.5) * W / s) / iw, (fy * ih - (sy - 0.5) * H / s) / ih)
-def K(t0, t1, name, a=(0.5, 0.5), at=(0.5, 0.5), z=(1.0, 1.06), dx=0.0, mode='color', crop=None, cap='auto', **k):
-    """Plan « Ken Burns » : le point a=(fx, fy) de l'image est placé en at=(sx, sy) ; zoom avant z0 → z1 (z1 ≥ z0) ;
-    dx : panoramique latéral (déplacement du point visé dans l'image) ; jamais de mouvement vertical."""
-    assert z[1] >= z[0], name
-    iw, ih = dims(name, crop)
-    s0 = max(W / iw, H / ih) * z[0]
-    hx, hy = W / 2 / s0 / iw, H / 2 / s0 / ih
-    c0 = cpos(name, crop, a[0], a[1], at[0], at[1], z[0])
-    c0 = (min(max(c0[0], hx), 1 - hx), min(max(c0[1], hy), 1 - hy))          # cadre bloqué par les bords de l'image
-    sy = 0.5 + (a[1] - c0[1]) * ih * s0 / H                                  # position réellement atteinte, conservée
-    sx = 0.5 + (a[0] - c0[0]) * iw * s0 / W
-    c1 = cpos(name, crop, a[0] + dx, a[1], sx, sy, z[1])
-    at = (sx, sy)
-    sh = ImgShot(t0, t1, name, mode=mode, z=z, c0=c0, c1=c1, crop=crop, credit=None, ease='io', **k)
-    sh.anchor = (a, at, dx, crop)
-    shots.append(sh)
-    text = CAP.get(name) if cap == 'auto' else cap
-    if text:
-        caption(t0, t1 + sh.xf * 0.5, text)
-    return sh
+def zone(key, c):
+    return ZONES.get(key) or cached(('zone', key), lambda: zone_utile(img(key)))
 
-# ------------------------------------------------------------------ surimpressions : nom + précision utile, halo localisé
-def label(text, sub=None, y=TAG_Y, size=60, color=GOLD2):
-    def f(fr, t, dur):
-        a = min(ease_out(t / 0.4), 1 - ease_io((t - (dur - 0.35)) / 0.35))
-        if a <= 0:
-            return
-        im = cached(('lab', text, size), lambda: gradient_text(text, font('cinzel9', size), tracking=6, glow=10))
-        if im.width > W - 30:
-            im = cached(('lab2', text, size), lambda: im.resize((W - 30, int(im.height * (W - 30) / im.width)), Image.LANCZOS))
-        paste_rgba(fr, halo(min(W, im.width + 60), size * 2.6, 0.85), W / 2, y + (22 if sub else 0), a)
-        st_ = cached(('labst', text, size), lambda: draw_text_rgba(text, font('cinzel9', size), fill=(12, 8, 5), tracking=6, stroke=6, stroke_fill=(12, 8, 5), pad=60))
-        if st_.width > im.width + 20:
-            st_ = cached(('labst2', text, size), lambda: st_.resize((im.width, int(st_.height * im.width / st_.width)), Image.LANCZOS))
-        paste_rgba(fr, st_, W / 2, y + 2, a * 0.8)
-        paste_rgba(fr, im, W / 2, y, a)
-        if sub:
-            s_im = cached(('labs', sub), lambda: draw_text_rgba(sub, font('corm_i', 46), fill=CREAM, shadow=10, stroke=1, stroke_fill=(10, 8, 6)))
-            if s_im.width > W - 30:
-                s_im = cached(('labs2', sub), lambda: s_im.resize((W - 30, int(s_im.height * (W - 30) / s_im.width)), Image.LANCZOS))
-            paste_rgba(fr, s_im, W / 2, y + size * 0.95, a * ease_out((t - 0.2) / 0.4))
-    return f
-LECTURES = []
-def lab(t0, t1, text, sub=None, y=TAG_Y, size=60):
-    ov(t0, t1, label(text, sub, y, size)); LECTURES.append((t0, t1, text + ' ' + (sub or '')))
-
-# ------------------------------------------------------------------ portrait entier sur le fond prolongé de sa photographie
-def bust_shot(name, eye, chin, eyes_y=600, chin_y=1120, z=(1.0, 1.05)):
-    """Buste photographié sur fond uni : le regard est placé en eyes_y et le menton en chin_y (au-dessus des sous-titres)."""
-    def mk():
-        im = treat(name, 'color', 3000)
-        a = np.asarray(im, np.float32)
-        edge = np.concatenate([a[:10].reshape(-1, 3), a[:, :10].reshape(-1, 3), a[:, -10:].reshape(-1, 3)])
-        bgc = np.median(edge, axis=0)
-        s = (chin_y - eyes_y) / ((chin - eye[1]) * im.height)
-        im2 = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-        m = Image.new('L', im2.size, 0); k = 90
-        ImageDraw.Draw(m).rectangle([k, k, im2.width - k, im2.height - k], fill=255)
-        m = np.asarray(m.filter(ImageFilter.GaussianBlur(k * 0.6)), np.float32)[..., None] / 255
-        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-        r = np.sqrt(((x - W / 2) / W) ** 2 + ((y - eyes_y) / H) ** 2)
-        bg = bgc[None, None, :] * (1.05 - 0.4 * np.clip(r, 0, 0.9))[..., None]
-        return bg, im2, m, s
-    def f(t, sh):
-        bg, im2, m0, s = cached(('bust', name), mk)
-        d = sh.t1 - sh.t0 + sh.xf
-        zz = lerp(z[0], z[1], ease_io(t / d))
-        im3 = im2.resize((int(im2.width * zz), int(im2.height * zz)), Image.BICUBIC)
-        mm = np.asarray(Image.fromarray((m0[..., 0] * 255).astype(np.uint8)).resize(im3.size, Image.BILINEAR), np.float32)[..., None] / 255
-        a = np.asarray(im3, np.float32)
-        x0 = int(W / 2 - eye[0] * im3.width); y0 = int(eyes_y - eye[1] * im3.height)    # zoom avant centré sur le regard
-        fr = bg.copy()
-        xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + im3.width), min(H, y0 + im3.height)
-        mk_ = mm[ya - y0:yb - y0, xa - x0:xb - x0]
-        fr[ya:yb, xa:xb] = fr[ya:yb, xa:xb] * (1 - mk_) + a[ya - y0:yb - y0, xa - x0:xb - x0] * mk_
+def photo(key, c0, z0, c1=None, z1=None, sur=None, visage=NON_DECLARE):
+    zn = zone(key, c0)
+    ph = cached(('ph', key, c0, z0, c1, z1, zn), lambda: Photo(img(key), c0, z0, c1, z1, zone=zn))
+    avance = lambda t, ts, te: smooth(clamp((t - ts) / (te - ts)))
+    def fn(t, ts, te):
+        fr = ph.frame(avance(t, ts, te))
+        if sur: sur(fr, t)
         return fr
-    return f
-def bust(t0, t1, name, eye, chin, cap='auto', **k):
-    shots.append(FuncShot(t0, t1, bust_shot(name, eye, chin, **k), credit=None))
-    if cap == 'auto' and CAP.get(name):
-        caption(t0, t1 + XF * 0.5, CAP[name])
+    fn.cle = key; fn.agr = lambda: ph.b * max(ph.z0, ph.z1)
+    _visages(fn, visage, ph.ecran, avance)
+    return fn
 
-# ------------------------------------------------------------------ objets (monnaies, torques) : image entière sur son fond de musée
-def obj_shot(name, box, size=980, cy=760, z=(1.0, 1.07), mode='color', light=True, bgcol=None):
-    """Objet entier (monnaie, bijou) agrandi sur le fond neutre de sa propre photographie de musée (prolongé), éclairage doux."""
-    def mk():
-        im = treat(name, mode, 2400, crop=box)
-        a = np.asarray(im, np.float32)
-        edge = np.concatenate([a[:8].reshape(-1, 3), a[-8:].reshape(-1, 3), a[:, :8].reshape(-1, 3), a[:, -8:].reshape(-1, 3)])
-        bgc = np.median(edge, axis=0) if bgcol is None else np.array(bgcol, np.float32)
-        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-        r = np.sqrt(((x - W / 2) / W) ** 2 + ((y - cy) / H) ** 2)
-        bg = bgc[None, None, :] * (1.08 - 0.55 * np.clip(r, 0, 0.8))[..., None] if light else bgc[None, None, :] * np.ones((H, W, 1))
-        s = size / max(im.width, im.height)
-        im2 = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-        m = Image.new('L', im2.size, 0); iw, ih = im2.size; k = int(0.035 * max(iw, ih))
-        ImageDraw.Draw(m).ellipse([k, k, iw - k, ih - k], fill=255)
-        m = np.asarray(m.filter(ImageFilter.GaussianBlur(k * 0.8)), np.float32)[..., None] / 255
-        return bg, im2, m
-    def f(t, sh):
-        bg, im2, m0 = cached(('obj', name, box, size, cy, bgcol), mk)
-        fr = bg.copy()
-        d = sh.t1 - sh.t0 + sh.xf
-        zz = lerp(z[0], z[1], ease_io(t / d))
-        im3 = im2.resize((int(im2.width * zz), int(im2.height * zz)), Image.BICUBIC)
-        a = np.asarray(im3, np.float32)
-        mm = np.asarray(Image.fromarray((m0[..., 0] * 255).astype(np.uint8)).resize(im3.size, Image.BILINEAR), np.float32)[..., None] / 255
-        x0, y0 = int(W / 2 - im3.width / 2), int(cy - im3.height / 2)
-        xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + im3.width), min(H, y0 + im3.height)
-        mk_ = mm[ya - y0:yb - y0, xa - x0:xb - x0]
-        fr[ya:yb, xa:xb] = fr[ya:yb, xa:xb] * (1 - mk_) + a[ya - y0:yb - y0, xa - x0:xb - x0] * mk_
+def plan(t0, t1, key, c0, z0, c1=None, z1=None, sur=None, visage=NON_DECLARE):
+    film.plan(t0, t1, photo(key, c0, z0, c1, z1, sur, visage))
+
+def doc(t0, t1, key, sur=None, visage=NON_DECLARE, **k):
+    dc = cached(('doc', key, tuple(sorted(k.items()))), lambda: Document(img(key), **k))
+    avance = lambda t, ts, te: clamp((t - ts) / (te - ts))
+    def fn(t, ts, te):
+        fr = dc.frame(avance(t, ts, te))
+        if sur: sur(fr, t)
         return fr
+    fn.cle = key; fn.agr = lambda: 1.0
+    _visages(fn, visage, dc.ecran, avance)
+    film.plan(t0, t1, fn, fond_blanc=True)
+
+def ET(titre, sous, t0, t1, **k): return lambda fr, t: etiquette(fr, t, t0, t1, titre, sous, **k)
+def DT(t0, txt, leg=None, t1=None, base=1180, **k): return lambda fr, t: date(fr, t, t0, txt, leg, None, base=base, t1=t1, **k)
+def ENS(*fs):
+    def f(fr, t):
+        for g in fs: g(fr, t)
     return f
-def coin(t0, t1, name, box, size=960, cy=760, z=(1.0, 1.08), xf=XF, bgcol=None):
-    shots.append(FuncShot(t0, t1, obj_shot(name, box, size, cy, z, bgcol=bgcol), credit=None, xf=xf))
-    if CAP.get(name):
-        caption(t0, t1 + xf * 0.5, CAP[name])
 
-# ------------------------------------------------------------------ cartes
-ROME = load_geo(f'{WORK}/rome.geojson')
-RF = {f['properties']['cls']: [f] for f in ROME['features']}
-FRANCE = [f for f in load_geo('/home/claude/countries10.geojson')['features'] if f.get('id') in ('250', 250) or f['properties'].get('name') == 'France']
-ROUGE, OR_, BLEU, VIOLET = (178, 52, 44), (226, 170, 64), (70, 140, 196), (150, 52, 120)
-MAPS = ['med', 'gaule', 'italie', 'est']
-_maps = {}
-def getmap(key):
-    if key in _maps:
-        return _maps[key]
-    if key == 'med':
-        m = AnimMap('jc_med', view_bbox(15, 40, 46), px_w=3600, fills=[
-            ('r100', RF['r100'], ROUGE, 0.62, (236, 120, 100)), ('e27', RF['e27'], VIOLET, 0.6, (230, 150, 210)),
-            ('prov', RF['narbonnaise'] + RF['cisalpine'] + RF['illyrie'], OR_, 0.7, (255, 220, 140))])
-    elif key == 'gaule':
-        m = AnimMap('jc_gaule', view_bbox(4.5, 46.2, 19), px_w=3200, fills=[
-            ('r58', RF['r58'], ROUGE, 0.6, (236, 120, 100)), ('gaule', RF['gaule'], OR_, 0.62, (255, 220, 140)),
-            ('fr', FRANCE, (0, 0, 0), 0.0, (240, 240, 240))])
-    elif key == 'italie':
-        m = AnimMap('jc_italie', view_bbox(12.0, 43.4, 9), px_w=3000, fills=[
-            ('cis', RF['cisalpine'], OR_, 0.55, (255, 220, 140)), ('r44', RF['r44'], ROUGE, 0.45, (236, 120, 100))])
-    elif key == 'est':
-        m = AnimMap('jc_est', view_bbox(21.5, 37.5, 26), px_w=3200, fills=[('r50', RF['r50'], ROUGE, 0.5, (236, 120, 100)),
-            ('eg', RF['egypte'], BLEU, 0.62, (160, 210, 240))])
-    _maps[key] = m
-    return m
-P_ROME = (12.48, 41.89); P_RUB = (12.42, 44.16); P_RAV = (12.20, 44.42); P_RIM = (12.57, 44.06); P_ALES = (4.50, 47.54)
-P_PHARS = (22.38, 39.30); P_ALEX = (29.92, 31.20); P_BRIND = (17.94, 40.63); P_DYRR = (19.45, 41.32); P_PELUS = (32.55, 31.04)
+# ------------------------------------------------------------------ visages déclarés (fractions de l'image)
+V_TRIOMPHE = (0.62, 0.10, 0.73, 0.22)   # ART-0083, César sur son char
+V_BUSTE = (0.40, 0.15, 0.62, 0.40)      # ART-0035
+V_RELIEF = (0.40, 0.30, 0.56, 0.50)     # ART-0036
+V_POMPEE = (0.30, 0.15, 0.70, 0.85)     # ART-0093
+V_CRASSUS = (0.33, 0.20, 0.65, 0.80)    # ART-0092
+V_VERCI = (0.27, 0.22, 0.33, 0.31)      # ART-0094, Vercingétorix à cheval
+V_CESAR_ROYER = (0.53, 0.27, 0.59, 0.36)
+V_DPOMPEE = (0.15, 0.25, 0.32, 0.70)    # ART-0051, avers
+V_SENAT = (0.47, 0.05, 0.55, 0.15)      # ART-0046, César debout
+V_RUBICON = (0.47, 0.06, 0.54, 0.17)    # ART-0096
+V_CLEO = [(0.29, 0.19, 0.39, 0.32), (0.45, 0.20, 0.53, 0.32)]   # ART-0059, Cléopâtre et César
+V_YVON = (0.50, 0.21, 0.56, 0.33)       # ART-0097
+V_BOLS = (0.15, 0.10, 0.55, 0.45)       # ART-0043
+V_DENIER = (0.12, 0.25, 0.36, 0.75)     # ART-0040, avers
+V_BRUTUS = (0.35, 0.25, 0.62, 0.65)     # ART-0050
+V_OCTAVE = [(0.10, 0.10, 0.40, 0.85), (0.60, 0.10, 0.90, 0.85)]  # ART-0042, Octave et le divin Jules
+V_AUGUSTE = (0.20, 0.20, 0.80, 0.80)    # ART-0064
 
-def m_med(t, sh):
-    """Rome vers 100 av. J.-C. : le bassin méditerranéen."""
-    m = getmap('med'); d = sh.t1 - sh.t0 + sh.xf
-    aff = cam_path(m, t, d, (14.0, 40.0, 1.45), (14.0, 40.0, 1.55))
-    fr = m.frame(aff, {'r100': ease_out((t - 0.4) / 1.4)})
-    x, y = m.to_screen(aff, *P_ROME)
-    marker(fr, x, y, t, label='ROME', side='left', alpha=ease_out((t - 0.2) / 0.5))
-    a = ease_out((t - 1.6) / 0.6)
-    if a > 0:
-        mx, my = m.to_screen(aff, 18.0, 35.2)
-        map_label(fr, 'MER MÉDITERRANÉE', mx, my, size=40, alpha=a * 0.9, color=ICE, f='corm_i', tracking=6)
-        legend(fr, [('Territoire romain vers 100 av. J.-C.', ROUGE, 1.0)], y0=1560, alpha=a, x=90)
-    return fr
+# ------------------------------------------------------------------ cartes : le monde romain (MAP-0007, Natural Earth)
+def _blanc_bas(fr):
+    """Aucun élément cartographique derrière les sous-titres : fondu blanc sous y ≈ 1300 ; mention de la source des
+    frontières exigée par la licence CC BY 4.0 de MAP-0007 (gris, en bas de la carte)."""
+    m = cached('blancbas', lambda: Image.fromarray(np.array([[int(255 * smooth((y - 1250) / 70))] * W for y in range(H)], np.uint8)))
+    fr.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), BLANC).split(), m)))
+    put(fr, cached('src_clio', lambda: text_layer('Frontières d’après Cliopatria (Seshat, CC BY 4.0)', F(30, 400), GRIS)), 72, 1836)
+def _zones(cls):
+    G = cached('maprome', lambda: json.load(open(img('rome'))))
+    return [f for f in G['features'] if f['properties']['cls'] in cls]
+def _cam(fr, t, ts, te, C, lon, lat):
+    z = 1.0 + 0.025 * clamp((t - ts) / (te - ts)); x, y = C.P(lon, lat)
+    return fr.transform((W, H), Image.EXTENT, (x - x / z, y - y / z, x - x / z + W / z, y - y / z + H / z), Image.BICUBIC).convert('RGBA')
+def _ville(fr, C, lon, lat, nom, a=1.0, dx=26, dy=-24):
+    if a <= 0: return
+    x, y = C.P(lon, lat); d = ImageDraw.Draw(fr)
+    d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=NOIR + (int(255 * a),))
+    put(fr, cached(('ville', nom), lambda: text_layer(nom, F(36, 560), NOIR)), x + dx, y + dy, a)
 
-def m_provinces(t, sh):
-    """59 av. J.-C. : les provinces de César."""
-    m = getmap('med'); d = sh.t1 - sh.t0 + sh.xf
-    aff = cam_path(m, t, d, (10.4, 44.1, 2.0), (10.4, 44.1, 2.15))
-    fr = m.frame(aff, {'r100': 0.35, 'prov': ease_out((t - 0.2) / 0.8)})
-    for txt, lon, lat in [('Narbonnaise', 3.8, 43.9), ('Gaule cisalpine', 10.2, 45.6), ('Illyricum', 16.6, 43.6)]:
-        x, y = m.to_screen(aff, lon, lat)
-        map_label(fr, txt, x, y, size=50, alpha=ease_out((t - 0.5) / 0.5), f='corm_i', tracking=2)
-    legend(fr, [('Provinces confiées à César', OR_, 1.0)], y0=1560, alpha=ease_out(t / 0.6), x=90)
-    return fr
+CM = Carte(16.0, 39.0, 16, yc=700)
+def carte_mediterranee():
+    """« À cette époque, Rome domine déjà une grande partie du bassin méditerranéen. » Le territoire romain vers
+    100 av. J.-C. (corail) apparaît sur « Rome » ; Rome située."""
+    def calques():
+        img('terres'); M0 = CM.fond(); M1 = CM.aplat(M0, _zones(('r100',)), CORAIL)
+        return CM.reduire(M0), CM.reduire(M1)
+    def fn(t, ts, te):
+        M0, M1 = cached('medit', calques)
+        a = fade(t, wt('republique', 'Rome') - 0.05, 0.6)
+        fr = _cam(Image.fromarray((M0 + (M1 - M0) * a).astype(np.uint8)).convert('RGBA'), t, ts, te, CM, 16.0, 39.0)
+        _blanc_bas(fr)
+        carte_titre(fr, t, ts + 0.1, 'Rome vers 100 av. J.-C.')
+        carte_legende(fr, [(CORAIL, 'Territoire romain', a)])
+        return fr
+    fn.cle = 'rome'; fn.agr = lambda: 1.0
+    return fn
 
-def m_gaule(t, sh):
-    """58-50 av. J.-C. : la conquête de la Gaule ; la France actuelle en pointillés."""
-    m = getmap('gaule'); d = sh.t1 - sh.t0 + sh.xf
-    aff = cam_path(m, t, d, (3.4, 46.8, 1.05), (3.4, 46.8, 1.12))
-    # remplissage progressif du sud vers le nord (avancée des légions)
-    prog = ease_io((t - 1.2) / 3.4)
-    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
-    edge = 1.0 - prog * 1.25
-    mask = np.clip((yy - edge) / 0.18, 0, 1)
-    fr = m.frame(aff, {'r58': 1.0, 'gaule': 1.0 if prog > 0 else 0}, {'gaule': mask})
-    # légions : flèches depuis la Narbonnaise
-    def dr(dd):
-        for path in [[(4.8, 44.4), (4.8, 46.0), (4.3, 47.6), (3.4, 49.4)], [(5.2, 44.6), (6.0, 46.6), (6.6, 48.6)], [(3.0, 43.6), (1.0, 45.5), (-1.0, 47.4)]]:
-            pts = [m.to_screen(aff, *p) for p in path]
-            draw_route(dd, pts, ease_io((t - 1.0) / 3.0), (240, 90, 70, 255), width=9)
-    fr = overlay_routes(fr, dr)
-    tf = wt('gaule', 'France') - S('gaule') + 0.2 - (sh.t0 - S('gaule'))
-    a_fr = ease_out((t - tf) / 0.5)
-    if a_fr > 0:
-        def drf(dd):
-            for ft in FRANCE:
-                geom = ft['geometry']
-                polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
-                for poly in polys:
-                    ring = poly[0]
-                    if max(p[0] for p in ring) < -6 or min(p[1] for p in ring) < 41:
-                        continue
-                    pts = [m.to_screen(aff, *p) for p in ring[::2]]
-                    draw_route(dd, pts, 1.0, (255, 255, 255, int(235 * a_fr)), width=4, dash=16, head=False)
-        fr = overlay_routes(fr, drf)
-        x, y = m.to_screen(aff, 2.0, 46.4)
-        map_label(fr, 'France actuelle', x, y, size=40, alpha=a_fr, color=(255, 255, 255), f='corm_i', tracking=2)
-    ag = ease_out((t - 2.0) / 0.6)
-    x, y = m.to_screen(aff, 2.6, 48.2)
-    map_label(fr, 'GAULE', x, y, size=64, alpha=ag * (1 - a_fr * 0.6), tracking=14)
-    legend(fr, [('Territoire romain en 58 av. J.-C.', ROUGE, 1.0), ('Gaule conquise par César', OR_, ag)], y0=1530, alpha=ease_out(t / 0.6), x=90)
-    return fr
+CG = Carte(7.0, 45.0, 34, yc=700)
+def carte_gaule():
+    """Rappel narratif déclaré (même carte, plus près) : « César devient consul, puis obtient le commandement de
+    plusieurs provinces » : provinces de César (safran) sur « provinces » ; « ses légions envahissent la Gaule » :
+    la Gaule chevelue (bleu canard) sur « Gaule » ; titre « La guerre des Gaules » au début de la phrase."""
+    PROV = ('cisalpine', 'narbonnaise', 'illyrie')
+    def calques():
+        img('terres'); M0 = CG.aplat(CG.fond(), _zones(('r58',)), CORAIL); M1 = CG.aplat(M0, _zones(PROV), SAFRAN)
+        M2 = CG.aplat(M1, _zones(('gaule',)), CANARD)
+        return CG.reduire(M0), CG.reduire(M1), CG.reduire(M2)
+    t_g = S('gaule')
+    def fn(t, ts, te):
+        M0, M1, M2 = cached('gaule', calques)
+        a1 = fade(t, wt('triumvirat', 'provinces.') - 0.05, 0.6); a2 = fade(t, wt('gaule', 'Gaule,') - 0.05, 0.6)
+        fr = Image.fromarray((M0 + (M1 - M0) * a1 + (M2 - M1) * a2).astype(np.uint8)).convert('RGBA')
+        fr = _cam(fr, t, ts, te, CG, 7.0, 45.0)
+        _ville(fr, CG, 12.48, 41.9, 'Rome', 1.0)
+        _blanc_bas(fr)
+        if t < t_g - 0.2: carte_titre(fr, t, ts + 0.1, 'Les provinces de César')
+        else: carte_titre(fr, t, t_g - 0.2, 'La guerre des Gaules')
+        carte_legende(fr, [(CORAIL, 'Territoire romain', 1.0), (SAFRAN, 'Provinces confiées à César', a1),
+                           (CANARD, 'Gaule conquise, 58-50 av. J.-C.', a2)])
+        return fr
+    fn.cle = 'rome'; fn.agr = lambda: 1.0
+    return fn
 
-def m_rubicon(t, sh):
-    """49 av. J.-C. : le Rubicon, limite de la province de César."""
-    m = getmap('italie'); d = sh.t1 - sh.t0 + sh.xf
-    aff = cam_path(m, t, d, (12.0, 43.3, 1.3), (12.0, 43.3, 1.38))
-    fr = m.frame(aff, {'cis': 1.0})
-    def dr(dd):
-        lim = [m.to_screen(aff, *p) for p in [(9.95, 44.05), (10.5, 44.2), (11.5, 44.05), (12.42, 44.16)]]
-        draw_route(dd, lim, ease_io(t / 1.2), (255, 236, 180, 255), width=6, dash=20, head=False)
-        r = [m.to_screen(aff, *p) for p in [(11.95, 43.95), (12.15, 44.05), (12.30, 44.10), (12.42, 44.16)]]
-        draw_route(dd, r, ease_io((t - 0.6) / 0.8), (110, 190, 255, 255), width=8, head=False)
-        march = [m.to_screen(aff, *p) for p in [P_RAV, (12.36, 44.22), P_RUB, P_RIM, (12.9, 43.6), (12.6, 42.6), P_ROME]]
-        draw_route(dd, march, ease_io((t - 2.4) / (d - 2.8)), (240, 80, 60, 255), width=11)
-    fr = overlay_routes(fr, dr)
-    x, y = m.to_screen(aff, *P_RUB)
-    marker(fr, x, y, t, color=(120, 200, 255), label='RUBICON', side='right', alpha=ease_out((t - 0.8) / 0.5))
-    for txt, lon, lat, al in [('Province de César', 10.6, 44.75, 1), ('ITALIE', 11.9, 43.2, 1), ('Ravenne', 12.20, 44.42, 1), ('Rome', 12.48, 41.89, 1)]:
-        x, y = m.to_screen(aff, lon, lat)
-        map_label(fr, txt, x, y - (40 if txt in ('Ravenne', 'Rome') else 0), size=46 if txt == 'ITALIE' else 38,
-                  alpha=ease_out((t - 0.4) / 0.5), f='cinzel' if txt == 'ITALIE' else 'corm_i', tracking=10 if txt == 'ITALIE' else 2)
-    a = ease_out((t - 1.4) / 0.5)
-    legend(fr, [('Province de César', OR_, 1.0), ('Limite de son commandement', (255, 236, 180), a)], y0=1530, alpha=ease_out(t / 0.5), x=90)
-    return fr
+# ------------------------------------------------------------------ compositions de personnages
+TW, TH = 300, 560
+def compo_triumvirat():
+    """« Cette alliance, conclue en 60 avant Jésus-Christ, est appelée le premier triumvirat. » Les trois portraits
+    de la séquence (même séquence continue : relief de César, Pompée, Crassus), nom sous chacun ; zoom très lent."""
+    PORTS = [('César', 'relief', (0.30, 0.22, 0.66, 0.62), V_RELIEF, None), ('Pompée', 'pompee', (0.27, 0.08, 0.73, 0.90), V_POMPEE, None),
+             ('Crassus', 'crassus', (0.30, 0.15, 0.70, 0.90), V_CRASSUS, 'portrait présumé')]
+    POSP = [(68 + i * (TW + 22), 400) for i in range(3)]
+    def base():
+        im = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(im)
+        put(im, text_layer('Le premier triumvirat', F(64, 640), NOIR), 68, 200)
+        put(im, text_layer('60 av. J.-C.', F(40, 400), GRIS), 68, 290)
+        faces = []
+        for (nom, key, box, vis, sous), (x, y) in zip(PORTS, POSP):
+            p = Image.open(img(key)).convert('RGB'); w0, h0 = p.size
+            bx = (int(box[0] * w0), int(box[1] * h0), int(box[2] * w0), int(box[3] * h0)); p = p.crop(bx)
+            r = max(TW / p.width, TH / p.height); pw, ph = round(p.width * r), round(p.height * r)
+            p = p.resize((pw, ph), Image.LANCZOS); ox, oy = (pw - TW) // 2, (ph - TH) // 2
+            p = p.crop((ox, oy, ox + TW, oy + TH)); im.paste(p, (x, y))
+            fx = lambda u: x + ((u * w0 - bx[0]) * r - ox); fy = lambda v: y + ((v * h0 - bx[1]) * r - oy)
+            faces.append((max(x, fx(vis[0])), max(y, fy(vis[1])), min(x + TW, fx(vis[2])), min(y + TH, fy(vis[3]))))
+            d.rectangle((x, y + TH + 12, x + 56, y + TH + 18), fill=CORAIL)
+            put(im, text_layer(nom, F(44, 620), NOIR), x, y + TH + 34)
+            if sous: put(im, text_layer(sous, F(32, 460), GRIS), x, y + TH + 94)
+        return im, faces
+    Z0, Z1, FOY = 1.0, 1.025, (W / 2, 640)
+    def zoom(t, ts, te): return Z0 + (Z1 - Z0) * smooth(clamp((t - ts) / (te - ts)))
+    def fn(t, ts, te):
+        im, _ = cached('compo_tri', base); z = zoom(t, ts, te); fx, fy = FOY
+        x0, y0 = fx - fx / z, fy - fy / z
+        return im.transform((W, H), Image.EXTENT, (x0, y0, x0 + W / z, y0 + H / z), Image.BICUBIC)
+    fn.cle = 'triumvirat'; fn.agr = lambda: 1.0
+    fn.visages = [p[3] for p in PORTS]
+    def vis(t, ts, te):
+        _, faces = cached('compo_tri', base); z = zoom(t, ts, te); fx, fy = FOY
+        return [((a - fx) * z + fx, (b - fy) * z + fy, (c - fx) * z + fx, (e - fy) * z + fy) for a, b, c, e in faces]
+    fn.visage_ecran = vis
+    return fn
 
-def m_pharsale(t, sh):
-    """48 av. J.-C. : Pharsale, puis la poursuite de Pompée jusqu'en Égypte."""
-    m = getmap('est'); d = sh.t1 - sh.t0 + sh.xf
-    aff = cam_path(m, t, d, (24.5, 36.3, 1.15), (24.5, 36.3, 1.22))
-    fr = m.frame(aff, {'r50': 1.0, 'eg': ease_out((t - 1.8) / 0.8)})
-    def dr(dd):
-        a = [m.to_screen(aff, *p) for p in [P_BRIND, P_DYRR, (20.8, 40.3), P_PHARS]]
-        draw_route(dd, a, ease_io(t / 1.3), (240, 80, 60, 255), width=10)
-        b = [m.to_screen(aff, *p) for p in [P_PHARS, (23.4, 38.0), (26.5, 34.5), P_ALEX]]
-        draw_route(dd, b, ease_io((t - 2.2) / (d - 2.8)), (240, 80, 60, 255), width=10)
-    fr = overlay_routes(fr, dr)
-    x, y = m.to_screen(aff, *P_PHARS)
-    marker(fr, x, y, t, label='PHARSALE', sub='Grèce', side='right', alpha=ease_out((t - 0.6) / 0.5))
-    x, y = m.to_screen(aff, *P_ALEX)
-    marker(fr, x, y, t, color=(150, 210, 250), label='ALEXANDRIE', sub='Égypte', side='left', alpha=ease_out((t - 2.6) / 0.5))
-    x, y = m.to_screen(aff, *P_ROME)
-    map_label(fr, 'Rome', x, y - 40, size=38, alpha=ease_out(t / 0.5), f='corm_i', tracking=2)
-    legend(fr, [('Territoire romain', ROUGE, 1.0), ('Égypte', BLEU, ease_out((t - 1.8) / 0.6))], y0=1560, alpha=ease_out(t / 0.6), x=90)
-    return fr
+def compo_octave():
+    """« Octave, le petit-neveu et héritier adoptif de César » : la monnaie d'Octavien et du divin Jules présentée en
+    document ; sous chaque effigie, son nom (Octave à gauche, César divinisé à droite, d'après la notice)."""
+    dc = cached(('doc', 'octave'), lambda: Document(img('octave'), box=(380, 1060), marge=60, z0=1.0, z1=1.04, foyer=(0.5, 0.5)))
+    NOMS = [('Octave', None, 0.29), ('César', 'divinisé', 0.73)]
+    avance = lambda t, ts, te: clamp((t - ts) / (te - ts))
+    def fn(t, ts, te):
+        p = avance(t, ts, te); fr = dc.frame(p); d = ImageDraw.Draw(fr)
+        for nom, sous, u in NOMS:
+            x, y = dc.ecran(u, 1.0, p)
+            b = text_layer(nom, F(50, 640), NOIR)
+            d.rectangle((x - 28, y + 22, x + 28, y + 28), fill=CORAIL)
+            put(fr, b, int(x - (b[0].width - 2 * b[1]) / 2), int(y + 40))
+            if sous:
+                a = text_layer(sous, F(36, 460), GRIS); put(fr, a, int(x - (a[0].width - 2 * a[1]) / 2), int(y + 104))
+        return fr
+    fn.cle = 'octave'; fn.agr = lambda: 1.0
+    _visages(fn, V_OCTAVE, dc.ecran, avance)
+    return fn
 
-def m_empire(t, sh):
-    """27 av. J.-C. : l'Empire romain d'Auguste."""
-    m = getmap('med'); d = sh.t1 - sh.t0 + sh.xf
-    aff = cam_path(m, t, d, (15, 40, 1.1), (15, 40, 1.18))
-    fr = m.frame(aff, {'e27': ease_out(t / 0.9)})
-    x, y = m.to_screen(aff, *P_ROME)
-    marker(fr, x, y, t, label='ROME', side='left', alpha=ease_out(t / 0.4))
-    legend(fr, [('Empire romain en 27 av. J.-C.', VIOLET, 1.0)], y0=1560, alpha=ease_out(t / 0.5), x=90)
-    return fr
+def construire():
+    """Découpage (12/12/2026 ; Guidelines V1.16 § 8.2, § 9.1, § 10) : une image, une séquence ; chaque coupe sur les mots
+    qui justifient l'image (relevé : controle/coupes.txt) ; un rappel narratif déclaré (la carte du monde romain)."""
+    w = wt
+    # 1. accroche : le triomphe (célébrité, pouvoir) ; titre sur le buste de Ferrucci
+    a1, r0 = cut('accroche', 'Pourtant,'), cut('republique', 'Jules')
+    plan(0.0, a1, 'triomphe', (0.68, 0.30), 1.25, (0.68, 0.30), 1.32, visage=V_TRIOMPHE)
+    t_tit = w('accroche', 'Jules') - 0.08; t_fin_tit = w('accroche', 'empereur.', end=True) + 0.3
+    def ouv(fr, t):
+        g = fade(t, t_tit - 0.3, 0.5) * (1 - fade(t, t_fin_tit, 0.6))
+        if g > 0:
+            d = degrade_bas().copy(); d.putalpha(d.getchannel('A').point(lambda v: int(v * g))); fr.alpha_composite(d)
+            tmp = Image.new('RGBA', fr.size, (0, 0, 0, 0))
+            ouverture(tmp, t, t_tit, 'Jules César', 'Le conquérant qui a fait basculer Rome', taille_min=80)
+            if g < 1: tmp.putalpha(tmp.getchannel('A').point(lambda v: int(v * g)))
+            fr.alpha_composite(tmp)
+    plan(a1, r0, 'buste', (0.50, 0.30), 1.0, (0.50, 0.30), 1.05, sur=ouv, visage=V_BUSTE)
+    # 2. la République : une famille aristocratique (Boscoreale) ; la carte ; le Sénat ; la violence des factions
+    r1, r2, r3, k0 = cut('republique', 'À'), cut('republique', "C'est"), cut('republique', 'Mais', 2), cut('triumvirat', 'Ambitieux,')
+    plan(r0, r1, 'fresque', (0.45, 0.42), 1.0, (0.45, 0.42), 1.05, visage=None)
+    film.plan(r1, r2, carte_mediterranee(), fond_blanc=True)
+    plan(r2, r3, 'senateurs', (0.55, 0.62), 1.0, (0.55, 0.62), 1.06, visage=None,
+         sur=ET('Le Sénat', None, r2 + 0.4, r3 + 0.1, y0=1100))
+    doc(r3, k0, 'marius', crop=(0.15, 0.10, 0.85, 0.80), box=(250, 1250), marge=60, z0=1.0, z1=1.04, foyer=(0.5, 0.45), visage=None)
+    # 3. le triumvirat : César, Pompée, Crassus, puis les trois réunis ; consul et provinces (carte, rappel)
+    k1, k2, k3, k4 = cut('triumvirat', 'Pompée,'), cut('triumvirat', 'et', 2), cut('triumvirat', 'Cette'), cut('triumvirat', 'César', 2)
+    plan(k0, k1, 'relief', (0.50, 0.42), 1.0, (0.50, 0.42), 1.06, visage=V_RELIEF)
+    plan(k1, k2, 'pompee', (0.50, 0.80), 1.0, (0.50, 0.80), 1.05, visage=V_POMPEE)   # nommé par la voix et la composition
+    plan(k2, k3, 'crassus', (0.50, 0.80), 1.0, (0.50, 0.80), 1.05, visage=V_CRASSUS)  # « portrait présumé » : composition
+    film.plan(k3, k4, compo_triumvirat(), fond_blanc=True)
+    g1 = cut('gaule', 'Les')
+    film.plan(k4, g1, carte_gaule(), fond_blanc=True)
+    # 4. la Gaule : les peuples gaulois (Chassériau) ; Vercingétorix et Alésia (Royer) ; butin ; captifs
+    g2, l1, l2, l3, b0 = cut('gaule', 'derrière'), cut('alesia', 'César'), cut('alesia', 'lui'), cut('alesia', 'Pour'), cut('rubicon', 'À')
+    plan(g1, g2, 'gaulois', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None,
+         sur=DT(w('gaule', '52') - 0.05, '52', 'av. J.-C.', t1=g2))
+    plan(g2, l1, 'royer', (0.27, 0.36), 1.25, (0.27, 0.33), 1.32, visage=V_VERCI,
+         sur=ET('Vercingétorix', None, g2 + 0.1, l1 + 0.1, y0=1100))
+    plan(l1, l2, 'royer', (0.56, 0.42), 1.25, (0.56, 0.40), 1.31, visage=V_CESAR_ROYER,
+         sur=ET('Alésia', '52 av. J.-C.', l1 + 0.1, l2 + 0.1, y0=1100))
+    plan(l2, l3, 'trophees', (0.62, 0.62), 1.06, (0.62, 0.62), 1.11, visage=None)
+    plan(l3, b0, 'captifs', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None)
+    # 5. le Rubicon : Rome ; Pompée ; le Sénat ; le passage du Rubicon (Boulanger, trois cadrages) ; la guerre civile
+    b1, b2, b3, b4, b5, b6, x0 = (cut('rubicon', 'Pompée'), cut('rubicon', 'Le', 2), cut('rubicon', 'En'), cut('rubicon', 'Il'),
+                                  cut('rubicon', 'Selon'), cut('rubicon', 'En', 3), cut('guerre', 'Il'))
+    plan(b0, b1, 'forum', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None,
+         sur=ET('Rome', 'le Forum', b0 + 0.1, b1 + 0.1, y0=1100))  # « À Rome, cette puissance inquiète. Crassus est mort »
+    doc(b1, b2, 'denier_pompee', crop=(0.03, 0.10, 0.47, 0.85), box=(300, 1200), marge=120, z0=1.0, z1=1.04, foyer=(0.5, 0.45),
+        visage=((0.15 - 0.03) / 0.44, (0.25 - 0.10) / 0.75, (0.32 - 0.03) / 0.44, (0.70 - 0.10) / 0.75),
+        sur=ET('Pompée', None, b1 + 0.1, b2 + 0.1, y0=1100))
+    doc(b2, b3, 'senat', box=(160, 1260), marge=50, z0=1.0, z1=1.04, foyer=(0.5, 0.3), visage=V_SENAT)
+    plan(b3, b5, 'rubicon', (0.50, 0.45), 1.0, (0.50, 0.42), 1.08, visage=V_RUBICON,
+         sur=DT(w('rubicon', '49') - 0.05, '49', 'av. J.-C. · le Rubicon', t1=b4 + 0.1))  # le passage du Rubicon, en entier
+    # « Selon la tradition, il prononce alors ces mots » : César, celui qui parle (agrandissement limité : 1 382 px)
+    plan(b5, b6, 'rubicon', (0.50, 0.24), 1.30, (0.50, 0.22), 1.36, visage=V_RUBICON)
+    plan(b6, x0, 'guerre', (0.62, 0.50), 1.0, (0.62, 0.50), 1.05, visage=None)
+    # 6. Pharsale (cassone : la bataille, puis la mort de Pompée en Égypte) ; Cléopâtre
+    x1, p0 = cut('guerre', "C'est"), cut('pouvoir', 'Après')
+    doc(x0, x1, 'pharsale', crop=(0.55, 0.0, 1.0, 1.0), box=(470, 1290), marge=40, z0=1.0, z1=1.04, foyer=(0.5, 0.5), visage=None,
+        sur=DT(w('guerre', '48') - 0.05, '48', 'av. J.-C. · Pharsale', t1=x1 + 0.1, base=330, sombre=True))
+    plan(x1, p0, 'cleopatre', (0.42, 0.35), 1.15, (0.42, 0.35), 1.21, visage=V_CLEO,
+         sur=ET('Cléopâtre', 'reine d’Égypte', x1 + 0.1, p0 + 0.1, y0=1100))
+    # 7. le pouvoir : le maître de Rome (Yvon) ; réformes, vétérans, calendrier ; dictateur à vie (Bolswert, denier)
+    p1, p2, p3, p4 = cut('pouvoir', 'Il'), cut('pouvoir', 'Mais'), cut('pouvoir', 'En', 2), cut('pouvoir', 'Pour')
+    doc(p0, p1, 'yvon', crop=(0.30, 0.04, 0.80, 0.96), box=(160, 1290), marge=50, z0=1.0, z1=1.05, foyer=(0.44, 0.33),
+        visage=((0.50 - 0.30) / 0.5, (0.21 - 0.04) / 0.92, (0.56 - 0.30) / 0.5, (0.33 - 0.04) / 0.92))
+    plan(p1, p2, 'legion', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None,
+         sur=DT(w('pouvoir', 'nouveau') - 0.05, '46', 'av. J.-C. · calendrier julien', t1=p2 + 0.1))
+    plan(p2, p3, 'bolswert', (0.40, 0.33), 1.0, (0.40, 0.33), 1.06, visage=V_BOLS)
+    doc(p3, p4, 'denier', crop=(0.02, 0.10, 0.50, 0.92), box=(470, 1290), marge=130, z0=1.0, z1=1.05, foyer=(0.5, 0.5),
+        visage=((0.12 - 0.02) / 0.48, (0.25 - 0.10) / 0.82, (0.36 - 0.02) / 0.48, (0.75 - 0.10) / 0.82),
+        sur=DT(w('pouvoir', '44') - 0.05, '44', 'av. J.-C. · dictateur à vie', t1=w('pouvoir', 'temporaire.', end=True), base=330, sombre=True))
+    # 8. les ides de mars : l'assassinat (Camuccini) ; Brutus ; la mort de César (Gérôme)
+    i1, i2, u0 = cut('ides', 'Brutus', 2), cut('ides', 'Les'), cut('auguste', 'De')
+    doc(p4, i1, 'camuccini', crop=(0.22, 0.22, 0.82, 0.97), box=(470, 1290), marge=40, z0=1.0, z1=1.05, foyer=(0.5, 0.4), visage=None,
+        sur=DT(w('ides', '15') - 0.05, '44', 'av. J.-C. · 15 mars', t1=i1 + 0.1, base=330, sombre=True))
+    doc(i1, i2, 'brutus', crop=(0.25, 0.25, 0.75, 0.75), box=(300, 1200), marge=150, z0=1.0, z1=1.04, foyer=(0.5, 0.5),
+        visage=((0.35 - 0.25) / 0.5, 0.0, (0.62 - 0.25) / 0.5, (0.65 - 0.25) / 0.5),
+        sur=ET('Brutus', None, i1 + 0.1, i2 + 0.1, y0=1100))
+    doc(i2, u0, 'gerome', crop=(0.40, 0.08, 0.92, 0.78), box=(200, 1290), marge=40, z0=1.0, z1=1.05, foyer=(0.5, 0.5), visage=None)
+    # 9. Auguste : les guerres civiles (Actium) ; Octave héritier de César ; Auguste, premier empereur
+    u1, u2, q9 = cut('auguste', 'Octave,'), cut('auguste', 'En'), cut('retenir', 'Ce', d=0.30)
+    plan(u0, u1, 'actium', (0.45, 0.55), 1.0, (0.45, 0.55), 1.05, visage=None)
+    film.plan(u1, u2, compo_octave(), fond_blanc=True)
+    plan(u2, q9, 'auguste', (0.50, 0.72), 1.0, (0.50, 0.72), 1.05, visage=V_AUGUSTE,
+         sur=DT(w('auguste', '27') - 0.05, '27', 'av. J.-C. · Auguste empereur', t1=q9 + 0.1))
+    # 10. ce qu'il faut retenir (la voix dit les phrases)
+    e = lambda x, occ=1: wt('retenir', x, occ)
+    items = [('58-52 av. J.-C.', 'Conquête de la Gaule,', 'victoire d’Alésia.', e('Conquérant')),
+             ('49 av. J.-C.', 'Le Rubicon : la guerre civile', 'lui donne le pouvoir.', e('il', 2)),
+             ('44 av. J.-C.', 'Dictateur à vie,', 'puis assassiné.', e('Nommé')),
+             ('27 av. J.-C.', 'Auguste, premier empereur :', 'la République a vécu.', e('Sans'))]
+    t_f = e('Ce') - 0.1
+    film.plan(q9, DUREE + 1, lambda t, ts, te: fiche(t, t_f, 'Jules César', 'vers 100 – 44 av. J.-C.', e('Jules') - 0.1, e('siècle') - 0.1,
+                                                     items, frise=True, y_titre=130, y0=676, pas=258), fond_blanc=True)
+construire()
 
-# ------------------------------------------------------------------ calendrier julien (V3 : une image d'époque, une surimpression simple)
-def calendrier_texte(fr, t, dur):
-    a = min(ease_out(t / 0.5), 1 - ease_io((t - (dur - 0.4)) / 0.4))
-    if a <= 0:
-        return
-    paste_rgba(fr, halo(1060, 430, 0.85), W / 2, 1585, a)
-    lines = [('LE CALENDRIER JULIEN', 'cinzel9', 60, GOLD2, 1520, 0.0),
-             ('à l’origine de notre calendrier', 'corm_i', 52, (236, 222, 196), 1610, 0.4)]
-    for txt, f_, sz, col, y, t0 in lines:
-        im = cached(('cal3', txt), lambda: (gradient_text(txt, font(f_, sz), tracking=4, glow=10) if f_ == 'cinzel9'
-                                            else draw_text_rgba(txt, font(f_, sz), fill=col, shadow=10, stroke=1, stroke_fill=(10, 8, 6))))
-        paste_rgba(fr, im, W / 2, y, a * ease_out((t - t0) / 0.5))
+from sous_titres import CHUNKS
+film.st = SousTitres(film, CHUNKS)
 
-# ------------------------------------------------------------------ ancien graphique circulaire (V1-V2), conservé pour mémoire, non utilisé
-def m_calendrier(t, sh):
-    bg = cached(('calbg',), lambda: np.asarray(render_cam(treat('aic_43079.jpg', 'sepia', 2400), (0, 0, W, H), 1.0, 0.42, 0.5), np.float32))
-    d = sh.t1 - sh.t0 + sh.xf
-    fr = bg * lerp(0.95, 0.55, ease_io(t / 0.8))
-    MOIS = ['IANVARIVS', 'FEBRVARIVS', 'MARTIVS', 'APRILIS', 'MAIVS', 'IVNIVS', 'QVINCTILIS', 'SEXTILIS', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER']
-    cx, cy, R = W / 2, 760, 360
-    for i, mo in enumerate(MOIS):
-        a = ease_out((t - 0.3 - i * 0.07) / 0.4)
-        if a <= 0:
-            continue
-        ang = -math.pi / 2 + 2 * math.pi * i / 12
-        im = cached(('mo', mo), lambda: draw_text_rgba(mo, font('cinzel', 30), fill=CREAM, tracking=2, shadow=8, stroke=1, stroke_fill=(10, 8, 6)))
-        paste_rgba(fr, im, cx + R * math.cos(ang), cy + R * math.sin(ang), a)
-    a = ease_out((t - 1.0) / 0.5)
-    n = cached(('c365',), lambda: gradient_text('365 JOURS', font('cinzel9', 92), tracking=4, glow=14))
-    paste_rgba(fr, n, cx, cy - 40, a, lerp(1.15, 1.0, ease_out((t - 1.0) / 0.6)))
-    s = cached(('c14',), lambda: draw_text_rgba('+ 1 jour tous les 4 ans', font('corm_i', 52), fill=GOLD2, shadow=10))
-    paste_rgba(fr, s, cx, cy + 50, ease_out((t - 1.6) / 0.5))
-    s2 = cached(('c45',), lambda: draw_text_rgba('Calendrier julien · en vigueur en 45 av. J.-C.', font('corm', 44), fill=CREAM, shadow=10))
-    paste_rgba(fr, s2, cx, 330, ease_out((t - 0.5) / 0.5))
-    a3 = ease_out((t - 3.0) / 0.6)
-    if a3 > 0:
-        s3 = cached(('c1582',), lambda: draw_text_rgba('Corrigé en 1582 : notre calendrier grégorien', font('corm_i', 46), fill=(220, 232, 255), shadow=10))
-        paste_rgba(fr, s3, cx, 1200, a3)
-    return fr
-
-# ------------------------------------------------------------------ mini-générique d'ouverture (affiche de documentaire)
-def m_generique(t, sh):
-    src = cached(('gen',), lambda: treat('met_192717.jpg', 'color', 3000))
-    z = lerp(1.38, 1.26, ease_out(t / 3.2))
-    fr = np.asarray(render_cam(src, (0, 0, W, H), z, 0.5, 0.36), np.float32)
-    # éclairage dramatique : douche de lumière chaude sur le visage, bords plus sombres
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    r = np.sqrt(((x - 560) / 620) ** 2 + ((y - 980) / 900) ** 2)
-    lit = (1.18 - 0.75 * np.clip(r, 0, 1.1) ** 1.4)[..., None]
-    fr = fr * lit * np.array([1.06, 0.98, 0.86], np.float32)
-    a = ease_out(t / 0.35)
-    tt = cached(('gt',), lambda: gradient_text('JULES CÉSAR', font('cinzel9', 110), tracking=12, glow=24))
-    paste_rgba(fr, halo(980, 330, 0.75), W / 2, 330, a)
-    paste_rgba(fr, tt, W / 2, 300, a, lerp(1.05, 1.0, ease_out(t / 1.2)))
-    lw = int(300 * ease_out((t - 0.25) / 0.6))
-    if lw > 2:
-        fr[392:395, W // 2 - lw:W // 2 + lw] = np.array(GOLD, np.float32)
-    st = cached(('gst',), lambda: draw_text_rgba('Le conquérant qui a fait basculer Rome', font('corm_i', 60), fill=CREAM, shadow=12, stroke=1, stroke_fill=(10, 8, 6)))
-    paste_rgba(fr, st, W / 2, 452, ease_out((t - 0.3) / 0.5))
-    if t < 2.2:                                     # reflet de lumière sur le titre
-        xs = lerp(-300, W + 300, ease_io(t / 1.9))
-        xx = np.arange(W, dtype=np.float32)
-        band = np.exp(-((xx - xs) / 90) ** 2)[None, :, None] * 0.25
-        fr[220:380] = fr[220:380] + band * 255 * (fr[220:380] > 120)
-    fade = 1 - ease_io((t - 2.35) / 0.6)            # le titre s'efface au début de l'accroche, l'image reste
-    if fade < 1:
-        base = np.asarray(render_cam(src, (0, 0, W, H), z, 0.5, 0.36), np.float32) * lit * np.array([1.06, 0.98, 0.86], np.float32)
-        fr = base * (1 - fade) + fr * fade
-    return fr
-
-# ------------------------------------------------------------------ « Le sort en est jeté »
-def quote(fr, t, dur):
-    """« Le sort en est jeté » : sous le visage de César (V3), lisible au moins 3 s ; le latin est traduit."""
-    a = min(ease_out(t / 0.5), 1 - ease_io((t - (dur - 0.4)) / 0.4))
-    if a <= 0:
-        return
-    q = cached(('q1b',), lambda: gradient_text('« LE SORT EN EST JETÉ »', font('cinzel9', 76), tracking=4, glow=18))
-    if q.width > W - 30:
-        q = cached(('q1c',), lambda: q.resize((W - 30, int(q.height * (W - 30) / q.width)), Image.LANCZOS))
-    paste_rgba(fr, halo(1060, 300, 0.85), W / 2, 1530, a)
-    paste_rgba(fr, q, W / 2, 1490, a, lerp(1.06, 1.0, ease_out(t / 0.7)))
-    la = cached(('q3b',), lambda: draw_text_rgba('en latin : « Alea jacta est »', font('corm_i', 52), fill=CREAM, shadow=10, stroke=1, stroke_fill=(10, 8, 6)))
-    paste_rgba(fr, la, W / 2, 1585, a * ease_out((t - 0.5) / 0.5))
-
-
-# ------------------------------------------------------------------ triumvirat : trois portraits, trois noms (V2 : légendes homogènes)
-TRI = [('aic_39277.jpg', 'CÉSAR', None, (0.36, 0.3, 1.7)),
-       ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0)),
-       ('c_crassus.jpg', 'CRASSUS', None, (0.455, 0.5, 1.0))]   # V7 : cadrage centré sur le visage ; V6 : portrait rétabli, nom seul ; identification incertaine précisée dans la fiche
-def m_triumvirat(t, sh):
-    times = [wt('triumvirat', 'César') - sh.t0, wt('triumvirat', 'Pompée') - sh.t0 - 0.1, wt('triumvirat', 'Crassus') - sh.t0 - 0.1]
-    t_title = wt('triumvirat', 'premier') - sh.t0 - 0.3
-    fr = np.zeros((H, W, 3), np.float32) + np.array([14, 11, 9], np.float32)
-    PW, PH, X0, Y0, G = 344, 700, 12, 430, 12
-    d = sh.t1 - sh.t0 + sh.xf
-    for i, (name, nm, note, (cx, cy, z)) in enumerate(TRI):
-        a = ease_out((t - times[i]) / 0.5)
-        if a <= 0:
-            continue
-        src = cached(('tri', name), lambda: treat(name, 'color' if i else 'sepia', 2000))
-        zz = z * lerp(1.0, 1.05, ease_io((t - times[i]) / max(0.1, d - times[i])))      # zoom avant lent
-        im = np.asarray(render_cam(src, (0, 0, PW, PH), zz, cx, cy, out_size=(PW, PH)), np.float32)
-        x0 = X0 + i * (PW + G)
-        fr[Y0:Y0 + PH, x0:x0 + PW] = fr[Y0:Y0 + PH, x0:x0 + PW] * (1 - a) + im * a
-        g = np.array(GOLD, np.float32)
-        for (ya, yb, xa, xb) in [(Y0, Y0 + 3, x0, x0 + PW), (Y0 + PH - 3, Y0 + PH, x0, x0 + PW), (Y0, Y0 + PH, x0, x0 + 3), (Y0, Y0 + PH, x0 + PW - 3, x0 + PW)]:
-            fr[ya:yb, xa:xb] = fr[ya:yb, xa:xb] * (1 - a) + g * a
-        n_im = cached(('trn', nm), lambda: gradient_text(nm, font('cinzel9', 44 if len(nm) > 8 else 46), tracking=2, glow=8))
-        paste_rgba(fr, n_im, x0 + PW / 2, Y0 + PH + 48, a)
-        if note:
-            r_im = cached(('trr', note), lambda: draw_text_rgba(note, font('corm_i', 38), fill=(226, 214, 190), shadow=8))
-            paste_rgba(fr, r_im, x0 + PW / 2, Y0 + PH + 98, a * ease_out((t - times[i] - 0.3) / 0.4))
-    a = ease_out((t - t_title) / 0.6)
-    if a > 0:
-        tt = cached(('trt',), lambda: gradient_text('PREMIER TRIUMVIRAT', font('cinzel9', 70), tracking=6, glow=14))
-        paste_rgba(fr, tt, W / 2, 330, a, lerp(1.08, 1.0, ease_out((t - t_title) / 0.8)))
-        lw = int(480 * a)
-        fr[384:387, W // 2 - lw:W // 2 + lw] = fr[384:387, W // 2 - lw:W // 2 + lw] * (1 - a) + np.array(GOLD) * a
-    return fr
-
-def m_diptyque(t, sh):
-    """Crassus est mort, Pompée devient le rival : deux portraits côte à côte, apparus avec la voix."""
-    times = [wt('rubicon', 'Crassus') - sh.t0 - 0.1, wt('rubicon', 'Pompée') - sh.t0 - 0.1]
-    fr = np.zeros((H, W, 3), np.float32) + np.array([14, 11, 9], np.float32)
-    PW, PH, X0, Y0, G = 520, 760, 14, 330, 12
-    d = sh.t1 - sh.t0 + sh.xf
-    for i, (name, nm, note, (cx, cy, z)) in enumerate([('c_crassus.jpg', 'CRASSUS', None, (0.47, 0.5, 1.0)),
-                                                        ('c_pompee.jpg', 'POMPÉE', None, (0.5, 0.47, 1.0))]):
-        a = ease_out((t - times[i]) / 0.5)
-        if a <= 0:
-            continue
-        src = cached(('dip', name), lambda: treat(name, 'grey' if i == 0 else 'color', 2000))
-        zz = z * lerp(1.0, 1.04, ease_io(t / d))
-        im = np.asarray(render_cam(src, (0, 0, PW, PH), zz, cx, cy, out_size=(PW, PH)), np.float32)
-        x0 = X0 + i * (PW + G)
-        fr[Y0:Y0 + PH, x0:x0 + PW] = fr[Y0:Y0 + PH, x0:x0 + PW] * (1 - a) + im * a
-        g = np.array(GOLD, np.float32)
-        for (ya, yb, xa, xb) in [(Y0, Y0 + 3, x0, x0 + PW), (Y0 + PH - 3, Y0 + PH, x0, x0 + PW), (Y0, Y0 + PH, x0, x0 + 3), (Y0, Y0 + PH, x0 + PW - 3, x0 + PW)]:
-            fr[ya:yb, xa:xb] = fr[ya:yb, xa:xb] * (1 - a) + g * a
-        n_im = cached(('dpn', nm), lambda: gradient_text(nm, font('cinzel9', 52), tracking=3, glow=8))
-        paste_rgba(fr, n_im, x0 + PW / 2, Y0 + PH + 56, a)
-        # V6 : noms seuls ; l'identification incertaine du portrait de Crassus est précisée dans la fiche Sources et crédits
-    return fr
-
-# ------------------------------------------------------------------ « Ce qu'il faut retenir. » : fiche de révision (V1.4 § 5.1)
-FICHE = [('58-52 av. J.-C.', 'Conquête de la Gaule', ('retenir', 'Conquérant')),
-         ('52 av. J.-C.', 'Alésia : Vercingétorix vaincu', ('retenir', 'Vercingétorix')),
-         ('49 av. J.-C.', 'Le Rubicon : la guerre civile', ('retenir', 'pouvoir')),
-         ('44 av. J.-C.', 'Dictateur à vie, puis assassiné', ('retenir', 'dictateur')),
-         ('27 av. J.-C.', 'Auguste, premier empereur', ('retenir', 'naissance'))]
-def m_fiche(t, sh):
-    T = lambda sc, w_: wt(sc, w_) - sh.t0
-    def bg():
-        src = treat('met_192717.jpg', 'color', 3000)
-        im = np.asarray(render_cam(src, (0, 0, W, H), 1.35, 0.34, 0.33), np.float32)
-        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-        fade = np.clip((x - 320) / 700, 0, 1)[..., None] * 0.27 + 0.05            # buste à droite, à peine présent
-        base = np.stack([16 + 10 * (1 - y / H), 12 + 8 * (1 - y / H), 9 + 5 * (1 - y / H)], -1)
-        return base * (1 - fade) + im * fade * np.array([1.0, 0.92, 0.8], np.float32)
-    fr = cached(('fichebg',), bg).copy()
-    # 1. annonce, puis le titre devient l'en-tête
-    ta = ease_io((t - (T('retenir', 'Jules') - 0.5)) / 0.7)
-    a0 = ease_out(t / 0.5)
-    hd = cached(('fh',), lambda: gradient_text('Ce qu’il faut retenir.', font('cinzel9', 84), tracking=4, glow=18))
-    sc = lerp(1.0, 0.62, ta)
-    paste_rgba(fr, hd, W / 2, lerp(880, 215, ta), a0, sc)
-    lw = int(lerp(320, 200, ta) * ease_out((t - 0.3) / 0.6))
-    yl = int(lerp(960, 262, ta))
-    if lw > 2:
-        fr[yl:yl + 3, W // 2 - lw:W // 2 + lw] = np.array(GOLD, np.float32)
-    # 2. identité
-    ti = T('retenir', 'Jules') - 0.2
-    ai = ease_out((t - ti) / 0.6)
-    if ai > 0:
-        n1 = cached(('fn',), lambda: gradient_text('JULES CÉSAR', font('cinzel9', 112), tracking=10, glow=20))
-        paste_rgba(fr, n1, W / 2, 390, ai, lerp(1.06, 1.0, ease_out((t - ti) / 0.9)))
-        d1 = cached(('fd',), lambda: draw_text_rgba('vers 100 – 44 av. J.-C.', font('cinzel', 52), fill=CREAM, tracking=6, shadow=10))
-        paste_rgba(fr, d1, W / 2, 492, ai)
-        tg = T('retenir', 'général') - 0.1
-        r1 = cached(('fr1',), lambda: draw_text_rgba('Général et homme politique romain', font('corm_i', 52), fill=GOLD2, shadow=10))
-        paste_rgba(fr, r1, W / 2, 566, ease_out((t - tg) / 0.5))
-    # 3. frise : chaque étape apparaît avec la voix et reste visible
-    ax, y0, dy = 150, 700, 190
-    ends = [T(*k[2]) for k in FICHE]
-    prog = clamp((t - (ends[0] - 0.4)) / 0.8)
-    if prog > 0:
-        ylast = y0 + dy * (len(FICHE) - 1)
-        cur = y0 - 56 + (ylast - 26 - (y0 - 56)) * ease_io(prog)
-        fr[y0 - 56:int(cur), ax - 2:ax + 2] = np.array([176, 132, 70], np.float32)
-    for i, (date, txt, key) in enumerate(FICHE):
-        te = T(*key) - 0.15
-        a = ease_out((t - te) / 0.5)
-        if a <= 0:
-            continue
-        y = y0 + i * dy
-        yd = y - 26
-        hi = clamp(1 - (t - te - 1.6) / 1.2) if t > te else 1.0          # l'étape en cours brille, puis reste en place
-        r = 12 + 5 * hi
-        Y, X = np.ogrid[yd - 26:yd + 27, ax - 26:ax + 27]
-        dm = ((X - ax) ** 2 + (Y - yd) ** 2) <= r * r
-        sl = fr[yd - 26:yd + 27, ax - 26:ax + 27]
-        sl[dm] = sl[dm] * (1 - a) + np.array(GOLD2, np.float32) * a
-        dx_ = (1 - ease_out((t - te) / 0.6)) * 40
-        dt_ = cached(('fdt', date), lambda: draw_text_rgba(date, font('cinzel9', 54), fill=GOLD2, tracking=2, shadow=10))
-        paste_rgba(fr, dt_, ax + 40 + dt_.width / 2 - 40 + dx_, y - 26, a, 1 + 0.05 * hi)
-        tx = cached(('ftx', txt), lambda: draw_text_rgba(txt, font('corm', 54), fill=CREAM, shadow=10))
-        paste_rgba(fr, tx, ax + 40 + tx.width / 2 - 40 + dx_, y + 42, a)
-    # 4. message clé
-    tk = T('retenir', 'Sans') - 0.1
-    ak = ease_out((t - tk) / 0.7)
-    if ak > 0:
-        lk = int(300 * ak)
-        fr[1655:1658, W // 2 - lk:W // 2 + lk] = np.array(GOLD, np.float32)
-        k1 = cached(('fk1',), lambda: draw_text_rgba('Jamais empereur,', font('corm_i', 64), fill=GOLD2, shadow=12))
-        k2 = cached(('fk2',), lambda: draw_text_rgba('il a ouvert la voie à l’Empire romain.', font('corm_i', 58), fill=CREAM, shadow=12))
-        paste_rgba(fr, k1, W / 2, 1712, ak)
-        paste_rgba(fr, k2, W / 2, 1782, ease_out((t - tk - 0.4) / 0.7))
-    fade = 1 - ease_io((t - (sh.t1 - sh.t0 - 0.9)) / 0.9)
-    return fr * fade
-
-# ================================================================== 0. GÉNÉRIQUE + ACCROCHE (générique de la V1 conservé)
-t1 = wt('accroche', 'Son') - 0.15
-fn(0, t1, m_generique, xf=0.4)
-t2 = wt('accroche', 'Pourtant') - 0.25
-coin(t1, t2, 'aic_5588.jpg', (0.03, 0.06, 0.48, 0.97), size=1000, cy=800)        # monnaie justifiée : le nom « CAESAR »
-lab(t1 + 0.3, t2 + 0.3, 'CÆSAR', 'd’où « Kaiser » et « tsar »', y=1560, size=72)
-t4 = S('republique') - 0.15
-K(t2, t4, 'met_732433.jpg', a=(0.6, 0.3), at=(0.5, 0.4), z=(1.12, 1.3))          # une seule image forte jusqu'à la question
-
-# ================================================================== 1. LA RÉPUBLIQUE
-t6 = wt('republique', 'À') - 0.2
-K(t4, t6, 'met_247009.jpg', a=(0.5, 0.36), at=(0.5, 0.4), z=(1.0, 1.06))       # société aristocratique romaine, fresque d'époque
-stamp('republique', '100', 'VERS 100', 'av. J.-C. · naissance de César', y=1520, size=150, dur=3.3)
-t7 = wt('republique', 'Mais') - 0.2
-fn(t6, t7, m_med, cap=MAPCAP)
-t8 = wt('republique', 'Sénat') - 0.35
-K(t7, t8, 'met_437885.jpg', a=(0.2, 0.62), at=(0.5, 0.55), z=(1.0, 1.03), dx=0.16)   # Vernet : triomphe d'un général de la République
-lab(wt('republique', 'république') - 0.1, t8 + 0.1, 'LA RÉPUBLIQUE ROMAINE', None, y=TAG_Y)
-t10 = wt('republique', 'Mais', 2) - 0.2
-K(t8, t10, 'aic_84247.jpg', a=(0.5, 0.4), at=(0.5, 0.45), z=(1.1, 1.2))
-lab(t8 + 0.25, t10 + 0.15, 'LE SÉNAT ET LES CONSULS', None, y=TAG_Y)
-t11 = S('triumvirat') - 0.15
-K(t10, t11, 'met_707456.jpg', a=(0.38, 0.5), at=(0.5, 0.5), z=(1.12, 1.18), dx=0.24)
-lab(wt('republique', 'rivalités') - 0.3, t11 + 0.1, 'GUERRES CIVILES', None, y=TAG_Y)
-
-# ================================================================== 2. LE PREMIER TRIUMVIRAT
-t12 = wt('triumvirat', 'César') - 0.35
-K(t11, t12, 'cleveland_2009-271.jpg', a=(0.55, 0.38), at=(0.5, 0.37), z=(1.3, 1.45))
-t13 = wt('triumvirat', 'César', 2) - 0.25
-fn(t12, t13, m_triumvirat)
-stamp('triumvirat', '60', '60', 'av. J.-C.', y=1530, size=130)
-t14 = wt('triumvirat', 'puis') - 0.2
-K(t13, t14, 'met_437788.jpg', a=(0.5, 0.55), at=(0.5, 0.5), z=(1.45, 1.5))   # Tiepolo : un consul de la République en triomphe
-t15 = wt('triumvirat', 'Il') - 0.2
-fn(t14, t15, m_provinces, cap=MAPCAP)
-t16 = S('gaule') - 0.25
-K(t15, t16, 'met_352200.jpg', a=(0.3, 0.5), at=(0.5, 0.5), z=(1.0, 1.04), dx=0.3)   # une légion romaine en marche
-
-# ================================================================== 3. LA CONQUÊTE DE LA GAULE
-t17 = wt('gaule', 'Les') - 0.3
-fn(t16, t17, m_gaule, cap=MAPCAP)
-stamp('gaule', '58', '58', 'av. J.-C.', y=400, size=170, dur=3.1)
-t19 = wt('gaule', 'chef') - 0.5
-K(t17, t19, 'met_438541.jpg', a=(0.62, 0.45), at=(0.5, 0.45), z=(1.08, 1.14), dx=-0.25)   # les Gaulois rejoignent Vercingétorix
-lab(t17 + 0.35, wt('gaule', '52') + 0.5, 'LES PEUPLES GAULOIS', None, y=TAG_Y)
-stamp('gaule', '52', '52', 'av. J.-C.', y=1520, size=150, dur=2.4)
-t21 = wt('alesia', 'fortune') - 0.75
-K(t19, t21, 'c_royer_g41040.jpg', a=(0.33, 0.47), at=(0.5, 0.47), z=(1.38, 1.42), dx=0.25)
-lab(wt('gaule', 'Vercingétorix') - 0.1, wt('alesia', 'victoire') - 0.3, 'VERCINGÉTORIX', None, y=TAG_Y)
-lab(wt('alesia', 'victoire') - 0.2, t21 + 0.2, 'ALÉSIA', None, y=TAG_Y)
-
-# ================================================================== 4. APRÈS ALÉSIA : butin, prestige, armée, puis le prix humain
-t24 = wt('alesia', 'Pour') - 0.2
-K(t21, t24, 'met_352198.jpg', a=(0.3, 0.45), at=(0.5, 0.45), z=(1.0, 1.04), dx=0.4)   # légionnaires (d'après la colonne Trajane)
-t26 = S('rubicon') - 0.25
-K(t24, t26, 'cleveland_1930-583-8.jpg', a=(0.3, 0.55), at=(0.5, 0.5), z=(1.2, 1.28), dx=0.35)
-
-# ================================================================== 5. LE RUBICON
-t27 = wt('rubicon', 'Crassus') - 0.4
-K(t26, t27, 'aic_100350.jpg', a=(0.3, 0.45), at=(0.5, 0.45), z=(1.0, 1.04), dx=0.15)   # Gérôme : Rome, le Grand Cirque
-t29 = wt('rubicon', 'Sénat') - 0.45
-fn(t27, t29, m_diptyque)   # V6 : double portrait Crassus–Pompée rétabli
-t30 = wt('rubicon', 'En') - 0.2
-K(t29, t30, 'aic_84247.jpg', a=(0.72, 0.55), at=(0.5, 0.5), z=(1.12, 1.18))   # les sénateurs assis (détail du médaillon)
-t31 = wt('rubicon', 'Il') - 0.2
-K(t30, t31, 'c_boulanger_rubicon.jpg', a=(0.47, 0.3), at=(0.5, 0.38), z=(1.0, 1.08))
-stamp('rubicon', '49', '49', 'av. J.-C.', color='red', y=1520, size=170)
-t32 = wt('rubicon', 'Selon') - 0.2
-fn(t31, t32, m_rubicon, cap=MAPCAP)
-t34 = wt('rubicon', 'César', 4) - 0.2
-K(t32, t34, 'c_boulanger_rubicon.jpg', a=(0.47, 0.16), at=(0.5, 0.3), z=(1.5, 1.6))
-ov(wt('rubicon', 'sort') - 0.15, t34 + 0.15, quote)                 # ≈ 3,4 s de lecture, sous le visage
-NOSUB.append((wt('rubicon', 'sort') - 0.2, wt('rubicon', 'jeté', end=True) + 0.3))
-t35 = S('guerre') - 0.2
-K(t34, t35, 'c_yvon_rubicon.jpg', a=(0.62, 0.45), at=(0.5, 0.45), z=(1.0, 1.06), dx=0.1)
-lab(wt('rubicon', 'déclenche') - 0.5, t35 + 0.15, 'GUERRE CIVILE', None, y=TAG_Y)
-
-# ================================================================== 6. PHARSALE, L'ÉGYPTE, CLÉOPÂTRE (une seule image pour Cléopâtre)
-t36 = wt('guerre', 'Grèce') - 0.3
-K(t35, t36, 'aic_151038.jpg', a=(0.62, 0.45), at=(0.5, 0.45), z=(1.08, 1.12), dx=-0.15)
-t37 = wt('guerre', 'Égypte') + 0.5
-fn(t36, t37, m_pharsale, cap=MAPCAP)
-stamp('guerre', '48', '48', 'av. J.-C. · Pharsale', y=380, size=150)
-t40 = S('pouvoir') - 0.15
-K(t37, t40, 'met_12649.jpg', a=(0.4, 0.3), at=(0.5, 0.33), z=(1.18, 1.22), cap=None)     # sculpture du XIXe s. (précisée à l'écran)
-lab(t37 + 0.4, t40 + 0.1, 'CLÉOPÂTRE', 'reine d’Égypte · statue du XIXe siècle', y=1580)
-
-# ================================================================== 7. CÉSAR AU POUVOIR
-t41 = wt('pouvoir', 'César') - 0.2
-K(t40, t41, 'aic_4299.jpg', a=(0.62, 0.6), at=(0.5, 0.5), z=(1.2, 1.25), dx=0.12)
-t42 = wt('pouvoir', 'Il') - 0.15
-t44 = wt('pouvoir', 'calendrier') - 0.75
-K(t41, t44, 'met_634341.jpg', a=(0.66, 0.27), at=(0.5, 0.38), z=(1.3, 1.46))
-lab(t41 + 0.35, t42 + 0.3, 'MAÎTRE DE ROME', None, y=TAG_Y)
-t45 = wt('pouvoir', 'Mais') - 0.2
-K(t44, t45, 'met_247011.jpg', a=(0.6, 0.27), at=(0.5, 0.3), z=(1.08, 1.16))
-ov(wt('pouvoir', 'calendrier', 2) - 0.6, t45 + 0.3, calendrier_texte)   # ≈ 3,7 s de lecture
-t47 = wt('pouvoir', 'dictature') - 0.35
-K(t45, t47, 'aic_39277.jpg', a=(0.4, 0.5), at=(0.5, 0.5), z=(1.0, 1.06))  # visage et inscription « dictateur perpétuel »
-stamp('pouvoir', '44', '44', 'av. J.-C.', color='red', y=1520, size=170)
-lab(wt('pouvoir', 'nommé') - 0.1, t47 + 0.2, 'DICTATEUR À VIE', None, y=300)
-t48 = wt('pouvoir', 'César', 2) - 0.2
-K(t47, t48, 'met_437885.jpg', a=(0.74, 0.6), at=(0.5, 0.55), z=(1.0, 1.03), dx=0.08)   # Vernet : le général triomphant, un pouvoir d'exception
-t49 = wt('pouvoir', 'Pour') - 0.2
-K(t48, t49, 'met_192717.jpg', a=(0.49, 0.215), at=(0.5, 0.36), z=(2.3, 2.45))
-t50 = S('ides') - 0.25
-coin(t49, t50, 'aic_84247.jpg', (0.0, 0.0, 1.0, 1.0), size=1040, cy=760, z=(1.0, 1.05), bgcol=(22, 17, 13))   # médaillon entier
-
-# ================================================================== 8. LES IDES DE MARS
-t52 = wt('ides', 'Brutus', 2) - 0.25
-K(t50, t52, 'met_338349.jpg', a=(0.3, 0.5), at=(0.5, 0.5), z=(1.0, 1.06), dx=0.35)   # l'assassinat, sans identifier les personnages
-ov(wt('ides', '15') - 0.1, wt('ides', '15') + 2.8, date_stamp('15 MARS', 'an 44 av. J.-C.', y=400, color='red', size=150))
-t54 = wt('ides', 'conspirateurs', 2) - 0.25
-K(t52, t54, 'met_401177.jpg', a=(0.3, 0.45), at=(0.5, 0.45), z=(1.0, 1.06), dx=0.12)  # César se voile le visage
-t56 = S('auguste') - 0.2
-K(t54, t56, 'c_gerome_mort.jpg', a=(0.52, 0.6), at=(0.5, 0.5), z=(1.05, 1.08), dx=-0.3, gamma=0.85)
-
-# ================================================================== 9. D'OCTAVE À AUGUSTE
-t57 = wt('auguste', 'Octave') - 0.2
-K(t56, t57, 'aic_147056.jpg', a=(0.5, 0.45), at=(0.5, 0.45), z=(1.15, 1.25))
-lab(t56 + 0.15, t57 + 0.45, 'NOUVELLES GUERRES CIVILES', None, y=TAG_Y)
-t60 = wt('auguste', 'premier') - 0.3
-coin(t57, t60, 'met_254473.jpg', (0.285, 0.288, 0.715, 0.705), size=1020, cy=760, z=(1.0, 1.07), bgcol=(22, 17, 13))   # camée, portrait d'Auguste
-lab(wt('auguste', 'Octave') - 0.05, wt('auguste', 'En') - 0.1, 'OCTAVE', 'futur Auguste', y=1580)
-stamp('auguste', '27', '27', 'av. J.-C. · Auguste', y=1520, size=150)
-t62 = S('retenir') - 0.3
-fn(t60, t62, m_empire, cap=MAPCAP)      # l'Empire jusqu'à « La République a vécu »
-
-# ================================================================== 10. CE QU'IL FAUT RETENIR : fiche (jusqu'à la fin, sans sous-titres)
-fn(t62, TOTAL, m_fiche, xf=0.5)
-NOSUB.append((t62, TOTAL))
-
-# ================================================================== étalonnage
-FLASHES = [wt('rubicon', '49') - 0.03, wt('pouvoir', '44') - 0.03, wt('ides', '15') - 0.03]
-def post(fr, t):
-    if t < 0.4:
-        fr *= ease_out(t / 0.4)
-    w = scene_weight(t, 'ides')                          # l'assassinat : image plus froide et plus sombre
-    if w > 0:
-        lum = fr.mean(axis=2, keepdims=True)
-        fr[:] = fr * (1 - 0.3 * w) + lum * 0.3 * w
-        fr *= 1 - 0.06 * w
-    for tf in FLASHES:
-        dt = t - tf
-        if 0 <= dt < 0.35:
-            fr += 60 * (1 - dt / 0.35) ** 2
-
-CHUNKS = [c for c in build_chunks() if not any(a <= c['s'] < b for a, b in NOSUB)]
-film = Film(shots, ovs, CHUNKS, post=[post], vignette={'strength': 0.4, 'bottom': 0.07, 'top': 0.05})
-
-def verifier_camera():
-    """V1.4 § 9.1 : pour chaque plan, le point visé ne doit pas monter ni descendre (> 30 px), ni changer de sens."""
-    pb = []
-    for s in shots:
-        if not hasattr(s, 'anchor'):
-            continue
-        (fx, fy), (sx, sy), dx, crop = s.anchor
-        iw, ih = dims(s.name, crop)
-        pos = []
-        for e in (0.0, 0.25, 0.5, 0.75, 1.0):
-            z = lerp(s.z[0], s.z[1], e); cx = lerp(s.c0[0], s.c1[0], e); cy = lerp(s.c0[1], s.c1[1], e)
-            a, _, c, _, ee, f = cam_affine(iw, ih, (0, 0, W, H), z, cx, cy)
-            pos.append(((fx + dx * e) * iw - c) / a * 0 + ((fy * ih - f) / ee))
-        ys = pos
-        if max(ys) - min(ys) > 30:
-            pb.append(f'{s.name} {s.t0:.1f}s : dérive verticale {max(ys) - min(ys):.0f} px')
-        if abs(ys[0] - sy * H) > 60:
-            pb.append(f'{s.name} {s.t0:.1f}s : point visé à {ys[0]:.0f} px au lieu de {sy * H:.0f} (bord de l’image)')
-    return pb
-
-# ================================================================== vignette indépendante de l'application (Guidelines V1.3 § 7)
-def VIGNETTE(fr):
-    src = treat('met_192717.jpg', 'color', 3000)
-    im = np.asarray(render_cam(src, (0, 0, W, H), 1.9, 0.53, 0.27), np.float32)
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    lit = (1.22 - 0.85 * np.clip(np.sqrt(((x - 420) / 900) ** 2 + ((y - 700) / 1100) ** 2), 0, 1.1) ** 1.3)[..., None]
-    dark = 1 - 0.55 * np.clip((y - 1250) / 600, 0, 1)[..., None]          # dégradé localisé sous le menton pour le titre
-    fr[:] = im * lit * dark * np.array([1.06, 0.97, 0.84], np.float32)
-    t1 = gradient_text('JULES', font('cinzel9', 190), tracking=14, glow=26)
-    t2 = gradient_text('CÉSAR', font('cinzel9', 190), tracking=14, glow=26)
-    paste_rgba(fr, t1, W / 2, 1440)
-    paste_rgba(fr, t2, W / 2, 1640)
-    fr[1758:1762, W // 2 - 300:W // 2 + 300] = np.array(GOLD, np.float32)
-    st = draw_text_rgba('Le conquérant qui a fait basculer Rome', font('corm_i', 58), fill=CREAM, shadow=12, stroke=1, stroke_fill=(10, 8, 6))
-    paste_rgba(fr, st, W / 2, 1820)
+# ------------------------------------------------------------------ commandes (reprises de films/revolution)
+def planche(times=None, nom='planche'):
+    P = sorted(film.plans, key=lambda s: s[0])
+    ts = times or [round(x, 2) for a, b, _, _ in P for x in (a + 0.2, (a + b) / 2, b - 0.2)]
+    th = [film.frame(t).resize((216, 384), Image.LANCZOS) for t in ts]
+    n = 12; rows = math.ceil(len(th) / n)
+    pl = Image.new('RGB', (n * 220, rows * 410), BLANC); d = ImageDraw.Draw(pl)
+    for i, (t, im) in enumerate(zip(ts, th)):
+        x, y = (i % n) * 220, (i // n) * 410; pl.paste(im, (x, y)); d.text((x + 4, y + 388), f'{t:.1f}', font=F(18, 500), fill=NOIR)
+    pl.save(f'{OUT}/{nom}.jpg', quality=88); print(f'{OUT}/{nom}.jpg', len(ts))
 
 if __name__ == '__main__':
-    print('shots', len(shots), 'overlays', len(ovs), 'total', round(TOTAL, 2))
-    ss = sorted(shots, key=lambda s: s.t0)
-    for a, b in zip(ss, ss[1:]):
-        if b.t0 > a.t1 + 1e-3:
-            print('GAP', round(a.t1, 2), round(b.t0, 2))
-        if b.t0 < a.t1 - 1e-3:
-            print('OVERLAP', round(a.t1, 2), round(b.t0, 2), getattr(a, 'name', a), getattr(b, 'name', b))
-        if b.t0 - a.t0 < 1.0:
-            print('COURT', round(a.t0, 2), round(b.t0 - a.t0, 2), getattr(a, 'name', ''))
-    for s in ss:
-        if hasattr(s, 'name') and not have(s.name):
-            print('MISSING', s.name)
-    for p in verifier_camera():
-        print('CAMÉRA', p)
-    for t0, t1, txt in sorted(LECTURES):                       # V1.5 § 10 : temps de lecture
-        mots = len([m for m in txt.split() if m not in ('«', '»', '·', ':')]); mini = max(2.0, 0.5 + 0.3 * mots)
-        if t1 - t0 < mini:
-            print(f'LECTURE {t0:6.1f}s  {t1 - t0:.1f} s < {mini:.1f} s  « {txt} »')
+    cmd = sys.argv[1]
+    if cmd == 'info':
+        P = sorted(film.plans, key=lambda s: s[0])
+        for a, b, fn, bl in P:
+            ag = fn.agr() if hasattr(fn, 'agr') else 1
+            print(f'{a:7.2f} {b:7.2f} {b - a:5.2f} {getattr(fn, "cle", "-"):14s} ×{ag:.2f}')
+        for (a, b, _, _), (c, d, _, _) in zip(P, P[1:]):
+            if abs(b - c) > 0.01: print('TROU/CHEVAUCHEMENT', b, c)
+        d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
+        for s in film.st.subs:
+            wmax = max(d0.textlength(l, font=F(SUB_SIZE, SUB_WGHT)) for l in s['lines'])
+            alerte = ('  << LARGE' if wmax > 958 else '') + ('  << COURT' if s['t1'] - s['t0'] < 0.97 else '')
+            print(f"  {s['t0']:7.2f} {s['t1']:7.2f} {wmax:4.0f} {' / '.join(s['lines'])}{alerte}")
+    elif cmd == 'images':
+        for t in map(float, sys.argv[2:]): film.frame(t).save(f'{OUT}/f_{t:07.2f}.png'); print(f'{OUT}/f_{t:07.2f}.png')
+    elif cmd == 'planche':
+        planche()
+    elif cmd == 'srt':
+        def tc(x): h, r = divmod(max(0.0, x), 3600); mi, se = divmod(r, 60); return f'{int(h):02d}:{int(mi):02d}:{se:06.3f}'.replace('.', ',')
+        lignes = [f"{i}\n{tc(s['t0'])} --> {tc(s['t1'])}\n" + '\n'.join(s['lines']) + '\n' for i, s in enumerate(film.st.subs, 1)]
+        open(f'{OUT}/jules-cesar.srt', 'w', encoding='utf-8').write('\n'.join(lignes)); print(f'{OUT}/jules-cesar.srt', len(lignes))
+    elif cmd == 'video':
+        film.rendre(f'{OUT}/jules-cesar', AUDIO, OUT)
+    elif cmd in ('usage', 'vignette'):
+        import hashlib
+        from PIL import ImageDraw as _ID
+        TXT = set(); _txt = _ID.ImageDraw.text
+        def _rec(self, xy, text, *a, **k):
+            if isinstance(text, str) and text.strip(): TXT.add(text)
+            return _txt(self, xy, text, *a, **k)
+        _ID.ImageDraw.text = _rec
+        _fiche = fiche
+        def _fiche_rec(t, *a, **k):
+            TXT.add(' '.join(k.get('titre', ('Ce qu’il faut', 'retenir')))); return _fiche(t, *a, **k)
+        globals()['fiche'] = _fiche_rec
+        if cmd == 'usage':
+            for t in np.arange(0, DUREE, 0.25): film.frame(float(t))
+            nom = 'usage.json'
+        else:
+            fr = Photo(img('buste'), (0.50, 0.30), 1.0, zone=zone('buste', (0.5, 0.3))).frame(0.5); fr.alpha_composite(degrade_bas())
+            ouverture(fr, 10.0, 0.0, 'Jules César', 'Le conquérant qui a fait basculer Rome', taille_min=80)
+            fr.convert('RGB').save(f'{OUT}/vignette.jpg', quality=92)
+            nom = 'vignette.usage.json'
+        REGT = {r['sha256']: r for r in REG.values()}
+        def kind(p, h): return 'carte' if REGT.get(h, {}).get('categorie', '') == 'carte' else 'visuel'
+        chemins = sorted(set(USED.values())) if cmd == 'usage' else [R(IMG['buste'])]
+        res = [dict(chemin=p, sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest()) for p in chemins]
+        for x in res: x['type'] = kind(x['chemin'], x['sha256'])
+        res.append(dict(chemin=POLICE, sha256=hashlib.sha256(open(POLICE, 'rb').read()).hexdigest(), type='police'))
+        u = {'ressources': res, 'textes': sorted(TXT)}
+        if cmd == 'usage':
+            P = sorted(film.plans, key=lambda s: s[0])
+            def scene(t): return max((k for k in MIN if MIN[k]['debut'] <= t + 0.3), key=lambda k: MIN[k]['debut'], default='accroche')
+            u['plans'] = [dict(image=os.path.basename(R(IMG[fn.cle])), t0=round(a, 2), t1=round(b, 2), scene=scene(a), credit=None)
+                          for a, b, fn, _ in P if getattr(fn, 'cle', None) in IMG]
+        json.dump(u, open(f'{OUT}/{nom}', 'w'), ensure_ascii=False, indent=0)
+        print(nom, len(res), 'ressources,', len(TXT), 'textes')
