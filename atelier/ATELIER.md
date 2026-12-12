@@ -23,7 +23,8 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   `sous_titres.py` (sous-titres découpés à la main), `ressources.py` (clé → identifiant du registre, cadrages).
   Voix Vivienne (une requête, puis synthèse partielle de la fiche), minutage `minutage_vivienne.json`.
 - **napoleon** : le premier film (ancienne identité, images monochromes), remplacé dans l'appli par `napoleon-da`.
-- **garibaldi** : cartes historiques recalées sur les côtes (`build_italie.py`), grille de quatre portraits, carte du monde.
+- **garibaldi** : mise au format DA Poulitos le 11/12/2026 (squelette camus) : voix Vivienne, archives Rijksmuseum et Met,
+  trois cartes MAP-0005 (`build_italie.py`) avec mention Cliopatria, noms de règne liés par un trait d'union dans la voix.
 - **revolution** : film long (5 min 20), graphiques explicatifs (population en 100 points, « un ordre = une voix »,
   les trois régimes), documents d'archives, frontières de 1792.
 - **jules-cesar** : pilote (30/11/2026), V7 conforme aux Guidelines V1.9 (V1 à V6 conservées : `film_v1.py` à `film_v6.py`) : modèle de production pour la méthode (recherche, contrôle des cadrages, des temps de lecture et des droits) ; son habillage graphique (polices, fiche `fiche_retenir.py`) relève de l'**ancienne identité** et n'est plus à reproduire (voir
@@ -375,6 +376,12 @@ change le film (sujet d'une image, droits, dépense).
    - **Écoute du MP4 final (V1.14)** : noms propres, liaisons, jonctions entre phrases et raccords de synthèse partielle
      écoutés dans le MP4 assemblé ; à défaut d'écoute possible ici, analyse du signal aux jonctions et demande d'écoute
      explicite à l'éditeur dans la livraison.
+   - **Noms de règne (règle permanente du 11/12/2026, Garibaldi)** : `voice_azure.py` lie automatiquement le numéro au
+     nom par un trait d'union dans le texte vocal (« Napoléon-trois », « Victor-Emmanuel-deux », « Louis-seize ») ;
+     l'affichage garde « Napoléon III ». Vérifier avec `voice_azure.py --texte` ; pour un film déjà synthétisé, synthèse
+     partielle des seules phrases concernées (`--partiel-estimer`, puis `--partiel`). Contrôle final : écouter chaque nom
+     de règne dans le MP4 monté (pause ou liaison parasite entre le nom et le numéro) ; à défaut d'écoute ici,
+     spectrogramme du passage et demande d'écoute à l'éditeur.
    - **Une image, une séquence ; le bon plan au bon moment (V1.15)** : après `film.py usage`,
      `python3 outils/reprises_images.py $CW_FILM` (code 0 exigé ; rappels narratifs dans `rappels_narratifs.json`) ;
      relire `controle/coupes.txt` coupe par coupe avec la voix (s'arrêter à l'apparition du plan : les mots déjà

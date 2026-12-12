@@ -126,18 +126,35 @@ def texte_vocal(disp, spoken_map):
         s = s.replace(a, b)
     words = s.split()
     force = montants(words)
-    parts, spans, pos, prev = [], [], 0, ''
+    parts, seps, spans, pos, prev = [], [], [], 0, ''
     for i, w in enumerate(words):
         v = force[i] if i in force else mot_vocal(w, prev)
+        regne = i not in force and v != w and _numero_de_regne(w, prev)
         prev = w
         if not v:                      # groupe de milliers déjà prononcé avec le mot précédent
             spans.append((max(pos - 1, 0), max(pos - 1, 0)))
             continue
+        if parts:
+            seps.append('-' if regne else ' ')
         parts.append(v)
         spans.append((pos, pos + len(v)))
         pos += len(v) + 1
+    # Noms de règne (règle permanente du 11/12/2026, Garibaldi) : le numéro est rattaché au nom par un trait d'union
+    # (« Napoléon-trois », « Victor-Emmanuel-deux », « Louis-seize ») ; l'affichage garde « Napoléon III ». Le trait
+    # d'union remplace l'espace : les positions, donc le minutage mot à mot, sont inchangées.
+    vocal = parts[0] if parts else ''
+    for sep, x in zip(seps, parts[1:]):
+        vocal += sep + x
     # avec des remplacements manuels, le nombre de mots peut changer : correspondance mot à mot impossible
-    return ' '.join(parts), (spans if len(words) == len(disp.split()) else None)
+    return vocal, (spans if len(words) == len(disp.split()) else None)
+
+
+def _numero_de_regne(w, prev):
+    """Numéro de règne cardinal (II, III, XVI…) placé juste après un nom propre sans ponctuation : « Napoléon III »."""
+    core = re.match(r'^[«“(]*(.*?)[»”),.;:!?…]*$', w).group(1)
+    if not re.fullmatch(r'[IVXLCDM]+', core) or not romain(core) or romain(core) < 2:
+        return False
+    return prev[:1].isupper() and not re.search(r'[»”),.;:!?…]$', prev)
 
 
 def chiffres_restants(t):
@@ -390,7 +407,10 @@ def _lire_wav(p):
 
 def _decouper(audio16, n, gaps=None):
     """Découpe une scène en n phrases : les silences insérés entre les phrases sont des suites de zéros exacts (≥ 0,25 s).
-    gaps : longueur exacte (échantillons) de chaque silence inséré ; les zéros en excès appartiennent à la phrase."""
+    gaps : longueur exacte (échantillons) de chaque silence inséré ; les zéros en excès appartiennent à la phrase.
+    Une scène d'une seule phrase n'est pas découpée (un silence exact peut exister à l'intérieur, Garibaldi 11/12/2026)."""
+    if n == 1:
+        return [(0, len(audio16))]
     z = audio16 == 0
     runs, i = [], 0
     while i < len(z):

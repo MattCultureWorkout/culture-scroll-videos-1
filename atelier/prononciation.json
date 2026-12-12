@@ -228,6 +228,14 @@
    "constat": "nom italien (risque de lecture à la française)",
    "regle": "prononciation italienne /ka.pʁɛ.ʁa/",
    "solution": "phonème IPA (SSML), à écouter dans le MP4 final"
+  },
+  {
+   "date": "2026-12-11",
+   "capsule": "garibaldi",
+   "mot": "Victor-Emmanuel II, Napoléon III",
+   "constat": "pause entre le nom et le numéro de règne (relevée par l'éditeur à l'écoute du MP4, trois passages)",
+   "regle": "numéro de règne lié au nom par un trait d'union dans le texte vocal (« Victor-Emmanuel-deux », « Napoléon-trois »)",
+   "solution": "règle automatique de voice_azure.py ; synthèse partielle des trois phrases (0,0276 €) ; vérifié au spectrogramme, à écouter dans le MP4 final"
   }
  ],
  "liaisons": {
@@ -238,7 +246,7 @@
   "STATUT : règles TESTÉES ET VALIDÉES À L'ÉCOUTE par l'éditeur le 08/12/2026 (V3 de Victor Hugo, version publiée).",
   "Les phonèmes IPA et les symboles de liaison en SSML ne sont pas toujours respectés par Vivienne (échec constaté sur « Moyen Âge », 08/12/2026) : pour une liaison ou un enchaînement, préférer une graphie vocale (remplacements) qui produit le son voulu, en gardant le même nombre de mots.",
   "Respiration : une virgule ajoutée au seul texte vocal (SPOKEN_AZURE du film, ou remplacements) crée une pause brève et naturelle, sans changer le nombre de mots ni l'affichage.",
-  "Nom suivi d'un numéro de règne (Napoléon III, Louis XIV…) : si la voix marque une pause ou une intonation de fin de phrase entre le nom et le numéro, souder l'expression par un trait d'union dans le texte vocal (« Napoléon-trois ») ; le nombre de mots change, le minutage de cette phrase devient proportionnel : réserver ce traitement aux phrases sans sous-titres (fiche finale) ou vérifier la synchronisation des sous-titres de la phrase.",
+  "Nom suivi d'un numéro de règne (règle permanente du 11/12/2026, décision de l'éditeur, Garibaldi) : le numéro est TOUJOURS écrit en toutes lettres et lié au nom par un trait d'union dans le texte vocal (« Napoléon-trois », « Victor-Emmanuel-deux », « Louis-seize ») ; affichage inchangé (« Napoléon III »). Appliqué automatiquement par voice_azure.py (texte_vocal : numéro romain cardinal après un nom propre sans ponctuation ; les ordinaux, « Napoléon Ier », ne changent pas) ; le trait d'union remplace l'espace, le minutage mot à mot est conservé. Contrôle final : écouter chaque nom de règne dans le MP4 monté (pauses, liaisons parasites).",
   "Toute correction : texte vocal seulement (sous-titres, script de référence et textes affichés inchangés) ; vérifier avec voice_azure.py --texte puis estimer par --partiel-estimer avant toute requête."
  ]
 }
