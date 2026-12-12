@@ -49,7 +49,7 @@ IMG = {
     'arrestrob': 'ILL-0117',     # Couché d'après Berthault, arrestation de Robespierre
     'thermidor': 'ILL-0104',     # Helman, le IX thermidor an II
     'barras': 'ILL-0118', 'carnot': 'ILL-0119', 'reubell': 'ILL-0115', 'revelliere': 'ILL-0120', 'letourneur': 'ILL-0130',
-    'conseils': 'ILL-0121',      # costume des membres des deux Conseils (Rijksmuseum)
+    'deuxconseils': 'ILL-0131',  # Lesueur, costumes des membres des deux Conseils, an IV (Carnavalet, CC0) ; remplace ILL-0121
     'eventail': 'DOC-0019',      # éventail aux assignats (Met, CC0)
     # Bonaparte, héritage, limites
     'arcole': 'ART-0001',        # Gros, Bonaparte au pont d'Arcole
@@ -60,4 +60,21 @@ IMG = {
     'toussaint': 'ILL-0127',     # Desrais, Toussaint Louverture (Met, CC0)
     'consul': 'ILL-0122',        # Belliard, Bonaparte Premier consul
     'batave': 'ILL-0116',        # Claessens, les droits de l'homme proclamés à La Haye, 1795
+}
+
+# Partie utile des images plein écran (règle du 12/12/2026 : les limites du document restent hors champ du début à
+# la fin de chaque mouvement). Par défaut : charte.zone_utile() (marges de papier claires). Réglées à la main, sur
+# grille, quand l'image a un cadre gravé, un filet de cuvette, une légende ou une marge que la détection ne voit pas.
+ZONES = {
+    'juin92': (0.21, 0.18, 0.84, 0.92), 'arrestrob': (0.17, 0.30, 0.89, 0.94), 'ordres': (0.09, 0.08, 0.92, 0.90),
+    'boulanger': (0.11, 0.04, 0.94, 0.73), 'independance': (0.06, 0.08, 0.94, 0.83), 'vendee': (0.02, 0.01, 0.98, 0.74),
+    'toussaint': (0.05, 0.05, 0.97, 0.93), 'thevenin': (0.05, 0.06, 0.95, 0.87), 'arcole': (0.02, 0.02, 0.98, 0.955),
+    'prison': (0.155, 0.12, 0.855, 0.86),
+}
+# Médaillons ovales ou ronds : (centre u, centre v, demi-axe horizontal, demi-axe vertical), en fractions de l'image.
+# La zone utile devient le plus grand rectangle 9:16 inscrit dans l'ovale, centré sur le sujet du plan (le visage).
+OVALES = {
+    'robespierre': (0.50, 0.415, 0.40, 0.265), 'danton': (0.505, 0.41, 0.405, 0.30), 'voltaire': (0.50, 0.42, 0.42, 0.375),
+    'rousseau': (0.50, 0.53, 0.50, 0.48), 'montesquieu': (0.53, 0.56, 0.455, 0.53), 'louis16': (0.50, 0.53, 0.49, 0.52),
+    'campagnes': (0.50, 0.47, 0.455, 0.42), 'femmes': (0.50, 0.47, 0.45, 0.37),
 }

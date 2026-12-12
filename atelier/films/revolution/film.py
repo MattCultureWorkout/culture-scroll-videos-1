@@ -32,7 +32,7 @@ def R(rid):
     else: p = os.path.join('/home/claude', r['fichier_original'])   # fonds Natural Earth régénérés par setup.sh
     USED[rid] = p
     return p
-from ressources import IMG
+from ressources import IMG, ZONES, OVALES
 def img(k): return R(IMG[k])
 
 MIN = json.load(open(os.path.join(ICI, 'minutage_vivienne.json')))
@@ -73,8 +73,26 @@ def _visages(fn, visage, ecran, avance):
         return out
     fn.visage_ecran = vis
 
+def zone_ovale(key, c, marge=0.02):
+    """Plus grand rectangle 9:16 (à l'écran) inscrit dans l'ovale du médaillon, centré au plus près de c."""
+    w0, h0 = Image.open(img(key)).size; cu, cv, a, b = OVALES[key]
+    A, B, X, Y = a * w0 * (1 - marge), b * h0 * (1 - marge), cu * w0, cv * h0
+    px = min(max(c[0] * w0, X - A * .5), X + A * .5); py = min(max(c[1] * h0, Y - B * .5), Y + B * .5)
+    lo, hi = 0.0, A
+    for _ in range(40):
+        hw = (lo + hi) / 2; hh = hw * H / W
+        ok = ((abs(px - X) + hw) / A) ** 2 + ((abs(py - Y) + hh) / B) ** 2 <= 1
+        lo, hi = (hw, hi) if ok else (lo, hw)
+    hw = lo; hh = hw * H / W
+    return ((px - hw) / w0, (py - hh) / h0, (px + hw) / w0, (py + hh) / h0)
+
+def zone(key, c):
+    if key in OVALES: return zone_ovale(key, c)
+    return ZONES.get(key) or cached(('zone', key), lambda: zone_utile(img(key)))
+
 def photo(key, c0, z0, c1=None, z1=None, sur=None, visage=NON_DECLARE):
-    ph = cached(('ph', key, c0, z0, c1, z1), lambda: Photo(img(key), c0, z0, c1, z1))
+    zn = zone(key, c0)
+    ph = cached(('ph', key, c0, z0, c1, z1, zn), lambda: Photo(img(key), c0, z0, c1, z1, zone=zn))
     avance = lambda t, ts, te: smooth(clamp((t - ts) / (te - ts)))
     def fn(t, ts, te):
         fr = ph.frame(avance(t, ts, te))
@@ -219,6 +237,26 @@ def compo_directoire():
     fn.visage_ecran = vis
     return fn
 
+def compo_conseils():
+    """Les deux assemblées du Directoire (consigne de l'éditeur, 12/12/2026) : dessin de Lesueur (Carnavalet, CC0)
+    présenté en document, les deux figures entières ; sous chacune, son nom (même typographie que les directeurs) :
+    à gauche le Conseil des Cinq-Cents, à droite le Conseil des Anciens (identification du dessinateur, vérifiée)."""
+    CROP, BOX = (0.138, 0.09, 0.515, 0.83), (150, 1090)
+    dc = cached(('doc', 'deuxconseils'), lambda: Document(img('deuxconseils'), crop=CROP, box=BOX, marge=70, z0=1.0, z1=1.03, foyer=(0.5, 0.45)))
+    NOMS = [('Conseil des', 'Cinq-Cents', (0.227 - 0.138) / 0.377), ('Conseil des', 'Anciens', (0.415 - 0.138) / 0.377)]
+    avance = lambda t, ts, te: clamp((t - ts) / (te - ts))
+    def fn(t, ts, te):
+        p = avance(t, ts, te); fr = dc.frame(p); d = ImageDraw.Draw(fr)
+        for pre, nom, u in NOMS:
+            x, y = dc.ecran(u, 1.0, p)
+            a, b = text_layer(pre, F(36, 460), GRIS), text_layer(nom, F(50, 640), NOIR)
+            d.rectangle((x - 28, y + 22, x + 28, y + 28), fill=CORAIL)
+            put(fr, a, int(x - (a[0].width - 2 * a[1]) / 2), int(y + 40)); put(fr, b, int(x - (b[0].width - 2 * b[1]) / 2), int(y + 84))
+        return fr
+    fn.cle = 'deuxconseils'; fn.agr = lambda: 1.0
+    _visages(fn, [((0.215 - 0.138) / 0.377, 0.108, (0.245 - 0.138) / 0.377, 0.176), ((0.40 - 0.138) / 0.377, 0.101, (0.43 - 0.138) / 0.377, 0.169)], dc.ecran, avance)
+    return fn
+
 def construire():
     """Découpage (12/12/2026 ; Guidelines V1.15 § 8.2 et § 10) : une image, une séquence ; chaque coupe sur les mots qui
     justifient l'image (relevé : controle/coupes.txt) ; deux rappels narratifs déclarés (carte de l'Europe, Déclaration)."""
@@ -227,8 +265,8 @@ def construire():
     i1, i2, i3, t0_ = cut('intro', 'Dix'), cut('intro', 'et'), cut('intro', 'Entre-temps,'), S('titre') - 0.35
     doc(0.0, i1, 'versailles', box=(250, 1250), marge=40, z0=1.0, z1=1.04, foyer=(0.5, 0.5), visage=None)
     doc(i1, i2, 'inhumation', crop=(0, 0, 1, 0.62), fondu_bas=0.12, box=(180, 1280), marge=110, z0=1.0, z1=1.04, foyer=(0.5, 0.2), visage=None)
-    plan(i2, i3, 'bonaparte', (0.55, 0.32), 1.15, (0.55, 0.32), 1.22, visage=V_BONA)
-    plan(i3, t0_, 'juin92', (0.45, 0.60), 1.18, (0.55, 0.60), 1.18, visage=None)
+    plan(i2, i3, 'bonaparte', (0.55, 0.30), 1.10, (0.55, 0.30), 1.16, visage=V_BONA)
+    plan(i3, t0_, 'juin92', (0.52, 0.55), 1.0, (0.52, 0.55), 1.06, visage=None)
     t_tit = S('titre') - 0.15; t_fin_tit = w('titre', 'monde.', end=True) + 0.35; m0 = cut('monarchie', 'À')
     def ouv(fr, t):
         g = fade(t, t_tit - 0.3, 0.5) * (1 - fade(t, t_fin_tit, 0.6))
@@ -238,7 +276,7 @@ def construire():
             ouverture(tmp, t, t_tit, 'La Révolution française', 'Dix ans qui ont changé le monde', taille_min=80)
             if g < 1: tmp.putalpha(tmp.getchannel('A').point(lambda v: int(v * g)))
             fr.alpha_composite(tmp)
-    plan(t0_, m0, 'thevenin', (0.42, 0.45), 1.0, (0.56, 0.45), 1.0, sur=ouv, visage=None)
+    plan(t0_, m0, 'thevenin', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, sur=ouv, visage=None)
     # 2. la monarchie absolue (Louis XVI en grand costume) ; les trois ordres (caricature de 1789, « 98 % »)
     m1, o0 = cut('monarchie', "C'est"), cut('ordres', 'La')
     plan(m0, m1, 'louis16_sacre', (0.50, 0.45), 1.0, (0.50, 0.45), 1.06,
@@ -246,104 +284,106 @@ def construire():
     plan(m1, o0, 'louis16_sacre', (0.48, 0.36), 1.9, (0.48, 0.36), 2.0, visage=V_SACRE)
     o1, c0 = cut('ordres', 'Le', 2), cut('crise', 'Or,')
     doc(o0, o1, 'ordres', box=(150, 1290), marge=60, z0=1.0, z1=1.03, foyer=(0.5, 0.45), visage=None)
-    plan(o1, c0, 'ordres', (0.42, 0.48), 1.05, (0.42, 0.48), 1.12, visage=None,
+    plan(o1, c0, 'ordres', (0.50, 0.48), 1.0, (0.50, 0.48), 1.06, visage=None,
          sur=DT(w('ordres', '98') - 0.1, '98 %', 'de la population', t1=c0 + 0.1))
     # 3. la crise : la dette (soutien aux Américains), le prix du pain
     c1, l0 = cut('crise', 'En'), cut('lumieres', 'Depuis')
-    plan(c0, c1, 'washington', (0.30, 0.45), 1.15, (0.30, 0.45), 1.22,
+    plan(c0, c1, 'washington', (0.30, 0.42), 1.10, (0.30, 0.42), 1.16,
          sur=ET('George Washington', 'guerre d’indépendance américaine', c0 + 0.3, c1 + 0.1), visage=V_WASH)
-    plan(c1, l0, 'boulanger', (0.50, 0.42), 1.45, (0.50, 0.42), 1.55, visage=None,
+    plan(c1, l0, 'boulanger', (0.50, 0.38), 1.05, (0.50, 0.38), 1.11, visage=None,
          sur=ET('Un boulanger', 'estampe du XVIIIe siècle', c1 + 0.2, l0 + 0.1, y0=1100))
     # 4. les Lumières : un portrait à chaque nom, puis l'indépendance américaine (1776)
     l1, l2, l3, e0 = cut('lumieres', 'pouvoirs,', d=-0.2), cut('lumieres', 'Rousseau'), cut('lumieres', 'américaine,'), cut('etats', 'Pour')
-    plan(l0, l1, 'montesquieu', (0.50, 0.38), 1.0, (0.50, 0.38), 1.07, visage=V_MONT)
-    plan(l1, l2, 'voltaire', (0.56, 0.36), 1.05, (0.56, 0.36), 1.10, visage=V_VOLT)
-    plan(l2, l3, 'rousseau', (0.52, 0.40), 1.0, (0.52, 0.40), 1.06, visage=V_ROUS)
-    plan(l3, e0, 'independance', (0.38, 0.55), 1.0, (0.58, 0.55), 1.0, visage=None,
+    # portraits en médaillon ovale : présentés entiers (document) ; plein écran, le cadrage resterait collé au visage
+    doc(l0, l1, 'montesquieu', box=(150, 1290), marge=70, z0=1.0, z1=1.04, foyer=(0.5, 0.35), visage=V_MONT)
+    doc(l1, l2, 'voltaire', crop=(0.04, 0.02, 0.96, 0.83), box=(150, 1290), marge=70, z0=1.0, z1=1.04, foyer=(0.5, 0.35),
+        visage=(0.446, 0.198, 0.696, 0.568))
+    doc(l2, l3, 'rousseau', box=(150, 1290), marge=70, z0=1.0, z1=1.04, foyer=(0.5, 0.35), visage=V_ROUS)
+    plan(l3, e0, 'independance', (0.56, 0.50), 1.0, (0.56, 0.50), 1.06, visage=None,
          sur=DT(w('lumieres', '1776,') - 0.05, '1776', 'Indépendance américaine', t1=e0 + 0.1))
     # 5. 1789 : les États généraux, le Jeu de paume
     e1, a0 = cut('etats', 'Chaque'), cut('assemblee', 'Le')
     plan(e0, e1, 'etats', (0.32, 0.55), 1.0, (0.55, 0.55), 1.0, visage=None,
          sur=DT(e0 + 0.3, '1789', 'États généraux, 5 mai', t1=e1 + 0.1))
-    plan(e1, a0, 'etats', (0.50, 0.62), 1.35, (0.62, 0.62), 1.35, visage=None)
+    plan(e1, a0, 'etats', (0.72, 0.50), 1.35, (0.72, 0.50), 1.42, visage=None)
     a1, b0 = cut('assemblee', 'lors'), cut('bastille', 'À')
-    plan(a0, a1, 'paume', (0.35, 0.62), 1.0, (0.55, 0.62), 1.0, visage=None,
+    plan(a0, a1, 'paume', (0.50, 0.60), 1.0, (0.50, 0.60), 1.05, visage=None,
          sur=ET('Assemblée nationale', '17 juin 1789', a0 + 0.2, a1 + 0.1))
-    plan(a1, b0, 'paume', (0.50, 0.66), 1.4, (0.50, 0.66), 1.5, visage=None,
+    plan(a1, b0, 'paume', (0.50, 0.66), 1.35, (0.50, 0.66), 1.42, visage=None,
          sur=ET('Serment du Jeu de paume', '20 juin 1789', w('assemblee', 'serment') - 0.1, b0 + 0.1))
     # 6. la Bastille ; les campagnes
     b1, b2, b3, d0 = cut('bastille', 'Le'), cut('bastille', 'Cette'), cut('bastille', 'Dans'), cut('aout', 'Dans')
-    plan(b0, b1, 'alerte', (0.42, 0.55), 1.0, (0.58, 0.55), 1.0, visage=None,
+    plan(b0, b1, 'alerte', (0.62, 0.60), 1.0, (0.62, 0.60), 1.06, visage=None,
          sur=ET('Paris', 'juillet 1789', b0 + 0.2, b1 + 0.1))
-    plan(b1, b2, 'bastille', (0.40, 0.55), 1.0, (0.58, 0.55), 1.0, visage=None,
+    plan(b1, b2, 'bastille', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None,
          sur=DT(w('bastille', '14') - 0.05, '1789', '14 juillet', t1=b2 + 0.1))
     plan(b2, b3, 'bastille', (0.20, 0.35), 1.25, (0.20, 0.35), 1.32, visage=None)
-    plan(b3, d0, 'campagnes', (0.48, 0.50), 1.0, (0.48, 0.50), 1.06, visage=None,
+    plan(b3, d0, 'campagnes', (0.55, 0.55), 1.0, (0.55, 0.55), 1.05, visage=None,
          sur=ET('Les campagnes', 'été 1789', b3 + 0.15, d0 + 0.1))
     # 7. août 1789 : la nuit du 4 août ; la Déclaration (Le Barbier)
     d1, x0 = cut('aout', 'Le'), cut('octobre', 'En')
-    plan(d0, d1, 'aout4', (0.40, 0.58), 1.0, (0.56, 0.58), 1.0, visage=None,
+    plan(d0, d1, 'aout4', (0.50, 0.60), 1.0, (0.50, 0.60), 1.05, visage=None,
          sur=ET('Nuit du 4 août', '1789', d0 + 0.15, d1 + 0.1))
     doc(d1, x0, 'declaration', box=(130, 1290), marge=80, z0=1.0, z1=1.04, foyer=(0.5, 0.35), visage=None,
         sur=ET('Déclaration des droits', 'de l’homme et du citoyen, 26 août 1789', w('aout', 'Déclaration') - 0.1, w('aout', 'nation.') + 0.2, y0=1100))
     # 8. octobre 1789 : la marche des femmes, le roi à Paris, « toujours roi »
     x1, x2, v0 = cut('octobre', 'contraint'), cut('octobre', 'Mais'), cut('varennes', 'En')
-    plan(x0, x1, 'femmes', (0.40, 0.50), 1.0, (0.58, 0.50), 1.0, visage=None,
+    plan(x0, x1, 'femmes', (0.45, 0.52), 1.0, (0.45, 0.52), 1.05, visage=None,
          sur=ET('Marche sur Versailles', None, x0 + 0.15, x1 + 0.1))
-    plan(x1, x2, 'roiparis', (0.48, 0.58), 1.0, (0.58, 0.58), 1.0, visage=None)
-    plan(x2, v0, 'louis16', (0.50, 0.32), 1.15, (0.50, 0.32), 1.21, visage=V_L16)
+    plan(x1, x2, 'roiparis', (0.32, 0.60), 1.0, (0.32, 0.60), 1.05, visage=None)
+    plan(x2, v0, 'louis16', (0.485, 0.30), 1.0, (0.485, 0.30), 1.05, visage=V_L16)
     # 9. Varennes ; la monarchie constitutionnelle
     v1, k0 = cut('varennes', 'il'), cut('constitution', 'En')
-    plan(v0, v1, 'varennes', (0.35, 0.58), 1.0, (0.58, 0.58), 1.0, visage=None,
+    plan(v0, v1, 'varennes', (0.50, 0.60), 1.0, (0.50, 0.60), 1.06, visage=None,
          sur=ET('Varennes', 'juin 1791', v0 + 0.3, v1 + 0.1))
-    plan(v1, k0, 'retour', (0.45, 0.60), 1.0, (0.58, 0.60), 1.0, visage=None)
+    plan(v1, k0, 'retour', (0.50, 0.60), 1.0, (0.50, 0.60), 1.05, visage=None)
     g0 = cut('guerre', 'En')
     doc(k0, g0, 'constitution', box=(130, 960), marge=70, z0=1.0, z1=1.04, foyer=(0.5, 0.4), visage=None,
         sur=DT(w('constitution', 'septembre,') - 0.05, '1791', 'Monarchie constitutionnelle', t1=g0 + 0.1, base=1190, sombre=True))
     # 10. la guerre (carte) ; le 10 août ; la République ; l'exécution du roi, Marie-Antoinette
     g1, r0 = cut('guerre', 'Soupçonné'), cut('republique', 'Le')
     film.plan(g0, g1, carte_guerre(), fond_blanc=True)
-    plan(g1, r0, 'dixaout', (0.42, 0.55), 1.0, (0.58, 0.55), 1.0, visage=None,
+    plan(g1, r0, 'dixaout', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None,
          sur=DT(g1 + 0.3, '1792', '10 août', t1=r0 + 0.1))
     x9 = cut('execution', 'Jugé')
-    plan(r0, x9, 'liberte', (0.50, 0.45), 1.15, (0.50, 0.45), 1.22, visage=None,
+    doc(r0, x9, 'liberte', crop=(0.12, 0.04, 0.89, 0.87), box=(140, 1010), marge=90, z0=1.0, z1=1.04, foyer=(0.5, 0.45), visage=None,
          sur=ET('Première République', '21 septembre 1792', w('republique', '21') - 0.1, x9 + 0.1))
     x10, n0 = cut('execution', 'Marie-Antoinette'), cut('menaces', 'La')
-    plan(x9, x10, 'mortroi', (0.42, 0.55), 1.0, (0.56, 0.55), 1.0, visage=None,
+    plan(x9, x10, 'mortroi', (0.42, 0.55), 1.0, (0.42, 0.55), 1.06, visage=None,
          sur=DT(x9 + 0.4, '1793', '21 janvier', t1=x10 + 0.1))
     plan(x10, n0, 'marie', (0.46, 0.34), 1.0, (0.46, 0.34), 1.06, visage=V_MARIE,
          sur=ET('Marie-Antoinette', None, x10 + 0.1, n0 + 0.1))
     # 11. la République menacée : carte (rappel narratif), la Vendée, la crise économique (assignat)
     n1, n2, q0 = cut('menaces', 'les', 2), cut('menaces', 'et'), cut('terreur', 'Pour')
     film.plan(n0, n1, carte_menaces(), fond_blanc=True)
-    plan(n1, n2, 'vendee', (0.50, 0.36), 1.05, (0.50, 0.36), 1.12, visage=None)
+    plan(n1, n2, 'vendee', (0.50, 0.36), 1.0, (0.50, 0.36), 1.06, visage=None)
     doc(n2, q0, 'assignat', box=(330, 1200), marge=70, z0=1.0, z1=1.04, foyer=(0.5, 0.5), visage=None)
     # 12. la Terreur : l'arrêté du Comité de salut public, les arrestations, Robespierre ; les libertés (rappel)
     q1, q2, q3, h0 = cut('terreur', 'Les'), cut('terreur', "C'est"), cut('terreur', 'Au'), cut('thermidor', 'Danton,')
     doc(q0, q1, 'arrete', box=(160, 1290), marge=80, z0=1.0, z1=1.04, foyer=(0.5, 0.3), visage=None,
         sur=ET('Comité de salut public', 'arrêté de 1793', q0 + 0.3, q1 + 0.1, y0=1080))
-    plan(q1, q2, 'prison', (0.52, 0.46), 1.22, (0.52, 0.46), 1.28, visage=None)
-    plan(q2, q3, 'robespierre', (0.44, 0.32), 1.15, (0.44, 0.32), 1.22,
-         sur=ET('Robespierre', None, q2 + 0.1, q3 + 0.1, y0=1120), visage=V_ROB)
+    plan(q1, q2, 'prison', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None)
+    # médaillons ovales : présentés entiers (document), un cadrage plein écran resterait collé au visage
+    doc(q2, q3, 'robespierre', crop=(0.06, 0.11, 0.94, 0.72), box=(150, 1030), marge=80, z0=1.0, z1=1.04, foyer=(0.45, 0.35),
+        sur=ET('Robespierre', None, q2 + 0.1, q3 + 0.1, y0=1080), visage=(0.216, 0.066, 0.636, 0.557))
     doc(q3, h0, 'declaration', crop=(0.10, 0.03, 0.90, 0.52), box=(160, 1290), marge=80, z0=1.0, z1=1.04, foyer=(0.5, 0.4), visage=None)
     # 13. Thermidor : Danton, l'arrestation de Robespierre, la chute
     h1, h2, h3 = cut('thermidor', 'Devenu'), cut('thermidor', 'Robespierre', 2), cut('thermidor', 'Sa')
-    plan(h0, h1, 'danton', (0.48, 0.40), 1.0, (0.48, 0.40), 1.05,
-         sur=ET('Danton', None, h0 + 0.15, h1 + 0.1), visage=V_DANT)
-    plan(h1, h2, 'danton', (0.48, 0.32), 1.35, (0.48, 0.32), 1.42, visage=V_DANT)
-    plan(h2, h3, 'arrestrob', (0.42, 0.62), 1.15, (0.56, 0.62), 1.15, visage=None)
+    doc(h0, h2, 'danton', crop=(0.06, 0.07, 0.95, 0.76), box=(130, 1010), marge=80, z0=1.0, z1=1.05, foyer=(0.47, 0.36),
+        sur=ET('Danton', None, h0 + 0.15, h1 + 0.1), visage=(0.27, 0.145, 0.663, 0.58))
+    plan(h2, h3, 'arrestrob', (0.45, 0.60), 1.0, (0.45, 0.60), 1.06, visage=None)
     j0 = E('thermidor') + 0.25
-    plan(h3, j0, 'thermidor', (0.48, 0.55), 1.0, (0.56, 0.55), 1.0, visage=None)
+    plan(h3, j0, 'thermidor', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None)
     # 14. le Directoire : les cinq directeurs (≈ 9 s), les deux Conseils, l'éventail aux assignats
-    j1, j2, u0 = cut('directoire', 'tandis', d=0.3), cut('directoire', 'Mais'), cut('brumaire', 'Pendant')
+    j1, j2, u0 = cut('directoire', 'tandis', d=0.3), cut('directoire', 'difficultés'), cut('brumaire', 'Pendant')
     film.plan(j0, j1, compo_directoire(), fond_blanc=True)
-    doc(j1, j2, 'conseils', box=(160, 1290), marge=70, z0=1.0, z1=1.03, foyer=(0.5, 0.3), visage=None)
+    film.plan(j1, j2, compo_conseils(), fond_blanc=True)
     doc(j2, u0, 'eventail', box=(380, 1180), marge=50, z0=1.0, z1=1.04, foyer=(0.5, 0.5), visage=None)
     # 15. Bonaparte : Arcole, le 18 Brumaire, la fin de la Révolution
     u1, u2, y0_ = cut('brumaire', 'Le'), cut('brumaire', "C'est"), cut('heritage', 'En')
-    plan(u0, u1, 'arcole', (0.58, 0.30), 1.05, (0.58, 0.30), 1.12, visage=V_ARC,
+    plan(u0, u1, 'arcole', (0.58, 0.30), 1.0, (0.58, 0.30), 1.06, visage=V_ARC,
          sur=ET('Bonaparte', 'au pont d’Arcole, 1796', u0 + 0.15, u1 + 0.1, y0=1100))
-    plan(u1, u2, 'brumaire', (0.42, 0.58), 1.0, (0.58, 0.58), 1.0, visage=None,
+    plan(u1, u2, 'brumaire', (0.55, 0.60), 1.0, (0.55, 0.60), 1.06, visage=None,
          sur=DT(w('brumaire', '9') - 0.05, '1799', '18 Brumaire', t1=u2 + 0.1))
     plan(u2, y0_, 'brumaire', (0.55, 0.62), 1.4, (0.55, 0.62), 1.48, visage=None)
     # 16. l'héritage : les départements, la Fédération ; les limites : Olympe de Gouges, l'esclavage
@@ -352,10 +392,9 @@ def construire():
     plan(y1, z0, 'federation', (0.40, 0.55), 1.0, (0.58, 0.55), 1.0, visage=None,
          sur=ET('Fête de la Fédération', '14 juillet 1790', y1 + 0.2, z0 + 0.1))
     z1, z2, z3, f0 = cut('limites', 'les', 2), cut('limites', "L'esclavage,"), cut('limites', 'est', 2), cut('diffusion', 'Les')
-    plan(z0, z1, 'olympe', (0.45, 0.42), 1.0, (0.45, 0.42), 1.05, visage=V_OLY,
-         sur=ET('Olympe de Gouges', 'femme de lettres', w('limites', 'Olympe') - 0.1, z1 + 0.1, y0=1110))
-    plan(z1, z2, 'olympe', (0.42, 0.36), 1.15, (0.42, 0.36), 1.2, visage=V_OLY)
-    plan(z2, z3, 'toussaint', (0.50, 0.40), 1.0, (0.50, 0.40), 1.06, visage=V_TOUS,
+    plan(z0, z2, 'olympe', (0.45, 0.42), 1.0, (0.45, 0.42), 1.03, visage=V_OLY,
+         sur=ET('Olympe de Gouges', 'femme de lettres', w('limites', 'Olympe') - 0.1, z1 - 0.15, y0=1110))
+    plan(z2, z3, 'toussaint', (0.50, 0.40), 1.05, (0.50, 0.40), 1.11, visage=V_TOUS,
          sur=ET('Toussaint Louverture', 'Saint-Domingue', z2 + 0.15, z3 + 0.1, y0=1100))
     plan(z3, f0, 'consul', (0.56, 0.36), 1.0, (0.56, 0.36), 1.06, visage=V_CONS)
     # 17. la diffusion : les droits de l'homme proclamés à La Haye (1795)
