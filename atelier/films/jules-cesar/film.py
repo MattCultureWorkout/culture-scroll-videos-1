@@ -17,8 +17,8 @@ import numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 BIB = os.environ.get('CW_BIB', '/home/user/culture-scroll-bibliotheque')
-OUT = os.environ.get('VH_OUT', '/home/claude/films/jules-cesar-da/out')
-AUDIO = os.environ.get('VH_AUDIO', '/home/claude/films/jules-cesar-da/mix.wav')
+OUT = os.environ.get('VH_OUT', '/home/claude/films/jules-cesar/out')
+AUDIO = os.environ.get('VH_AUDIO', '/home/claude/films/jules-cesar/mix.wav')
 os.makedirs(OUT, exist_ok=True)
 
 # ------------------------------------------------------------------ ressources (registre, statut VÉRIFIÉ exigé)
@@ -216,6 +216,29 @@ def compo_triumvirat():
     fn.visage_ecran = vis
     return fn
 
+def compo_calendrier():
+    """« … et fait adopter un nouveau calendrier, le calendrier julien, à l'origine de celui que nous utilisons
+    aujourd'hui » : composition fixe et sobre (décision de l'éditeur du 12/12/2026), sans archive ni mouvement ni
+    effet typographique ; les trois informations demandées, posées ensemble dès la coupe."""
+    def base():
+        im = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(im)
+        put(im, text_layer('Le calendrier julien', F(64, 640), NOIR), 68, 230)
+        put(im, text_layer('46 av. J.-C.', F(40, 400), GRIS), 68, 322)
+        for i, (n, lab) in enumerate((('365', 'jours'), ('12', 'mois'))):
+            y = 470 + i * 250
+            d.rectangle((68, y, 68 + 56, y + 6), fill=CORAIL)
+            nb = text_layer(n, F(150, 600), NOIR); put(im, nb, 60, y + 14)
+            put(im, text_layer(lab, F(64, 500), NOIR), 68 + nb[0].width - 2 * nb[1] + 24, y + 98)
+        y = 970
+        d.rectangle((68, y, 68 + 56, y + 6), fill=CORAIL)
+        put(im, text_layer('Une année bissextile', F(64, 600), NOIR), 68, y + 36)
+        put(im, text_layer('tous les quatre ans', F(64, 500), NOIR), 68, y + 116)
+        return im
+    def fn(t, ts, te): return cached('compo_cal', base).copy()
+    fn.cle = 'calendrier'; fn.agr = lambda: 1.0; fn.visages = []
+    fn.visage_ecran = lambda t, ts, te: []
+    return fn
+
 def compo_octave():
     """« Octave, le petit-neveu et héritier adoptif de César » : la monnaie d'Octavien et du divin Jules présentée en
     document ; sous chaque effigie, son nom (Octave à gauche, César divinisé à droite, d'après la notice)."""
@@ -301,8 +324,9 @@ def construire():
     p1, p2, p3, p4 = cut('pouvoir', 'Il'), cut('pouvoir', 'Mais'), cut('pouvoir', 'En', 2), cut('pouvoir', 'Pour')
     doc(p0, p1, 'yvon', crop=(0.30, 0.04, 0.80, 0.96), box=(160, 1290), marge=50, z0=1.0, z1=1.05, foyer=(0.44, 0.33),
         visage=((0.50 - 0.30) / 0.5, (0.21 - 0.04) / 0.92, (0.56 - 0.30) / 0.5, (0.33 - 0.04) / 0.92))
-    plan(p1, p2, 'legion', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None,
-         sur=DT(w('pouvoir', 'nouveau') - 0.05, '46', 'av. J.-C. · calendrier julien', t1=p2 + 0.1))
+    pc = cut('pouvoir', 'nouveau')    # « et fait adopter un nouveau calendrier » : décision de l'éditeur du 12/12/2026
+    plan(p1, pc, 'legion', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None)   # « distribue des terres à ses anciens soldats »
+    film.plan(pc, p2, compo_calendrier(), fond_blanc=True)
     plan(p2, p3, 'bolswert', (0.42, 0.30), 1.12, (0.42, 0.30), 1.17, visage=V_BOLS)
     doc(p3, p4, 'denier', crop=(0.02, 0.10, 0.50, 0.92), box=(470, 1290), marge=130, z0=1.0, z1=1.05, foyer=(0.5, 0.5),
         visage=((0.12 - 0.02) / 0.48, (0.25 - 0.10) / 0.82, (0.36 - 0.02) / 0.48, (0.75 - 0.10) / 0.82),
