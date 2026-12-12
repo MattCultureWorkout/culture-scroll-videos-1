@@ -1,0 +1,467 @@
+{
+ "video": "garibaldi",
+ "titre_video": "Giuseppe Garibaldi — Le héros des deux mondes",
+ "genere_le": "2026-12-12",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/garibaldi.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "DOC-0017",
+     "titre": "Historia del general José Garibaldi : planche de 48 scènes de la vie de Garibaldi",
+     "auteur": "Juan Llorens (imprimeur-éditeur, Barcelone)",
+     "dates_auteur": "",
+     "date": "1862",
+     "institution": "The Metropolitan Museum of Art, New York (objet 359061)",
+     "source": "https://www.metmuseum.org/art/collection/search/359061",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Juan Llorens · Historia del general José Garibaldi · Barcelone, 1862 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "heritage 156.4–161.6 s"
+     ]
+    },
+    {
+     "id": "ILL-0089",
+     "titre": "Giuseppe Garibaldi (gravure)",
+     "auteur": "August Weger (graveur), imprimé par Thomas Zehl",
+     "dates_auteur": "1823-1892",
+     "date": "1849-1892 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1909-6145)",
+     "source": "https://id.rijksmuseum.nl/200273501",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "August Weger · Giuseppe Garibaldi · XIXe siècle · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "risorgimento 78.7–81.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0091",
+     "titre": "Giuseppe Garibaldi, carte de la série « Great Generals » (N15) des cigarettes Allen & Ginter",
+     "auteur": "Allen & Ginter (éditeur), chromolithographie",
+     "dates_auteur": "",
+     "date": "1888",
+     "institution": "The Metropolitan Museum of Art, New York (objet 408084)",
+     "source": "https://www.metmuseum.org/art/collection/search/408084",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Allen & Ginter · Giuseppe Garibaldi (série Great Generals) · 1888 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "mille 81.0–88.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0085",
+     "titre": "Le général Garibaldi (lithographie)",
+     "auteur": "Adolphe Jean-Baptiste Bayot (dessin et lithographie), imprimé par Lemercier",
+     "dates_auteur": "1810-1866",
+     "date": "1859",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1904-3016)",
+     "source": "https://id.rijksmuseum.nl/200154662",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Adolphe Jean-Baptiste Bayot · Le général Garibaldi · 1859 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "risorgimento 57.8–63.6 s",
+      "risorgimento 63.6–72.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0093",
+     "titre": "Le monument à Garibaldi de Washington Square Park, New York (carte de la série « Transparencies » des cigarettes Duke)",
+     "auteur": "W. Duke, Sons & Co. (éditeur), chromolithographie",
+     "dates_auteur": "",
+     "date": "fin des années 1880",
+     "institution": "The Metropolitan Museum of Art, New York (objet 644368)",
+     "source": "https://www.metmuseum.org/art/collection/search/644368",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "W. Duke, Sons & Co. · Monument à Garibaldi, Washington Square, New York · vers 1888 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "heritage 151.0–156.4 s"
+     ]
+    },
+    {
+     "id": "ILL-0087",
+     "titre": "Portrait de Camillo Benso, comte de Cavour (gravure)",
+     "auteur": "August Weger (graveur), imprimé par Alexander Alboth, d’après une photographie anonyme",
+     "dates_auteur": "1823-1892 ; 1824-1888",
+     "date": "1849-1892 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1910-6745)",
+     "source": "https://id.rijksmuseum.nl/200273476",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "August Weger · Portrait de Cavour · XIXe siècle · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "risorgimento 74.3–76.5 s"
+     ]
+    },
+    {
+     "id": "ILL-0084",
+     "titre": "Portrait de Giuseppe Garibaldi (lithographie)",
+     "auteur": "Alphonse Farcy (lithographe), imprimé par Auguste Bry, publié par V. Rosselin",
+     "dates_auteur": "né en 1817 ; 1805-1880",
+     "date": "1849",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1909-6238)",
+     "source": "https://id.rijksmuseum.nl/200189117",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Alphonse Farcy · Portrait de Giuseppe Garibaldi · 1849 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ameriques 52.9–57.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0086",
+     "titre": "Portrait de Giuseppe Mazzini (estampe « MAZZINI. »)",
+     "auteur": "anonyme (éditeur Oehme & Müller)",
+     "dates_auteur": "",
+     "date": "vers 1825 - vers 1846 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-2021-9572)",
+     "source": "https://id.rijksmuseum.nl/200816291",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Anonyme · Mazzini · vers 1840 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "risorgimento 72.3–74.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0082",
+     "titre": "Portrait de Giuseppe Mazzini (estampe)",
+     "auteur": "anonyme",
+     "dates_auteur": "",
+     "date": "1825-1850 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-2021-9573)",
+     "source": "https://id.rijksmuseum.nl/200816293",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Anonyme · Portrait de Giuseppe Mazzini · 1825-1850 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "origines 25.7–29.6 s",
+      "origines 29.6–33.9 s"
+     ]
+    },
+    {
+     "id": "ILL-0088",
+     "titre": "Portrait de Victor-Emmanuel II, roi de Sardaigne (lithographie)",
+     "auteur": "Jean-Baptiste Adolphe Lafosse",
+     "dates_auteur": "1810-1879",
+     "date": "1859",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1909-6242)",
+     "source": "https://id.rijksmuseum.nl/200214625",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Baptiste Adolphe Lafosse · Victor-Emmanuel II · 1859 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "risorgimento 76.5–78.7 s"
+     ]
+    },
+    {
+     "id": "ILL-0092",
+     "titre": "Salon de 1873 : « Les dernières cartouches », d’après Alphonse de Neuville (L’Univers illustré, 21 juin 1873)",
+     "auteur": "Louis Paul Pierre Dumont (graveur), d’après Alphonse de Neuville",
+     "dates_auteur": "1822-1885 ; 1835-1885",
+     "date": "1873",
+     "institution": "The Metropolitan Museum of Art, New York (objet 626363)",
+     "source": "https://www.metmuseum.org/art/collection/search/626363",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Louis Dumont, d’après Alphonse de Neuville · Les dernières cartouches · 1873 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "france 138.6–143.6 s"
+     ]
+    },
+    {
+     "id": "ILL-0090",
+     "titre": "Victor-Emmanuel II, roi de Sardaigne (lithographie en pied)",
+     "auteur": "Jean-Baptiste Adolphe Lafosse, imprimé par Lemercier",
+     "dates_auteur": "1810-1879 ; 1803-1887",
+     "date": "1859",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1909-6241)",
+     "source": "https://id.rijksmuseum.nl/200214624",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean-Baptiste Adolphe Lafosse · Victor-Emmanuel II · 1859 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "italie 100.6–107.3 s",
+      "italie 107.3–111.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0083",
+     "titre": "Vue du port de Rio de Janeiro (estampe)",
+     "auteur": "Reinier Vinkeles (graveur), d’après des dessins de Michael Angelo Rooker et W. Wilson",
+     "dates_auteur": "1741-1816 ; 1746-1801 ; ?",
+     "date": "1753-1816 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-1931-39)",
+     "source": "https://id.rijksmuseum.nl/200269386",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Reinier Vinkeles, d’après M. A. Rooker et W. Wilson · Vue du port de Rio de Janeiro · vers 1800 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ameriques 37.0–44.8 s"
+     ]
+    },
+    {
+     "id": "ART-0162",
+     "titre": "Approche de Montevideo, Uruguay (aquarelle)",
+     "auteur": "Conrad Martens",
+     "dates_auteur": "1801-1878",
+     "date": "1832",
+     "institution": "The Metropolitan Museum of Art, New York (objet 355545)",
+     "source": "https://www.metmuseum.org/art/collection/search/355545",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Conrad Martens · Approche de Montevideo · 1832 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ameriques 44.8–52.9 s"
+     ]
+    },
+    {
+     "id": "ART-0161",
+     "titre": "Paysage au clair de lune près de la villa de Caprera (eau-forte)",
+     "auteur": "Carel Nicolaas Storm van ’s-Gravesande",
+     "dates_auteur": "1841-1924",
+     "date": "vers 1886",
+     "institution": "Rijksmuseum, Amsterdam (RP-P-OB-25.048)",
+     "source": "https://id.rijksmuseum.nl/200259854",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Carel Nicolaas Storm van ’s-Gravesande · Clair de lune près de la villa de Caprera · vers 1886 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "heritage 143.6–151.0 s"
+     ]
+    },
+    {
+     "id": "ART-0160",
+     "titre": "Portrait de Giuseppe Garibaldi (dessin)",
+     "auteur": "Johan Philip Koelman",
+     "dates_auteur": "1818-1893",
+     "date": "1828-1893 (selon la notice)",
+     "institution": "Rijksmuseum, Amsterdam (RP-T-1989-169)",
+     "source": "https://id.rijksmuseum.nl/200382462",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Johan Philip Koelman · Portrait de Giuseppe Garibaldi · XIXe siècle · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "intro 9.1–17.6 s",
+      "intro 9.1–17.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0139",
+     "titre": "La promenade des Anglais à Nice (tirage albuminé)",
+     "auteur": "Jean Gilletta (mention sur l’objet)",
+     "dates_auteur": "1856-1933",
+     "date": "vers 1890 - 1892",
+     "institution": "Rijksmuseum, Amsterdam (RP-F-F01157-C)",
+     "source": "https://id.rijksmuseum.nl/200346970",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Jean Gilletta · La promenade des Anglais, Nice · vers 1890 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "france 126.2–134.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0137",
+     "titre": "Le port et la cathédrale de la Major à Marseille (tirage albuminé)",
+     "auteur": "Neurdein Frères (Étienne et Louis-Antonin Neurdein, mention « ND Phot. »)",
+     "dates_auteur": "1832-1918 ; 1846-1914",
+     "date": "1892-1900",
+     "institution": "Rijksmuseum, Amsterdam (RP-F-F18502)",
+     "source": "https://id.rijksmuseum.nl/200331898",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Neurdein Frères · Le port de Marseille et la cathédrale de la Major · vers 1895 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "origines 33.9–37.0 s"
+     ]
+    },
+    {
+     "id": "PHO-0140",
+     "titre": "L’empereur Napoléon III (tirage albuminé)",
+     "auteur": "Olympe Aguado de las Marismas",
+     "dates_auteur": "1827-1894",
+     "date": "mars 1860",
+     "institution": "The Metropolitan Museum of Art, New York (objet 286697)",
+     "source": "https://www.metmuseum.org/art/collection/search/286697",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Olympe Aguado · L’empereur Napoléon III · 1860 · The Metropolitan Museum of Art (CC0)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "france 134.6–138.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0136",
+     "titre": "Promenade du Midi et embouchure du Paillon à Nice (tirage albuminé)",
+     "auteur": "Étienne Neurdein (mention sur l’objet)",
+     "dates_auteur": "1832-1918",
+     "date": "vers 1889-1892",
+     "institution": "Rijksmuseum, Amsterdam (RP-F-F01157-B)",
+     "source": "https://id.rijksmuseum.nl/200346969",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Étienne Neurdein · Promenade du Midi et embouchure du Paillon, Nice · vers 1890 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "origines 17.6–22.8 s",
+      "origines 22.8–25.7 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "Portraits de Giuseppe Garibaldi, Giuseppe Mazzini, Camillo Cavour et Victor-Emmanuel II (dessin, lithographies et gravures du XIXe siècle, Rijksmuseum, Amsterdam)",
+     "auteur": "Œuvres du domaine public, recadrées. Le portrait de Cavour est une gravure d’August Weger d’après une photographie anonyme antérieure à 1861 ; la lithographie de Bayot (1859) est une scène imaginée du général au combat."
+    },
+    {
+     "titre": "Nice, Marseille, Rio de Janeiro (photographies et estampe, Rijksmuseum) ; Approche de Montevideo (Conrad Martens, 1832, The Metropolitan Museum of Art, CC0)",
+     "auteur": "Œuvres du domaine public, recadrées. Vues d’évocation : les photographies de Nice et de Marseille datent de la fin du XIXe siècle, postérieures aux faits racontés."
+    },
+    {
+     "titre": "Garibaldi (carte « Great Generals », Allen & Ginter, 1888) ; le monument à Garibaldi de Washington Square, New York (carte W. Duke, Sons & Co.) ; Historia del general José Garibaldi (Barcelone, 1862) ; L’empereur Napoléon III (Olympe Aguado, 1860) ; « Les dernières cartouches », d’après Alphonse de Neuville (1873)",
+     "auteur": "The Metropolitan Museum of Art, CC0 ; recadrés, marques publicitaires hors cadre. « Les dernières cartouches » représente une scène de la guerre de 1870 sans Garibaldi."
+    },
+    {
+     "titre": "Cartes de l’Italie (vers 1850, expédition des Mille, unité italienne)",
+     "auteur": "Cartes originales de Culture Workout : frontières d’après Cliopatria (Seshat, CC BY 4.0) contrôlées et recalées sur les littoraux Natural Earth (domaine public) ; itinéraire des Mille simplifié."
+    }
+   ]
+  },
+  {
+   "titre": "Cartes",
+   "elements": [
+    {
+     "id": "MAP-0005",
+     "titre": "Frontières historiques : États italiens 1849-1871 (dérivées de Cliopatria)",
+     "auteur": "Seshat Global History Databank — jeu de données Cliopatria",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+     "licence": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+     "credit": "Frontières historiques : Cliopatria, Seshat Global History Databank (CC BY 4.0), données simplifiées et redessinées",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "intro 0.0–9.1 s",
+      "mille 88.3–100.6 s",
+      "italie 111.2–126.2 s"
+     ]
+    },
+    {
+     "id": "MAP-0001",
+     "titre": "Natural Earth 1:10m — land10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cartes animées"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  }
+ ]
+}

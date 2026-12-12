@@ -1,0 +1,171 @@
+{
+ "video": "garibaldi",
+ "mode": "final",
+ "date": "2026-12-12T08:54:08",
+ "statut": "VALIDÉ",
+ "fichier_video": "garibaldi_720p.mp4",
+ "sha256_video": "89c89974268429994cda6b7a55428e32645bc05b19fa5f322229b90da599c483",
+ "nb_ressources": 25,
+ "nb_reutilisees": 4,
+ "nb_nouvelles": 21,
+ "ressources": [
+  "ART-0160",
+  "ART-0161",
+  "ART-0162",
+  "DOC-0017",
+  "FNT-0007",
+  "ILL-0082",
+  "ILL-0083",
+  "ILL-0084",
+  "ILL-0085",
+  "ILL-0086",
+  "ILL-0087",
+  "ILL-0088",
+  "ILL-0089",
+  "ILL-0090",
+  "ILL-0091",
+  "ILL-0092",
+  "ILL-0093",
+  "MAP-0001",
+  "MAP-0005",
+  "PHO-0136",
+  "PHO-0137",
+  "PHO-0139",
+  "PHO-0140",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "reutilisees": [
+  "FNT-0007",
+  "MAP-0001",
+  "SON-0001",
+  "VOX-0003"
+ ],
+ "nouvelles": [
+  "ART-0160",
+  "ART-0161",
+  "ART-0162",
+  "DOC-0017",
+  "ILL-0082",
+  "ILL-0083",
+  "ILL-0084",
+  "ILL-0085",
+  "ILL-0086",
+  "ILL-0087",
+  "ILL-0088",
+  "ILL-0089",
+  "ILL-0090",
+  "ILL-0091",
+  "ILL-0092",
+  "ILL-0093",
+  "MAP-0005",
+  "PHO-0136",
+  "PHO-0137",
+  "PHO-0139",
+  "PHO-0140"
+ ],
+ "incertitudes": [],
+ "bloquants": [],
+ "avertissements": [
+  "ART-0160 koelman.jpg : le nom « Johan Philip Koelman » n’apparaît dans aucun crédit à l’écran",
+  "ART-0161 caprera.jpg : le nom « Carel Nicolaas Storm van ’s-Gravesande » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0085 bayot.jpg : le nom « Adolphe Jean-Baptiste Bayot (dessin et lithographie), imprimé par Lemercier » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0087 cavour.jpg : le nom « August Weger (graveur), imprimé par Alexander Alboth, d’après une photographie anonyme » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0088 vem.jpg : le nom « Jean-Baptiste Adolphe Lafosse » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0089 combattant.jpg : le nom « August Weger (graveur), imprimé par Thomas Zehl » n’apparaît dans aucun crédit à l’écran",
+  "ILL-0090 teano.jpg : le nom « Jean-Baptiste Adolphe Lafosse, imprimé par Lemercier » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0136 nice.jpg : le nom « Étienne Neurdein (mention sur l’objet) » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0137 marseille.jpg : le nom « Neurdein Frères (Étienne et Louis-Antonin Neurdein, mention « ND Phot. ») » n’apparaît dans aucun crédit à l’écran",
+  "PHO-0139 nice1860.jpg : le nom « Jean Gilletta (mention sur l’objet) » n’apparaît dans aucun crédit à l’écran",
+  "rappel narratif déclaré : MAP-0005 (0.0–9.1 s puis 88.3–100.6 s) — jeu de frontières (données) commun à trois cartes différentes : l'Italie vers 1850, l'itinéraire des Mille, l'unité 1861-1870 ; même cadrage pour la continuité géographique (charte § 9), chaque carte montrant un état nouveau",
+  "rappel narratif déclaré : MAP-0005 (0.0–9.1 s puis 111.2–126.2 s) — jeu de frontières (données) commun à trois cartes différentes : l'Italie vers 1850, l'itinéraire des Mille, l'unité 1861-1870 ; même cadrage pour la continuité géographique (charte § 9), chaque carte montrant un état nouveau"
+ ],
+ "registre": "dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv",
+ "avertissement_juridique": "Ce contrôle informatique ne constitue pas une certification juridique.",
+ "apparitions": {
+  "MAP-0001": [
+   "cartes animées"
+  ],
+  "ART-0160": [
+   "intro 9.1–17.6 s",
+   "intro 9.1–17.6 s"
+  ],
+  "ART-0161": [
+   "heritage 143.6–151.0 s"
+  ],
+  "ART-0162": [
+   "ameriques 44.8–52.9 s"
+  ],
+  "DOC-0017": [
+   "heritage 156.4–161.6 s"
+  ],
+  "ILL-0082": [
+   "origines 25.7–29.6 s",
+   "origines 29.6–33.9 s"
+  ],
+  "ILL-0083": [
+   "ameriques 37.0–44.8 s"
+  ],
+  "ILL-0084": [
+   "ameriques 52.9–57.8 s"
+  ],
+  "ILL-0085": [
+   "risorgimento 57.8–63.6 s",
+   "risorgimento 63.6–72.3 s"
+  ],
+  "ILL-0086": [
+   "risorgimento 72.3–74.3 s"
+  ],
+  "ILL-0087": [
+   "risorgimento 74.3–76.5 s"
+  ],
+  "ILL-0088": [
+   "risorgimento 76.5–78.7 s"
+  ],
+  "ILL-0089": [
+   "risorgimento 78.7–81.0 s"
+  ],
+  "ILL-0090": [
+   "italie 100.6–107.3 s",
+   "italie 107.3–111.2 s"
+  ],
+  "ILL-0091": [
+   "mille 81.0–88.3 s"
+  ],
+  "ILL-0092": [
+   "france 138.6–143.6 s"
+  ],
+  "ILL-0093": [
+   "heritage 151.0–156.4 s"
+  ],
+  "MAP-0005": [
+   "intro 0.0–9.1 s",
+   "mille 88.3–100.6 s",
+   "italie 111.2–126.2 s"
+  ],
+  "PHO-0136": [
+   "origines 17.6–22.8 s",
+   "origines 22.8–25.7 s"
+  ],
+  "PHO-0137": [
+   "origines 33.9–37.0 s"
+  ],
+  "PHO-0139": [
+   "france 126.2–134.6 s"
+  ],
+  "PHO-0140": [
+   "france 134.6–138.6 s"
+  ],
+  "FNT-0007": [
+   "toute la vidéo",
+   "toute la vidéo"
+  ]
+ },
+ "presomptions": [
+  "ILL-0082",
+  "ILL-0083",
+  "ILL-0084",
+  "ILL-0086"
+ ],
+ "sha256_affiche": "8253be223a1e36b4ac62a5041b86d5da2ee38f3d7253b6747f73f970dca07a15"
+}
