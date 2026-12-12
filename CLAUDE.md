@@ -23,7 +23,8 @@ Hébergement des capsules vidéo de l'appli **Culture Scroll** (dépôt `MattCul
 - `videos/` : vidéos en 720p (< 100 Mo chacune) et leur affiche `.jpg`.
 - `atelier/` : l'atelier qui fabrique les capsules. **Lire les Guidelines V1.16 (`culture-scroll-bibliotheque/guidelines/Guidelines_V1.16.md`, dépôt privé : règles éditoriales et de droits, communes à ChatGPT et Claude) puis `atelier/ATELIER.md` avant toute production**, puis lancer `bash atelier/setup.sh`.
 - Bibliothèque centrale des ressources : dépôts privés `MattCultureWorkout/culture-scroll-bibliotheque` (registre, preuves) et
-  `culture-scroll-bibliotheque-fichiers-1` (fichiers exacts), clonés à côté de ce dépôt. Seules les ressources VÉRIFIÉ entrent
+  `culture-scroll-bibliotheque-fichiers-1` puis `-2` (fichiers exacts ; magasin courant `f2` depuis le 12/12/2026, voir
+  `magasins.json`), clonés à côté de ce dépôt. Seules les ressources VÉRIFIÉ entrent
   dans une vidéo. Ce dépôt public ne contient aucun fichier de la bibliothèque : ne jamais en ajouter ici.
 - `rapports/`, `credits/` : rapport de validation et crédits de chaque vidéo publiée.
 

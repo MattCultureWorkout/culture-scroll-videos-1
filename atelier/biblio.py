@@ -98,6 +98,24 @@ def local_magasin(mg):
     return os.path.normpath(os.path.join(BIB, mg['local']))
 
 
+def taille_magasin(mg):
+    racine = local_magasin(mg)
+    return sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(racine)
+               if '.git' not in b.split(os.sep) for f in fs)
+
+
+def verifier_magasin_courant(mg, cur, ajout=0):
+    """Avant tout ajout : le magasin courant doit être un clone git local de son dépôt, et ne pas dépasser
+    TAILLE_MAX_MAGASIN. Sinon arrêt, sans rien écrire (continuité du registre : les identifiants restent globaux)."""
+    racine = local_magasin(mg[cur])
+    if not os.path.isdir(os.path.join(racine, '.git')):
+        sys.exit(f"magasin courant {cur} absent : cloner {mg[cur]['depot']} dans {racine} "
+                 f"(git clone https://github.com/{mg[cur]['depot']} {racine}) ; aucun ajout fait.")
+    if taille_magasin(mg[cur]) + ajout > TAILLE_MAX_MAGASIN:
+        sys.exit(f"magasin courant {cur} plein (> {TAILLE_MAX_MAGASIN / 1e6:.0f} Mo) : créer le magasin suivant, "
+                 "l'ajouter à magasins.json et en faire le magasin « courant » ; aucun ajout fait.")
+
+
 def chemin_fichier(r, telecharger=True):
     f = r['fichier']
     if not f:
@@ -361,6 +379,7 @@ def cmd_ajouter(args, quiet=False):
         mg = magasins()
         cur = mg.get('courant')
         if cur:                                   # magasin courant (dépôt de fichiers séparé)
+            verifier_magasin_courant(mg, cur, os.path.getsize(src))
             dst = os.path.join(local_magasin(mg[cur]), 'fichiers', rid + ext)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)

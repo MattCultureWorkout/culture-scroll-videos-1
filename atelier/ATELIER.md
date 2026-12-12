@@ -289,7 +289,10 @@ bash /home/claude/culture-scroll-videos-1/atelier/setup.sh
 ```
 
 **Bibliothèque (dépôts privés, depuis le 29/11/2026).** Le registre et les preuves sont dans
-`culture-scroll-bibliotheque`, les fichiers exacts dans `culture-scroll-bibliotheque-fichiers-1` (magasin `f1`).
+`culture-scroll-bibliotheque`, les fichiers exacts dans les magasins `culture-scroll-bibliotheque-fichiers-1` (magasin `f1`,
+plein, lecture seule) et **`culture-scroll-bibliotheque-fichiers-2` (magasin `f2`, courant depuis le 12/12/2026 : tous les
+nouveaux ajouts)** ; `magasins.json` désigne le magasin courant, `biblio.py ajouter` y range automatiquement le fichier
+et refuse l'ajout si ce magasin n'est pas cloné ou est plein.
 Les dépôts sont clonés **côte à côte** : `biblio.py` trouve seul le registre dans `../culture-scroll-bibliotheque`
 (ou `$CW_BIBLIO`), et récupère chaque fichier dans son magasin à la demande (clone partiel). Dans l'environnement cloud
 Claude « Culture Scroll », les quatre dépôts sont clonés d'office et `setup.sh` est lancé au démarrage.
@@ -475,7 +478,7 @@ visuel rudimentaire : chercher une œuvre de qualité équivalente.
 **Bibliothèque** (dépôt `culture-scroll-bibliotheque`) : `registre.csv` (une ligne par ressource : identifiant, statut, auteur et dates,
 dates de l'œuvre et de publication, institution, URL exactes, empreinte SHA-256, base juridique, licence, conditions
 commerciales et de modification, restrictions, crédit, mention obligatoire à l'écran, preuves, date de vérification,
-mots-clés, vidéos qui l'utilisent), `f1:fichiers/<ID>.<ext>` (fichier exact, dans le magasin `f1`), `preuves/` (notices, pages de titre,
+mots-clés, vidéos qui l'utilisent), `f1:` ou `f2:fichiers/<ID>.<ext>` (fichier exact, dans le magasin indiqué), `preuves/` (notices, pages de titre,
 légendes, pages de licence). Les fichiers de cartes, de polices, la banque de sons et la voix peuvent ne pas être
 stockés (régénérés à l'identique par `setup.sh`) : leur empreinte suffit.
 
@@ -513,9 +516,9 @@ Exception transitoire : les fichiers exacts de `rapports/ANTERIEURES.json` (vid�
 
 **Dépôt dédié et magasins (migration faite le 29/11/2026).** Voir le `LISEZMOI.md` de `culture-scroll-bibliotheque` :
 registre et preuves dans ce dépôt léger, fichiers dans des dépôts « magasins » de ≈ 900 Mo, jamais réécrits.
-`biblio.py verifier` signale un magasin plein : demander alors à l'utilisateur de créer
-`culture-scroll-bibliotheque-fichiers-2` (privé, accès à l'appli Claude), l'ajouter à `magasins.json` et en faire le
-magasin `courant`. `biblio.py chemin <ID>` donne le fichier exact d'une ressource.
+`biblio.py verifier` signale un magasin plein : demander alors à l'utilisateur de créer le dépôt suivant
+(`culture-scroll-bibliotheque-fichiers-3`, privé, accès à l'appli Claude et à l'environnement cloud), l'ajouter à
+`magasins.json` et en faire le magasin `courant` (fait pour `f2` le 12/12/2026). `biblio.py chemin <ID>` donne le fichier exact d'une ressource.
 
 **Sauvegarde et audit.** Le registre est versionné sur GitHub. `python3 biblio.py sauvegarde` produit une archive ZIP
 complète (à envoyer à l'utilisateur après chaque lot) ; `python3 biblio.py audit` prépare le dossier pour un audit
