@@ -326,6 +326,17 @@ def run(mode, film, video=None, out=None):
                 c.bloque('image reprise hors de sa séquence (Guidelines V1.15 § 8.2) : ' + ligne.split(':', 1)[1].strip())
             elif 'même source' in ligne or 'rappel narratif' in ligne:
                 c.avert.append(ligne.strip())
+    fp = os.path.join(film, 'film.py')
+    if mode == 'final' and os.path.exists(fp) and 'from charte import' in open(fp).read():
+        # Guidelines V1.15 § 10 (règle du 12/12/2026) : limites des documents hors champ ; panoramiques déclarés
+        r = subprocess.run([sys.executable, f'{CODE}/outils/cadrages.py', film], capture_output=True, text=True)
+        if r.returncode == 1:
+            lignes = r.stdout.split('défaut(s) de cadrage :', 1)[-1].splitlines()
+            for ligne in lignes:
+                if ' : ' in ligne and 'NON CONFORME' not in ligne:
+                    c.bloque('cadrage (Guidelines V1.15 § 10, charte § 10) : ' + ligne.strip())
+        elif r.returncode != 0:
+            c.avert.append('contrôle des cadrages non exécuté (outils/cadrages.py) : ' + (r.stderr.strip().splitlines() or ['?'])[-1])
     c.apparitions(usage)
     rep = c.rapport(mode, video)
     if rep['statut'] == 'VALIDÉ' and mode == 'final':

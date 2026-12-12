@@ -121,18 +121,25 @@ def ring_svg(R=100, quad='br', col=CORAIL, ep=EP):
 class Photo:
     """Image plein cadre 9:16. c = point de l'image (fractions 0–1) placé au centre de l'écran ; z = zoom
     (1 = la plus petite échelle couvrant l'écran). Mouvements admis : zoom avant (z1 > z0, même c),
-    panoramique latéral (c0[0] ≠ c1[0], même z), plan fixe. Jamais de mouvement vertical marqué ni d'inversion."""
-    def __init__(self, path, c0, z0=1.0, c1=None, z1=None):
+    panoramique latéral (c0[0] ≠ c1[0], même z), plan fixe. Jamais de mouvement vertical marqué ni d'inversion.
+    zone = (u0, v0, u1, v1) : partie utile de l'image (fractions), hors marges de papier, cadre, filet de cuvette,
+    légende gravée ou fond de médaillon ; la caméra ne la quitte JAMAIS, du début à la fin du mouvement (règle du
+    12/12/2026 : les limites du document restent hors champ). z = 1 est alors la plus petite échelle où la zone
+    couvre l'écran. zone=None : image entière (ancien comportement). Voir zone_utile() et outils/cadrages.py."""
+    def __init__(self, path, c0, z0=1.0, c1=None, z1=None, zone=None):
         self.c0, self.z0 = c0, z0; self.c1 = c1 or c0; self.z1 = z1 if z1 is not None else z0
         im = Image.open(path).convert('RGB'); self.w0, self.h0 = im.size
-        self.b = max(W / im.width, H / im.height)
+        self.zone = zone or (0.0, 0.0, 1.0, 1.0); u0, v0, u1, v1 = self.zone
+        self.b = max(W / ((u1 - u0) * im.width), H / ((v1 - v0) * im.height))
         s = min(1.0, self.b * max(self.z0, self.z1) * 1.15)
         self.s = s; self.im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     def box(self, p):
         z = self.z0 + (self.z1 - self.z0) * p
         cx = self.c0[0] + (self.c1[0] - self.c0[0]) * p; cy = self.c0[1] + (self.c1[1] - self.c0[1]) * p
         vw, vh = W / (self.b * z), H / (self.b * z)
-        x0 = min(max(0, cx * self.w0 - vw / 2), self.w0 - vw); y0 = min(max(0, cy * self.h0 - vh / 2), self.h0 - vh)
+        u0, v0, u1, v1 = self.zone
+        x0 = min(max(u0 * self.w0, cx * self.w0 - vw / 2), u1 * self.w0 - vw)
+        y0 = min(max(v0 * self.h0, cy * self.h0 - vh / 2), v1 * self.h0 - vh)
         return x0, y0, x0 + vw, y0 + vh
     def ecran(self, u, v, p):
         """Position à l'écran (px) du point (u, v) de l'image (fractions), à l'avancement p du mouvement."""
@@ -141,6 +148,31 @@ class Photo:
     def frame(self, p):
         box = tuple(v * self.s for v in self.box(p))
         return self.im.transform((W, H), Image.EXTENT, box, Image.BICUBIC).convert('RGBA')
+
+def zone_utile(path, inset=0.008):
+    """Partie utile d'une image (fractions u0, v0, u1, v1) : retire depuis chaque bord les lignes sans texture et
+    claires (papier, marge de numérisation), en tolérant de minces filets sombres (cuvette, trait de cadre) ; une
+    plage sombre plus large est du contenu (fond de tableau) et n'est pas retirée. Point de départ automatique :
+    les médaillons ovales, cadres larges et légendes gravées se règlent à la main (zone déclarée par plan), et
+    outils/cadrages.py vérifie le résultat au début, au milieu et à la fin de chaque mouvement."""
+    im = Image.open(path).convert('L'); s = 900 / max(im.size)
+    g = np.asarray(im.resize((max(1, round(im.width * s)), max(1, round(im.height * s)))), np.float32)
+    def cote(a):
+        n, m = a.shape; c = a[:, int(m * .12):int(m * .88)]
+        med = np.median(c, axis=1, keepdims=True)
+        tex = (np.abs(c - med) > 22).mean(axis=1); moy = c.mean(axis=1)
+        i, sombre = 0, 0
+        while i < int(n * .35):
+            if tex[i] > 0.05: break
+            if moy[i] > 150: sombre = 0
+            else:
+                sombre += 1
+                if sombre > max(3, int(n * .025)): i -= sombre - 1; break
+            i += 1
+        return max(0, i)
+    h, w = g.shape
+    t, b = cote(g), cote(g[::-1]); l, r = cote(g.T), cote(g.T[::-1])
+    return (l / w + inset, t / h + inset, 1 - r / w - inset, 1 - b / h - inset)
 
 FOND_DOC = (241, 239, 235)    # fond clair neutre des documents historiques présentés entiers
 

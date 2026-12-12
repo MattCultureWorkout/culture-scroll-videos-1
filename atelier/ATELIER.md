@@ -61,7 +61,8 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   minutage mot à mot de la voix (`timing.json` de `voice_azure.py`, ou alignement d'une bande existante : `aligner.py`),
   `python3 film.py planche` (planche contact début / milieu / fin de chaque plan) et
   **`python3 outils/lecture_surimpressions.py films/<slug>` (code 0 exigé)** et, après `film.py usage`,
-  **`python3 outils/reprises_images.py films/<slug>` (code 0 exigé, V1.15)** avant tout rendu, puis `film.py video`.
+  **`python3 outils/reprises_images.py films/<slug>` (code 0 exigé, V1.15)** et
+  **`python3 outils/cadrages.py films/<slug>` (code 0 exigé, règle du 12/12/2026)** avant tout rendu, puis `film.py video`.
 
 ## Documents de référence (mémoire du projet)
 
@@ -204,6 +205,16 @@ l'incertitude est précisée dans `credits_complements.json` (fiche « Sources e
 
 **Nouveautés V1.4 appliquées par l'atelier** (retours de l'éditeur sur le pilote Jules César) :
 - Prononciation : voir le dictionnaire ci-dessus (première règle : « Jésus-Christ » → « Jésus-Cri »).
+- **Cadrages et mouvements (règle du 12/12/2026, Guidelines § 10, charte § 10)** : en plein écran, les limites du
+  document (bande blanche, marge, cadre, filet, légende gravée) restent hors champ pendant tout le plan :
+  `Photo(…, zone=…)` (modèle : `zone()` et `photo()` de `films/revolution/film.py`, à reprendre dans tout nouveau film ;
+  zones à la main dans `ressources.py` : `ZONES`, `OVALES`) ;
+  médaillon ou petite estampe qui ne remplit pas l'écran sans réduire le sujet à un détail → `doc(…)` (image entière).
+  Zooms lents centrés sur un sujet identifiable ; panoramique latéral seulement s'il sert la compréhension ou la
+  découverte, justifié dans `films/<slug>/travellings.json`. Contrôle : `python3 outils/cadrages.py films/<slug>`
+  (bords de l'image rendue sans surimpression au début, au milieu et à la fin de chaque mouvement ; panoramiques non
+  déclarés ; planche `controle/cadrages.jpg` à regarder : visages, sujet principal, marges) — bloquant dans
+  `controle.py final`.
 - Caméra : seulement zoom avant, panoramique latéral, plan fixe ; jamais de mouvement vertical ni d'inversion. Écrire les
   plans avec `K(t0, t1, image, a=(fx, fy), at=(sx, sy), z=(z0, z1), dx=…)` (point visé a placé en at ; la position
   réellement atteignable au début est conservée, d'où aucune dérive) et lancer `python3 film.py`, qui signale toute
@@ -303,7 +314,7 @@ export CW_FILM=/home/claude/films/<slug>
 | `mix.py` | Voix + musique (baisse automatique sous la voix) + souffles aux transitions et impacts sur les dates, normalisation −14 LUFS. |
 | `europe1812.geojson` | Frontières de 1812 (film Napoléon). Les autres films ont leurs propres fichiers de frontières. |
 | `caps.py` | Liste les illustrations d'un livre Gutenberg avec leur légende : `python3 caps.py livre/xxx-h/xxx-h.htm`. |
-| `outils/` | `lecture_surimpressions.py` (durée de lecture effective des surimpressions, ≥ 2 s ; visages jamais masqués), `test_budget.py` (24 tests du garde-budget Azure, réseau simulé, aucune requête payante), `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
+| `outils/` | `lecture_surimpressions.py` (durée de lecture effective des surimpressions, ≥ 2 s ; visages jamais masqués), `cadrages.py` (limites des documents hors champ du début à la fin de chaque mouvement, panoramiques justifiés ; règle du 12/12/2026), `test_budget.py` (24 tests du garde-budget Azure, réseau simulé, aucune requête payante), `test_droits.py` (33 tests du contrôle des droits sur un mini-film et une copie de la bibliothèque, ≈ 1 min 30), `migration_registre_2026-11-29.py` (création initiale du registre), `cq.py` (recherche et téléchargement Wikimedia Commons), `commons.py`, `wmq.py` (file d'attente lente pour Commons), `sheet.py` (planche contact). |
 
 ## Chaîne de production d'une capsule
 
@@ -384,6 +395,7 @@ change le film (sujet d'une image, droits, dépense).
      spectrogramme du passage et demande d'écoute à l'éditeur.
    - **Une image, une séquence ; le bon plan au bon moment (V1.15)** : après `film.py usage`,
      `python3 outils/reprises_images.py $CW_FILM` (code 0 exigé ; rappels narratifs dans `rappels_narratifs.json`) ;
+     `python3 outils/cadrages.py $CW_FILM` (code 0 exigé : limites des documents hors champ, panoramiques justifiés) ;
      relire `controle/coupes.txt` coupe par coupe avec la voix (s'arrêter à l'apparition du plan : les mots déjà
      entendus justifient-ils l'image ?) ; vérifier sur téléphone le détail motivant de chaque archive ; livres présentés
      par couverture vérifiée ou carton original sans signature de la série. Corriger doublons et décalages en interne.
