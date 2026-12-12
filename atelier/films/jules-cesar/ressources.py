@@ -47,7 +47,7 @@ IMG = {
 }
 # Partie utile des images (u0, v0, u1, v1) : marges de papier, cadres, bordures de tapisserie hors champ (charte § 10)
 ZONES = {
-    'legion': (0.01, 0.02, 0.99, 0.965),
+    'legion': (0.01, 0.05, 0.99, 0.94),
     'triomphe': (0.02, 0.02, 0.985, 0.94),
     'fresque': (0.04, 0.10, 0.96, 0.97),
     'senateurs': (0.01, 0.01, 0.99, 0.985),

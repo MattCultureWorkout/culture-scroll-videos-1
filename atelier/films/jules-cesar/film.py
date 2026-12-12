@@ -263,20 +263,20 @@ def construire():
     # 3. le triumvirat : César, Pompée, Crassus, puis les trois réunis ; consul et provinces (carte, rappel)
     k1, k2, k3, k4 = cut('triumvirat', 'Pompée,'), cut('triumvirat', 'et', 2), cut('triumvirat', 'Cette'), cut('triumvirat', 'César', 2)
     plan(k0, k1, 'relief', (0.50, 0.42), 1.0, (0.50, 0.42), 1.06, visage=V_RELIEF)
-    plan(k1, k2, 'pompee', (0.50, 0.80), 1.0, (0.50, 0.80), 1.05, visage=V_POMPEE)   # nommé par la voix et la composition
-    plan(k2, k3, 'crassus', (0.50, 0.80), 1.0, (0.50, 0.80), 1.05, visage=V_CRASSUS)  # « portrait présumé » : composition
+    doc(k1, k2, 'pompee', crop=(0.27, 0.06, 0.73, 0.94), box=(160, 1290), marge=60, z0=1.0, z1=1.04, foyer=(0.5, 0.4), visage=((0.33 - 0.27) / 0.46, (0.15 - 0.06) / 0.88, (0.67 - 0.27) / 0.46, (0.80 - 0.06) / 0.88))   # nommé par la voix et la composition
+    doc(k2, k3, 'crassus', crop=(0.28, 0.08, 0.72, 0.96), box=(160, 1290), marge=60, z0=1.0, z1=1.04, foyer=(0.5, 0.4), visage=((0.33 - 0.28) / 0.44, (0.20 - 0.08) / 0.88, (0.65 - 0.28) / 0.44, (0.80 - 0.08) / 0.88))  # « portrait présumé » : composition
     film.plan(k3, k4, compo_triumvirat(), fond_blanc=True)
     g1 = cut('gaule', 'Les')
     film.plan(k4, g1, carte_gaule(), fond_blanc=True)
     # 4. la Gaule : les peuples gaulois (Chassériau) ; Vercingétorix et Alésia (Royer) ; butin ; captifs
-    g2, l1, l2, l3, b0 = cut('gaule', 'derrière'), cut('alesia', 'César'), cut('alesia', 'lui'), cut('alesia', 'Pour'), cut('rubicon', 'À')
+    g2, l1, l2, l3, b0 = cut('gaule', 'derrière'), cut('alesia', 'remporte'), cut('alesia', 'lui'), cut('alesia', 'Pour'), cut('rubicon', 'À')
     plan(g1, g2, 'gaulois', (0.50, 0.50), 1.0, (0.50, 0.50), 1.05, visage=None,
-         sur=DT(w('gaule', '52') - 0.05, '52', 'av. J.-C.', t1=g2))
+         sur=DT(w('gaule', 'résister.') - 0.05, '52', 'av. J.-C.', t1=g2 + 0.3))
     plan(g2, l1, 'royer', (0.27, 0.36), 1.25, (0.27, 0.33), 1.32, visage=V_VERCI,
          sur=ET('Vercingétorix', None, g2 + 0.1, l1 + 0.1, y0=1100))
     plan(l1, l2, 'royer', (0.56, 0.42), 1.25, (0.56, 0.40), 1.31, visage=V_CESAR_ROYER,
          sur=ET('Alésia', '52 av. J.-C.', l1 + 0.1, l2 + 0.1, y0=1100))
-    plan(l2, l3, 'trophees', (0.62, 0.62), 1.06, (0.62, 0.62), 1.11, visage=None)
+    plan(l2, l3, 'trophees', (0.62, 0.72), 1.12, (0.62, 0.72), 1.17, visage=None)
     plan(l3, b0, 'captifs', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None)
     # 5. le Rubicon : Rome ; Pompée ; le Sénat ; le passage du Rubicon (Boulanger, trois cadrages) ; la guerre civile
     b1, b2, b3, b4, b5, b6, x0 = (cut('rubicon', 'Pompée'), cut('rubicon', 'Le', 2), cut('rubicon', 'En'), cut('rubicon', 'Il'),
@@ -284,8 +284,7 @@ def construire():
     plan(b0, b1, 'forum', (0.50, 0.55), 1.0, (0.50, 0.55), 1.05, visage=None,
          sur=ET('Rome', 'le Forum', b0 + 0.1, b1 + 0.1, y0=1100))  # « À Rome, cette puissance inquiète. Crassus est mort »
     doc(b1, b2, 'denier_pompee', crop=(0.03, 0.10, 0.47, 0.85), box=(300, 1200), marge=120, z0=1.0, z1=1.04, foyer=(0.5, 0.45),
-        visage=((0.15 - 0.03) / 0.44, (0.25 - 0.10) / 0.75, (0.32 - 0.03) / 0.44, (0.70 - 0.10) / 0.75),
-        sur=ET('Pompée', None, b1 + 0.1, b2 + 0.1, y0=1100))
+        visage=((0.15 - 0.03) / 0.44, (0.25 - 0.10) / 0.75, (0.32 - 0.03) / 0.44, (0.70 - 0.10) / 0.75))   # Pompée : nommé par la voix
     doc(b2, b3, 'senat', box=(160, 1260), marge=50, z0=1.0, z1=1.04, foyer=(0.5, 0.3), visage=V_SENAT)
     plan(b3, b5, 'rubicon', (0.50, 0.45), 1.0, (0.50, 0.42), 1.08, visage=V_RUBICON,
          sur=DT(w('rubicon', '49') - 0.05, '49', 'av. J.-C. · le Rubicon', t1=b4 + 0.1))  # le passage du Rubicon, en entier
@@ -320,8 +319,8 @@ def construire():
     u1, u2, q9 = cut('auguste', 'Octave,'), cut('auguste', 'En'), cut('retenir', 'Ce', d=0.30)
     plan(u0, u1, 'actium', (0.45, 0.55), 1.0, (0.45, 0.55), 1.05, visage=None)
     film.plan(u1, u2, compo_octave(), fond_blanc=True)
-    plan(u2, q9, 'auguste', (0.50, 0.72), 1.0, (0.50, 0.72), 1.05, visage=V_AUGUSTE,
-         sur=DT(w('auguste', '27') - 0.05, '27', 'av. J.-C. · Auguste empereur', t1=q9 + 0.1))
+    doc(u2, q9, 'auguste', crop=(0.08, 0.05, 0.92, 0.95), box=(450, 1290), marge=40, z0=1.0, z1=1.04, foyer=(0.5, 0.4), visage=((0.20 - 0.08) / 0.84, (0.20 - 0.05) / 0.90, (0.80 - 0.08) / 0.84, (0.80 - 0.05) / 0.90),
+        sur=DT(w('auguste', '27') - 0.05, '27', 'av. J.-C. · Auguste empereur', t1=q9 + 0.1, base=330, sombre=True))
     # 10. ce qu'il faut retenir (la voix dit les phrases)
     e = lambda x, occ=1: wt('retenir', x, occ)
     items = [('58-52 av. J.-C.', 'Conquête de la Gaule,', 'victoire d’Alésia.', e('Conquérant')),
