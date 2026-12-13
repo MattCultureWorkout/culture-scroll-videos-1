@@ -337,6 +337,20 @@ def run(mode, film, video=None, out=None):
                     c.bloque('cadrage (Guidelines V1.16 § 10, charte § 10) : ' + ligne.strip())
         elif r.returncode != 0:
             c.avert.append('contrôle des cadrages non exécuté (outils/cadrages.py) : ' + (r.stderr.strip().splitlines() or ['?'])[-1])
+        # Guidelines V1.17 § 5, § 5.1 (règle du 13/12/2026) : aucun sous-titre pendant le carton d'ouverture ; fiche finale
+        # apparue de haut en bas, dans l'ordre chronologique (outils/lecture_surimpressions.py)
+        r = subprocess.run([sys.executable, f'{CODE}/outils/lecture_surimpressions.py', film], capture_output=True, text=True)
+        titre_vu = False
+        for ligne in r.stdout.splitlines():
+            if 'CHEVAUCHEMENT TITRE / SOUS-TITRE' in ligne and not titre_vu:
+                titre_vu = True
+                c.bloque('écran titre (Guidelines V1.17 § 5) : sous-titre affiché pendant le carton d’ouverture — ' + ligne.strip())
+            elif ligne.startswith('fiche «') and (' AVANT la ligne ' in ligne or 'hors de l\'ordre chronologique' in ligne
+                                                  or 'avant l\'ouverture de la fiche' in ligne):
+                c.bloque('fiche finale (Guidelines V1.17 § 5.1) : ' + ligne.strip())
+        if r.returncode not in (0, 1):
+            c.avert.append('contrôle de l’écran titre et de la fiche non exécuté (outils/lecture_surimpressions.py) : '
+                           + (r.stderr.strip().splitlines() or ['?'])[-1])
     c.apparitions(usage)
     rep = c.rapport(mode, video)
     if rep['statut'] == 'VALIDÉ' and mode == 'final':
