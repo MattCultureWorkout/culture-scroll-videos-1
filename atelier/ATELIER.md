@@ -380,6 +380,15 @@ change le film (sujet d'une image, droits, dépense).
      `--partiel-estimer` liste aussi des phrases déjà validées à resynthétiser ; pour ne synthétiser que la phrase
      nouvelle, lancer `voice_azure.py` depuis une copie temporaire de l'atelier dont `prononciation.json` reprend le
      lexique de `vo_precedente/meta.json` (Jules César, 13/12/2026 : 1 phrase, 0,0038 € ; autres scènes identiques au bit près) ;
+   - **sobriété du sound design (V1.17 § 11, 13/12/2026)** : au plus **un** impact orchestral (`hit()` / `impact()` :
+     cuivres, timbale, cymbale) par capsule, seulement sur un vrai sommet dramatique (Jules César : l'assassinat) ;
+     jamais sur le générique, le titre, chaque date ni la fiche ; l'impact retenu est déclaré avec sa justification
+     dans `films/<slug>/effets_sonores.json` ; `python3 outils/sobriete_sonore.py <film>` (lit `music.mid`) doit renvoyer
+     0 (bloquant dans `controle.py final`) ; écouter le mixage en entier : aucun effet répétitif ni oppressant.
+     Un changement de musique seule n'exige pas de nouveau rendu d'image : `music.py`, `mix.py`, puis remultiplexer
+     `out/muet.mp4` avec le nouveau `mix.wav` (mêmes réglages que `Film.rendre`) ;
+   - **retouche de l'écran titre d'un film publié** (Garibaldi, Révolution, 13/12/2026) : fondu d'entrée du carton
+     `fade(t, t_tit, 0.4)` avec `t_tit = S('titre') - 0.15`, voix et mixage inchangés ;
    - **fiche finale dans son état final** (toutes les idées affichées) : contenu entre y ≈ 150 et y ≤ 1650 ;
    - **pertinence narrative** : pour chaque plan, se demander si l'image montre ce que dit la phrase (personnage,
      lieu, institution, événement) ; une image d'ambiance n'illustre pas une évolution politique ou une idée

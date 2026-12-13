@@ -225,7 +225,7 @@ def construire():
     film.plan(0.0, i1, carte_division(), fond_blanc=True)
     t_tit = S('titre') - 0.15; t_fin_tit = w('titre', 'mondes.', end=True) + 0.35; o0 = cut('origines', 'Garibaldi')
     def ouv(fr, t):
-        g = fade(t, t_tit - 0.3, 0.5) * (1 - fade(t, t_fin_tit, 0.6))
+        g = fade(t, t_tit, 0.4) * (1 - fade(t, t_fin_tit, 0.6))  # 13/12/2026 : fondu d'entrée après le dernier sous-titre (V1.17 § 5)
         if g > 0:
             d = degrade_bas().copy(); d.putalpha(d.getchannel('A').point(lambda v: int(v * g))); fr.alpha_composite(d)
             tmp = Image.new('RGBA', fr.size, (0, 0, 0, 0)); ouverture(tmp, t, t_tit, 'Giuseppe Garibaldi', 'Le héros des deux mondes', taille_min=96)

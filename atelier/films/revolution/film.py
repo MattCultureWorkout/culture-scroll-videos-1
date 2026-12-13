@@ -269,7 +269,7 @@ def construire():
     plan(i3, t0_, 'juin92', (0.52, 0.55), 1.0, (0.52, 0.55), 1.06, visage=None)
     t_tit = S('titre') - 0.15; t_fin_tit = w('titre', 'monde.', end=True) + 0.35; m0 = cut('monarchie', 'À')
     def ouv(fr, t):
-        g = fade(t, t_tit - 0.3, 0.5) * (1 - fade(t, t_fin_tit, 0.6))
+        g = fade(t, t_tit, 0.4) * (1 - fade(t, t_fin_tit, 0.6))  # 13/12/2026 : fondu d'entrée après le dernier sous-titre (V1.17 § 5)
         if g > 0:
             d = degrade_bas().copy(); d.putalpha(d.getchannel('A').point(lambda v: int(v * g))); fr.alpha_composite(d)
             tmp = Image.new('RGBA', fr.size, (0, 0, 0, 0))

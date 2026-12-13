@@ -351,6 +351,15 @@ def run(mode, film, video=None, out=None):
         if r.returncode not in (0, 1):
             c.avert.append('contrôle de l’écran titre et de la fiche non exécuté (outils/lecture_surimpressions.py) : '
                            + (r.stderr.strip().splitlines() or ['?'])[-1])
+        # Guidelines V1.17 § 11 (règle du 13/12/2026) : sobriété du sound design, au plus un impact orchestral justifié
+        r = subprocess.run([sys.executable, f'{CODE}/outils/sobriete_sonore.py', film], capture_output=True, text=True)
+        if r.returncode == 1:
+            for ligne in r.stdout.splitlines():
+                if ligne.startswith(('TROP D’IMPACTS', 'IMPACT NON DÉCLARÉ')):
+                    c.bloque('sound design (Guidelines V1.17 § 11) : ' + ligne.strip())
+        elif r.returncode != 0:
+            c.avert.append('contrôle de sobriété sonore non exécuté (outils/sobriete_sonore.py) : '
+                           + ((r.stdout + r.stderr).strip().splitlines() or ['?'])[-1])
     c.apparitions(usage)
     rep = c.rapport(mode, video)
     if rep['statut'] == 'VALIDÉ' and mode == 'final':
