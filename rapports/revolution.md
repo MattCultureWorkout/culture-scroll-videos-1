@@ -1,8 +1,8 @@
 # Rapport de validation des droits — revolution
 
-- Date : 2026-12-12T15:28:03 (contrôle avant export définitif)
+- Date : 2026-12-13T18:00:10 (contrôle avant export définitif)
 - **Statut : VALIDÉ**
-- Vidéo contrôlée : revolution.mp4 (sha256 `888e9e8903c6c4ba…`)
+- Vidéo contrôlée : revolution.mp4 (sha256 `1bdc5b451f7e082f…`)
 - Ressources utilisées : 58 — réutilisées depuis la bibliothèque : 8 — nouvelles ressources documentées : 50
 - Incertitudes ou blocages restants : 0
 - Registre : dépôt privé MattCultureWorkout/culture-scroll-bibliotheque, registre.csv

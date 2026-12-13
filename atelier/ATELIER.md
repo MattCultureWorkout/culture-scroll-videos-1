@@ -380,9 +380,10 @@ change le film (sujet d'une image, droits, dépense).
      `--partiel-estimer` liste aussi des phrases déjà validées à resynthétiser ; pour ne synthétiser que la phrase
      nouvelle, lancer `voice_azure.py` depuis une copie temporaire de l'atelier dont `prononciation.json` reprend le
      lexique de `vo_precedente/meta.json` (Jules César, 13/12/2026 : 1 phrase, 0,0038 € ; autres scènes identiques au bit près) ;
-   - **sobriété du sound design (V1.17 § 11, 13/12/2026)** : au plus **un** impact orchestral (`hit()` / `impact()` :
-     cuivres, timbale, cymbale) par capsule, seulement sur un vrai sommet dramatique (Jules César : l'assassinat) ;
-     jamais sur le générique, le titre, chaque date ni la fiche ; l'impact retenu est déclaré avec sa justification
+   - **sobriété du sound design (V1.17 § 11, 13/12/2026)** : impacts orchestraux (`hit()` / `impact()` : cuivres,
+     timbale, cymbale) facultatifs, **deux au plus** par capsule, chacun sur un vrai sommet dramatique ou point de
+     bascule (Jules César : un seul, l'assassinat) ; jamais sur chaque date ni par habitude ; la voix, la musique et le
+     montage portent la dramaturgie ; chaque impact est déclaré avec sa justification
      dans `films/<slug>/effets_sonores.json` ; `python3 outils/sobriete_sonore.py <film>` (lit `music.mid`) doit renvoyer
      0 (bloquant dans `controle.py final`) ; écouter le mixage en entier : aucun effet répétitif ni oppressant.
      Un changement de musique seule n'exige pas de nouveau rendu d'image : `music.py`, `mix.py`, puis remultiplexer

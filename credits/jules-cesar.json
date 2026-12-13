@@ -1,7 +1,7 @@
 {
  "video": "jules-cesar",
  "titre_video": "",
- "genere_le": "2026-12-06",
+ "genere_le": "2026-12-13",
  "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/jules-cesar.md",
  "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
  "sections": [
@@ -21,56 +21,24 @@
      "credit": "Andrea Ferrucci (attr.) · Buste de Jules César · vers 1512 · The Metropolitan Museum of Art, New York",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "pouvoir 144.3–146.7 s",
-      "pouvoir 144.3–146.7 s"
+      "accroche 6.9–18.7 s",
+      "accroche 6.9–18.7 s"
      ]
     },
     {
-     "id": "ART-0044",
-     "titre": "C. Julius Caesar (Les Douze Césars à cheval)",
-     "auteur": "Abraham de Bruyn",
+     "id": "ART-0169",
+     "titre": "Cléopâtre VII, portrait en marbre (Altes Museum, Berlin)",
+     "auteur": "Louis le Grand (photographie) ; sculpteur antique anonyme",
      "dates_auteur": "",
-     "date": "vers 1565-1587",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/732433",
-     "licence": "CC0-1.0",
-     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Abraham de Bruyn · Jules César à cheval · vers 1565-1587 · The Metropolitan Museum of Art, New York",
+     "date": "vers 40-30 av. J.-C.",
+     "institution": "Wikimedia Commons (fichier fourni par l’éditeur) ; œuvre conservée à l’Altes Museum, Berlin",
+     "source": "https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Cléopâtre VII · portrait en marbre, vers 40-30 av. J.-C. · Altes Museum, Berlin · photo Louis le Grand (domaine public)",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "accroche 6.8–14.2 s"
-     ]
-    },
-    {
-     "id": "ART-0105",
-     "titre": "Camée en sardonyx : portrait de l’empereur Auguste",
-     "auteur": "Atelier romain (anonyme)",
-     "dates_auteur": "",
-     "date": "vers 41-54 apr. J.-C.",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/254473",
-     "licence": "CC0-1.0",
-     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Camée romain · portrait d’Auguste · vers 41-54 apr. J.-C. · The Metropolitan Museum of Art, New York",
-     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
-     "apparitions": [
-      "dès 169.8 s"
-     ]
-    },
-    {
-     "id": "ART-0103",
-     "titre": "Cléopâtre (marbre)",
-     "auteur": "William Wetmore Story",
-     "dates_auteur": "",
-     "date": "1858, sculptée en 1860",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/12649",
-     "licence": "CC0-1.0",
-     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "William Wetmore Story · Cléopâtre · 1858-1860 · The Metropolitan Museum of Art, New York",
-     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
-     "apparitions": [
-      "guerre 117.4–121.4 s"
+      "guerre 122.0–125.8 s"
      ]
     },
     {
@@ -86,7 +54,7 @@
      "credit": "Adolphe Yvon · César · 1875",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "rubicon 108.7–110.8 s"
+      "pouvoir 125.8–130.2 s"
      ]
     },
     {
@@ -102,7 +70,23 @@
      "credit": "Tapisserie d’après J. van Egmont · César défait les troupes de Pompée · vers 1680 · Art Institute of Chicago",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "rubicon 110.8–113.5 s"
+      "rubicon 111.1–115.2 s"
+     ]
+    },
+    {
+     "id": "ART-0050",
+     "titre": "Denier de Marcus Junius Brutus",
+     "auteur": "atelier monétaire de Brutus",
+     "dates_auteur": "",
+     "date": "43-42 av. J.-C.",
+     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
+     "source": "https://www.metmuseum.org/art/collection/search/259194",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Denier de Marcus Junius Brutus · 43-42 av. J.-C. · The Metropolitan Museum of Art, New York",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ides 162.7–168.0 s"
      ]
     },
     {
@@ -118,7 +102,23 @@
      "credit": "Denier à l’effigie de Jules César · 42 av. J.-C. · Art Institute of Chicago",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "dès 4.6 s"
+      "pouvoir 141.6–151.2 s"
+     ]
+    },
+    {
+     "id": "ART-0051",
+     "titre": "Denier à l’effigie de Pompée le Grand",
+     "auteur": "atelier monétaire de Sicile (Sextus Pompée)",
+     "dates_auteur": "",
+     "date": "42-40 av. J.-C.",
+     "institution": "Art Institute of Chicago (Open Access)",
+     "source": "https://www.artic.edu/artworks/96048",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Denier à l’effigie de Pompée le Grand · 42-40 av. J.-C. · Art Institute of Chicago",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "rubicon 91.4–93.7 s"
      ]
     },
     {
@@ -134,23 +134,7 @@
      "credit": "Fresque de la villa de Boscoreale · vers 50-40 av. J.-C. · The Metropolitan Museum of Art, New York",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "accroche 14.2–18.6 s"
-     ]
-    },
-    {
-     "id": "ART-0075",
-     "titre": "Fresque de la villa de P. Fannius Synistor à Boscoreale (salle H)",
-     "auteur": "romain",
-     "dates_auteur": "",
-     "date": "vers 50-40 av. J.-C.",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/247011",
-     "licence": "CC0-1.0",
-     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Fresque de la villa de Boscoreale · vers 50-40 av. J.-C. · The Metropolitan Museum of Art, New York",
-     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
-     "apparitions": [
-      "pouvoir 129.2–134.2 s"
+      "republique 18.7–23.1 s"
      ]
     },
     {
@@ -166,7 +150,7 @@
      "credit": "Mino da Fiesole · Jules César · vers 1455-1460 · Cleveland Museum of Art",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "republique 35.4–38.1 s"
+      "triumvirat 39.8–44.5 s"
      ]
     },
     {
@@ -182,8 +166,8 @@
      "credit": "Gustave Boulanger · Jules César arrivé au Rubicon · 1854 · musée de Picardie",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "rubicon 91.9–96.0 s",
-      "rubicon 102.6–108.7 s"
+      "rubicon 96.4–107.1 s",
+      "rubicon 107.1–111.1 s"
      ]
     },
     {
@@ -199,8 +183,7 @@
      "credit": "Atelier de Taddeo Zuccaro · César s’adressant aux sénateurs · 1560-1562 · Art Institute of Chicago",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "republique 29.5–31.6 s",
-      "rubicon 89.1–91.9 s"
+      "rubicon 93.7–96.4 s"
      ]
     },
     {
@@ -216,23 +199,7 @@
      "credit": "Boëtius Bolswert · Jules César, dictateur perpétuel · vers 1633 · Art Institute of Chicago",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "pouvoir 134.2–141.1 s"
-     ]
-    },
-    {
-     "id": "ART-0109",
-     "titre": "La Course de chars",
-     "auteur": "Jean-Léon Gérôme",
-     "dates_auteur": "",
-     "date": "1876",
-     "institution": "Art Institute of Chicago (Open Access)",
-     "source": "https://www.artic.edu/artworks/100350",
-     "licence": "CC0-1.0",
-     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Jean-Léon Gérôme · La Course de chars · 1876 · Art Institute of Chicago",
-     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
-     "apparitions": [
-      "alesia 83.7–85.9 s"
+      "pouvoir 138.7–141.6 s"
      ]
     },
     {
@@ -248,7 +215,23 @@
      "credit": "Jean-Léon Gérôme · La Mort de César · 1859-1867 · Walters Art Museum",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "ides 163.6–167.9 s"
+      "ides 168.0–172.4 s"
+     ]
+    },
+    {
+     "id": "ART-0052",
+     "titre": "La bataille de Pharsale et la mort de Pompée",
+     "auteur": "atelier d’Apollonio di Giovanni",
+     "dates_auteur": "",
+     "date": "vers 1455",
+     "institution": "Art Institute of Chicago (Open Access)",
+     "source": "https://www.artic.edu/artworks/47601",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Atelier d’Apollonio di Giovanni · Pharsale et la mort de Pompée · vers 1455 · Art Institute of Chicago",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "guerre 115.2–122.0 s"
      ]
     },
     {
@@ -264,7 +247,23 @@
      "credit": "Tapisserie d’après J. van Egmont · La bataille d’Actium · vers 1680 · Art Institute of Chicago",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "ides 167.9–169.8 s"
+      "auguste 172.4–174.3 s"
+     ]
+    },
+    {
+     "id": "ART-0072",
+     "titre": "Le Forum romain",
+     "auteur": "Claude Lorrain",
+     "dates_auteur": "",
+     "date": "1636",
+     "institution": "Art Institute of Chicago (Open Access)",
+     "source": "https://www.artic.edu/artworks/43079",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Claude Lorrain · Le Forum romain · 1636 · Art Institute of Chicago",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "rubicon 88.2–91.4 s"
      ]
     },
     {
@@ -280,7 +279,7 @@
      "credit": "Atelier de Mantegna · Le Triomphe de César · vers 1495 · Art Institute of Chicago",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "guerre 121.4–123.5 s"
+      "alesia 78.6–83.5 s"
      ]
     },
     {
@@ -296,7 +295,7 @@
      "credit": "Andrea Andreani d’après Mantegna · Le Triomphe de César · 1593-1599 · Cleveland Museum of Art",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "alesia 79.0–83.7 s"
+      "alesia 83.5–88.2 s"
      ]
     },
     {
@@ -312,56 +311,23 @@
      "credit": "Andrea Andreani d’après Mantegna · César sur son char · 1599 · The Metropolitan Museum of Art, New York",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "pouvoir 123.5–129.2 s"
+      "accroche 0.0–6.9 s"
      ]
     },
     {
-     "id": "ART-0107",
-     "titre": "Le Triomphe de Marius",
-     "auteur": "Giovanni Battista Tiepolo",
+     "id": "ART-0098",
+     "titre": "Les sénateurs, du Triomphe de César",
+     "auteur": "atelier d’Andrea Mantegna",
      "dates_auteur": "",
-     "date": "1729",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/437788",
+     "date": "vers 1495",
+     "institution": "Art Institute of Chicago (Open Access)",
+     "source": "https://www.artic.edu/artworks/4302",
      "licence": "CC0-1.0",
      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Giovanni Battista Tiepolo · Le Triomphe de Marius · 1729 · The Metropolitan Museum of Art, New York",
+     "credit": "Atelier de Mantegna · Le Triomphe de César : les sénateurs · vers 1495 · Art Institute of Chicago",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "triumvirat 49.2–50.8 s"
-     ]
-    },
-    {
-     "id": "ART-0106",
-     "titre": "Le Triomphe de Paul-Émile",
-     "auteur": "Carle Vernet",
-     "dates_auteur": "",
-     "date": "1789",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/437885",
-     "licence": "CC0-1.0",
-     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Carle Vernet · Le Triomphe de Paul-Émile · 1789 · The Metropolitan Museum of Art, New York",
-     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
-     "apparitions": [
-      "republique 22.5–29.5 s",
-      "pouvoir 141.1–144.3 s"
-     ]
-    },
-    {
-     "id": "ART-0061",
-     "titre": "Le meurtre de Jules César (Métamorphoses d’Ovide)",
-     "auteur": "Antonio Tempesta",
-     "dates_auteur": "",
-     "date": "1606",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/401177",
-     "licence": "CC0-1.0",
-     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Antonio Tempesta · Le meurtre de Jules César · 1606 · The Metropolitan Museum of Art, New York",
-     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
-     "apparitions": [
-      "ides 158.1–163.6 s"
+      "republique 29.7–36.1 s"
      ]
     },
     {
@@ -377,7 +343,7 @@
      "credit": "Vincenzo Camuccini · L’assassinat de Jules César · 1793-1796 · The Metropolitan Museum of Art, New York",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "pouvoir 150.6–158.1 s"
+      "pouvoir 151.2–162.7 s"
      ]
     },
     {
@@ -393,7 +359,23 @@
      "credit": "François-Xavier Fabre · Marius à Minturnes · vers 1796-1800 · The Metropolitan Museum of Art, New York",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "republique 31.6–35.4 s"
+      "republique 36.1–39.8 s"
+     ]
+    },
+    {
+     "id": "ART-0042",
+     "titre": "Monnaie d’Octavien et du divin Jules",
+     "auteur": "atelier monétaire romain",
+     "dates_auteur": "",
+     "date": "vers 38 av. J.-C.",
+     "institution": "Art Institute of Chicago (Open Access)",
+     "source": "https://www.artic.edu/artworks/133737",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Monnaie d’Octavien et du « divin Jules » · vers 38 av. J.-C. · Art Institute of Chicago",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "auguste 174.3–179.2 s"
      ]
     },
     {
@@ -409,7 +391,23 @@
      "credit": "Pompée le Grand · Ny Carlsberg Glyptotek · photo Richard Mortel (CC BY 2.0)",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "dès 40.1 s"
+      "triumvirat 44.5–46.6 s"
+     ]
+    },
+    {
+     "id": "ART-0064",
+     "titre": "Portrait de l’empereur Auguste",
+     "auteur": "romain",
+     "dates_auteur": "",
+     "date": "vers 14-37 apr. J.-C.",
+     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
+     "source": "https://www.metmuseum.org/art/collection/search/248119",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+     "credit": "Portrait d’Auguste · vers 14-37 apr. J.-C. · The Metropolitan Museum of Art, New York",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "auguste 179.2–185.2 s"
      ]
     },
     {
@@ -425,7 +423,7 @@
      "credit": "Portrait présumé de Crassus · Ier s. av. J.-C. · musée du Louvre · photo Gary Todd (CC0)",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "dès 42.2 s"
+      "triumvirat 46.6–48.9 s"
      ]
     },
     {
@@ -441,23 +439,23 @@
      "credit": "Théodore Chassériau · Scène de la guerre des Gaules · vers 1838-1840 · The Metropolitan Museum of Art, New York",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "gaule 62.9–68.0 s"
+      "gaule 67.5–72.4 s"
      ]
     },
     {
-     "id": "ART-0077",
-     "titre": "Soldats romains fortifiant leur camp, d’après la colonne Trajane",
-     "auteur": "Marco Dente",
+     "id": "ART-0168",
+     "titre": "Tablette portant un calendrier romain, palais Farnèse (Speculum Romanae Magnificentiae)",
+     "auteur": "Claude Duchet (éditeur-graveur) ; inscription romaine antique",
      "dates_auteur": "",
-     "date": "XVIe siècle",
-     "institution": "The Metropolitan Museum of Art, New York (Open Access)",
-     "source": "https://www.metmuseum.org/art/collection/search/352198",
+     "date": "gravure : fin du XVIe siècle (avant 1585) ; calendrier gravé : époque impériale, postérieur à la réforme julienne",
+     "institution": "The Metropolitan Museum of Art (Open Access), via Wikimedia Commons (fichier fourni par l’éditeur)",
+     "source": "https://www.metmuseum.org/art/collection/search/403106",
      "licence": "CC0-1.0",
      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-     "credit": "Marco Dente · Soldats romains fortifiant leur camp · XVIe s. · The Metropolitan Museum of Art, New York",
+     "credit": "Claude Duchet (éd.) · calendrier romain antique gravé (Speculum Romanae Magnificentiae) · fin du XVIe siècle · The Metropolitan Museum of Art (CC0)",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "alesia 74.4–79.0 s"
+      "pouvoir 134.0–138.7 s"
      ]
     },
     {
@@ -473,7 +471,7 @@
      "credit": "Marco Dente · Une légion romaine, d’après la colonne Trajane · XVIe siècle · The Metropolitan Museum of Art, New York",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "triumvirat 53.1–56.2 s"
+      "pouvoir 130.2–134.0 s"
      ]
     },
     {
@@ -489,7 +487,8 @@
      "credit": "Lionel Royer · Vercingétorix jette ses armes aux pieds de César · 1899 · Paris Musées",
      "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
      "apparitions": [
-      "gaule 68.0–74.4 s"
+      "gaule 72.4–75.5 s",
+      "alesia 75.5–78.6 s"
      ]
     }
    ]
@@ -499,11 +498,11 @@
    "elements": [
     {
      "titre": "Œuvres postérieures aux événements",
-     "auteur": "Les peintures, gravures, tapisseries et sculptures réalisées du XVe au XIXe siècle (Mantegna et ses graveurs, Tiepolo, Vernet, Boulanger, Yvon, Royer, Gérôme, Story, etc.) sont des représentations imaginées par leurs auteurs, et non des témoignages de l’époque de César."
+     "auteur": "Les peintures, gravures, tapisseries et sculptures réalisées du XVe au XIXe siècle (Mantegna et ses graveurs, Boulanger, Yvon, Royer, Gérôme, etc.) sont des représentations imaginées par leurs auteurs, et non des témoignages de l’époque de César."
     },
     {
      "titre": "Documents de l’époque",
-     "auteur": "Fresques de la villa de Boscoreale (vers 50-40 av. J.-C.), denier à l’effigie de César (42 av. J.-C.), portrait de Pompée (copie romaine d’un original du Ier siècle av. J.-C.), camée d’Auguste (vers 41-54 apr. J.-C.)."
+     "auteur": "Fresques de la villa de Boscoreale (vers 50-40 av. J.-C.), denier à l’effigie de César (42 av. J.-C.), monnaie d’Octavien (vers 38 av. J.-C.), portrait de Pompée (copie romaine d’un original du Ier siècle av. J.-C.), portrait de Cléopâtre VII (vers 40-30 av. J.-C.)."
     },
     {
      "titre": "Crassus",
@@ -514,8 +513,12 @@
      "auteur": "Le buste d’Andrea Ferrucci (vers 1512) et la gravure de Bolswert (vers 1633) sont des portraits de la Renaissance et de l’époque moderne, inspirés de modèles antiques."
     },
     {
+     "titre": "Le calendrier julien",
+     "auteur": "La réforme du calendrier date de 46 av. J.-C. (entrée en vigueur en 45 av. J.-C.). Le document montré est une gravure de la fin du XVIe siècle (Claude Duchet, Speculum Romanae Magnificentiae, Metropolitan Museum of Art) reproduisant un véritable calendrier romain antique gravé sur pierre, postérieur à la réforme : ce n’est pas le calendrier de 46 av. J.-C. lui-même."
+    },
+    {
      "titre": "Cléopâtre",
-     "auteur": "La statue de William Wetmore Story (1858) est une œuvre imaginée du XIXe siècle, non un portrait de la reine."
+     "auteur": "Le portrait en marbre de l’Altes Museum de Berlin (vers 40-30 av. J.-C.) est un portrait antique de Cléopâtre VII, réalisé de son vivant ; la photographie est de Louis le Grand (domaine public)."
     },
     {
      "titre": "Les légions",
@@ -543,25 +546,8 @@
      "credit": "Frontières historiques : Cliopatria, Seshat Global History Databank (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), données simplifiées et redessinées par Culture Workout ; attribution dans la fiche Sources et crédits accompagnant la vidéo (CC BY 4.0 § 3(a)(2))",
      "modification": "Données simplifiées et redessinées sous forme de carte animée.",
      "apparitions": [
-      "cartes animées",
-      "cartes animées"
-     ]
-    },
-    {
-     "id": "MAP-0003",
-     "titre": "Natural Earth 1:10m — countries10 (converti par conv.js)",
-     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
-     "dates_auteur": "",
-     "date": "",
-     "institution": "",
-     "source": "https://www.naturalearthdata.com/",
-     "licence": "Domaine public",
-     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
-     "credit": "Fond de carte : Natural Earth (domaine public)",
-     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
-     "apparitions": [
-      "cartes animées",
-      "cartes animées"
+      "republique 23.1–29.7 s",
+      "triumvirat 53.7–67.5 s"
      ]
     },
     {
@@ -577,7 +563,6 @@
      "credit": "Fond de carte : Natural Earth (domaine public)",
      "modification": "Données simplifiées et redessinées sous forme de carte animée.",
      "apparitions": [
-      "cartes animées",
       "cartes animées"
      ]
     }
@@ -633,85 +618,20 @@
    "titre": "Polices",
    "elements": [
     {
-     "id": "FNT-0001",
-     "titre": "Cinzel 700",
-     "auteur": "The Cinzel Project Authors (Natanael Gama)",
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
      "dates_auteur": "",
-     "date": "",
-     "institution": "",
-     "source": "https://github.com/NDISCOVER/Cinzel",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
      "licence": "OFL-1.1",
      "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
-     "credit": "Police Cinzel (SIL Open Font License 1.1)",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
      "modification": "Police utilisée sans modification pour les textes à l’écran.",
      "apparitions": [
-      "dès 15.5 s"
-     ]
-    },
-    {
-     "id": "FNT-0002",
-     "titre": "Cinzel 900",
-     "auteur": "The Cinzel Project Authors (Natanael Gama)",
-     "dates_auteur": "",
-     "date": "",
-     "institution": "",
-     "source": "https://github.com/NDISCOVER/Cinzel",
-     "licence": "OFL-1.1",
-     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
-     "credit": "Police Cinzel (SIL Open Font License 1.1)",
-     "modification": "Police utilisée sans modification pour les textes à l’écran.",
-     "apparitions": [
-      "dès 0.0 s",
+      "toute la vidéo",
       "toute la vidéo"
-     ]
-    },
-    {
-     "id": "FNT-0004",
-     "titre": "Cormorant Garamond 600-italic",
-     "auteur": "The Cormorant Project Authors (Christian Thalmann)",
-     "dates_auteur": "",
-     "date": "",
-     "institution": "",
-     "source": "https://github.com/CatharsisFonts/Cormorant",
-     "licence": "OFL-1.1",
-     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
-     "credit": "Police Cormorant Garamond (SIL Open Font License 1.1)",
-     "modification": "Police utilisée sans modification pour les textes à l’écran.",
-     "apparitions": [
-      "dès 0.0 s",
-      "toute la vidéo"
-     ]
-    },
-    {
-     "id": "FNT-0005",
-     "titre": "Cormorant Garamond 600-normal",
-     "auteur": "The Cormorant Project Authors (Christian Thalmann)",
-     "dates_auteur": "",
-     "date": "",
-     "institution": "",
-     "source": "https://github.com/CatharsisFonts/Cormorant",
-     "licence": "OFL-1.1",
-     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
-     "credit": "Police Cormorant Garamond (SIL Open Font License 1.1)",
-     "modification": "Police utilisée sans modification pour les textes à l’écran.",
-     "apparitions": [
-      "dès 186.3 s"
-     ]
-    },
-    {
-     "id": "FNT-0006",
-     "titre": "Montserrat (variable)",
-     "auteur": "The Montserrat Project Authors (Julieta Ulanovsky)",
-     "dates_auteur": "",
-     "date": "",
-     "institution": "",
-     "source": "https://github.com/JulietaUla/Montserrat",
-     "licence": "OFL-1.1",
-     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
-     "credit": "Police Montserrat (SIL Open Font License 1.1)",
-     "modification": "Police utilisée sans modification pour les textes à l’écran.",
-     "apparitions": [
-      "dès 2.3 s"
      ]
     }
    ]

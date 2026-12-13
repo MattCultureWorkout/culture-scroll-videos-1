@@ -6,17 +6,19 @@ Lit la partition générée `<film>/music.mid` et repère les **impacts orchestr
 (canal 4, au moins trois notes attaquées ensemble) coïncide avec une cymbale crash (canal 10 GM, note 49 ou 57).
 C'est l'« effet dramatique qui ressemble à une trompette » (fonctions `hit()`, `impact()` des partitions).
 
-Règle : **au plus un impact par capsule**, et seulement s'il est réellement justifié ; il est alors déclaré dans
-`<film>/effets_sonores.json` :
+Règle (décision de l'éditeur du 13/12/2026) : impacts **facultatifs**, **au plus deux par capsule**, chacun justifié
+éditorialement et déclaré dans `<film>/effets_sonores.json` :
     {"impacts": [{"mot": "assassine", "justification": "sommet dramatique du récit : l'assassinat de César"}]}
 
-Code de retour : 0 conforme ; 1 plus d'un impact, ou impact non déclaré / non justifié ; 2 partition absente.
+Code de retour : 0 conforme ; 1 plus de deux impacts, ou impact non déclaré / non justifié ; 2 partition absente.
 """
 import json
 import os
 import sys
 
 import mido
+
+MAX_IMPACTS = 2
 
 CANAL_CUIVRES = 4
 CANAL_PERCU = 9
@@ -56,11 +58,11 @@ def main():
     decl = json.load(open(decl_p, encoding='utf-8')).get('impacts', []) if os.path.exists(decl_p) else []
     ko = False
     print(f'impacts orchestraux (cuivres + cymbale) : {len(ts)}' + (' — ' + ', '.join(f'{t:.2f} s' for t in ts) if ts else ''))
-    if len(ts) > 1:
-        print(f'TROP D’IMPACTS : {len(ts)} (au plus un par capsule, Guidelines V1.17 § 11)')
+    if len(ts) > MAX_IMPACTS:
+        print(f'TROP D’IMPACTS : {len(ts)} (au plus {MAX_IMPACTS} par capsule, chacun justifié, Guidelines V1.17 § 11)')
         ko = True
     if ts and not (len(decl) >= len(ts) and all(str(d.get('justification', '')).strip() for d in decl[:len(ts)])):
-        print('IMPACT NON DÉCLARÉ : justifier l’impact retenu dans effets_sonores.json (mot de la voix, justification)')
+        print('IMPACT NON DÉCLARÉ : justifier chaque impact retenu dans effets_sonores.json (mot de la voix, justification)')
         ko = True
     for d in decl:
         print(f'  déclaré : « {d.get("mot", "?")} » — {d.get("justification", "")}')
