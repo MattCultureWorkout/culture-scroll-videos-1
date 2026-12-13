@@ -1,5 +1,6 @@
 # Texte de la voix off, scène par scène : script validé par l'éditeur (Production 04, 30/11/2026), mot pour mot ;
 # V3 (retours du 30/11/2026) : phrase de Pharsale reformulée, passage sur Brutus ajouté.
+# 13/12/2026 : scène « titre » dite par la voix sous le carton d'ouverture (demande de l'éditeur), sans sous-titre.
 # Affichage (sous-titres) : chiffres ; voix : nombres en toutes lettres (conversion automatique de voice_azure.py).
 SCENES = [
  ("accroche", [
@@ -7,6 +8,9 @@ SCENES = [
    "Son nom est devenu synonyme de pouvoir.",
    "Pourtant, contrairement à une idée reçue, Jules César n'a jamais été empereur.",
    "Comment ce général romain a-t-il bouleversé le destin de Rome ?",
+ ]),
+ ("titre", [
+   "Jules César. Le conquérant qui a fait basculer Rome.",
  ]),
  ("republique", [
    "Jules César naît vers l'an 100 avant Jésus-Christ, dans une famille aristocratique romaine.",
@@ -85,6 +89,6 @@ CYAN_WORDS = ['jules cesar', 'cesar', 'rome', 'republique', 'senat', 'consuls', 
               'vercingetorix', 'alesia', 'rubicon', 'pharsale', 'egypte', 'cleopatre', 'calendrier julien', 'brutus', 'cassius',
               'octave', "d'auguste", 'premier empereur', 'empire romain', 'dictateur a vie', 'le sort en est jete', 'empereur']
 RED_WORDS = ['violentes', 'massacres', 'esclavage', 'guerre civile', 'assassine', 'menace', 'mortelle', 'inquiete', 'envahissent', 'conspirateurs']
-SCENE_GAP = {'republique': 0.5, 'rubicon': 0.55, 'ides': 0.6, 'auguste': 0.5, 'retenir': 0.7}
+SCENE_GAP = {'accroche': 0.6, 'titre': 1.2, 'republique': 0.5, 'rubicon': 0.55, 'ides': 0.6, 'auguste': 0.5, 'retenir': 0.7}
 BOOMS = [('republique', '100'), ('triumvirat', '60'), ('gaule', '58'), ('gaule', '52'), ('rubicon', '49'), ('guerre', '48'),
          ('pouvoir', '44'), ('ides', '15'), ('auguste', '27')]

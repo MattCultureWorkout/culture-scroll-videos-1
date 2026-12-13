@@ -16,7 +16,7 @@ for k, v in TIM.items():
 fin_voix = t - GAP[list(TIM)[-1]]
 json.dump(MIN, open(os.path.join(ICI, 'minutage_vivienne.json'), 'w'), ensure_ascii=False, indent=0)
 json.dump({'duree': round(fin_voix + 0.9 + 5.6, 2), 'fin_voix': round(fin_voix, 2), 'carte_finale': round(fin_voix + 0.9, 2),
-           'voix': 'Azure Vivienne (VOX-0003) : voix V3 du 30/11/2026, conservée (refonte DA du 12/12/2026)'},
+           'voix': 'Azure Vivienne (VOX-0003) : voix V3 du 30/11/2026 conservée au bit près ; phrase-titre ajoutée par synthèse partielle le 13/12/2026'},
           open(os.path.join(ICI, 'audio_vivienne.json'), 'w'), ensure_ascii=False, indent=1)
 for k, v in MIN.items(): print(f"{k:11s} {v['debut']:7.2f} {v['fin']:7.2f}")
 print('durée', round(fin_voix + 6.5, 2))

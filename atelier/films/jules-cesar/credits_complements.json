@@ -1,18 +1,59 @@
 {
  "_lisezmoi": "Compléments de la fiche « Sources et crédits » (Guidelines V1.7 § 11.3-11.4), fusionnés par controle.py. 'sources_historiques' : liste de référence proposée par l'atelier, À VALIDER ET COMPLÉTER PAR L'ÉDITEUR (le script a été rédigé et validé par l'éditeur).",
  "precisions": [
-  {"titre": "Œuvres postérieures aux événements", "auteur": "Les peintures, gravures, tapisseries et sculptures réalisées du XVe au XIXe siècle (Mantegna et ses graveurs, Tiepolo, Vernet, Boulanger, Yvon, Royer, Gérôme, Story, etc.) sont des représentations imaginées par leurs auteurs, et non des témoignages de l’époque de César."},
-  {"titre": "Documents de l’époque", "auteur": "Fresques de la villa de Boscoreale (vers 50-40 av. J.-C.), denier à l’effigie de César (42 av. J.-C.), portrait de Pompée (copie romaine d’un original du Ier siècle av. J.-C.), camée d’Auguste (vers 41-54 apr. J.-C.)."},
-  {"titre": "Crassus", "auteur": "L’identification de ce portrait reste incertaine : aucun portrait de Crassus n’est identifié avec certitude. La tête en marbre du musée du Louvre (milieu du Ier siècle av. J.-C.) est traditionnellement présentée comme celle de Crassus ; la vidéo l’emploie selon cet usage, sans que l’attribution soit établie."},
-  {"titre": "Jules César", "auteur": "Le buste d’Andrea Ferrucci (vers 1512) et la gravure de Bolswert (vers 1633) sont des portraits de la Renaissance et de l’époque moderne, inspirés de modèles antiques."},
-  {"titre": "Cléopâtre", "auteur": "La statue de William Wetmore Story (1858) est une œuvre imaginée du XIXe siècle, non un portrait de la reine."},
-  {"titre": "Les légions", "auteur": "Les gravures de Marco Dente reproduisent la colonne Trajane (début du IIe siècle apr. J.-C.) : l’équipement des soldats y est postérieur d’environ un siècle et demi à celui des légions de César."},
-  {"titre": "Cartes", "auteur": "Frontières simplifiées et approximatives, établies à partir du jeu de données Cliopatria (Seshat Global History Databank, CC BY 4.0) et redessinées par Culture Workout pour la Gaule et les provinces de César."}
+  {
+   "titre": "Œuvres postérieures aux événements",
+   "auteur": "Les peintures, gravures, tapisseries et sculptures réalisées du XVe au XIXe siècle (Mantegna et ses graveurs, Boulanger, Yvon, Royer, Gérôme, etc.) sont des représentations imaginées par leurs auteurs, et non des témoignages de l’époque de César."
+  },
+  {
+   "titre": "Documents de l’époque",
+   "auteur": "Fresques de la villa de Boscoreale (vers 50-40 av. J.-C.), denier à l’effigie de César (42 av. J.-C.), monnaie d’Octavien (vers 38 av. J.-C.), portrait de Pompée (copie romaine d’un original du Ier siècle av. J.-C.), portrait de Cléopâtre VII (vers 40-30 av. J.-C.)."
+  },
+  {
+   "titre": "Crassus",
+   "auteur": "L’identification de ce portrait reste incertaine : aucun portrait de Crassus n’est identifié avec certitude. La tête en marbre du musée du Louvre (milieu du Ier siècle av. J.-C.) est traditionnellement présentée comme celle de Crassus ; la vidéo l’emploie selon cet usage, sans que l’attribution soit établie."
+  },
+  {
+   "titre": "Jules César",
+   "auteur": "Le buste d’Andrea Ferrucci (vers 1512) et la gravure de Bolswert (vers 1633) sont des portraits de la Renaissance et de l’époque moderne, inspirés de modèles antiques."
+  },
+  {
+   "titre": "Le calendrier julien",
+   "auteur": "La réforme du calendrier date de 46 av. J.-C. (entrée en vigueur en 45 av. J.-C.). Le document montré est une gravure de la fin du XVIe siècle (Claude Duchet, Speculum Romanae Magnificentiae, Metropolitan Museum of Art) reproduisant un véritable calendrier romain antique gravé sur pierre, postérieur à la réforme : ce n’est pas le calendrier de 46 av. J.-C. lui-même."
+  },
+  {
+   "titre": "Cléopâtre",
+   "auteur": "Le portrait en marbre de l’Altes Museum de Berlin (vers 40-30 av. J.-C.) est un portrait antique de Cléopâtre VII, réalisé de son vivant ; la photographie est de Louis le Grand (domaine public)."
+  },
+  {
+   "titre": "Les légions",
+   "auteur": "Les gravures de Marco Dente reproduisent la colonne Trajane (début du IIe siècle apr. J.-C.) : l’équipement des soldats y est postérieur d’environ un siècle et demi à celui des légions de César."
+  },
+  {
+   "titre": "Cartes",
+   "auteur": "Frontières simplifiées et approximatives, établies à partir du jeu de données Cliopatria (Seshat Global History Databank, CC BY 4.0) et redessinées par Culture Workout pour la Gaule et les provinces de César."
+  }
  ],
  "sources_historiques": [
-  {"titre": "Commentaires sur la guerre des Gaules", "auteur": "Jules César", "date": "Ier siècle av. J.-C."},
-  {"titre": "Vie des douze Césars : César et Auguste", "auteur": "Suétone", "date": "IIe siècle apr. J.-C."},
-  {"titre": "Vies parallèles : César, Pompée, Crassus", "auteur": "Plutarque", "date": "IIe siècle apr. J.-C."},
-  {"titre": "Les Guerres civiles", "auteur": "Appien", "date": "IIe siècle apr. J.-C."}
+  {
+   "titre": "Commentaires sur la guerre des Gaules",
+   "auteur": "Jules César",
+   "date": "Ier siècle av. J.-C."
+  },
+  {
+   "titre": "Vie des douze Césars : César et Auguste",
+   "auteur": "Suétone",
+   "date": "IIe siècle apr. J.-C."
+  },
+  {
+   "titre": "Vies parallèles : César, Pompée, Crassus",
+   "auteur": "Plutarque",
+   "date": "IIe siècle apr. J.-C."
+  },
+  {
+   "titre": "Les Guerres civiles",
+   "auteur": "Appien",
+   "date": "IIe siècle apr. J.-C."
+  }
  ]
 }

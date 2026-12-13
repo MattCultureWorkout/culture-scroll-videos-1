@@ -1,4 +1,6 @@
-"""Jules César — Le conquérant qui a fait basculer Rome : refonte au format DA Poulitos (12/12/2026, Guidelines V1.16).
+"""Jules César — Le conquérant qui a fait basculer Rome : refonte au format DA Poulitos (12/12/2026, Guidelines V1.16) ;
+corrections de l'éditeur du 13/12/2026 (titre dit par la voix sans chevauchement, Crassus, Octave, calendrier en archive,
+Cléopâtre VII de Berlin, ordre chronologique de la fiche).
 
 Squelette de films/revolution (lui-même issu de films/garibaldi, films/camus et films/victor-hugo). Texte validé par
 l'éditeur (script.py, V3 du 30/11/2026, inchangé) ; voix Vivienne existante (productions/jules-cesar/vo_v3, aucune
@@ -106,12 +108,12 @@ V_CESAR_ROYER = (0.53, 0.27, 0.59, 0.36)
 V_DPOMPEE = (0.15, 0.25, 0.32, 0.70)    # ART-0051, avers
 V_SENAT = (0.47, 0.05, 0.55, 0.15)      # ART-0046, César debout
 V_RUBICON = (0.47, 0.06, 0.54, 0.17)    # ART-0096
-V_CLEO = [(0.29, 0.19, 0.39, 0.32), (0.45, 0.20, 0.53, 0.32)]   # ART-0059, Cléopâtre et César
+V_CLEO = (0.27, 0.27, 0.95, 0.84)      # ART-0169, Cléopâtre VII (fractions du recadrage)
 V_YVON = (0.50, 0.21, 0.56, 0.33)       # ART-0097
 V_BOLS = (0.15, 0.10, 0.55, 0.45)       # ART-0043
 V_DENIER = (0.12, 0.25, 0.36, 0.75)     # ART-0040, avers
 V_BRUTUS = (0.35, 0.25, 0.62, 0.65)     # ART-0050
-V_OCTAVE = [(0.10, 0.10, 0.40, 0.85), (0.60, 0.10, 0.90, 0.85)]  # ART-0042, Octave et le divin Jules
+V_OCTAVE = (0.30, 0.10, 0.78, 0.73)    # ART-0042, effigie d'Octave seule (fractions du recadrage de la pièce de gauche)
 V_AUGUSTE = (0.20, 0.20, 0.80, 0.80)    # ART-0064
 
 # ------------------------------------------------------------------ cartes : le monde romain (MAP-0007, Natural Earth)
@@ -183,7 +185,7 @@ def compo_triumvirat():
     """« Cette alliance, conclue en 60 avant Jésus-Christ, est appelée le premier triumvirat. » Les trois portraits
     de la séquence (même séquence continue : relief de César, Pompée, Crassus), nom sous chacun ; zoom très lent."""
     PORTS = [('César', 'relief', (0.30, 0.22, 0.66, 0.62), V_RELIEF, None), ('Pompée', 'pompee', (0.27, 0.08, 0.73, 0.90), V_POMPEE, None),
-             ('Crassus', 'crassus', (0.30, 0.15, 0.70, 0.90), V_CRASSUS, 'portrait présumé')]
+             ('Crassus', 'crassus', (0.30, 0.15, 0.70, 0.90), V_CRASSUS, None)]   # « portrait présumé » : Sources et crédits seulement (13/12/2026)
     POSP = [(68 + i * (TW + 22), 400) for i in range(3)]
     def base():
         im = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(im)
@@ -218,21 +220,26 @@ def compo_triumvirat():
 
 def compo_calendrier():
     """« … et fait adopter un nouveau calendrier, le calendrier julien, à l'origine de celui que nous utilisons
-    aujourd'hui » : composition fixe et sobre (décision de l'éditeur du 12/12/2026), sans archive ni mouvement ni
-    effet typographique ; les trois informations demandées, posées ensemble dès la coupe."""
+    aujourd'hui » : composition fixe et sobre (13/12/2026, demande de l'éditeur) ; l'archive est l'élément visuel
+    principal : gravure de la fin du XVIe siècle reproduisant un véritable calendrier romain antique (ART-0168),
+    postérieur à la réforme ; les trois informations essentielles au-dessus ; légendes distinctes pour la réforme
+    (46 av. J.-C.) et pour la datation du document représenté."""
+    CROP = (0.165, 0.025, 0.845, 0.935)            # la tablette seule : ni marge du papier, ni compas, ni adresse gravée
     def base():
         im = Image.new('RGBA', (W, H), BLANC + (255,)); d = ImageDraw.Draw(im)
-        put(im, text_layer('Le calendrier julien', F(64, 640), NOIR), 68, 230)
-        put(im, text_layer('46 av. J.-C.', F(40, 400), GRIS), 68, 322)
-        for i, (n, lab) in enumerate((('365', 'jours'), ('12', 'mois'))):
-            y = 470 + i * 250
-            d.rectangle((68, y, 68 + 56, y + 6), fill=CORAIL)
-            nb = text_layer(n, F(150, 600), NOIR); put(im, nb, 60, y + 14)
-            put(im, text_layer(lab, F(64, 500), NOIR), 68 + nb[0].width - 2 * nb[1] + 24, y + 98)
-        y = 970
-        d.rectangle((68, y, 68 + 56, y + 6), fill=CORAIL)
-        put(im, text_layer('Une année bissextile', F(64, 600), NOIR), 68, y + 36)
-        put(im, text_layer('tous les quatre ans', F(64, 500), NOIR), 68, y + 116)
+        put(im, text_layer('Le calendrier julien', F(64, 640), NOIR), 68, 120)
+        put(im, text_layer('Réforme de César, 46 av. J.-C.', F(40, 400), GRIS), 68, 208)
+        for i, txt in enumerate(('365 jours, 12 mois', 'Une année bissextile tous les quatre ans')):
+            y = 292 + i * 66
+            d.rectangle((68, y + 22, 68 + 36, y + 27), fill=CORAIL)
+            put(im, text_layer(txt, F(44, 500), NOIR), 124, y)
+        p = Image.open(img('calendrier')).convert('RGB'); w0, h0 = p.size
+        p = p.crop((int(CROP[0] * w0), int(CROP[1] * h0), int(CROP[2] * w0), int(CROP[3] * h0)))
+        bw = 940; bh = round(p.height * bw / p.width)
+        im.paste(p.resize((bw, bh), Image.LANCZOS), ((W - bw) // 2, 440))
+        y = 440 + bh + 14
+        put(im, text_layer('Calendrier romain antique, gravé après la réforme', F(30, 400), GRIS), (W - bw) // 2, y)
+        put(im, text_layer('(reproduction gravée de la fin du XVIe siècle)', F(30, 400), GRIS), (W - bw) // 2, y + 40)
         return im
     def fn(t, ts, te): return cached('compo_cal', base).copy()
     fn.cle = 'calendrier'; fn.agr = lambda: 1.0; fn.visages = []
@@ -240,20 +247,18 @@ def compo_calendrier():
     return fn
 
 def compo_octave():
-    """« Octave, le petit-neveu et héritier adoptif de César » : la monnaie d'Octavien et du divin Jules présentée en
-    document ; sous chaque effigie, son nom (Octave à gauche, César divinisé à droite, d'après la notice)."""
-    dc = cached(('doc', 'octave'), lambda: Document(img('octave'), box=(380, 1060), marge=60, z0=1.0, z1=1.04, foyer=(0.5, 0.5)))
-    NOMS = [('Octave', None, 0.29), ('César', 'divinisé', 0.73)]
+    """« Octave, le petit-neveu et héritier adoptif de César » : l'effigie d'Octave seule (pièce de gauche de la
+    monnaie ART-0042), agrandie pour que le visage soit bien visible ; son nom dessous (13/12/2026 : seconde effigie
+    et mention « César divinisé » retirées, demande de l'éditeur)."""
+    dc = cached(('doc', 'octave1'), lambda: Document(img('octave'), crop=(0.07, 0.14, 0.47, 0.91), box=(250, 1180), marge=50,
+                                                      z0=1.0, z1=1.04, foyer=(0.55, 0.40)))
     avance = lambda t, ts, te: clamp((t - ts) / (te - ts))
     def fn(t, ts, te):
         p = avance(t, ts, te); fr = dc.frame(p); d = ImageDraw.Draw(fr)
-        for nom, sous, u in NOMS:
-            x, y = dc.ecran(u, 1.0, p)
-            b = text_layer(nom, F(50, 640), NOIR)
-            d.rectangle((x - 28, y + 22, x + 28, y + 28), fill=CORAIL)
-            put(fr, b, int(x - (b[0].width - 2 * b[1]) / 2), int(y + 40))
-            if sous:
-                a = text_layer(sous, F(36, 460), GRIS); put(fr, a, int(x - (a[0].width - 2 * a[1]) / 2), int(y + 104))
+        x, y = dc.ecran(0.5, 1.0, p)
+        b = text_layer('Octave', F(50, 640), NOIR)
+        d.rectangle((x - 28, y + 22, x + 28, y + 28), fill=CORAIL)
+        put(fr, b, int(x - (b[0].width - 2 * b[1]) / 2), int(y + 40))
         return fr
     fn.cle = 'octave'; fn.agr = lambda: 1.0
     _visages(fn, V_OCTAVE, dc.ecran, avance)
@@ -266,9 +271,11 @@ def construire():
     # 1. accroche : le triomphe (célébrité, pouvoir) ; titre sur le buste de Ferrucci
     a1, r0 = cut('accroche', 'Pourtant,'), cut('republique', 'Jules')
     plan(0.0, a1, 'triomphe', (0.68, 0.30), 1.25, (0.68, 0.30), 1.32, visage=V_TRIOMPHE)
-    t_tit = w('accroche', 'Jules') - 0.08; t_fin_tit = w('accroche', 'empereur.', end=True) + 0.3
+    # titre dit par la voix (scène « titre », 13/12/2026) ; carton visible seulement entre le dernier sous-titre de
+    # l'accroche (fin du mot + 0,30 s) et le premier de la République : aucun chevauchement titre / sous-titres
+    t_tit = S('titre') - 0.10; t_fin_tit = w('titre', 'Rome.', end=True) + 0.20
     def ouv(fr, t):
-        g = fade(t, t_tit - 0.3, 0.5) * (1 - fade(t, t_fin_tit, 0.6))
+        g = fade(t, t_tit, 0.4) * (1 - fade(t, t_fin_tit, 0.5))
         if g > 0:
             d = degrade_bas().copy(); d.putalpha(d.getchannel('A').point(lambda v: int(v * g))); fr.alpha_composite(d)
             tmp = Image.new('RGBA', fr.size, (0, 0, 0, 0))
@@ -318,8 +325,8 @@ def construire():
     x1, p0 = cut('guerre', "C'est"), cut('pouvoir', 'Après')
     doc(x0, x1, 'pharsale', crop=(0.55, 0.0, 1.0, 1.0), box=(470, 1290), marge=40, z0=1.0, z1=1.04, foyer=(0.5, 0.5), visage=None,
         sur=DT(w('guerre', '48') - 0.05, '48', 'av. J.-C. · Pharsale', t1=x1 + 0.1, base=330, sombre=True))
-    plan(x1, p0, 'cleopatre', (0.42, 0.35), 1.15, (0.42, 0.35), 1.21, visage=V_CLEO,
-         sur=ET('Cléopâtre', 'reine d’Égypte', x1 + 0.1, p0 + 0.1, y0=1100))
+    doc(x1, p0, 'cleopatre', crop=(0.06, 0.04, 0.94, 0.92), box=(150, 1060), marge=60, z0=1.0, z1=1.04, foyer=(0.6, 0.45),
+        visage=V_CLEO, sur=ET('Cléopâtre VII', 'reine d’Égypte', x1 + 0.1, p0 + 0.1, y0=1110))   # portrait antique (13/12/2026)
     # 7. le pouvoir : le maître de Rome (Yvon) ; réformes, vétérans, calendrier ; dictateur à vie (Bolswert, denier)
     p1, p2, p3, p4 = cut('pouvoir', 'Il'), cut('pouvoir', 'Mais'), cut('pouvoir', 'En', 2), cut('pouvoir', 'Pour')
     doc(p0, p1, 'yvon', crop=(0.30, 0.04, 0.80, 0.96), box=(160, 1290), marge=50, z0=1.0, z1=1.05, foyer=(0.44, 0.33),
@@ -348,7 +355,7 @@ def construire():
     # 10. ce qu'il faut retenir (la voix dit les phrases)
     e = lambda x, occ=1: wt('retenir', x, occ)
     items = [('58-52 av. J.-C.', 'Conquête de la Gaule,', 'victoire d’Alésia.', e('Conquérant')),
-             ('49 av. J.-C.', 'Le Rubicon : la guerre civile', 'lui donne le pouvoir.', e('il', 2)),
+             ('49 av. J.-C.', 'Le Rubicon : la guerre civile', 'lui donne le pouvoir.', e('il')),   # « il s'empare du pouvoir » (13/12/2026 : e('il', 2) tombait après 44)
              ('44 av. J.-C.', 'Dictateur à vie,', 'puis assassiné.', e('Nommé')),
              ('27 av. J.-C.', 'Auguste, premier empereur :', 'la République a vécu.', e('Sans'))]
     t_f = e('Ce') - 0.1

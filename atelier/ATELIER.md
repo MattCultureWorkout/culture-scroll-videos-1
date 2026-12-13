@@ -71,7 +71,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.16 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.16.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.17 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.17.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `DIRECTION_ARTISTIQUE.md` | `culture-scroll-bibliotheque` (privé), références visuelles dans `direction_artistique/` | charte audiovisuelle : paramètres exacts, usages, interdits, enseignements des itérations — **à lire avant toute production** |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
@@ -79,10 +79,10 @@ Principes de fonctionnement : production **intégralement dans le cloud** (sessi
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.16 et charte DIRECTION_ARTISTIQUE.md
+## Référence : Guidelines V1.17 et charte DIRECTION_ARTISTIQUE.md
 
-Les **Guidelines V1.16** (12/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.16.md`, export
-`.docx` ; V1.2 à V1.15 archivées, avec les versions précédentes de la charte et de ce fichier) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.17** (13/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.17.md`, export
+`.docx` ; V1.2 à V1.16 archivées, avec les versions précédentes de la charte et de ce fichier) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), méthode à planche unique et procédure de clôture (§ 13.1, § 13.2), production cloud, contrôle
@@ -370,6 +370,16 @@ change le film (sujet d'une image, droits, dépense).
      identifié (`visage=(u0, v0, u1, v1)`, ou `visage=None`) ; le même outil vérifie toutes les 0,04 s, du début à la
      fin du mouvement, qu'aucune étiquette, date ni sous-titre ne le recouvre (code 1 sinon) ;
    - **écran titre et vignette** sur image fixe : anneau entier ou presque (`echelle_titre()` le garantit) ;
+   - **écran titre sans sous-titre (V1.17, 13/12/2026)** : titre complet dit par la voix (scène « titre » de `script.py`,
+     sans sous-titre) ; carton affiché après la disparition du dernier sous-titre qui le précède et effacé avant le
+     suivant (`t_tit = S('titre') - 0,10`, voir `films/jules-cesar/film.py`) ; vérifié par `lecture_surimpressions.py` ;
+   - **ordre de la fiche finale (V1.17, 13/12/2026)** : entrées déclenchées de haut en bas sur les mots de la voix qui les
+     annoncent, dates chronologiques ; vérifier l'occurrence du mot visé (`wt(scène, mot, occurrence)`) : à Jules César,
+     `e('il', 2)` déclenchait « 49 av. J.-C. » après « 44 av. J.-C. » ; vérifié par `lecture_surimpressions.py` ;
+   - **synthèse partielle d'une phrase ajoutée** : si `prononciation.json` a évolué depuis la voix validée,
+     `--partiel-estimer` liste aussi des phrases déjà validées à resynthétiser ; pour ne synthétiser que la phrase
+     nouvelle, lancer `voice_azure.py` depuis une copie temporaire de l'atelier dont `prononciation.json` reprend le
+     lexique de `vo_precedente/meta.json` (Jules César, 13/12/2026 : 1 phrase, 0,0038 € ; autres scènes identiques au bit près) ;
    - **fiche finale dans son état final** (toutes les idées affichées) : contenu entre y ≈ 150 et y ≤ 1650 ;
    - **pertinence narrative** : pour chaque plan, se demander si l'image montre ce que dit la phrase (personnage,
      lieu, institution, événement) ; une image d'ambiance n'illustre pas une évolution politique ou une idée

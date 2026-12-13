@@ -1,10 +1,11 @@
 """Sous-titres de Jules César (texte affiché exact de la narration validée, V3 du 30/11/2026 ; « | » = retour à la
-ligne ; ≤ 958 px, ≥ 0,97 s). Pas de sous-titre pendant le titre (« Jules César n'a jamais été empereur. », dit par la
-voix sous le carton) ni pendant la fiche finale (la voix lit « Ce qu'il faut retenir »)."""
+ligne ; ≤ 958 px, ≥ 0,97 s). Pas de sous-titre pendant la scène « titre » (13/12/2026 : la voix dit « Jules César. Le conquérant qui a fait
+basculer Rome. » sous le carton, sans aucun chevauchement avec un sous-titre) ni pendant la fiche finale."""
 CHUNKS = [
  ('accroche', "Il est l'un des hommes les|plus célèbres de l'Antiquité."),
  ('accroche', 'Son nom est devenu|synonyme de pouvoir.'),
  ('accroche', 'Pourtant, contrairement|à une idée reçue,'),
+ ('accroche', "Jules César n'a jamais|été empereur."),
   ('accroche', 'Comment ce général romain a-t-il|bouleversé le destin de Rome ?'),
  ('republique', "Jules César naît vers l'an|100 avant Jésus-Christ,"),
  ('republique', 'dans une famille|aristocratique romaine.'),

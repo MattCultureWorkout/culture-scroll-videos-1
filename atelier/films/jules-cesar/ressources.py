@@ -31,10 +31,11 @@ IMG = {
     'rubicon': 'ART-0096',       # Boulanger, Jules César arrivé au Rubicon
     'guerre': 'ART-0053',        # tapisserie, César défait les troupes de Pompée
     'pharsale': 'ART-0052',      # cassone, la bataille de Pharsale et la mort de Pompée
-    'cleopatre': 'ART-0059',     # tapisserie, César et Cléopâtre
+    'cleopatre': 'ART-0169',     # Cléopâtre VII, portrait en marbre, vers 40-30 av. J.-C. (Altes Museum, Berlin) — 13/12/2026, remplace la tapisserie ART-0059
     # le pouvoir
     'yvon': 'ART-0097',          # Yvon, César (triomphe) : le maître de Rome
     'legion': 'ART-0108',        # Dente, une légion romaine : les anciens soldats
+    'calendrier': 'ART-0168',    # gravure (fin XVIe s.) d'un calendrier romain antique postérieur à la réforme julienne (Met) — 13/12/2026
     'bolswert': 'ART-0043',      # Bolswert, Jules César dictateur perpétuel
     'denier': 'ART-0040',        # denier CAESAR DICT PERPETVO, 44 av. J.-C.
     # les ides de mars et Auguste
