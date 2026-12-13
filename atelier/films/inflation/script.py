@@ -1,6 +1,8 @@
 # L'INFLATION — Pourquoi tout devient plus cher. Texte de la voix off validé par l'éditeur (05/12/2026), mot pour mot.
 # Affichage (sous-titres) : chiffres et symboles selon les conventions françaises (100 €, 5 %, 1 000 €, 112,20 €) ;
 # voix : nombres et montants en toutes lettres (conversion automatique de voice_azure.py, vérifiée par --texte).
+# Refonte DA Poulitos (13/12/2026) : texte inchangé ; scène « titre » ajoutée (Guidelines V1.17 § 5 : titre complet dit
+# par la voix sous le carton d'ouverture, sans sous-titre), seule phrase à synthétiser (synthèse partielle).
 NB = ' '   # espace fine insécable (avant €, %, et séparateur des milliers)
 SCENES = [
  ("accroche", [
@@ -8,6 +10,7 @@ SCENES = [
    f"Cette année, pour acheter exactement les mêmes produits, il te faut 110{NB}€.",
    "Quand cette hausse des prix touche l'ensemble de l'économie, on parle d'inflation : une augmentation générale et durable des prix des biens et des services.",
  ]),
+ ("titre", ["L'inflation. Pourquoi tout devient plus cher."]),
  ("mesure", [
    "Mais comment la mesure-t-on ?",
    "En France, c'est l'Insee, l'Institut national de la statistique, qui suit chaque mois l'évolution des prix d'un ensemble de produits et de services représentatifs de la consommation des Français.",
@@ -65,7 +68,7 @@ SCENES = [
  ]),
 ]
 
-START = 2.6   # mini-générique d'ouverture avant la voix (Guidelines § 5)
+START = 0.6   # format DA : la voix commence presque aussitôt (V2 publiée : 2,6 s de mini-générique)
 SPOKEN_AZURE = {}
 LEXIQUE_AZURE = {}
 
@@ -75,5 +78,5 @@ PHRASES = ["pouvoir d'achat", "taux d'interet", 'couts de production', "l'offre 
 CYAN_WORDS = ['inflation', "l'inflation", 'insee', "l'insee", 'bce', 'banque', 'centrale', 'europeenne', 'zone euro', 'couts de production',
               "pouvoir d'achat", "taux d'interet", 'generale et durable', 'covid', 'ukraine', 'epargne', "l'offre et la demande"]
 RED_WORDS = ['perte', 'hausse', 'guerre']
-SCENE_GAP = {'mesure': 0.45, 'couts': 0.45, 'covid': 0.25, 'pouvoir': 0.5, 'bce': 0.5, 'confusion': 0.55, 'retenir': 0.7}
+SCENE_GAP = {'accroche': 0.6, 'titre': 1.2, 'mesure': 0.45, 'couts': 0.45, 'covid': 0.25, 'pouvoir': 0.5, 'bce': 0.5, 'confusion': 0.55, 'retenir': 0.7}
 BOOMS = []

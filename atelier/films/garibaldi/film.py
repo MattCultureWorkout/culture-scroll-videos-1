@@ -31,7 +31,7 @@ def R(rid):
     else: p = os.path.join('/home/claude', r['fichier_original'])   # fonds Natural Earth régénérés par setup.sh
     USED[rid] = p
     return p
-from ressources import IMG
+from ressources import IMG, ZONES
 def img(k): return R(IMG[k])
 
 MIN = json.load(open(os.path.join(ICI, 'minutage_vivienne.json')))
@@ -72,8 +72,13 @@ def _visages(fn, visage, ecran, avance):
         return out
     fn.visage_ecran = vis
 
+def zone(key):
+    """Partie utile de l'image (13/12/2026, règle du 12/12/2026) : déclarée dans ressources.ZONES, sinon zone_utile()."""
+    return ZONES.get(key) or cached(('zone', key), lambda: zone_utile(img(key)))
+
 def photo(key, c0, z0, c1=None, z1=None, sur=None, visage=NON_DECLARE):
-    ph = cached(('ph', key, c0, z0, c1, z1), lambda: Photo(img(key), c0, z0, c1, z1))
+    zn = zone(key)
+    ph = cached(('ph', key, c0, z0, c1, z1, zn), lambda: Photo(img(key), c0, z0, c1, z1, zone=zn))
     avance = lambda t, ts, te: smooth(clamp((t - ts) / (te - ts)))
     def fn(t, ts, te):
         fr = ph.frame(avance(t, ts, te))
@@ -234,19 +239,19 @@ def construire():
     plan(i1, o0, 'koelman', *KOEL, sur=ouv, visage=V_KOEL)
     # 2. Nice (naissance), Mazzini (1833, 1834), Marseille (« Il se réfugie en France »)
     o1, o2, o3, a0 = cut('origines', 'devient'), cut('origines', 'Giuseppe'), cut('origines', '1834,', d=0.3), cut('origines', 'condamné')
-    plan(o0, o1, 'nice', (0.45, 0.50), 1.0, (0.62, 0.50), 1.0, sur=ET('Nice', 'vers 1890', w('origines', 'Nice,') - 0.1, o1 + 0.1), visage=None)
+    plan(o0, o1, 'nice', (0.54, 0.50), 1.0, (0.54, 0.50), 1.06, sur=ET('Nice', 'vers 1890', w('origines', 'Nice,') - 0.1, o1 + 0.1), visage=None)
     plan(o1, o2, 'nice', (0.78, 0.62), 1.25, (0.78, 0.62), 1.32, visage=None)
     plan(o2, o3, 'mazzini_j', (0.50, 0.30), 1.25, (0.50, 0.30), 1.33,
          sur=ET('Giuseppe Mazzini', 'révolutionnaire italien', o2 + 0.2, o3 + 0.1), visage=V_MAZJ)
     plan(o3, a0, 'mazzini_j', (0.50, 0.42), 1.0, (0.50, 0.42), 1.05,
          sur=lambda fr, t: date(fr, t, w('origines', '1834,') - 0.1, '1834', 'Insurrection manquée', None, base=1180, t1=a0 + 0.15), visage=V_MAZJ)
     a1 = cut('ameriques', '1835,', d=0.3)
-    plan(a0, a1, 'marseille', (0.55, 0.45), 1.0, (0.70, 0.45), 1.0, sur=ET('Marseille', 'vers 1890', a0 + 0.15, a1 + 0.2), visage=None)
+    plan(a0, a1, 'marseille', (0.66, 0.45), 1.0, (0.66, 0.45), 1.06, sur=ET('Marseille', 'vers 1890', a0 + 0.15, a1 + 0.2), visage=None)
     # 3. l'Amérique du Sud : Rio (Brésil), Montevideo (Uruguay, Anita), Farcy 1849 (« héros des deux mondes »)
     a2, a3 = cut('ameriques', 'puis'), cut('ameriques', 'Ces')
-    plan(a1, a2, 'rio', (0.35, 0.55), 1.0, (0.58, 0.55), 1.0,
+    plan(a1, a2, 'rio', (0.46, 0.55), 1.0, (0.46, 0.55), 1.06,
          sur=ET('Rio de Janeiro', 'Brésil', w('ameriques', 'partir') - 0.1, a2 + 0.1), visage=None)
-    plan(a2, a3, 'montevideo', (0.25, 0.55), 1.0, (0.45, 0.55), 1.0,
+    plan(a2, a3, 'montevideo', (0.30, 0.55), 1.0, (0.30, 0.55), 1.06,
          sur=lambda fr, t: (etiquette(fr, t, a2 + 0.15, w('ameriques', '1839,') - 0.2, 'Montevideo', 'Uruguay'),
                             date(fr, t, w('ameriques', '1839,') - 0.05, '1839', 'Rencontre avec Anita', None, base=1180, t1=a3 + 0.15)), visage=None)
     r0 = cut('risorgimento', '1848,', d=0.3)
@@ -255,7 +260,7 @@ def construire():
     r1, r2, m1 = cut('risorgimento', 'Ce'), cut('risorgimento', 'Mazzini,'), cut('risorgimento', 'Cavour,')
     plan(r0, r1, 'bayot', (0.55, 0.45), 1.0, (0.55, 0.45), 1.06,
          sur=lambda fr, t: date(fr, t, w('risorgimento', '1848,') - 0.05, '1848', None, None, base=1180, t1=r1 + 0.1), visage=V_BAYOT)
-    plan(r1, r2, 'bayot', (0.30, 0.55), 1.35, (0.42, 0.55), 1.35,
+    plan(r1, r2, 'bayot', (0.36, 0.55), 1.35, (0.36, 0.55), 1.41,
          sur=ET('Risorgimento', '« renaissance »', w('risorgimento', 'Risorgimento,') - 0.1, r2 + 0.15), visage=None)
     m2, m3, m4 = cut('risorgimento', 'Victor-Emmanuel'), cut('risorgimento', 'Garibaldi', 2), cut('mille', 'mai')
     plan(r2, m1, 'mazzini', (0.50, 0.25), 1.2, (0.50, 0.25), 1.26, visage=V_MAZ)
@@ -275,15 +280,15 @@ def construire():
     film.plan(u1, f0, carte_unite(), fond_blanc=True)
     # 7. la France : Nice (1860), Napoléon III, la guerre de 1870
     f1, f2, h0 = cut('france', 'Pourtant,'), cut('france', 'Troisième', d=0.3), cut('heritage', 'Garibaldi')
-    plan(f0, f1, 'nice1860', (0.40, 0.55), 1.0, (0.60, 0.55), 1.0,
+    plan(f0, f1, 'nice1860', (0.50, 0.55), 1.0, (0.50, 0.55), 1.06,
          sur=lambda fr, t: date(fr, t, w('france', '1860,') - 0.05, '1860', 'Nice rattachée à la France', None, base=1180, t1=f1 + 0.15), visage=None)
     plan(f1, f2, 'n3', (0.50, 0.30), 1.5, (0.50, 0.30), 1.58,
          sur=ET('Napoléon III', 'chute du Second Empire, 1870', f1 + 0.2, f2 + 0.15), visage=V_N3)
-    plan(f2, h0, 'prusse', (0.40, 0.50), 1.0, (0.58, 0.50), 1.0,
+    plan(f2, h0, 'prusse', (0.49, 0.50), 1.0, (0.49, 0.50), 1.06,
          sur=ET('Guerre de 1870', 'contre la Prusse', w('france', 'République,') + 0.3, h0 + 0.15), visage=None)
     # 8. Caprera, le monument de New York, la planche de Barcelone (symbole international)
     h1, h2, q9 = cut('heritage', "Aujourd'hui"), cut('heritage', 'reste'), cut('essentiel', 'Ce', d=0.30)
-    plan(h0, h1, 'caprera', (0.40, 0.50), 1.0, (0.62, 0.50), 1.0,
+    plan(h0, h1, 'caprera', (0.62, 0.50), 1.0, (0.62, 0.50), 1.06,
          sur=lambda fr, t: (etiquette(fr, t, h0 + 0.2, w('heritage', 'meurt') - 0.1, 'Caprera', 'au large de la Sardaigne'),
                             date(fr, t, w('heritage', 'meurt'), '1882', None, None, base=1180, t1=h1 + 0.15)), visage=None)
     doc(h1, h2, 'monument', crop=(0, 0, 1, 0.86), box=(230, 1250), marge=40, z0=1.0, z1=1.04, foyer=(0.5, 0.4), visage=None,

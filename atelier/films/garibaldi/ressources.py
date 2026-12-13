@@ -25,3 +25,16 @@ IMG = {
     'italie': 'MAP-0005',      # États italiens 1849-1871 (contrôlés polygone par polygone)
     'terres': 'MAP-0001',      # Natural Earth
 }
+
+# Partie utile des images plein écran (règle du 12/12/2026, appliquée à Garibaldi le 13/12/2026 : les limites du
+# document restent hors champ du début à la fin de chaque mouvement). Par défaut : charte.zone_utile() (marges de
+# papier claires). Réglées à la main quand l'image a une légende gravée ou un cadre que la détection ne voit pas.
+ZONES = {
+    'prusse': (0.03, 0.02, 0.975, 0.905),   # légende gravée « Salon de 1873 — Les dernières cartouches » exclue
+    'teano': (0.218, 0.065, 0.709, 0.811),  # papier sous la figure en pied (lithographie en vignette) exclu
+    'n3': (0.044, 0.051, 0.962, 0.972),     # arrondi du carton photographique (haut) exclu
+    'farcy': (0.198, 0.241, 0.837, 0.885),  # portrait en vignette : papier hors champ, sommet du crâne à peine rogné
+    'vem': (0.197, 0.075, 0.821, 0.919),  # portrait en vignette : papier hors champ, sommet du crâne à peine rogné
+    'combattant': (0.127, 0.161, 0.886, 0.842),  # portrait en vignette : papier hors champ, sommet du crâne à peine rogné
+    'cavour': (0.184, 0.193, 0.803, 0.864),  # portrait en vignette : papier hors champ, sommet du crâne à peine rogné
+}

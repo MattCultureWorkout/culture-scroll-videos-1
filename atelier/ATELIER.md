@@ -224,7 +224,10 @@ l'incertitude est précisée dans `credits_complements.json` (fiche « Sources e
   zones à la main dans `ressources.py` : `ZONES`, `OVALES`) ;
   médaillon ou petite estampe qui ne remplit pas l'écran sans réduire le sujet à un détail → `doc(…)` (image entière).
   Zooms lents centrés sur un sujet identifiable ; panoramique latéral seulement s'il sert la compréhension ou la
-  découverte, justifié dans `films/<slug>/travellings.json`. Contrôle : `python3 outils/cadrages.py films/<slug>`
+  découverte, justifié dans `films/<slug>/travellings.json`. Ciel clair ou papier formant le fond d'un dessin (pas une
+  marge) : déclaré côté par côté avec sa justification dans `films/<slug>/fonds_unis.json` (remarque orange sur la
+  planche, non bloquante ; Garibaldi, 13/12/2026) ; zones utiles réglées dans `ressources.ZONES` (Garibaldi, Révolution).
+  Contrôle : `python3 outils/cadrages.py films/<slug>`
   (bords de l'image rendue sans surimpression au début, au milieu et à la fin de chaque mouvement ; panoramiques non
   déclarés ; planche `controle/cadrages.jpg` à regarder : visages, sujet principal, marges) — bloquant dans
   `controle.py final`.

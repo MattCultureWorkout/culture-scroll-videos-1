@@ -14,6 +14,11 @@ admis que s'il est déclaré utile à la compréhension ou à la découverte de 
 Vérifie aussi que chaque zoom est un zoom AVANT et LENT (charte § 10) : au plus +3,5 % par seconde et +15 % sur le plan,
 pour les images plein écran comme pour les documents (charte.Document, zoom ≤ 1,05).
 Les documents (charte.Document) sont présentés entiers sur fond uni : leurs marges ne sont pas des défauts.
+Fonds unis de l'œuvre (13/12/2026) : un ciel clair ou le papier qui forme le fond même d'un dessin ne sont pas des
+marges ; ils peuvent être déclarés, côté par côté et avec leur justification, dans `fonds_unis.json` du film :
+{ "<clé ou id de ressource>": {"cotes": ["haut"], "raison": "ciel du paysage, aucun bord du document"} }. Seules
+les « bandes claires uniformes » des côtés déclarés passent alors en remarque (encadrées en orange sur la planche) ;
+une limite de document reste un défaut. Déclaration après contrôle visuel de la planche, jamais pour masquer une marge.
 Planche de contrôle : <film>/controle/cadrages.jpg (début / milieu / fin de chaque plan, défauts encadrés en rouge).
 """
 import importlib.util, json, os, sys
@@ -31,6 +36,12 @@ spec.loader.exec_module(film)
 
 trav_path = os.path.join(film_dir, 'travellings.json')
 TRAV = json.load(open(trav_path)) if os.path.exists(trav_path) else {}
+fonds_path = os.path.join(film_dir, 'fonds_unis.json')
+FONDS = json.load(open(fonds_path, encoding='utf-8')) if os.path.exists(fonds_path) else {}
+remarques = []
+def fond_declare(cle, rid, cote, txt):
+    f = FONDS.get(cle) or FONDS.get(rid) or {}
+    return txt.startswith('bande claire uniforme') and cote in f.get('cotes', []) and str(f.get('raison', '')).strip()
 
 def photos(fn, prof=0, cls=None):
     """Instances de charte.Photo (ou cls) tenues par la fonction de plan (fermetures, sur deux niveaux)."""
@@ -90,11 +101,15 @@ for t0, t1, fn, _ in plans:
     ims = []
     for p in (0.0, 0.5, 1.0):
         fr = ph.frame(p).convert('RGB'); d = bords(fr)
-        for cote, txt in d: defauts.append(f'{t0:7.2f}  {cle} ({rid}) p={p:.1f} : {cote} — {txt}')
+        for cote, txt in d:
+            if fond_declare(cle, rid, cote, txt):
+                remarques.append(f'{t0:7.2f}  {cle} ({rid}) p={p:.1f} : {cote} — {txt} — fond déclaré : {fond_declare(cle, rid, cote, txt)}')
+            else: defauts.append(f'{t0:7.2f}  {cle} ({rid}) p={p:.1f} : {cote} — {txt}')
         v = fr.resize((180, 320)); dr = ImageDraw.Draw(v)
-        for cote, _ in d:
+        for cote, txt in d:
+            coul = (240, 150, 20) if fond_declare(cle, rid, cote, txt) else (230, 30, 30)
             r = {'haut': (0, 0, 179, 6), 'bas': (0, 313, 179, 319), 'gauche': (0, 0, 6, 319), 'droite': (173, 0, 179, 319)}[cote]
-            dr.rectangle(r, outline=(230, 30, 30), width=3)
+            dr.rectangle(r, outline=coul, width=3)
         ims.append(v)
     vignettes.append((t0, cle, ims))
     lignes.append(f'{t0:7.2f}–{t1:7.2f}  {cle:<14} {rid:<10} {mvt:<22} c0={ph.c0} z0={ph.z0} → c1={ph.c1} z1={ph.z1}')
@@ -110,6 +125,9 @@ for i, (t0, cle, ims) in enumerate(vignettes):
     for j, v in enumerate(ims): pl.paste(v, (x + j * 185, y + 22))
     dr.text((x + 2, y + 4), f'{t0:.1f} s  {cle}', fill=(0, 0, 0))
 pl.save(os.path.join(film_dir, 'controle', 'cadrages.jpg'), quality=85)
+if remarques:
+    print(f'\n{len(remarques)} fond(s) uni(s) déclaré(s) dans fonds_unis.json (remarques, à revoir sur la planche) :')
+    print('\n'.join(remarques))
 if defauts:
     print(f'\n{len(defauts)} défaut(s) de cadrage :'); print('\n'.join(defauts)); print('NON CONFORME'); sys.exit(1)
 print('\nCadrages : limites des documents hors champ du début à la fin de chaque mouvement, zooms avant lents, '
