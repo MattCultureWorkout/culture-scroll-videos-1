@@ -236,6 +236,30 @@
    "constat": "pause entre le nom et le numéro de règne (relevée par l'éditeur à l'écoute du MP4, trois passages)",
    "regle": "numéro de règne lié au nom par un trait d'union dans le texte vocal (« Victor-Emmanuel-deux », « Napoléon-trois »)",
    "solution": "règle automatique de voice_azure.py ; synthèse partielle des trois phrases (0,0276 €) ; vérifié au spectrogramme, à écouter dans le MP4 final"
+  },
+  {
+   "date": "2026-12-17",
+   "capsule": "suez",
+   "mot": "Ever",
+   "constat": "nom propre à risque relevé avant synthèse",
+   "regle": "nom anglais du navire (Ever Given) : éviter une lecture à la française « é-vèr »",
+   "solution": "phonème IPA ɛ.vœʁ (LEXIQUE_AZURE de films/suez/script.py, texte vocal seulement)"
+  },
+  {
+   "date": "2026-12-17",
+   "capsule": "suez",
+   "mot": "Given",
+   "constat": "nom propre à risque relevé avant synthèse",
+   "regle": "nom anglais du navire : « gui-veun », g dur",
+   "solution": "phonème IPA ɡi.vœn (LEXIQUE_AZURE de films/suez/script.py, texte vocal seulement)"
+  },
+  {
+   "date": "2026-12-17",
+   "capsule": "suez",
+   "mot": "Lesseps",
+   "constat": "nom propre à risque relevé avant synthèse",
+   "regle": "« lé-sèps », s final prononcé",
+   "solution": "phonème IPA le.sɛps (LEXIQUE_AZURE de films/suez/script.py, texte vocal seulement)"
   }
  ],
  "liaisons": {

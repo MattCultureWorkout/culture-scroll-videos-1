@@ -1,0 +1,29 @@
+{
+ "titre_video": "Le canal de Suez — Le raccourci qui a changé la carte du monde",
+ "precisions": [
+  {
+   "titre": "Images satellite du golfe de Suez (27 mars 2021) et photographies prises de la Station spatiale internationale (2006, 2023)",
+   "auteur": "NASA Earth Observatory (Lauren Dauphin, Joshua Stevens, données Landsat de l’USGS) et NASA ; utilisées de façon factuelle, sans caution de la NASA. L’image de 2021 montre les navires en attente au sud du canal pendant le blocage ; l’Ever Given n’y est pas visible."
+  },
+  {
+   "titre": "Voyage pittoresque à travers l’isthme de Suez (Marius Fontane et Édouard Riou, Paris, 1870), lithographies en couleurs d’Eugène Cicéri, imprimerie Lemercier",
+   "auteur": "Domaine public ; numérisation du Getty Research Institute (Internet Archive). Planches redressées et recadrées ; vues de 1869, contemporaines de l’ouverture du canal."
+  },
+  {
+   "titre": "Travaux du canal de Suez, la tranchée de Chalouf (gravure sur bois de Mason Jackson, vers 1864, Wellcome Collection) ; Ferdinand de Lesseps (Félix Nadar, vers 1871-1876, Rijksmuseum, Amsterdam)",
+   "auteur": "Œuvres du domaine public, recadrées. Le portrait de Lesseps est postérieur à son accord avec Saïd Pacha (1854)."
+  },
+  {
+   "titre": "Port-Saïd, siège de la Compagnie du canal (1948) ; Mahmoud Younès (1963) ; le pétrolier géant Melania en essais aux Pays-Bas (1968)",
+   "auteur": "Nationaal Archief, La Haye (Anefo : Wintenhoff, Jac. de Nijs, Ron Kroon), CC0 ; photographies datées à l’écran."
+  },
+  {
+   "titre": "Cartes et schéma originaux de Culture Workout (route du Cap, isthme de Suez, crise de 1956, détour des pétroliers, routes d’aujourd’hui ; coupe du canal)",
+   "auteur": "Fond de carte Natural Earth (domaine public) ; itinéraires simplifiés ; coupe schématique sans échelle."
+  },
+  {
+   "titre": "Chiffres de 2025 (près de 13 000 navires, un passage toutes les 41 minutes en moyenne)",
+   "auteur": "D’après l’Autorité du canal de Suez, rapport annuel de navigation 2025 (source du script validé)."
+  }
+ ]
+}
