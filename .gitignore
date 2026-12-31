@@ -6,3 +6,6 @@ __pycache__/
 
 # planches de contrôle (contiennent des images de la bibliothèque privée) : jamais dans ce dépôt public
 atelier/films/*/controle/
+
+# relevés locaux des films (régénérés par film.py usage) : jamais dans ce dépôt public
+atelier/films/*/out/
