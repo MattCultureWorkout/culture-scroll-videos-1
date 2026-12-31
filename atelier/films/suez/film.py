@@ -99,7 +99,6 @@ def tous(*fs):
 Z_CHALOUF = (0.035, 0.035, 0.965, 0.835)
 Z_RIOU = (0.012, 0.012, 0.988, 0.988)
 V_LESSEPS = (0.36, 0.16, 0.66, 0.47)   # PHO-0145
-V_YOUNES = (0.42, 0.28, 0.68, 0.58)    # PHO-0148
 
 # ------------------------------------------------------------------ cartes (Natural Earth, MAP-0001)
 def _blanc_bas(fr):
@@ -345,20 +344,16 @@ def schema_agrandir():
 
 def carton_1956():
     """« En 1956, le président Nasser la nationalise. Il veut reprendre les péages pour financer le barrage
-    d'Assouan. » Composition documentaire sobre (aucun portrait de Nasser aux droits établis) : date, objet de la loi
-    du 26 juillet 1956, puis son but, au mot."""
+    d'Assouan. » Carton allégé (correction de l'éditeur du 31/12/2026, version de travail) : seulement la date et le nom
+    de Nasser, à l'instant où il est prononcé ; la voix et les sous-titres expliquent la nationalisation et Assouan.
+    Aucune image de Nasser aux droits établis à ce jour (photo Commons de 1955 : CC0 déclaré par le seul déposant,
+    filigrane du musée ; actualités Universal du 30/07/1956 : « Restricted - Possibly », copyright, à la NARA)."""
     T = lambda m: wt('crise', m)
     def fn(t, ts, te):
         fr = Image.new('RGBA', (W, H), FOND_DOC + (255,))
-        put(fr, cached('c56h', lambda: text_layer('26 juillet 1956 · Alexandrie', F(44, 460), GRIS)), 150, 560, fade(t, ts + 0.2, 0.45))
         date(fr, t, T('1956,') - 0.1, '1956', None, None, base=900, sombre=True)
-        a = fade(t, T('nationalise.') - 0.15, 0.45)
-        for i, l in enumerate(('Nasser nationalise', 'la Compagnie du canal', 'de Suez')):
-            put(fr, cached(('c56', l), lambda: text_layer(l, F(60, 560), NOIR)), 156, 960 + 76 * i + 10 * (1 - a), a)
-        b = fade(t, T('barrage') - 0.1, 0.45)
-        d = ImageDraw.Draw(fr)
-        if b > 0: d.line((156, 1232, 156 + 760 * b, 1232), fill=FILET, width=2)
-        put(fr, cached('c56b', lambda: text_layer('Objectif : le barrage d’Assouan', F(48, 460), NOIR)), 156, 1256, b)
+        a = fade(t, T('Nasser') - 0.1, 0.45)
+        put(fr, cached('c56n', lambda: text_layer('Gamal Abdel Nasser', F(64, 560), NOIR)), 156, 980 + 10 * (1 - a), a)
         return fr
     fn.cle = 'carton'; fn.agr = lambda: 1.0
     return fn
@@ -438,7 +433,7 @@ def construire():
          sur=ET('Un voilier dans le canal', '1869', o3 + 0.25, o4 + 0.1, y0=1100), visage=None)
     r0 = cut('crise', 'Les', d=0.3)
     plan(o4, r0, 'voile_vapeur', (0.22, 0.70), 2.1, (0.40, 0.70), 2.1, zone=Z_RIOU, visage=None)
-    # 6. la compagnie (siège de Port-Saïd, 1948), 1875, 1956, la crise, Mahmoud Younès
+    # 6. la compagnie (siège de Port-Saïd, 1948), 1875, 1956, la crise, le canal gardé par l'Égypte
     r1, r2, r3 = cut('crise', 'En'), cut('crise', 'Français'), cut('crise', 'En', 2)
     plan(r0, r1, 'compagnie', (0.42, 0.67), 1.5, (0.42, 0.67), 1.57, visage=None)
     ET_SUR('Port-Saïd', 'siège de la Compagnie du canal (1948)', r0 + 0.1, r1 + 0.35, y0=1100)
@@ -449,9 +444,11 @@ def construire():
     film.plan(r3, r4, carton_1956(), fond_blanc=True)
     r5 = cut('crise', "L'Égypte", 2)
     film.plan(r4, r5, carte_crise(), fond_blanc=True)
-    f0 = cut('fermeture', 'Six')
-    plan(r5, f0, 'younes', (0.56, 0.56), 1.15, (0.56, 0.56), 1.22, visage=V_YOUNES)
-    ET_SUR('Mahmoud Younès', 'à la tête du canal égyptien, 1963', r5 + 0.05, f0 + 0.35)
+    f0 = cut('fermeture', 'La', d=0.07)    # la carte du canal fermé arrive avec « La guerre des Six Jours »
+    # « L'Égypte garde le canal. » : vue d'archive du canal (paquebot dans le canal, 1948 ; date de la photo affichée,
+    # distincte de 1956). Remplace le portrait de Mahmoud Younès (1963) à la demande de l'éditeur (31/12/2026).
+    plan(r5, f0, 'orontes', (0.55, 0.46), 1.2, (0.55, 0.46), 1.27, visage=None)
+    ET_SUR('Le canal de Suez', 'photographie de 1948', r5 + 0.05, f0 + 0.35, y0=1100)
     # 7. la fermeture (1967-1975) : carte, pétroliers géants, réouverture, agrandissement
     f1, f2, f3 = cut('fermeture', 'Pour'), cut('fermeture', 'Quand'), cut('fermeture', "L'Égypte")
     film.plan(f0, f1, carte_fermeture(), fond_blanc=True)
@@ -482,6 +479,22 @@ construire()
 
 from sous_titres import CHUNKS
 film.st = SousTitres(film, CHUNKS)
+# Recalage sur la parole réellement prononcée (correction du 31/12/2026, du retrait de 1956 au passage à 1967) :
+# débuts et fins de parole mesurés sur l'enveloppe de vo/crise.wav et vo/fermeture.wav (fenêtres de 10 ms, seuil 3 %
+# du maximum ; voix placée à 0 ms près dans mix.wav, vérifié par corrélation). Même avance que le moteur (0,08 s).
+PAROLE_MESUREE = {
+    'Sous la pression internationale,': (96.55, 97.92),
+    'les trois pays se retirent.': (98.23, 99.34),
+    'L’Égypte garde le canal.': (99.77, 101.09),
+    'La guerre des Six Jours|le ferme en 1967.': (101.76, None),
+}
+for _s in film.st.subs:
+    _m = PAROLE_MESUREE.get('|'.join(_s['lines']))
+    if _m:
+        _s['t0'] = _m[0] - 0.08
+        if _m[1] is not None: _s['t1'] = _m[1] + 0.30
+for _a, _b in zip(film.st.subs, film.st.subs[1:]):
+    if _b['t0'] - _a['t1'] < 0.5: _a['t1'] = _b['t0']
 
 # ------------------------------------------------------------------ commandes (reprises de films/garibaldi)
 def planche(times=None, nom='planche'):
