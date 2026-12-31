@@ -74,10 +74,10 @@ LICENCES_OK = {
     'OFL-1.1', 'MIT', 'ISC', 'Création originale', 'Contrat commercial',
 }
 SA_VALIDE = 'BY-SA validé par l’utilisateur'
-# Dérogation écrite de l'éditeur (11/12/2026, DROITS.md § 2 bis) : mention « CC-BY » explicite du musée sans numéro de
-# version, admise pour ces deux seules ressources (Jan Ehnemark / Stadsmuseet i Stockholm). Ne jamais étendre.
 # Dérogations nominatives de l'éditeur sur une restriction (DROITS.md § 2 ter) : ressource → seul film autorisé.
 DEROGATIONS_RESTRICTION = {'PHO-0151': 'michel-ange'}
+# Dérogation écrite de l'éditeur (11/12/2026, DROITS.md § 2 bis) : mention « CC-BY » explicite du musée sans numéro de
+# version, admise pour ces deux seules ressources (Jan Ehnemark / Stadsmuseet i Stockholm). Ne jamais étendre.
 DEROGATIONS_LICENCE = {'PHO-0122': 'CC BY (version non précisée)', 'PHO-0123': 'CC BY (version non précisée)'}
 STATUTS = ('VÉRIFIÉ', 'À VÉRIFIER', 'EXCLU')
 
