@@ -1,0 +1,384 @@
+{
+ "video": "suez",
+ "titre_video": "Le canal de Suez — Le raccourci qui a changé la carte du monde",
+ "genere_le": "2026-12-31",
+ "registre": "https://github.com/MattCultureWorkout/culture-scroll-videos-1/blob/main/rapports/suez.md",
+ "note": "Liste générée automatiquement à partir du registre des sources. Les œuvres du domaine public restent librement réutilisables ; les ressources sous licence CC BY restent soumises à leur licence.",
+ "sections": [
+  {
+   "titre": "Images et documents",
+   "elements": [
+    {
+     "id": "ILL-0135",
+     "titre": "Navires arrivant dans le canal devant une foule pavoisée (lithographie en couleurs, « Voyage pittoresque à travers l’isthme de Suez »), 1870",
+     "auteur": "Édouard Riou (peintre) ; Eugène Cicéri (lithographe) ; imprimerie Lemercier",
+     "dates_auteur": "1833-1900",
+     "date": "1869-1870",
+     "institution": "Getty Research Institute (numérisation), Internet Archive",
+     "source": "https://archive.org/details/gri_33125011117740/page/n33",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Édouard Riou et Eugène Cicéri · Voyage pittoresque à travers l’isthme de Suez · 1870 · Getty Research Institute (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chantier 56.8–59.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0133",
+     "titre": "Port-Saïd, la jetée et les navires en rade au soleil couchant (lithographie en couleurs, « Voyage pittoresque à travers l’isthme de Suez »), 1870",
+     "auteur": "Édouard Riou (peintre) ; Eugène Cicéri (lithographe) ; imprimerie Lemercier",
+     "dates_auteur": "1833-1900",
+     "date": "1869-1870",
+     "institution": "Getty Research Institute (numérisation), Internet Archive",
+     "source": "https://archive.org/details/gri_33125011117740/page/n5",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Édouard Riou et Eugène Cicéri · Voyage pittoresque à travers l’isthme de Suez · 1870 · Getty Research Institute (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "accroche 17.4–22.2 s",
+      "accroche 17.4–22.2 s"
+     ]
+    },
+    {
+     "id": "ILL-0136",
+     "titre": "Rive du canal : baraques, ouvriers et convoi de chalands tiré par un remorqueur à vapeur (lithographie en couleurs, « Voyage pittoresque à travers l’isthme de Suez »), 1870",
+     "auteur": "Édouard Riou (peintre) ; Eugène Cicéri (lithographe) ; imprimerie Lemercier",
+     "dates_auteur": "1833-1900",
+     "date": "1869-1870",
+     "institution": "Getty Research Institute (numérisation), Internet Archive",
+     "source": "https://archive.org/details/gri_33125011117740/page/n43",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Édouard Riou et Eugène Cicéri · Voyage pittoresque à travers l’isthme de Suez · 1870 · Getty Research Institute (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chantier 53.0–56.8 s"
+     ]
+    },
+    {
+     "id": "ILL-0132",
+     "titre": "Travaux du canal de Suez : la tranchée de Chalouf (gravure sur bois), vers 1864",
+     "auteur": "Mason Jackson",
+     "dates_auteur": "1819-1903",
+     "date": "vers 1864",
+     "institution": "Wellcome Collection (44542i)",
+     "source": "https://wellcomecollection.org/works/zkgw8fsx",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Mason Jackson · Travaux du canal de Suez · vers 1864 · Wellcome Collection (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "chantier 42.0–44.6 s",
+      "chantier 44.6–48.3 s",
+      "chantier 48.3–53.0 s"
+     ]
+    },
+    {
+     "id": "ILL-0138",
+     "titre": "Trois-mâts et vapeur dans le canal, ouvriers sur la berge (lithographie en couleurs, « Voyage pittoresque à travers l’isthme de Suez »), 1870",
+     "auteur": "Édouard Riou (peintre) ; Eugène Cicéri (lithographe) ; imprimerie Lemercier",
+     "dates_auteur": "1833-1900",
+     "date": "1869-1870",
+     "institution": "Getty Research Institute (numérisation), Internet Archive",
+     "source": "https://archive.org/details/gri_33125011117740/page/n117",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Édouard Riou et Eugène Cicéri · Voyage pittoresque à travers l’isthme de Suez · 1870 · Getty Research Institute (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ouverture 65.3–69.6 s"
+     ]
+    },
+    {
+     "id": "ILL-0134",
+     "titre": "Un vapeur et des barques dans le canal, au milieu du désert (lithographie en couleurs, « Voyage pittoresque à travers l’isthme de Suez »), 1870",
+     "auteur": "Édouard Riou (peintre) ; Eugène Cicéri (lithographe) ; imprimerie Lemercier",
+     "dates_auteur": "1833-1900",
+     "date": "1869-1870",
+     "institution": "Getty Research Institute (numérisation), Internet Archive",
+     "source": "https://archive.org/details/gri_33125011117740/page/n17",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Édouard Riou et Eugène Cicéri · Voyage pittoresque à travers l’isthme de Suez · 1870 · Getty Research Institute (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ouverture 69.6–73.3 s"
+     ]
+    },
+    {
+     "id": "ILL-0137",
+     "titre": "Vapeurs dans la tranchée du canal (lithographie en couleurs, « Voyage pittoresque à travers l’isthme de Suez »), 1870",
+     "auteur": "Édouard Riou (peintre) ; Eugène Cicéri (lithographe) ; imprimerie Lemercier",
+     "dates_auteur": "1833-1900",
+     "date": "1869-1870",
+     "institution": "Getty Research Institute (numérisation), Internet Archive",
+     "source": "https://archive.org/details/gri_33125011117740/page/n99",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Édouard Riou et Eugène Cicéri · Voyage pittoresque à travers l’isthme de Suez · 1870 · Getty Research Institute (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ouverture 62.7–65.3 s"
+     ]
+    },
+    {
+     "id": "PHO-0143",
+     "titre": "Convoi de navires sortant du canal de Suez vers la Méditerranée à Port-Saïd, vu de la Station spatiale internationale (expédition 13)",
+     "auteur": "NASA (équipage de la Station spatiale internationale)",
+     "dates_auteur": "",
+     "date": "2006-06-30",
+     "institution": "NASA Image and Video Library",
+     "source": "https://images.nasa.gov/details/iss013e44847",
+     "licence": "Domaine public",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "credit": "NASA · ISS013E44847",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "aujourdhui 123.4–130.1 s",
+      "aujourdhui 130.1–136.7 s"
+     ]
+    },
+    {
+     "id": "PHO-0142",
+     "titre": "Le canal de Suez au sud, vu de la Station spatiale internationale (expédition 70)",
+     "auteur": "NASA (équipage de la Station spatiale internationale)",
+     "dates_auteur": "",
+     "date": "2023-11-30",
+     "institution": "NASA Image and Video Library",
+     "source": "https://images.nasa.gov/details/iss070e034694",
+     "licence": "Domaine public",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "credit": "NASA · ISS070E034694",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "accroche 12.9–17.4 s"
+     ]
+    },
+    {
+     "id": "PHO-0147",
+     "titre": "Le paquebot britannique Orontes dans le canal de Suez, devant un bac chargé de militaires, 1948-03-23",
+     "auteur": "Wintenhoff,  / Anefo",
+     "dates_auteur": "",
+     "date": "1948-03-23",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/a8b427a0-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Wintenhoff,  / Anefo · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "crise 99.6–101.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0149",
+     "titre": "Le pétrolier géant Melania en essais, près de Hembrug (Pays-Bas), 1968-12-08",
+     "auteur": "Kroon, Ron / Anefo",
+     "dates_auteur": "",
+     "date": "1968-12-08",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/ab574636-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Kroon, Ron / Anefo · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "fermeture 107.7–111.6 s"
+     ]
+    },
+    {
+     "id": "PHO-0150",
+     "titre": "Le pétrolier géant Melania en essais, près de Hembrug (Pays-Bas), 1968-12-08",
+     "auteur": "Kroon, Ron / Anefo",
+     "dates_auteur": "",
+     "date": "1968-12-08",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/ab574942-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Kroon, Ron / Anefo · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "fermeture 111.6–116.1 s"
+     ]
+    },
+    {
+     "id": "PHO-0141",
+     "titre": "Navires en attente dans le golfe de Suez pendant le blocage du canal, 27 mars 2021 (Landsat 8, OLI)",
+     "auteur": "NASA Earth Observatory (Lauren Dauphin, Joshua Stevens), données Landsat de l’USGS",
+     "dates_auteur": "",
+     "date": "2021-03-27",
+     "institution": "NASA Earth Observatory",
+     "source": "https://earthobservatory.nasa.gov/images/148114",
+     "licence": "Domaine public",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "credit": "NASA Earth Observatory (Lauren Dauphin, Joshua Stevens), données Landsat de l’USGS · 27 mars 2021",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "accroche 0.0–8.9 s",
+      "accroche 8.9–12.9 s"
+     ]
+    },
+    {
+     "id": "PHO-0146",
+     "titre": "Port-Saïd, siège de la Compagnie du canal de Suez, 1948",
+     "auteur": "Wintenhoff,  / Anefo",
+     "dates_auteur": "",
+     "date": "1948",
+     "institution": "Nationaal Archief (La Haye)",
+     "source": "http://hdl.handle.net/10648/a8b423d6-d0b4-102d-bcf8-003048976d84",
+     "licence": "CC0-1.0",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "Nationaal Archief / Wintenhoff,  / Anefo · CC0",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "ouverture 73.3–76.0 s",
+      "crise 76.0–80.4 s",
+      "crise 80.4–83.2 s"
+     ]
+    },
+    {
+     "id": "PHO-0145",
+     "titre": "Portrait de Ferdinand de Lesseps (Galerie contemporaine, photoglypties Goupil), vers 1871-1876",
+     "auteur": "Félix Nadar",
+     "dates_auteur": "1820-1910",
+     "date": "vers 1871-1876",
+     "institution": "Rijksmuseum, Amsterdam (RP-F-F25216-M)",
+     "source": "https://www.rijksmuseum.nl/nl/collectie/object/RP-F-F25216-M",
+     "licence": "Domaine public",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/deed.fr",
+     "credit": "Félix Nadar · Ferdinand de Lesseps · vers 1871-1876 · Rijksmuseum, Amsterdam (domaine public)",
+     "modification": "Image recadrée, teintée et animée (zoom, panoramique) pour la vidéo.",
+     "apparitions": [
+      "cap 31.1–38.5 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Précisions sur les illustrations",
+   "elements": [
+    {
+     "titre": "Images satellite du golfe de Suez (27 mars 2021) et photographies prises de la Station spatiale internationale (2006, 2023)",
+     "auteur": "NASA Earth Observatory (Lauren Dauphin, Joshua Stevens, données Landsat de l’USGS) et NASA ; utilisées de façon factuelle, sans caution de la NASA. L’image de 2021 montre les navires en attente au sud du canal pendant le blocage ; l’Ever Given n’y est pas visible."
+    },
+    {
+     "titre": "Voyage pittoresque à travers l’isthme de Suez (Marius Fontane et Édouard Riou, Paris, 1870), lithographies en couleurs d’Eugène Cicéri, imprimerie Lemercier",
+     "auteur": "Domaine public ; numérisation du Getty Research Institute (Internet Archive). Planches redressées et recadrées ; vues de 1869, contemporaines de l’ouverture du canal."
+    },
+    {
+     "titre": "Travaux du canal de Suez, la tranchée de Chalouf (gravure sur bois de Mason Jackson, vers 1864, Wellcome Collection) ; Ferdinand de Lesseps (Félix Nadar, vers 1871-1876, Rijksmuseum, Amsterdam)",
+     "auteur": "Œuvres du domaine public, recadrées. Le portrait de Lesseps est postérieur à son accord avec Saïd Pacha (1854)."
+    },
+    {
+     "titre": "Port-Saïd, siège de la Compagnie du canal (1948) ; Mahmoud Younès (1963) ; le pétrolier géant Melania en essais aux Pays-Bas (1968)",
+     "auteur": "Nationaal Archief, La Haye (Anefo : Wintenhoff, Jac. de Nijs, Ron Kroon), CC0 ; photographies datées à l’écran."
+    },
+    {
+     "titre": "Cartes et schéma originaux de Culture Workout (route du Cap, isthme de Suez, crise de 1956, détour des pétroliers, routes d’aujourd’hui ; coupe du canal)",
+     "auteur": "Fond de carte Natural Earth (domaine public) ; itinéraires simplifiés ; coupe schématique sans échelle."
+    },
+    {
+     "titre": "Chiffres de 2025 (près de 13 000 navires, un passage toutes les 41 minutes en moyenne)",
+     "auteur": "D’après l’Autorité du canal de Suez, rapport annuel de navigation 2025 (source du script validé)."
+    }
+   ]
+  },
+  {
+   "titre": "Cartes",
+   "elements": [
+    {
+     "id": "MAP-0001",
+     "titre": "Natural Earth 1:10m — land10 (converti par conv.js)",
+     "auteur": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso et contributeurs)",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://www.naturalearthdata.com/",
+     "licence": "Domaine public",
+     "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "credit": "Fond de carte : Natural Earth (domaine public)",
+     "modification": "Données simplifiées et redessinées sous forme de carte animée.",
+     "apparitions": [
+      "cap 22.2–31.1 s",
+      "projet 38.5–42.0 s",
+      "ouverture 59.3–62.7 s",
+      "crise 89.9–99.6 s",
+      "fermeture 101.6–107.7 s",
+      "aujourdhui 118.9–123.4 s"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Musique",
+   "elements": [
+    {
+     "id": "",
+     "titre": "Musique originale",
+     "auteur": "Culture Workout (composée par programme pour la vidéo)",
+     "licence": "Création originale",
+     "credit": "Musique originale Culture Workout",
+     "modification": ""
+    },
+    {
+     "id": "SON-0001",
+     "titre": "Banque de sons FluidR3_GM",
+     "auteur": "Frank Wen et contributeurs",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://packages.debian.org/fluid-soundfont-gm",
+     "licence": "MIT",
+     "licence_url": "https://opensource.org/license/mit",
+     "credit": "Instruments : banque de sons FluidR3_GM (Frank Wen, licence MIT), rendus avec FluidSynth",
+     "modification": "Musique originale composée pour la vidéo, jouée avec cette banque de sons.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Voix",
+   "elements": [
+    {
+     "id": "VOX-0003",
+     "titre": "Voix de synthèse Microsoft Azure AI Speech — fr-FR-VivienneMultilingualNeural (offre payante Standard S0) — voix de référence",
+     "auteur": "Microsoft",
+     "dates_auteur": "",
+     "date": "",
+     "institution": "",
+     "source": "https://learn.microsoft.com/azure/ai-services/speech-service/language-support",
+     "licence": "Contrat commercial",
+     "licence_url": "https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all",
+     "credit": "Voix de synthèse : Microsoft Azure AI Speech — Vivienne",
+     "modification": "Voix de synthèse générée à partir de notre texte.",
+     "apparitions": []
+    }
+   ]
+  },
+  {
+   "titre": "Polices",
+   "elements": [
+    {
+     "id": "FNT-0007",
+     "titre": "Outfit (variable, graisses 100–900)",
+     "auteur": "The Outfit Project Authors (Rodrigo Fuenzalida)",
+     "dates_auteur": "",
+     "date": "2021",
+     "institution": "Outfitio/Outfit-Fonts (GitHub), Google Fonts",
+     "source": "https://github.com/Outfitio/Outfit-Fonts",
+     "licence": "OFL-1.1",
+     "licence_url": "https://openfontlicense.org/open-font-license-official-text/",
+     "credit": "Outfit · The Outfit Project Authors · SIL Open Font License 1.1",
+     "modification": "Police utilisée sans modification pour les textes à l’écran.",
+     "apparitions": [
+      "toute la vidéo",
+      "toute la vidéo"
+     ]
+    }
+   ]
+  }
+ ]
+}
