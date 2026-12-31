@@ -76,6 +76,8 @@ LICENCES_OK = {
 SA_VALIDE = 'BY-SA validé par l’utilisateur'
 # Dérogation écrite de l'éditeur (11/12/2026, DROITS.md § 2 bis) : mention « CC-BY » explicite du musée sans numéro de
 # version, admise pour ces deux seules ressources (Jan Ehnemark / Stadsmuseet i Stockholm). Ne jamais étendre.
+# Dérogations nominatives de l'éditeur sur une restriction (DROITS.md § 2 ter) : ressource → seul film autorisé.
+DEROGATIONS_RESTRICTION = {'PHO-0151': 'michel-ange'}
 DEROGATIONS_LICENCE = {'PHO-0122': 'CC BY (version non précisée)', 'PHO-0123': 'CC BY (version non précisée)'}
 STATUTS = ('VÉRIFIÉ', 'À VÉRIFIER', 'EXCLU')
 
@@ -308,7 +310,8 @@ def problemes(r, an=None):
         p.append('usage commercial non établi')
     if norm(r['modification']) != 'oui':
         p.append('modification (recadrage, teinte, animation) non autorisée ou non établie')
-    if r['restrictions'].strip() and norm(r['restrictions']) not in ('aucune', 'non'):
+    derog = DEROGATIONS_RESTRICTION.get(r['id'])
+    if r['restrictions'].strip() and norm(r['restrictions']) not in ('aucune', 'non') and not (derog and r['videos'].strip() == derog):
         p.append(f'restriction : {r["restrictions"]}')
     # crédits, sources, preuves
     if cat in VISUELLES and not r['credit'].strip():
