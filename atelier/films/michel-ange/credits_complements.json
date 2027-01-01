@@ -1,0 +1,50 @@
+{
+ "titre_video": "Michel-Ange — Du David au dôme de Saint-Pierre",
+ "modifications": {
+  "ART-0171": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "ILL-0139": "Image recadrée pour la vidéo.",
+  "PHO-0151": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "ART-0172": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "ART-0173": "Image recadrée pour la vidéo.",
+  "PHO-0152": "Image recadrée pour la vidéo.",
+  "ILL-0141": "Image recadrée pour la vidéo.",
+  "PHO-0153": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "ILL-0142": "Image recadrée pour la vidéo.",
+  "ILL-0144": "Image recadrée pour la vidéo.",
+  "PHO-0154": "Image recadrée pour la vidéo.",
+  "PHO-0155": "Image recadrée pour la vidéo.",
+  "ART-0174": "Image recadrée pour la vidéo.",
+  "PHO-0156": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "PHO-0157": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "ILL-0145": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "ILL-0146": "Image recadrée pour la vidéo.",
+  "PHO-0158": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "ART-0176": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "PHO-0159": "Image recadrée pour la vidéo.",
+  "PHO-0160": "Image recadrée pour la vidéo.",
+  "PHO-0161": "Image recadrée et animée (zoom lent) pour la vidéo.",
+  "PHO-0162": "Image recadrée pour la vidéo."
+ },
+ "precisions": [
+  {
+   "titre": "Florence et le Palazzo Vecchio au crépuscule (11 novembre 2017)",
+   "auteur": "Photographie de Deensel, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/deed.fr), recadrée et animée ; vue de la ville actuelle."
+  },
+  {
+   "titre": "Le David devant le Palazzo Vecchio",
+   "auteur": "Photographie de Giacomo Brogi, vers 1861-1871, avant le transfert de la statue en 1873."
+  },
+  {
+   "titre": "Images postérieures aux faits racontés",
+   "auteur": "Carrière de Carrare peinte par Sargent en 1911 (elle évoque le bloc, ce n’est pas celui du David) ; cathédrale de Florence gravée en 1750 ; Florence dessinée au XVIIe siècle ; chapelle Sixtine photographiée entre 1855 et 1877."
+  },
+  {
+   "titre": "Fresques de la Sixtine",
+   "auteur": "Photographies anciennes en noir et blanc ou sépia ; le prophète Jérémie est une chromolithographie de 1871 d’après la fresque."
+  },
+  {
+   "titre": "Saint-Pierre en chantier",
+   "auteur": "Gravure d’un tournoi au Vatican en 1565 : le tambour, sans son dôme."
+  }
+ ]
+}

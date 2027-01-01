@@ -14,7 +14,7 @@ côté de ce dépôt), puis les Guidelines V1.17 (`culture-scroll-bibliotheque/g
 Mettre à jour `SUIVI.md` à l’issue de chaque étape importante. Ce dépôt est **public** : n’y écrire aucune information
 confidentielle ni aucun secret.
 
-**Budget Azure (impératif)** : 10 € TTC au plus du 30/11 au 29/12/2026, blocage à 7 €, 0,30 € par capsule. Toute synthèse
+**Budget Azure (impératif)** : 10 € TTC au plus du 01/01 au 31/01/2027 inclus (heure de Paris), blocage à 7 €, 0,30 € par capsule, reprises comprises. Toute synthèse
 (`voice_azure.py --test` compris) passe par le garde-budget ; jamais d'appel direct à Azure hors `atelier/voice_azure.py` ;
 ne jamais modifier le plafond, le tarif, la période ni le compteur sans l'accord écrit de l'éditeur ; après chaque vidéo,
 donner le bilan (`garde_budget.py bilan <capsule>`) et le rappel du portail Azure. Aucun autre service payant. `SUIVI.md` § 8.

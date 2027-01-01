@@ -341,7 +341,7 @@ change le film (sujet d'une image, droits, dépense).
 
 0. **Budget Azure (30/11/2026)** : toute requête facturable passe par le **garde-budget** (`garde_budget.py`, intégré à
    `voice_azure.py`), qui réserve le coût sur la branche `compteur-azure` du dépôt privé avant l'appel et refuse au moindre
-   doute ; **jamais d'appel direct à Azure** hors de `voice_azure.py`. Plafonds (10 € TTC du 30/11 au 29/12/2026 inclus,
+   doute ; **jamais d'appel direct à Azure** hors de `voice_azure.py`. Plafonds (10 € TTC du 01/01 au 31/01/2027 inclus,
    blocage à 7 €, 0,30 € par capsule) et procédure : `SUIVI.md` § 8 (dépôt privé). **À l'échéance, toute synthèse est
    refusée jusqu'à une nouvelle autorisation explicite de l'éditeur.**
    **Avant chaque production, vérifications non facturables uniquement** (aucun test vocal payant systématique) :
