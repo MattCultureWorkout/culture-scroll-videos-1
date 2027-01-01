@@ -63,6 +63,8 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
   **`python3 outils/lecture_surimpressions.py films/<slug>` (code 0 exigé)** et, après `film.py usage`,
   **`python3 outils/reprises_images.py films/<slug>` (code 0 exigé, V1.15)** et
   **`python3 outils/cadrages.py films/<slug>` (code 0 exigé, règle du 12/12/2026)** avant tout rendu, puis `film.py video`.
+  Faux positif (ciel, fond de studio) : exception dans `films/<slug>/exceptions_cadrage.json`, **seulement avec l'accord écrit de l'éditeur** ;
+  elle vaut pour ce film, cette image, ce cadrage exact et ces bords (modèle : `films/michel-ange/`), et figure dans le rapport final.
 
 ## Documents de référence (mémoire du projet)
 

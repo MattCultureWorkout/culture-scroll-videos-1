@@ -1,0 +1,144 @@
+{
+ "film": "michel-ange",
+ "decision": "accord écrit du 01/01/2027",
+ "portee": "Ces trois images, dans ces cadrages exacts, uniquement dans ce film. Captures du MP4 vues par l'éditeur : aucune marge du document n'est visible.",
+ "exceptions": [
+  {
+   "ressource": "ART-0173",
+   "justification": "Ciel, eau et papier du dessin de Silvestre ; le montage crème du document reste hors du cadre, plan fixe.",
+   "cadrages": [
+    {
+     "cadrage": [
+      [
+       0.42,
+       0.5
+      ],
+      1.0,
+      [
+       0.42,
+       0.5
+      ],
+      1.0,
+      [
+       0.085,
+       0.15,
+       0.9,
+       0.86
+      ]
+     ],
+     "bords": [
+      "haut",
+      "bas",
+      "droite"
+     ]
+    }
+   ]
+  },
+  {
+   "ressource": "PHO-0158",
+   "justification": "Ciel nuageux de la photographie de Saint-Pierre ; la photo n'a pas de marge.",
+   "cadrages": [
+    {
+     "cadrage": [
+      [
+       0.505,
+       0.42
+      ],
+      1.42,
+      [
+       0.505,
+       0.42
+      ],
+      1.5,
+      [
+       0.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "bords": [
+      "haut"
+     ]
+    }
+   ]
+  },
+  {
+   "ressource": "PHO-0160",
+   "justification": "Fond gris de studio de la photographie du bronze de Rodin, continu jusqu'au bord du fichier ; la photo n'a pas de marge.",
+   "cadrages": [
+    {
+     "cadrage": [
+      [
+       0.5,
+       0.3
+      ],
+      1.75,
+      [
+       0.5,
+       0.3
+      ],
+      1.75,
+      [
+       0.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "bords": [
+      "gauche"
+     ]
+    },
+    {
+     "cadrage": [
+      [
+       0.5,
+       0.5
+      ],
+      1.0,
+      [
+       0.5,
+       0.5
+      ],
+      1.0,
+      [
+       0.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "bords": [
+      "gauche",
+      "droite",
+      "bas"
+     ]
+    },
+    {
+     "cadrage": [
+      [
+       0.36,
+       0.56
+      ],
+      2.1,
+      [
+       0.36,
+       0.56
+      ],
+      2.1,
+      [
+       0.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "bords": [
+      "gauche"
+     ]
+    }
+   ]
+  }
+ ]
+}

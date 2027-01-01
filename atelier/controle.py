@@ -330,6 +330,7 @@ def run(mode, film, video=None, out=None):
     if mode == 'final' and os.path.exists(fp) and 'from charte import' in open(fp).read():
         # Guidelines V1.16 § 10 (règle du 12/12/2026) : limites des documents hors champ ; panoramiques déclarés
         r = subprocess.run([sys.executable, f'{CODE}/outils/cadrages.py', film], capture_output=True, text=True)
+        c.avert += [l.strip() for l in r.stdout.splitlines() if l.startswith("EXCEPTION DE L'ÉDITEUR")]
         if r.returncode == 1:
             lignes = r.stdout.split('défaut(s) de cadrage :', 1)[-1].splitlines()
             for ligne in lignes:

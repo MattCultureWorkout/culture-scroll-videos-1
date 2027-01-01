@@ -14,6 +14,10 @@ admis que s'il est déclaré utile à la compréhension ou à la découverte de 
 Vérifie aussi que chaque zoom est un zoom AVANT et LENT (charte § 10) : au plus +3,5 % par seconde et +15 % sur le plan,
 pour les images plein écran comme pour les documents (charte.Document, zoom ≤ 1,05).
 Les documents (charte.Document) sont présentés entiers sur fond uni : leurs marges ne sont pas des défauts.
+Exceptions (décision écrite de l'éditeur, 01/01/2027, Michel-Ange) : un fond clair qui fait partie de l'image (ciel, fond
+de studio) peut être signalé à tort. `exceptions_cadrage.json` du film le déclare : film, identifiant, cadrage exact,
+bords et justification. Seule la « bande claire uniforme » est levée, pour ce film, ce cadrage et ces bords ; tout autre
+défaut, ou un cadrage modifié, reste bloquant. Jamais d'exception sans accord écrit de l'éditeur.
 Planche de contrôle : <film>/controle/cadrages.jpg (début / milieu / fin de chaque plan, défauts encadrés en rouge).
 """
 import importlib.util, json, os, sys
@@ -31,6 +35,20 @@ spec.loader.exec_module(film)
 
 trav_path = os.path.join(film_dir, 'travellings.json')
 TRAV = json.load(open(trav_path)) if os.path.exists(trav_path) else {}
+
+exc_path = os.path.join(film_dir, 'exceptions_cadrage.json')
+EXC = json.load(open(exc_path)) if os.path.exists(exc_path) else {}
+if EXC and EXC.get('film') != os.path.basename(film_dir):
+    print(f"exceptions_cadrage.json ignoré : déclaré pour « {EXC.get('film')} »"); EXC = {}
+LEVES = {}
+def exception(rid, ph, cote, txt):
+    """Exception déclarée par l'éditeur pour ce bord de ce cadrage précis, ou None."""
+    if not txt.startswith('bande claire uniforme'): return None
+    cad = [list(ph.c0), ph.z0, list(ph.c1), ph.z1, list(ph.zone)]
+    for e in EXC.get('exceptions', []):
+        if e['ressource'] == rid and e.get('justification') and any(c['cadrage'] == cad and cote in c['bords'] for c in e['cadrages']):
+            return e
+    return None
 
 def photos(fn, prof=0, cls=None):
     """Instances de charte.Photo (ou cls) tenues par la fonction de plan (fermetures, sur deux niveaux)."""
@@ -89,7 +107,11 @@ for t0, t1, fn, _ in plans:
         if not just: defauts.append(f'{t0:7.2f}  {cle} ({rid}) : panoramique latéral non déclaré dans travellings.json')
     ims = []
     for p in (0.0, 0.5, 1.0):
-        fr = ph.frame(p).convert('RGB'); d = bords(fr)
+        fr = ph.frame(p).convert('RGB'); d = []
+        for cote, txt in bords(fr):
+            e = exception(rid, ph, cote, txt)
+            if e: LEVES.setdefault((cle, rid, e['justification']), []).append(cote)
+            else: d.append((cote, txt))
         for cote, txt in d: defauts.append(f'{t0:7.2f}  {cle} ({rid}) p={p:.1f} : {cote} — {txt}')
         v = fr.resize((180, 320)); dr = ImageDraw.Draw(v)
         for cote, _ in d:
@@ -110,6 +132,8 @@ for i, (t0, cle, ims) in enumerate(vignettes):
     for j, v in enumerate(ims): pl.paste(v, (x + j * 185, y + 22))
     dr.text((x + 2, y + 4), f'{t0:.1f} s  {cle}', fill=(0, 0, 0))
 pl.save(os.path.join(film_dir, 'controle', 'cadrages.jpg'), quality=85)
+for (cle, rid, just), c in LEVES.items():
+    print(f"EXCEPTION DE L'ÉDITEUR ({EXC['decision']}) : {cle} ({rid}), {len(c)} signalement(s), bords {', '.join(sorted(set(c)))} — {just}")
 if defauts:
     print(f'\n{len(defauts)} défaut(s) de cadrage :'); print('\n'.join(defauts)); print('NON CONFORME'); sys.exit(1)
 print('\nCadrages : limites des documents hors champ du début à la fin de chaque mouvement, zooms avant lents, '
