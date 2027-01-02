@@ -341,16 +341,14 @@ export CW_FILM=/home/claude/films/<slug>
 après sa validation, enchaîner les étapes 0 à 10 jusqu'au MP4 livré, sans validation intermédiaire, sauf blocage qui
 change le film (sujet d'une image, droits, dépense).
 
-**Étape préalable — visuels indispensables (Guidelines V1.18 § 11.5, `DROITS.md` § 11)**, avant le scénario définitif :
-   1. à partir du projet de scénario, nommer les **trois ou quatre visuels indispensables** ;
-   2. `python3 biblio.py chercher <mots>` : reprendre d'abord une fiche VÉRIFIÉ dont la **portée** convient (`restrictions`, `notes`) ;
-   3. sinon, contrôler le fichier exact et l'essayer en 1080×1920 ; l'inscrire au registre avec notice, preuve et crédit ;
-   4. remplir `productions/<slug>/VISUELS_INDISPENSABLES.md` (dépôt privé), une ligne par visuel : *ce qu'il doit faire
-      comprendre · fichier exact ou lien pérenne · provenance · définition et agrandissement en 9:16 · usage commercial ·
-      modification · attribution · restrictions connues · identifiant au registre · décision (retenu / remplacé / bloquant)* ;
-   5. autorisation individuelle ou doute : remplacer. Sujet dépendant d'un visuel bloqué : prévenir l'éditeur et s'arrêter.
-   **Pas de scénario verrouillé ni de synthèse tant qu'une ligne est « bloquant ».** Contrôle humain : aucun outil ne le
-   vérifie. Il compte dans le budget de recherche de 20 minutes ; la planche complète (§ 13.1) reste faite ensuite.
+**Étape préalable — visuels indispensables.** Règle de référence : `DROITS.md` § 1.1 (dépôt privé).
+Ordre obligatoire : **angle provisoire → vérification des trois ou quatre visuels indispensables, droits et cadrage compris → validation du scénario → validation de la planche → voix et montage**. Mise en œuvre, avant l'étape 0 :
+   - `python3 biblio.py chercher <mots>`, puis `voir <ID>` : lire `restrictions` et `notes` avant de réutiliser une fiche ;
+   - essayer chaque fichier en 1080×1920 et regarder le résultat ;
+   - remplir `productions/<slug>/VISUELS_INDISPENSABLES.md` (dépôt privé), une ligne par visuel : rôle dans le récit,
+     fichier ou lien, provenance, définition, essai 9:16, usage commercial, modification, attribution, restrictions,
+     identifiant au registre, décision (retenu / remplacé / bloquant) ;
+   - ce temps compte dans les 20 minutes de recherche par capsule ; aucun outil ne vérifie cette étape à la place de Claude.
 
 0. **Budget Azure (30/11/2026)** : toute requête facturable passe par le **garde-budget** (`garde_budget.py`, intégré à
    `voice_azure.py`), qui réserve le coût sur la branche `compteur-azure` du dépôt privé avant l'appel et refuse au moindre
