@@ -71,7 +71,7 @@ Films réalisés (un dossier par film dans `films/`, à prendre comme modèles) 
 | `SUIVI.md` | `culture-scroll-bibliotheque` (privé) | état d'avancement, décisions, tests, difficultés, prochaines étapes — **à lire en premier, à mettre à jour après chaque étape importante** |
 | `PROJET.md` | `culture-scroll-bibliotheque` (privé) | vision, public, objectifs, contraintes, modèle économique |
 | `DROITS.md` | `culture-scroll-bibliotheque` (privé) | politique juridique, licences admises, à valider, exclusions, décisions ouvertes |
-| Guidelines V1.17 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.17.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
+| Guidelines V1.18 (version active) | `culture-scroll-bibliotheque` (privé), `guidelines/Guidelines_V1.18.md` et `.docx` ; versions précédentes dans `guidelines/archives/` | référence créative et éditoriale |
 | `DIRECTION_ARTISTIQUE.md` | `culture-scroll-bibliotheque` (privé), références visuelles dans `direction_artistique/` | charte audiovisuelle : paramètres exacts, usages, interdits, enseignements des itérations — **à lire avant toute production** |
 | `ATELIER.md` | ce dépôt (public) | architecture, outils, procédures, sources iconographiques |
 
@@ -79,10 +79,10 @@ Principes de fonctionnement : production **intégralement dans le cloud** (sessi
 « Culture Scroll »), intervention humaine minimale (écoute de la voix, validation avant publication) ; le Mac de
 l'éditeur n'intervient qu'en **ultime recours** ; ce dépôt étant public, aucune information confidentielle ici.
 
-## Référence : Guidelines V1.17 et charte DIRECTION_ARTISTIQUE.md
+## Référence : Guidelines V1.18 et charte DIRECTION_ARTISTIQUE.md
 
-Les **Guidelines V1.17** (13/12/2026, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.17.md`, export
-`.docx` ; V1.2 à V1.16 archivées, avec les versions précédentes de la charte et de ce fichier) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
+Les **Guidelines V1.18** (02/01/2027, dépôt privé `culture-scroll-bibliotheque`, `guidelines/Guidelines_V1.18.md`, export
+`.docx` ; V1.2 à V1.17 archivées, avec les versions précédentes de la charte et de ce fichier) sont la bible commune à ChatGPT et Claude : ambition (199 capsules), écriture, mini-générique
 d'ouverture, fiche finale « Ce qu’il faut retenir » (§ 5.1), voix officielle Vivienne et prononciations permanentes
 (§ 6), vignette, direction artistique et rigueur historique des illustrations (§ 8, § 8.1), cadrage et grammaire de
 caméra (§ 9, § 9.1), surimpressions (§ 10), droits et crédits à l'écran (§ 11.2, § 11.3), méthode à planche unique et procédure de clôture (§ 13.1, § 13.2), production cloud, contrôle
@@ -338,6 +338,15 @@ export CW_FILM=/home/claude/films/<slug>
 (`planche.py` du film : images réelles dans leur cadrage vertical, phrase de voix, notice, crédit, place des cartes) ;
 après sa validation, enchaîner les étapes 0 à 10 jusqu'au MP4 livré, sans validation intermédiaire, sauf blocage qui
 change le film (sujet d'une image, droits, dépense).
+
+**Étape préalable — visuels indispensables.** Règle de référence : `DROITS.md` § 1.1 (dépôt privé).
+Ordre obligatoire : **angle provisoire → vérification des trois ou quatre visuels indispensables, droits et cadrage compris → validation du scénario → validation de la planche → voix et montage**. Mise en œuvre, avant l'étape 0 :
+   - `python3 biblio.py chercher <mots>`, puis `voir <ID>` : lire `restrictions` et `notes` avant de réutiliser une fiche ;
+   - essayer chaque fichier en 1080×1920 et regarder le résultat ;
+   - remplir `productions/<slug>/VISUELS_INDISPENSABLES.md` (dépôt privé), une ligne par visuel : rôle dans le récit,
+     fichier ou lien, provenance, définition, essai 9:16, usage commercial, modification, attribution, restrictions,
+     identifiant au registre, décision (retenu / remplacé / bloquant) ;
+   - ce temps compte dans les 20 minutes de recherche par capsule ; aucun outil ne vérifie cette étape à la place de Claude.
 
 0. **Budget Azure (30/11/2026)** : toute requête facturable passe par le **garde-budget** (`garde_budget.py`, intégré à
    `voice_azure.py`), qui réserve le coût sur la branche `compteur-azure` du dépôt privé avant l'appel et refuse au moindre
