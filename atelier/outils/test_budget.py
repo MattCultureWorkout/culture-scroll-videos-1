@@ -176,6 +176,23 @@ nouveau_compteur(); os.environ['CW_BUDGET_MAINTENANT'] = '2026-12-30T00:00:01Z'
 r = synth(PH); os.environ['CW_BUDGET_MAINTENANT'] = '2026-12-05T12:00:00Z'
 check('après la période de 30 jours : refus (aucun renouvellement automatique)', r.startswith('refus') and 'période' in r, r)
 
+# 8 bis. nouvelle période autorisée (01/01/2027) : cumul propre à la période, historique intact
+JANV = dict(CFG, debut='2026-12-31T23:00:00Z', fin='2027-01-31T22:59:59Z')
+def en(t, f=lambda: synth(PH)):
+    os.environ['CW_BUDGET_MAINTENANT'] = t
+    try: return f()
+    finally: os.environ['CW_BUDGET_MAINTENANT'] = '2026-12-05T12:00:00Z'
+nouveau_compteur(JANV, depart=6.99)                       # dépense de décembre : ne compte pas dans janvier
+r = en('2027-01-01T10:00:00Z'); cfg, rows = compteur(); c = GB.cumul_periode(cfg, rows)
+check('nouvelle période : décembre ne compte pas, historique conservé dans le compteur',
+      r == 'ok' and 0 < c < 0.05 and abs(float(rows[-1]['cumul_eur']) - 6.99 - c) < 1e-6 and len(rows) == 3, r)
+nouveau_compteur(JANV)
+check('bornes à l’heure de Paris : refus avant le 1er janvier 0 h et après le 31 janvier 23 h 59',
+      en('2026-12-31T22:59:59Z').startswith('refus') and en('2027-01-31T23:00:00Z').startswith('refus') and en('2026-12-31T23:00:01Z') == 'ok')
+os.environ['CW_BUDGET_MAINTENANT'] = '2027-01-02T10:00:00Z'; nouveau_compteur(JANV, depart=6.99); r = synth(PH)
+os.environ['CW_BUDGET_MAINTENANT'] = '2026-12-05T12:00:00Z'
+check('dépense de la nouvelle période : blocage à 7 € toujours actif', r.startswith('refus') and 'blocage préventif' in r and not APPELS, r)
+
 # 9. appels simultanés
 nouveau_compteur()
 f = open(f'{T}/verrou-test', 'w'); GB.synchroniser()

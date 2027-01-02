@@ -166,9 +166,16 @@ def _verrou(d):
     return f
 
 
+def cumul_periode(cfg, rows):
+    """Coût retenu depuis le début de la période autorisée (01/01/2027 : une nouvelle autorisation ouvre un nouveau cumul ;
+    le compteur n'est jamais remis à zéro et garde toutes les périodes). Une ligne sans horodatage valide est comptée."""
+    return round(sum(float(r['cout_retenu_eur']) for r in rows
+                     if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', r['horodatage_utc']) or r['horodatage_utc'] >= cfg['debut']), 6)
+
+
 def etat(cfg, rows, capsule):
-    caps = [r for r in rows if r['capsule'] == capsule]
-    return {'cumul': float(rows[-1]['cumul_eur']),
+    caps = [r for r in rows if r['capsule'] == capsule]       # toutes périodes : le plafond d'une capsule couvre ses reprises
+    return {'cumul': cumul_periode(cfg, rows),
             'capsule_eur': round(sum(float(r['cout_retenu_eur']) for r in caps), 6),
             'requetes': sum(1 for r in caps if r['nature'] == 'RESERVATION'),
             'caracteres': sum(int(r['caracteres_estimes']) for r in caps if r['nature'] == 'RESERVATION'),
@@ -250,11 +257,12 @@ def bilan(capsule=None, d=None):
         lignes += [f'Capsule « {capsule} » : {e["requetes"]} requête(s) facturable(s), {e["caracteres"]} caractères envoyés '
                    f'(estimés), {e["factures"]} caractères facturés annoncés par Azure',
                    f'Coût estimé de la capsule : {e["capsule_eur"]:.4f} € TTC (plafond {plafond_cap:.2f} €)']
-    cumul = float(rows[-1]['cumul_eur'])
-    lignes += [f'Coût cumulé estimé : {cumul:.4f} € TTC — blocage préventif à {cfg["blocage_eur_ttc"]:.2f} €, '
-               f'plafond {cfg["plafond_eur_ttc"]:.2f} € (période {cfg["debut"][:10]} → {cfg["fin"][:10]})',
+    cumul = cumul_periode(cfg, rows)
+    lignes += [f'Coût cumulé estimé de la période : {cumul:.4f} € TTC — blocage préventif à {cfg["blocage_eur_ttc"]:.2f} €, '
+               f'plafond {cfg["plafond_eur_ttc"]:.2f} € (période {cfg.get("periode") or cfg["debut"][:10] + " → " + cfg["fin"][:10]})',
                f'Budget restant avant blocage : {max(0, cfg["blocage_eur_ttc"] - cumul):.4f} € TTC '
                f'(avant plafond : {max(0, cfg["plafond_eur_ttc"] - cumul):.4f} €)',
+               f'Historique conservé, toutes périodes : {float(rows[-1]["cumul_eur"]):.4f} € TTC ({len(rows)} lignes)',
                f'Vérifier la facturation réelle : {PORTAIL}.',
                'Les coûts Azure peuvent apparaître avec plusieurs heures (jusqu\'à 24 à 48 h) de décalage.']
     return '\n'.join(lignes)
